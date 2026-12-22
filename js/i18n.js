@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  const defaultConfig = {
+    siteName: { fa: "ویترین محلی", en: "Local Directory" },
+    defaultCity: "tehran",
+    defaultLang: "fa"
+  };
+
   const translations = {
     en: {
       brand: "Tehran Local", skip: "Skip to content", navHome: "Home", navDirectory: "Directory", navAdvertise: "Advertise", navAbout: "About", navContact: "Contact", navLabel: "Main navigation", languageLabel: "Language", langPersian: "Persian", langEnglish: "English",
@@ -51,15 +57,19 @@
   function getSavedLanguage() {
     try {
       const saved = localStorage.getItem("tehran-local-language");
-      return saved === "fa" || saved === "en" ? saved : "en";
+      return saved === "fa" || saved === "en" ? saved : defaultConfig.defaultLang;
     } catch (error) {
-      return "en";
+      return defaultConfig.defaultLang;
     }
   }
 
   let current = getSavedLanguage();
 
   function translate(key) {
+    if (key === "brand") {
+      const config = window.CONFIG || defaultConfig;
+      return config.siteName && config.siteName[current] || config.siteName && config.siteName.en || translations.en.brand;
+    }
     return (translations[current] && translations[current][key]) || translations.en[key] || key;
   }
 
@@ -68,6 +78,15 @@
     document.documentElement.dir = current === "fa" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(function (element) {
       element.textContent = translate(element.dataset.i18n);
+    });
+    const config = window.CONFIG || defaultConfig;
+    document.querySelectorAll("[data-config-email]").forEach(function (element) {
+      element.textContent = config.contactEmail || "";
+      element.href = "mailto:" + (config.contactEmail || "");
+    });
+    document.querySelectorAll("[data-config-phone]").forEach(function (element) {
+      element.textContent = config.contactPhone || "";
+      element.href = "tel:" + String(config.contactPhone || "").replace(/[^\d+]/g, "");
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (element) {
       element.setAttribute("placeholder", translate(element.dataset.i18nPlaceholder));
@@ -101,4 +120,32 @@
 
   window.I18N = { apply: apply, set: set, t: translate, getLanguage: function () { return current; } };
   apply();
+
+  fetch("config.json")
+    .then(function (response) {
+      if (!response.ok) throw new Error("Configuration request failed with status " + response.status);
+      return response.json();
+    })
+    .then(function (config) {
+      window.CONFIG = config;
+      let saved;
+      try {
+        saved = localStorage.getItem("tehran-local-language");
+      } catch (error) {
+        saved = null;
+      }
+      if (!saved && (config.defaultLang === "fa" || config.defaultLang === "en")) {
+        current = config.defaultLang;
+      }
+      apply();
+      document.querySelectorAll("[data-i18n]").forEach(function (element) {
+        if (element.dataset.i18n === "brand") element.textContent = translate("brand");
+      });
+      if (window.SEO) window.SEO.setCanonical();
+      window.dispatchEvent(new CustomEvent("languagechange", { detail: { language: current } }));
+    })
+    .catch(function (error) {
+      window.CONFIG = defaultConfig;
+      console.error("Unable to load site configuration:", error);
+    });
 })();

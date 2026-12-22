@@ -1,6 +1,32 @@
 (function () {
   "use strict";
 
+  function setCanonical() {
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    const configUrl = window.CONFIG && window.CONFIG.siteUrl;
+    if (configUrl) {
+      let pagePath = window.location.pathname;
+      try {
+        const configuredPath = new URL(configUrl).pathname.replace(/\/$/, "");
+        if (configuredPath && pagePath.indexOf(configuredPath) === 0) {
+          pagePath = pagePath.slice(configuredPath.length);
+        }
+      } catch (error) {
+        // Use the relative page path when siteUrl is not a valid URL.
+      }
+      canonical.href = configUrl.replace(/\/$/, "") +
+        (pagePath.startsWith("/") ? pagePath : "/" + pagePath) +
+        window.location.search;
+    } else {
+      canonical.href = window.location.href;
+    }
+  }
+
   function setMeta(selector, content) {
     let element = document.querySelector(selector);
     if (!element) {
@@ -21,13 +47,7 @@
     setMeta('meta[property="og:url"]', window.location.href);
     setMeta('meta[name="twitter:card"]', "summary");
 
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = window.location.href;
+    setCanonical();
 
     let structuredData = document.getElementById("structured-data");
     if (options.structuredData) {
@@ -43,5 +63,5 @@
     }
   }
 
-  window.SEO = { setPage: setPage };
+  window.SEO = { setPage: setPage, setCanonical: setCanonical };
 })();
