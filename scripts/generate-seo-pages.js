@@ -280,6 +280,9 @@ ${unique.map(function (url) {
 function main() {
   if (!Array.isArray(businesses) || !businesses.length) throw new Error("Business data must be a non-empty array.");
   if (!config.siteUrl.endsWith("/")) throw new Error("config.siteUrl must end with a slash.");
+  if (!Number.isInteger(config.guideYear) || config.guideYear < 2000) {
+    throw new Error("config.guideYear must be a valid integer year.");
+  }
   const ids = new Set();
   const combinations = new Map();
   businesses.forEach(function (business) {
