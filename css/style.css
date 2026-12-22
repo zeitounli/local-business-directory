@@ -34,7 +34,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; font-size: 1.1rem; font-weight: 700; letter-spacing: -.03em; }
 .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--primary); color: white; font-weight: 700; }
 .main-nav { display: flex; align-items: center; justify-content: center; gap: clamp(13px, 2.5vw, 30px); margin-inline-start: auto; }
-.main-nav a { color: #546561; font-size: .91rem; font-weight: 500; transition: color .16s ease; }
+.main-nav a { display: inline-flex; min-height: 44px; align-items: center; color: #546561; font-size: .91rem; font-weight: 500; transition: color .16s ease; }
 .main-nav a:hover, .main-nav a.active { color: var(--primary); }
 .language-switch { display: inline-flex; align-items: center; gap: 7px; margin-inline-start: 4px; color: #9aa7a3; font-size: .8rem; }
 .language-switch button { padding: 5px 2px; border: 0; background: transparent; color: #76837f; cursor: pointer; font-size: .77rem; font-weight: 700; }
@@ -159,7 +159,7 @@ html[dir="rtl"] .eyebrow { letter-spacing: 0; }
 
 @media (max-width: 880px) {
   .header-inner { flex-wrap: wrap; gap: 8px 18px; padding-block: 12px; }
-  .main-nav { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; padding-block: 6px 2px; }
+  .main-nav { order: 3; width: 100%; flex-wrap: wrap; justify-content: flex-start; overflow: visible; margin-inline-start: 0; padding-block: 6px 2px; }
   .language-switch { margin-inline-start: auto; }
   .business-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
