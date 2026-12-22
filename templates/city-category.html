@@ -6,6 +6,14 @@
   <meta name="description" content="{{META_DESCRIPTION}}">
   <meta name="theme-color" content="#11675d">
   <title>{{TITLE}}</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{SITE_NAME}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{META_DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{META_DESCRIPTION}}">
   <link rel="canonical" href="{{CANONICAL}}">
   <link rel="alternate" hreflang="en" href="{{CANONICAL}}">
   <link rel="alternate" hreflang="fa" href="{{CANONICAL}}">
@@ -19,7 +27,7 @@
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">{{SITE_NAME}}</span></a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="index.html" data-i18n="navHome">Home</a>
         <a href="businesses.html" data-i18n="navDirectory">Directory</a>
@@ -76,10 +84,10 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a>
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">{{SITE_NAME}}</span></a>
       <p data-i18n="footerNote">A better way to find your neighborhood favorites.</p>
       <div class="footer-links"><a href="about.html" data-i18n="navAbout">About</a><a href="contact.html" data-i18n="navContact">Contact</a><a href="advertise.html" data-i18n="navAdvertise">Advertise</a></div>
-      <small>© {{YEAR}} <span data-i18n="brand">Tehran Local</span></small>
+      <small>© {{YEAR}} <span data-i18n="brand">{{SITE_NAME}}</span></small>
     </div>
   </footer>
   <script>
@@ -96,6 +104,10 @@
           document.title = "{{TITLE}}";
           metadata.content = "{{META_DESCRIPTION}}";
         }
+        document.querySelector('meta[property="og:title"]').content = document.title;
+        document.querySelector('meta[property="og:description"]').content = metadata.content;
+        document.querySelector('meta[name="twitter:title"]').content = document.title;
+        document.querySelector('meta[name="twitter:description"]').content = metadata.content;
       }
       window.addEventListener("languagechange", function (event) {
         applyLocale(event.detail.language);

@@ -196,6 +196,7 @@ function makePage(city, category, entries, pages) {
     "{{TITLE}}": escapeHtml(title),
     "{{TITLE_FA}}": escapeHtml(titleFa),
     "{{CANONICAL}}": escapeHtml(canonical),
+    "{{SITE_NAME}}": escapeHtml(config.siteName),
     "{{JSON_LD}}": JSON.stringify(jsonLd(city, category, { file }, entries, faq)).replace(/</g, "\\u003c"),
     "{{CITY_EN}}": escapeHtml(city.en),
     "{{CITY_FA}}": escapeHtml(city.fa),
@@ -245,7 +246,7 @@ function injectBrowseLinks(relativePath, pages, insertionPoint) {
     updated = before + section + current.slice(index);
   }
   updated = updated.replace(/[ \t]+\n(?=<!-- SEO_BROWSE_LINKS_START -->)/, "\n");
-  fs.writeFileSync(filePath, updated);
+  return updated;
 }
 
 function createSitemap(pages) {
@@ -274,12 +275,15 @@ ${unique.map(function (url) {
   }).join("\n")}
 </urlset>
 `;
-  fs.writeFileSync(path.join(root, "sitemap.xml"), xml);
+  return xml;
 }
 
 function main() {
   if (!Array.isArray(businesses) || !businesses.length) throw new Error("Business data must be a non-empty array.");
   if (!config.siteUrl.endsWith("/")) throw new Error("config.siteUrl must end with a slash.");
+  if (typeof config.siteName !== "string" || !config.siteName.trim()) {
+    throw new Error("config.siteName must be a non-empty string.");
+  }
   if (!Number.isInteger(config.guideYear) || config.guideYear < 2000) {
     throw new Error("config.guideYear must be a valid integer year.");
   }
@@ -319,22 +323,43 @@ function main() {
     return { file: page.file, html: makePage(page.city, page.category, entry.entries, pages) };
   });
   const expectedFiles = new Set(pages.map(function (page) { return page.file; }));
-  fs.readdirSync(root).forEach(function (file) {
-    if (!file.endsWith(".html") || expectedFiles.has(file)) return;
+  const outputs = new Map(renderedPages.map(function (page) {
+    return [page.file, page.html];
+  }));
+  outputs.set("index.html", injectBrowseLinks("index.html", pages, '<div class="business-grid" id="featured-businesses"'));
+  outputs.set("businesses.html", injectBrowseLinks("businesses.html", pages, '<p class="results-count"'));
+  outputs.set("sitemap.xml", createSitemap(pages));
+  const staleGeneratedFiles = fs.readdirSync(root).filter(function (file) {
+    if (!file.endsWith(".html") || expectedFiles.has(file)) return false;
     const target = path.join(root, file);
-    if (fs.statSync(target).isFile() && fs.readFileSync(target, "utf8").startsWith(generatedMarker)) {
-      fs.unlinkSync(target);
-    }
+    return fs.statSync(target).isFile() && fs.readFileSync(target, "utf8").startsWith(generatedMarker);
   });
-  renderedPages.forEach(function (page) {
-    fs.writeFileSync(path.join(root, page.file), page.html);
-  });
-  injectBrowseLinks("index.html", pages, '<div class="business-grid" id="featured-businesses"');
-  injectBrowseLinks("businesses.html", pages, '<p class="results-count"');
-  createSitemap(pages);
 
+  if (process.argv.slice(2).some(function (argument) { return argument !== "--check"; })) {
+    throw new Error("Supported option: --check (verify generated files without writing).");
+  }
+  const checkOnly = process.argv.includes("--check");
+  if (checkOnly) {
+    const mismatches = Array.from(outputs.entries()).filter(function (entry) {
+      const target = path.join(root, entry[0]);
+      return !fs.existsSync(target) || fs.readFileSync(target, "utf8") !== entry[1];
+    }).map(function (entry) { return entry[0]; });
+    if (staleGeneratedFiles.length) mismatches.push(...staleGeneratedFiles);
+    if (mismatches.length) {
+      throw new Error(`Generated files are out of date: ${Array.from(new Set(mismatches)).join(", ")}. Run node scripts/generate-seo-pages.js.`);
+    }
+    console.log(`Verified ${outputs.size} generated outputs are up to date without writing files.`);
+    return;
+  }
+
+  staleGeneratedFiles.forEach(function (file) {
+    fs.unlinkSync(path.join(root, file));
+  });
+  outputs.forEach(function (content, file) {
+    fs.writeFileSync(path.join(root, file), content);
+  });
   console.log(`Generated ${pages.length} city/category pages for ${new Set(pages.map(function (page) { return page.city.slug; })).size} cities and ${new Set(pages.map(function (page) { return page.category.slug; })).size} categories.`);
-  console.log(`Updated sitemap.xml and browse links in index.html and businesses.html.`);
+  console.log("Updated sitemap.xml and browse links in index.html and businesses.html.");
 }
 
 try {

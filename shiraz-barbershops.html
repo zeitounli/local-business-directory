@@ -7,6 +7,14 @@
   <meta name="description" content="Explore barbershops in Shiraz. Compare local listings, neighborhood tips, price guidance, and the 2026 guide.">
   <meta name="theme-color" content="#11675d">
   <title>Best Barbershops in Shiraz — 2026 Guide | Tehran Local</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tehran Local">
+  <meta property="og:title" content="Best Barbershops in Shiraz — 2026 Guide | Tehran Local">
+  <meta property="og:description" content="Explore barbershops in Shiraz. Compare local listings, neighborhood tips, price guidance, and the 2026 guide.">
+  <meta property="og:url" content="https://zeitounli.github.io/local-business-directory/shiraz-barbershops.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Best Barbershops in Shiraz — 2026 Guide | Tehran Local">
+  <meta name="twitter:description" content="Explore barbershops in Shiraz. Compare local listings, neighborhood tips, price guidance, and the 2026 guide.">
   <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/shiraz-barbershops.html">
   <link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/shiraz-barbershops.html">
   <link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/shiraz-barbershops.html">
@@ -131,6 +139,10 @@
           document.title = "Best Barbershops in Shiraz — 2026 Guide | Tehran Local";
           metadata.content = "Explore barbershops in Shiraz. Compare local listings, neighborhood tips, price guidance, and the 2026 guide.";
         }
+        document.querySelector('meta[property="og:title"]').content = document.title;
+        document.querySelector('meta[property="og:description"]').content = metadata.content;
+        document.querySelector('meta[name="twitter:title"]').content = document.title;
+        document.querySelector('meta[name="twitter:description"]').content = metadata.content;
       }
       window.addEventListener("languagechange", function (event) {
         applyLocale(event.detail.language);

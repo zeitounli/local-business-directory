@@ -19,7 +19,10 @@
     setMeta('meta[property="og:description"]', options.description);
     setMeta('meta[property="og:type"]', options.type || "website");
     setMeta('meta[property="og:url"]', window.location.href);
+    setMeta('meta[property="og:site_name"]', window.siteConfig && window.siteConfig.siteName || "Tehran Local");
     setMeta('meta[name="twitter:card"]', "summary");
+    setMeta('meta[name="twitter:title"]', options.title);
+    setMeta('meta[name="twitter:description"]', options.description);
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {

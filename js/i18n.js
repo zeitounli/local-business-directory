@@ -60,6 +60,9 @@
   let current = getSavedLanguage();
 
   function translate(key) {
+    if (key === "brand" && window.siteConfig && typeof window.siteConfig.siteName === "string") {
+      return window.siteConfig.siteName;
+    }
     return (translations[current] && translations[current][key]) || translations.en[key] || key;
   }
 
@@ -104,4 +107,22 @@
 
   window.I18N = { apply: apply, set: set, t: translate, getLanguage: function () { return current; } };
   apply();
+
+  fetch("config.json")
+    .then(function (response) {
+      if (!response.ok) throw new Error("Site config request failed with status " + response.status);
+      return response.json();
+    })
+    .then(function (config) {
+      if (!config || typeof config.siteName !== "string" || !config.siteName.trim()) {
+        throw new Error("Site config must define a non-empty siteName.");
+      }
+      window.siteConfig = config;
+      apply();
+      const socialSiteName = document.querySelector('meta[property="og:site_name"]');
+      if (socialSiteName) socialSiteName.content = config.siteName;
+    })
+    .catch(function (error) {
+      console.error("Unable to load site configuration:", error);
+    });
 })();
