@@ -1,120 +1,12 @@
 {
-  "siteUrl": "https://zeitounli.github.io/local-business-directory/",
-  "siteName": "Tehran Local",
+  "siteName": {
+    "fa": "ویترین محلی",
+    "en": "Local Directory"
+  },
+  "contactEmail": "zeitounli@gmail.com",
+  "contactPhone": "+989370906942",
+  "siteUrl": "https://zeitounli.github.io/local-business-directory",
   "guideYear": 2026,
-  "staticPages": [
-    "",
-    "businesses.html",
-    "advertise.html",
-    "about.html",
-    "contact.html",
-    "404.html"
-  ],
-  "cities": [
-    {
-      "slug": "tehran",
-      "en": "Tehran",
-      "fa": "تهران",
-      "neighborhoods": {
-        "en": ["Vanak", "Enghelab", "Pasdaran", "Shariati Street"],
-        "fa": ["ونک", "انقلاب", "پاسداران", "خیابان شریعتی"]
-      },
-      "tip": {
-        "en": "Traffic varies; check transit or parking before leaving.",
-        "fa": "پیش از حرکت ترافیک و دسترسی مسیر را بررسی کنید."
-      }
-    },
-    {
-      "slug": "isfahan",
-      "en": "Isfahan",
-      "fa": "اصفهان",
-      "neighborhoods": {
-        "en": ["Jolfa", "Chaharbagh", "Bozorgmehr", "Si-o-se Pol"],
-        "fa": ["جلفا", "چهارباغ", "بزرگمهر", "سی‌وسه‌پل"]
-      },
-      "tip": {
-        "en": "Check historic-center access during busy visitor periods.",
-        "fa": "در روزهای شلوغ، دسترسی محدوده تاریخی را بسنجید."
-      }
-    },
-    {
-      "slug": "shiraz",
-      "en": "Shiraz",
-      "fa": "شیراز",
-      "neighborhoods": {
-        "en": ["Afif-Abad", "Zand", "Qasr Dasht", "Chamran Boulevard"],
-        "fa": ["عفیف‌آباد", "زند", "قصردشت", "بلوار چمران"]
-      },
-      "tip": {
-        "en": "Compare central and residential options and check local traffic.",
-        "fa": "گزینه‌های مرکز شهر را با محله‌ها مقایسه کنید."
-      }
-    }
-  ],
-  "categories": [
-    {
-      "slug": "barbershops",
-      "en": "Barbershop",
-      "enPlural": "Barbershops",
-      "fa": "آرایشگاه",
-      "faPlural": "آرایشگاه‌ها",
-      "price": {
-        "en": "the price of an entry-level haircut through a longer appointment with added grooming services",
-        "fa": "هزینه کوتاهی ساده تا نوبت طولانی‌تر همراه با خدمات تکمیلی"
-      },
-      "tip": {
-        "en": "the barber's recent work, appointment timing, and exactly which services are included",
-        "fa": "نمونه‌کارهای تازه، زمان نوبت و خدماتی که دقیقاً در هزینه اعلام‌شده قرار می‌گیرند"
-      },
-      "faTip": "نمونه‌کارها را ببینید، درباره زمان انتظار بپرسید و پیش از شروع، مدل و هزینه خدمات تکمیلی را روشن کنید."
-    },
-    {
-      "slug": "auto-repair",
-      "en": "Auto Repair",
-      "enPlural": "Auto Repair Shops",
-      "fa": "تعمیرگاه خودرو",
-      "faPlural": "تعمیرگاه‌های خودرو",
-      "price": {
-        "en": "a basic diagnostic fee through parts-and-labor costs for a larger repair",
-        "fa": "هزینه عیب‌یابی اولیه تا هزینه قطعه و دستمزد تعمیرهای گسترده‌تر"
-      },
-      "tip": {
-        "en": "written estimates, diagnostic fees, warranty terms, and whether replacement parts are included",
-        "fa": "برآورد مکتوب، هزینه عیب‌یابی، شرایط ضمانت و این‌که قطعات جایگزین در قیمت هستند یا نه"
-      },
-      "faTip": "شرح مشکل و سوابق سرویس خودرو را آماده کنید، برآورد مکتوب بگیرید و درباره ضمانت قطعه و تعمیر بپرسید."
-    },
-    {
-      "slug": "cafes",
-      "en": "Café",
-      "enPlural": "Cafés",
-      "fa": "کافه",
-      "faPlural": "کافه‌ها",
-      "price": {
-        "en": "the cost of a simple tea or coffee through specialty drinks and a light meal",
-        "fa": "یک چای یا قهوه ساده تا نوشیدنی تخصصی و خوراک سبک"
-      },
-      "tip": {
-        "en": "the current menu, seating availability, busy hours, and any minimum-order policy",
-        "fa": "منوی روز، ظرفیت نشستن، ساعت‌های شلوغ و هرگونه حداقل سفارش"
-      },
-      "faTip": "منوی روز و ظرفیت نشستن را بررسی کنید و اگر برای کار یا دیدار می‌روید، ساعت‌های شلوغ را در نظر بگیرید."
-    },
-    {
-      "slug": "restaurants",
-      "en": "Restaurant",
-      "enPlural": "Restaurants",
-      "fa": "رستوران",
-      "faPlural": "رستوران‌ها",
-      "price": {
-        "en": "the cost of a modest meal through a full meal with shared dishes or premium ingredients",
-        "fa": "یک وعده اقتصادی تا غذای کامل با پیش‌غذا یا مواد اولیه ویژه"
-      },
-      "tip": {
-        "en": "the latest menu, portion sizes, reservation needs, and how dietary requests are handled",
-        "fa": "منوی به‌روز، اندازه پرس، نیاز به رزرو و نحوه رسیدگی به درخواست‌های غذایی"
-      },
-      "faTip": "منو و اندازه پرس‌ها را پیشاپیش ببینید؛ برای گروه‌ها، آخر هفته‌ها و درخواست‌های غذایی ویژه هماهنگ کنید."
-    }
-  ]
+  "defaultCity": "tehran",
+  "defaultLang": "fa"
 }

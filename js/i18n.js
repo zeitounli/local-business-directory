@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  const defaultConfig = {
+    siteName: { fa: "ویترین محلی", en: "Local Directory" },
+    defaultCity: "tehran",
+    defaultLang: "fa"
+  };
+
   const translations = {
     en: {
       brand: "Tehran Local", skip: "Skip to content", navHome: "Home", navDirectory: "Directory", navAdvertise: "Advertise", navAbout: "About", navContact: "Contact", navLabel: "Main navigation", languageLabel: "Language", langPersian: "Persian", langEnglish: "English",
@@ -26,7 +32,7 @@
     },
     fa: {
       brand: "تهران محلی", skip: "رفتن به محتوای اصلی", navHome: "خانه", navDirectory: "فهرست کسب‌وکارها", navAdvertise: "ثبت کسب‌وکار", navAbout: "درباره ما", navContact: "تماس با ما", navLabel: "پیمایش اصلی", languageLabel: "زبان", langPersian: "فارسی", langEnglish: "انگلیسی",
-      heroEyebrow: "محله‌تان را بهتر بشناسید", heroTitle: "کسب‌وکار محلی مورد نظرتان را پیدا کنید", heroCopy: "فروشگاه‌ها، کافه‌ها، رستوران‌ها و خدمات معتبر تهران را پیدا کنید.",
+      heroEyebrow: "محله‌تان را بهتر بشناسید", heroTitle: "کسب‌وکار محلی موردنظرتان را پیدا کنید", heroCopy: "فروشگاه‌ها، کافه‌ها، رستوران‌ها و خدمات معتبر تهران را پیدا کنید.",
       searchLabel: "جست‌وجوی کسب‌وکارها", searchPlaceholder: "مثلاً «کافه» یا «تعمیر خودرو»", searchButton: "جست‌وجو", browseAll: "مشاهده همه کسب‌وکارها",
       curatedEyebrow: "پیشنهادهای منتخب", featuredTitle: "کسب‌وکارهای ویژه", viewDirectory: "مشاهده فهرست", noBusinesses: "کسب‌وکاری پیدا نشد.",
       ctaTitle: "صاحب یک کسب‌وکار محلی هستید؟", ctaCopy: "به همسایه‌ها کمک کنید شما را پیدا کنند. کسب‌وکارتان را در فهرست ما ثبت کنید.", ctaButton: "ثبت کسب‌وکار",
@@ -49,19 +55,22 @@
   };
 
   function getSavedLanguage() {
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (requested === "fa" || requested === "en") return requested;
     try {
       const saved = localStorage.getItem("tehran-local-language");
-      return saved === "fa" || saved === "en" ? saved : "en";
+      return saved === "fa" || saved === "en" ? saved : defaultConfig.defaultLang;
     } catch (error) {
-      return "en";
+      return defaultConfig.defaultLang;
     }
   }
 
   let current = getSavedLanguage();
 
   function translate(key) {
-    if (key === "brand" && window.siteConfig && typeof window.siteConfig.siteName === "string") {
-      return window.siteConfig.siteName;
+    if (key === "brand") {
+      const config = window.CONFIG || defaultConfig;
+      return config.siteName && config.siteName[current] || config.siteName && config.siteName.en || translations.en.brand;
     }
     return (translations[current] && translations[current][key]) || translations.en[key] || key;
   }
@@ -72,14 +81,23 @@
     document.querySelectorAll("[data-i18n]").forEach(function (element) {
       element.textContent = translate(element.dataset.i18n);
     });
+    document.querySelectorAll("[data-lang-content]").forEach(function (element) {
+      element.hidden = element.dataset.langContent !== current;
+    });
+    const config = window.CONFIG || defaultConfig;
+    document.querySelectorAll("[data-config-email]").forEach(function (element) {
+      element.textContent = config.contactEmail || "";
+      element.href = "mailto:" + (config.contactEmail || "");
+    });
+    document.querySelectorAll("[data-config-phone]").forEach(function (element) {
+      element.textContent = config.contactPhone || "";
+      element.href = "tel:" + String(config.contactPhone || "").replace(/[^\d+]/g, "");
+    });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (element) {
       element.setAttribute("placeholder", translate(element.dataset.i18nPlaceholder));
     });
     document.querySelectorAll("[data-i18n-aria-label]").forEach(function (element) {
       element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));
-    });
-    document.querySelectorAll("[data-locale]").forEach(function (element) {
-      element.hidden = element.dataset.locale !== current;
     });
     document.querySelectorAll("[data-lang-switch]").forEach(function (button) {
       const selected = button.dataset.langSwitch === current;
@@ -96,6 +114,9 @@
     } catch (error) {
       // Language switching still works for this page when storage is unavailable.
     }
+    const params = new URLSearchParams(window.location.search);
+    params.set("lang", current);
+    window.history.replaceState(null, "", window.location.pathname + "?" + params.toString() + window.location.hash);
     apply();
     window.dispatchEvent(new CustomEvent("languagechange", { detail: { language: current } }));
   }
@@ -110,19 +131,34 @@
 
   fetch("config.json")
     .then(function (response) {
-      if (!response.ok) throw new Error("Site config request failed with status " + response.status);
+      if (!response.ok) throw new Error("Configuration request failed with status " + response.status);
       return response.json();
     })
     .then(function (config) {
-      if (!config || typeof config.siteName !== "string" || !config.siteName.trim()) {
-        throw new Error("Site config must define a non-empty siteName.");
+      window.CONFIG = config;
+      let saved;
+      try {
+        saved = localStorage.getItem("tehran-local-language");
+      } catch (error) {
+        saved = null;
       }
-      window.siteConfig = config;
+      const requested = new URLSearchParams(window.location.search).get("lang");
+      if (requested !== "fa" && requested !== "en" && !saved && (config.defaultLang === "fa" || config.defaultLang === "en")) {
+        current = config.defaultLang;
+      }
       apply();
+      document.querySelectorAll("[data-i18n]").forEach(function (element) {
+        if (element.dataset.i18n === "brand") element.textContent = translate("brand");
+      });
       const socialSiteName = document.querySelector('meta[property="og:site_name"]');
-      if (socialSiteName) socialSiteName.content = config.siteName;
+      if (socialSiteName && config.siteName) {
+        socialSiteName.content = config.siteName[current] || config.siteName.en;
+      }
+      if (window.SEO) window.SEO.setCanonical();
+      window.dispatchEvent(new CustomEvent("languagechange", { detail: { language: current } }));
     })
     .catch(function (error) {
+      window.CONFIG = defaultConfig;
       console.error("Unable to load site configuration:", error);
     });
 })();

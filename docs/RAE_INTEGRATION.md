@@ -1,61 +1,62 @@
-# Reverse API Engineer integration guide
+# Reverse API Engineer integration notes
 
-This guide describes a compliant workflow for using [Reverse API Engineer (RAE)](https://github.com/kalil0321/reverse-api-engineer) to collect permitted business information, generate clients for **official** location APIs, and research publicly available competitor SEO signals. RAE is not run by this repository's generator or deployment.
+[Reverse API Engineer (RAE)](https://github.com/kalil0321/reverse-api-engineer) captures browser network traffic and uses an AI coding backend to generate typed clients for observed APIs. It is an optional research and data-ingestion aid, not a runtime dependency of this static site. RAE is **not run by the site's page generator or build**.
 
-## Install
+## Install RAE
 
-RAE supports Python 3.11+. Install it in an isolated tool environment:
+The upstream project currently documents Python 3.11+ and these installation options:
 
-```bash
+```sh
 uv tool install reverse-api-engineer
-# Or: python -m pip install reverse-api-engineer
+# or
+pip install reverse-api-engineer
 ```
 
-For browser-driven manual capture, install the optional extra and its browser:
+For RAE's manual Playwright browser mode, use its optional extra and install Chromium:
 
-```bash
+```sh
 uv tool install "reverse-api-engineer[manual]"
 playwright install chromium
 ```
 
-To install RAE's coding-agent skill, use:
+To install the upstream agent skill for a supported coding agent:
 
-```bash
+```sh
 npx skills add kalil0321/reverse-api-engineer
 ```
 
-Run `reverse-api-engineer` to start a session, then describe one focused task. RAE captures browser network traffic and can generate a client from observed requests; review its output and the source site's terms before using it. It may require a configured model/provider and browser tooling depending on the selected mode.
+After installation, start the interactive CLI with `reverse-api-engineer`. RAE's agent mode may require a configured model/provider and browser tooling; consult the upstream README for current setup, supported providers, and platform requirements.
 
-## Fetch business information from permitted sources
+## Collect data from public, lawful sources
 
-Use public information only when the source's terms, applicable law, and privacy rules permit the intended use. Prefer first-party business websites, an authorized public dataset, or a licensed API. Respect robots.txt and rate limits; do not collect personal data, access restricted areas, evade bot controls, reuse private credentials, or republish copyrighted descriptions without permission. Confirm business details with owners before publishing and record the source and retrieval date for each listing.
+Use sources whose terms permit the intended access and reuse: for example, an official city/open-data portal, a public business registry with an API license, or a business's own published contact page. Check the source's terms, attribution requirements, retention rules, robots guidance, and rate limits first. Do not bypass login controls, CAPTCHAs, paywalls, rate limits, or other access restrictions. Prefer documented APIs and bulk/open datasets over scraping pages.
 
-Example RAE prompt for an explicitly permitted public directory:
+Example RAE prompt:
 
-> Review the public directory at [approved directory URL]. Check its terms and robots.txt first. If automated collection is permitted, capture only public business name, category, public business phone, address, city, and the source URL for businesses in [city]. Do not sign in, bypass controls, collect personal profiles, or copy descriptions. Generate a small client and a JSON sample with a retrieval timestamp; stop and report if permission is unclear.
+> Inspect this public city open-data API documentation and generate a small Python client that retrieves business name, category, address, city, phone, source URL, and last-updated timestamp for records where the license allows reuse. Respect documented pagination and rate limits. Do not access private endpoints or bypass restrictions. Save the client and a sample response separately; do not write to this repository's production data file.
 
-## Generate clients for official location APIs
+Review the generated client and source terms manually. Normalize and validate records against the bilingual schema in `data/businesses.json`, obtain accurate Persian translations, deduplicate listings, and retain source/provenance details during editorial review. Do not publish ratings, opening hours, phone numbers, or prices unless they are supported and current.
 
-Use each provider's official developer documentation, API endpoints, authentication method, and current terms. Create provider accounts and API keys through the official console; keep keys in environment variables or a secret manager, never in this repository. Apply quotas, field masks, attribution, retention, and display rules required by the provider. RAE can help make a typed client, but it does not grant API access or change licensing obligations.
+## Official Google Places, Foursquare, and Yelp APIs
 
-Example prompts (replace the documentation URLs with the current official docs):
+Use each provider's official developer documentation and approved API product. RAE can help generate a client from documented endpoints or from traffic captured while using an account and API key that you are authorized to use. API access, caching, display, attribution, and retention rules differ by provider and may prohibit storing or republishing some fields; check current terms before collecting or displaying data.
 
-> Using only Google's official Places API documentation at [Google Places API docs URL], generate a TypeScript client for the documented place search and place details endpoints. Read the API key from `GOOGLE_MAPS_API_KEY`, validate required fields, expose timeout and pagination handling, and include a usage example. Do not inspect or call undocumented Google endpoints.
+Example prompts:
 
-> Using only the official Foursquare Places API documentation at [Foursquare Places API docs URL], generate a Python client for nearby place search. Read the token from `FOURSQUARE_API_KEY`, handle documented rate limits and errors, and return only fields allowed by the API terms. Do not use private or undocumented endpoints.
+> Using the official Google Places API documentation and the API key supplied through an environment variable, generate a minimal TypeScript client for a text search limited to [city] and [category]. Include pagination only when allowed, document the field mask and billing implications, and return source IDs and attribution metadata. Do not place credentials in source files or call undocumented endpoints.
 
-> Using only Yelp's official Fusion API documentation at [Yelp Fusion API docs URL], generate a small JavaScript client for business search and business details. Read the API key from `YELP_API_KEY`, include bounded retries for documented transient failures, and describe Yelp attribution and data-use constraints. Do not scrape Yelp pages or call undocumented endpoints.
+> Generate a small client for the official Foursquare Places API using its published search endpoint. Read the credential from an environment variable, request only fields allowed for display and storage, obey the documented quota, and produce a sample normalized record without committing or printing the API key.
 
-Before importing results into `data/businesses.json`, normalize them into the repository's bilingual schema, verify that reuse is permitted, translate descriptions with editorial review, and retain source/provenance outside public output where appropriate. Do not treat generated example data or API ratings as independently verified endorsements.
+> Generate a client for Yelp's official Fusion API from its current documentation. Use an environment-provided key, implement the documented business search for [city] and [category], and note attribution, rate limits, and any restrictions on caching or republishing returned fields.
+
+Never expose provider credentials in browser JavaScript, `config.json`, generated static HTML, or committed examples. If a provider requires a protected key, call it through a server-side integration; this repository currently has no backend.
 
 ## Competitor SEO research
 
-Keep research to openly accessible pages and lawful, permitted methods. Prefer official sitemaps, public page metadata, and manually reviewed search results; follow site terms, robots.txt, applicable rate limits, and search-engine rules. Do not bypass login, paywalls, CAPTCHAs, or technical restrictions. Record source URLs, dates, and observations; summarize themes rather than copying page text, images, or proprietary data.
+Limit research to public pages and permitted API access. Compare observable SEO elements such as page titles, descriptions, headings, canonical URLs, structured-data types, city/category landing-page coverage, and internal-link patterns. Record the page URL and observation date, summarize patterns rather than copying text, images, listings, or proprietary datasets, and respect applicable site terms and crawl limits.
 
-Example prompt:
+Example RAE prompt:
 
-> Compare the public title tags, headings, page types, city/category coverage, and internal-link patterns on these competitor URLs: [URL list]. Use only pages accessible without authentication and permitted public sitemaps. Do not bypass robots.txt, rate limits, or anti-bot controls, and do not copy their prose. Return a dated table of observed SEO patterns, source URLs, and original content opportunities for our Tehran, Isfahan, and Shiraz directory.
+> For these publicly accessible competitor URLs, inspect only pages I am permitted to access and summarize title tags, meta descriptions, H1/H2 topics, canonical URLs, JSON-LD types, and internal city/category links. Do not sign in, evade bot protections, or reproduce their page copy. Save a concise comparison table with source URLs and today's observation date, then suggest original content opportunities for our Tehran, Isfahan, and Shiraz guides.
 
-## Project integration
-
-The static page generator reads `data/businesses.json`, `config.json`, and `templates/city-category.html`; it does not make network requests or execute RAE. Keep any API client, credentials, data license, source URLs, and refresh automation separate from this static generator. Review a proposed data refresh and generated diff before publishing.
+Treat generated research as a lead for human review, not as verified business data or legal advice. Keep research artifacts separate from `data/businesses.json` until each record and reuse right has been checked.

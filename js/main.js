@@ -220,7 +220,12 @@
     const file = window.location.pathname.split("/").pop() || "index.html";
     const metadata = pageMeta[file] || pageMeta["index.html"];
     const localizedMetadata = metadata[I18N.getLanguage()];
-    if (window.SEO) SEO.setPage({ title: localizedMetadata[0], description: localizedMetadata[1] });
+    if (window.SEO) {
+      const brand = I18N.t("brand");
+      const title = localizedMetadata[0].replace(/Tehran Local|تهران محلی/g, brand);
+      const description = localizedMetadata[1].replace(/Tehran Local|تهران محلی/g, brand);
+      SEO.setPage({ title: title, description: description });
+    }
   }
 
   function showLoadError() {

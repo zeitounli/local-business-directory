@@ -29,7 +29,7 @@ Add real screenshots at the paths below. The `screenshots/` directory is intenti
 - **SEO-first pages:** JSON-LD, hreflang, sitemap, robots.txt, Open Graph, and Twitter Cards.
 - **Programmatic SEO:** 12 city × category pages generated from business data.
 - **Static and zero-dependency:** ready to publish with GitHub Pages.
-- **Configuration:** site name is read at runtime from `config.json`; guide content and generation settings use the same config.
+- **Configuration:** localized site name and guide year are read from `config.json`.
 - **Persistent language choice:** the language switcher remembers your selection with `localStorage`.
 - **Accessible responsive navigation:** 44px link tap targets and layouts tested from 320px wide.
 
@@ -57,7 +57,7 @@ The interface and business records support **Persian (فارسی)** and **Englis
 
 ## Add or update listings
 
-Edit `data/businesses.json` and follow the bilingual schema in [CONTRIBUTING.md](CONTRIBUTING.md). Add matching city/category entries to `config.json` when expanding guide coverage, then run:
+Edit `data/businesses.json` and follow the bilingual schema in [CONTRIBUTING.md](CONTRIBUTING.md). City/category labels and guide content are defined alongside the generator; update them when expanding guide coverage, then run:
 
 ```bash
 node scripts/generate-seo-pages.js

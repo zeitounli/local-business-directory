@@ -1,98 +1,194 @@
 [
   {
-    "id": "tehran-ali-barber",
-    "phone": "02100000001",
+    "id": "tehran-ali-barbershop",
+    "phone": "+98-21-0000-1001",
     "rating": 4.8,
     "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "آرایشگاه علی", "category": "آرایشگاه", "address": "تهران، خیابان ولیعصر، حوالی میدان ونک", "description": "آرایشگاه محلی با خدمات کوتاهی کلاسیک و مدرن و امکان هماهنگی پیش از مراجعه.", "tags": ["اصلاح مردانه", "کوتاهی مو"] },
-    "en": { "name": "Ali Neighborhood Barbershop", "category": "Barbershop", "address": "Valiasr Street near Vanak Square, Tehran", "description": "A neighborhood barbershop offering classic and modern cuts with appointments available by arrangement.", "tags": ["Men's grooming", "Haircuts"] }
+    "fa": { "name": "آرایشگاه نمونه علی", "category": "آرایشگاه", "address": "تهران، خیابان ولیعصر، حوالی پارک ساعی", "description": "نمونه‌ای از آرایشگاه مردانه محلی با خدمات کوتاهی کلاسیک و مدرن.", "tags": ["کوتاهی مو", "اصلاح ریش"] },
+    "en": { "name": "Ali Sample Barbershop", "category": "Barbershop", "address": "Valiasr Street near Saei Park, Tehran", "description": "An example neighborhood barbershop offering classic and modern cuts.", "tags": ["Haircuts", "Beard trims"] }
+  },
+  {
+    "id": "tehran-navid-barbershop",
+    "phone": "+98-21-0000-1002",
+    "rating": 4.6,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "پیرایش نمونه نوید", "category": "آرایشگاه", "address": "تهران، تجریش، خیابان سعدآباد", "description": "نمونه‌ای از پیرایشگاه محلی با امکان رزرو و خدمات مرتب‌سازی مو.", "tags": ["رزرو نوبت", "استایل مو"] },
+    "en": { "name": "Navid Sample Grooming", "category": "Barbershop", "address": "Saadabad Street, Tajrish, Tehran", "description": "An example local grooming shop with appointments and styling services.", "tags": ["Appointments", "Hair styling"] }
   },
   {
     "id": "tehran-mehr-auto",
-    "phone": "02100000002",
-    "rating": 4.6,
+    "phone": "+98-21-0000-1003",
+    "rating": 4.5,
     "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "تعمیرگاه خودرو مهر", "category": "تعمیرگاه خودرو", "address": "تهران، خیابان شریعتی، حوالی پل سیدخندان", "description": "خدمات عیب‌یابی و نگهداری دوره‌ای خودرو با توضیح هزینه پیش از شروع کار.", "tags": ["عیب‌یابی", "سرویس دوره‌ای"] },
-    "en": { "name": "Mehr Auto Service", "category": "Auto Repair", "address": "Shariati Street near Seyyed Khandan Bridge, Tehran", "description": "Vehicle diagnostics and routine maintenance, with an estimate discussed before work begins.", "tags": ["Diagnostics", "Routine service"] }
+    "fa": { "name": "تعمیرگاه نمونه مهر", "category": "تعمیرگاه خودرو", "address": "تهران، خیابان شریعتی، حوالی پل سیدخندان", "description": "نمونه‌ای از تعمیرگاه محلی برای عیب‌یابی و سرویس دوره‌ای خودرو.", "tags": ["عیب‌یابی", "سرویس دوره‌ای"] },
+    "en": { "name": "Mehr Sample Auto Service", "category": "Auto Repair", "address": "Shariati Street near Seyyed Khandan Bridge, Tehran", "description": "An example local garage for diagnostics and routine vehicle maintenance.", "tags": ["Diagnostics", "Maintenance"] }
+  },
+  {
+    "id": "tehran-arman-auto",
+    "phone": "+98-21-0000-1004",
+    "rating": 4.4,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "خدمات خودروی نمونه آرمان", "category": "تعمیرگاه خودرو", "address": "تهران، یوسف‌آباد، خیابان اسدآبادی", "description": "نمونه‌ای از مرکز خدمات خودرو با تمرکز بر بازبینی و تعمیرات عمومی.", "tags": ["بازبینی خودرو", "تعمیرات عمومی"] },
+    "en": { "name": "Arman Sample Auto Care", "category": "Auto Repair", "address": "Asad Abadi Street, Yousef Abad, Tehran", "description": "An example auto-care center focused on inspections and general repairs.", "tags": ["Inspections", "General repair"] }
   },
   {
     "id": "tehran-roshan-cafe",
-    "phone": "02100000003",
+    "phone": "+98-21-0000-1005",
     "rating": 4.7,
     "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "کافه روشن", "category": "کافه", "address": "تهران، خیابان انقلاب، نزدیک خیابان دانشگاه", "description": "کافه‌ای دنج با قهوه، چای و خوراکی‌های سبک در محدوده دانشگاه تهران.", "tags": ["قهوه", "خوراکی سبک"] },
-    "en": { "name": "Roshan Cafe", "category": "Café", "address": "Enghelab Street near Daneshgah Street, Tehran", "description": "A relaxed cafe serving coffee, tea, and light bites near the University of Tehran.", "tags": ["Coffee", "Light bites"] }
+    "fa": { "name": "کافه نمونه روشن", "category": "کافه", "address": "تهران، خیابان انقلاب، نزدیک دانشگاه تهران", "description": "نمونه‌ای از کافه محلی با قهوه، چای ایرانی و فضای مناسب مطالعه.", "tags": ["قهوه", "فضای مطالعه"] },
+    "en": { "name": "Roshan Sample Cafe", "category": "Café", "address": "Enghelab Street near University of Tehran", "description": "An example neighborhood cafe with coffee, Persian tea, and study seating.", "tags": ["Coffee", "Study seating"] }
+  },
+  {
+    "id": "tehran-vanak-cafe",
+    "phone": "+98-21-0000-1006",
+    "rating": 4.5,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "کافه نمونه ونک", "category": "کافه", "address": "تهران، میدان ونک، خیابان ملاصدرا", "description": "نمونه‌ای از کافه شهری با نوشیدنی‌های گرم و میان‌وعده‌های سبک.", "tags": ["نوشیدنی گرم", "میان‌وعده"] },
+    "en": { "name": "Vanak Sample Coffee House", "category": "Café", "address": "Molla Sadra Street, Vanak Square, Tehran", "description": "An example city cafe serving hot drinks and light snacks.", "tags": ["Hot drinks", "Light bites"] }
   },
   {
     "id": "tehran-darya-restaurant",
-    "phone": "02100000004",
-    "rating": 4.9,
+    "phone": "+98-21-0000-1007",
+    "rating": 4.6,
     "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "رستوران دریایی دریا", "category": "رستوران", "address": "تهران، خیابان پاسداران، نزدیک گلستان پنجم", "description": "رستورانی محلی با غذاهای ایرانی و دریایی و منویی که بسته به مواد تازه روز تغییر می‌کند.", "tags": ["غذای ایرانی", "غذای دریایی"] },
-    "en": { "name": "Darya Kitchen", "category": "Restaurant", "address": "Pasdaran Street near Golestan-e Panjom, Tehran", "description": "A neighborhood restaurant serving Persian and seafood dishes with a menu that follows fresh ingredients.", "tags": ["Persian food", "Seafood"] }
+    "fa": { "name": "آشپزخانه نمونه دریا", "category": "رستوران", "address": "تهران، پاسداران، خیابان گلستان پنجم", "description": "نمونه‌ای از رستوران محلی با غذاهای ایرانی و چند انتخاب دریایی.", "tags": ["غذای ایرانی", "غذای دریایی"] },
+    "en": { "name": "Darya Sample Kitchen", "category": "Restaurant", "address": "5th Golestan Street, Pasdaran, Tehran", "description": "An example neighborhood restaurant serving Persian dishes and seafood options.", "tags": ["Persian food", "Seafood"] }
   },
   {
-    "id": "isfahan-naghsh-barber",
-    "phone": "03100000001",
+    "id": "tehran-saffron-restaurant",
+    "phone": "+98-21-0000-1008",
     "rating": 4.7,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "رستوران نمونه زعفران", "category": "رستوران", "address": "تهران، عباس‌آباد، خیابان بهشتی", "description": "نمونه‌ای از رستوران شهری با خوراک‌های روز و گزینه‌های مناسب دورهمی.", "tags": ["غذای روز", "مناسب دورهمی"] },
+    "en": { "name": "Saffron Sample Restaurant", "category": "Restaurant", "address": "Beheshti Street, Abbas Abad, Tehran", "description": "An example city restaurant with daily dishes and group-friendly seating.", "tags": ["Daily menu", "Group dining"] }
+  },
+  {
+    "id": "isfahan-jolfa-barbershop",
+    "phone": "+98-31-0000-2001",
+    "rating": 4.6,
     "city": { "fa": "اصفهان", "en": "Isfahan" },
-    "fa": { "name": "آرایشگاه نقش جهان", "category": "آرایشگاه", "address": "اصفهان، خیابان چهارباغ عباسی، نزدیک میدان انقلاب", "description": "آرایشگاه محلی با خدمات اصلاح و کوتاهی مو و امکان پرس‌وجو درباره نوبت‌های روز.", "tags": ["اصلاح", "کوتاهی مو"] },
-    "en": { "name": "Naqsh Jahan Barbershop", "category": "Barbershop", "address": "Chaharbagh-e Abbasi near Enghelab Square, Isfahan", "description": "A local barbershop for grooming and haircuts; ask about same-day availability.", "tags": ["Grooming", "Haircuts"] }
+    "fa": { "name": "پیرایش نمونه جلفا", "category": "آرایشگاه", "address": "اصفهان، محله جلفا، خیابان حکیم نظامی", "description": "نمونه‌ای از آرایشگاه محلی برای کوتاهی و اصلاح با رزرو قبلی.", "tags": ["کوتاهی", "رزرو"] },
+    "en": { "name": "Jolfa Sample Barbershop", "category": "Barbershop", "address": "Hakim Nezami Street, Jolfa, Isfahan", "description": "An example local barbershop for cuts and grooming by appointment.", "tags": ["Haircuts", "Appointments"] }
+  },
+  {
+    "id": "isfahan-chaharbagh-barbershop",
+    "phone": "+98-31-0000-2002",
+    "rating": 4.4,
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
+    "fa": { "name": "آرایشگاه نمونه چهارباغ", "category": "آرایشگاه", "address": "اصفهان، چهارباغ بالا، نزدیک سی‌وسه‌پل", "description": "نمونه‌ای از پیرایشگاه شهری با خدمات کوتاهی و مرتب‌سازی مو.", "tags": ["استایل مو", "خدمات روزانه"] },
+    "en": { "name": "Chaharbagh Sample Grooming", "category": "Barbershop", "address": "Chaharbagh-e Bala near Si-o-se-pol, Isfahan", "description": "An example city grooming shop for haircuts and styling.", "tags": ["Hair styling", "Daily service"] }
+  },
+  {
+    "id": "isfahan-naqsh-auto",
+    "phone": "+98-31-0000-2003",
+    "rating": 4.5,
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
+    "fa": { "name": "تعمیرگاه نمونه نقش‌جهان", "category": "تعمیرگاه خودرو", "address": "اصفهان، خیابان بزرگمهر، حوالی پل بزرگمهر", "description": "نمونه‌ای از تعمیرگاه برای بررسی فنی و نگهداری خودروهای سواری.", "tags": ["بررسی فنی", "نگهداری خودرو"] },
+    "en": { "name": "Naqsh Jahan Sample Auto Repair", "category": "Auto Repair", "address": "Bozorgmehr Street near Bozorgmehr Bridge, Isfahan", "description": "An example garage for inspections and passenger-car maintenance.", "tags": ["Inspections", "Car maintenance"] }
   },
   {
     "id": "isfahan-zayandeh-auto",
-    "phone": "03100000002",
+    "phone": "+98-31-0000-2004",
+    "rating": 4.3,
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
+    "fa": { "name": "خدمات نمونه زاینده‌رود", "category": "تعمیرگاه خودرو", "address": "اصفهان، مرداویج، خیابان فرایبورگ", "description": "نمونه‌ای از مرکز خدمات خودرو برای سرویس‌های متداول و عیب‌یابی.", "tags": ["سرویس خودرو", "عیب‌یابی"] },
+    "en": { "name": "Zayandeh Sample Auto Care", "category": "Auto Repair", "address": "Freiburg Street, Mardavij, Isfahan", "description": "An example auto-care center for routine services and diagnostics.", "tags": ["Auto service", "Diagnostics"] }
+  },
+  {
+    "id": "isfahan-jolfa-cafe",
+    "phone": "+98-31-0000-2005",
+    "rating": 4.8,
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
+    "fa": { "name": "کافه نمونه جلفا", "category": "کافه", "address": "اصفهان، جلفا، کوچه کلیسای وانک", "description": "نمونه‌ای از کافه محلی با قهوه، چای و شیرینی در بافت تاریخی جلفا.", "tags": ["قهوه", "شیرینی"] },
+    "en": { "name": "Jolfa Sample Cafe", "category": "Café", "address": "Vank Cathedral Lane, Jolfa, Isfahan", "description": "An example neighborhood cafe for coffee, tea, and pastries in historic Jolfa.", "tags": ["Coffee", "Pastries"] }
+  },
+  {
+    "id": "isfahan-khaju-cafe",
+    "phone": "+98-31-0000-2006",
     "rating": 4.5,
     "city": { "fa": "اصفهان", "en": "Isfahan" },
-    "fa": { "name": "خدمات خودروی زاینده‌رود", "category": "تعمیرگاه خودرو", "address": "اصفهان، خیابان بزرگمهر، نزدیک پل بزرگمهر", "description": "تعمیر و سرویس خودرو با بررسی اولیه و اعلام برآورد هزینه پیش از انجام تعمیر.", "tags": ["تعمیر خودرو", "بررسی اولیه"] },
-    "en": { "name": "Zayandeh Auto Care", "category": "Auto Repair", "address": "Bozorgmehr Street near Bozorgmehr Bridge, Isfahan", "description": "Auto repairs and servicing with an initial inspection and estimate before work.", "tags": ["Auto repair", "Inspection"] }
+    "fa": { "name": "کافه نمونه خواجو", "category": "کافه", "address": "اصفهان، خیابان کمال اسماعیل، نزدیک پل خواجو", "description": "نمونه‌ای از کافه جمع‌وجور با نوشیدنی‌های گرم و فضای آرام.", "tags": ["نوشیدنی گرم", "فضای آرام"] },
+    "en": { "name": "Khaju Sample Coffee House", "category": "Café", "address": "Kamal Esmaeil Street near Khaju Bridge, Isfahan", "description": "An example compact cafe with hot drinks and a quiet setting.", "tags": ["Hot drinks", "Quiet setting"] }
   },
   {
-    "id": "isfahan-gonbad-cafe",
-    "phone": "03100000003",
-    "rating": 4.8,
+    "id": "isfahan-abbas-restaurant",
+    "phone": "+98-31-0000-2007",
+    "rating": 4.7,
     "city": { "fa": "اصفهان", "en": "Isfahan" },
-    "fa": { "name": "کافه گنبد فیروزه‌ای", "category": "کافه", "address": "اصفهان، محله جلفا، خیابان حکیم نظامی", "description": "کافه‌ای در محله جلفا با نوشیدنی‌های گرم و سرد و فضای مناسب برای دیدار دوستان.", "tags": ["نوشیدنی", "محله جلفا"] },
-    "en": { "name": "Turquoise Dome Cafe", "category": "Café", "address": "Hakim Nezami Street, Jolfa district, Isfahan", "description": "A Jolfa cafe serving hot and cold drinks in a comfortable setting for meeting friends.", "tags": ["Drinks", "Jolfa"] }
+    "fa": { "name": "رستوران نمونه عباس‌آباد", "category": "رستوران", "address": "اصفهان، عباس‌آباد، خیابان نظر شرقی", "description": "نمونه‌ای از رستوران با غذاهای ایرانی و فضای مناسب خانواده.", "tags": ["غذای ایرانی", "مناسب خانواده"] },
+    "en": { "name": "Abbas Abad Sample Restaurant", "category": "Restaurant", "address": "Nazar-e Sharqi Street, Abbas Abad, Isfahan", "description": "An example restaurant serving Persian food in a family-friendly setting.", "tags": ["Persian food", "Family dining"] }
   },
   {
-    "id": "isfahan-haft-bagh-restaurant",
-    "phone": "03100000004",
+    "id": "isfahan-chaharbagh-restaurant",
+    "phone": "+98-31-0000-2008",
     "rating": 4.6,
     "city": { "fa": "اصفهان", "en": "Isfahan" },
-    "fa": { "name": "رستوران هفت‌باغ", "category": "رستوران", "address": "اصفهان، خیابان چهارباغ بالا، نزدیک سی‌وسه‌پل", "description": "رستورانی با غذاهای ایرانی و گزینه‌های مناسب برای وعده‌های خانوادگی.", "tags": ["غذای ایرانی", "وعده خانوادگی"] },
-    "en": { "name": "Haft Bagh Restaurant", "category": "Restaurant", "address": "Chaharbagh-e Bala near Si-o-se Pol, Isfahan", "description": "A restaurant serving Persian dishes with options suited to a family meal.", "tags": ["Persian food", "Family dining"] }
+    "fa": { "name": "آشپزخانه نمونه چهارباغ", "category": "رستوران", "address": "اصفهان، چهارباغ عباسی، نزدیک میدان انقلاب", "description": "نمونه‌ای از آشپزخانه شهری با غذاهای محلی و وعده‌های روزانه.", "tags": ["غذای محلی", "وعده روزانه"] },
+    "en": { "name": "Chaharbagh Sample Kitchen", "category": "Restaurant", "address": "Chaharbagh-e Abbasi near Enghelab Square, Isfahan", "description": "An example city kitchen serving local dishes and daily meals.", "tags": ["Local dishes", "Daily meals"] }
   },
   {
-    "id": "shiraz-hafez-barber",
-    "phone": "07100000001",
+    "id": "shiraz-zand-barbershop",
+    "phone": "+98-71-0000-3001",
     "rating": 4.6,
     "city": { "fa": "شیراز", "en": "Shiraz" },
-    "fa": { "name": "آرایشگاه حافظ", "category": "آرایشگاه", "address": "شیراز، خیابان عفیف‌آباد، نزدیک خیابان قصردشت", "description": "آرایشگاه محلی برای اصلاح و کوتاهی مو؛ پیش از مراجعه از ساعت کاری مطمئن شوید.", "tags": ["اصلاح مو", "کوتاهی"] },
-    "en": { "name": "Hafez Barbershop", "category": "Barbershop", "address": "Afif-Abad Street near Qasr Dasht, Shiraz", "description": "A neighborhood shop for grooming and haircuts; check opening hours before visiting.", "tags": ["Grooming", "Haircuts"] }
+    "fa": { "name": "آرایشگاه نمونه زند", "category": "آرایشگاه", "address": "شیراز، خیابان زند، حوالی خیابان انوری", "description": "نمونه‌ای از آرایشگاه محلی با خدمات کوتاهی و اصلاح روزانه.", "tags": ["کوتاهی مو", "اصلاح"] },
+    "en": { "name": "Zand Sample Barbershop", "category": "Barbershop", "address": "Anvari Street near Zand Boulevard, Shiraz", "description": "An example neighborhood barbershop for regular cuts and grooming.", "tags": ["Haircuts", "Grooming"] }
   },
   {
-    "id": "shiraz-saadi-auto",
-    "phone": "07100000002",
+    "id": "shiraz-eram-barbershop",
+    "phone": "+98-71-0000-3002",
+    "rating": 4.4,
+    "city": { "fa": "شیراز", "en": "Shiraz" },
+    "fa": { "name": "پیرایش نمونه ارم", "category": "آرایشگاه", "address": "شیراز، بلوار ارم، خیابان دانش‌آموز", "description": "نمونه‌ای از پیرایشگاه محلی با امکان هماهنگی نوبت و استایل مو.", "tags": ["رزرو نوبت", "استایل مو"] },
+    "en": { "name": "Eram Sample Grooming", "category": "Barbershop", "address": "Danesh-Amouz Street, Eram Boulevard, Shiraz", "description": "An example neighborhood grooming shop with appointments and styling.", "tags": ["Appointments", "Styling"] }
+  },
+  {
+    "id": "shiraz-zand-auto",
+    "phone": "+98-71-0000-3003",
+    "rating": 4.5,
+    "city": { "fa": "شیراز", "en": "Shiraz" },
+    "fa": { "name": "تعمیرگاه نمونه زند", "category": "تعمیرگاه خودرو", "address": "شیراز، خیابان لطفعلی‌خان زند، حوالی سه‌راه نمازی", "description": "نمونه‌ای از تعمیرگاه برای بازبینی، عیب‌یابی و سرویس خودرو.", "tags": ["عیب‌یابی", "سرویس"] },
+    "en": { "name": "Zand Sample Auto Service", "category": "Auto Repair", "address": "Lotf Ali Khan Zand Street near Namazi Junction, Shiraz", "description": "An example garage for inspections, diagnostics, and vehicle servicing.", "tags": ["Diagnostics", "Servicing"] }
+  },
+  {
+    "id": "shiraz-maali-auto",
+    "phone": "+98-71-0000-3004",
+    "rating": 4.3,
+    "city": { "fa": "شیراز", "en": "Shiraz" },
+    "fa": { "name": "خدمات خودروی نمونه معالی‌آباد", "category": "تعمیرگاه خودرو", "address": "شیراز، معالی‌آباد، خیابان دوستان", "description": "نمونه‌ای از مرکز خدمات خودرو برای تعمیرات عمومی و نگهداری دوره‌ای.", "tags": ["تعمیر عمومی", "نگهداری"] },
+    "en": { "name": "Maali Abad Sample Auto Care", "category": "Auto Repair", "address": "Doostan Street, Maali Abad, Shiraz", "description": "An example auto-care center for general repairs and routine maintenance.", "tags": ["General repair", "Maintenance"] }
+  },
+  {
+    "id": "shiraz-qasr-cafe",
+    "phone": "+98-71-0000-3005",
     "rating": 4.7,
     "city": { "fa": "شیراز", "en": "Shiraz" },
-    "fa": { "name": "تعمیرگاه سعدی", "category": "تعمیرگاه خودرو", "address": "شیراز، بلوار مدرس، نزدیک میدان ولیعصر", "description": "خدمات نگهداری و عیب‌یابی خودرو با هماهنگی قبلی برای بررسی‌های تخصصی‌تر.", "tags": ["نگهداری", "عیب‌یابی"] },
-    "en": { "name": "Saadi Auto Workshop", "category": "Auto Repair", "address": "Modarres Boulevard near Vali Asr Square, Shiraz", "description": "Vehicle maintenance and diagnostics, with advance appointments for more involved inspections.", "tags": ["Maintenance", "Diagnostics"] }
+    "fa": { "name": "کافه نمونه قصرالدشت", "category": "کافه", "address": "شیراز، قصردشت، بلوار شاهد", "description": "نمونه‌ای از کافه محلی با قهوه، نوشیدنی‌های خنک و خوراک سبک.", "tags": ["قهوه", "خوراک سبک"] },
+    "en": { "name": "Qasr-e Dasht Sample Cafe", "category": "Café", "address": "Shahed Boulevard, Qasr-e Dasht, Shiraz", "description": "An example neighborhood cafe serving coffee, cold drinks, and light food.", "tags": ["Coffee", "Light food"] }
   },
   {
-    "id": "shiraz-bagh-cafe",
-    "phone": "07100000003",
+    "id": "shiraz-erm-cafe",
+    "phone": "+98-71-0000-3006",
+    "rating": 4.5,
+    "city": { "fa": "شیراز", "en": "Shiraz" },
+    "fa": { "name": "کافه نمونه باغ ارم", "category": "کافه", "address": "شیراز، بلوار ارم، نزدیک باغ ارم", "description": "نمونه‌ای از کافه شهری برای نوشیدنی و استراحت پس از گشت‌وگذار.", "tags": ["نوشیدنی", "استراحت"] },
+    "en": { "name": "Eram Garden Sample Coffee House", "category": "Café", "address": "Eram Boulevard near Eram Garden, Shiraz", "description": "An example city cafe for drinks and a break after sightseeing.", "tags": ["Drinks", "Relaxing"] }
+  },
+  {
+    "id": "shiraz-zand-restaurant",
+    "phone": "+98-71-0000-3007",
     "rating": 4.8,
     "city": { "fa": "شیراز", "en": "Shiraz" },
-    "fa": { "name": "کافه باغ نارنج", "category": "کافه", "address": "شیراز، خیابان زند، نزدیک ارگ کریم‌خان", "description": "کافه‌ای نزدیک مرکز شهر با قهوه، چای و خوراکی‌های سبک برای استراحت میان‌راه.", "tags": ["قهوه و چای", "مرکز شهر"] },
-    "en": { "name": "Narenj Garden Cafe", "category": "Café", "address": "Zand Street near Karim Khan Citadel, Shiraz", "description": "A central cafe serving coffee, tea, and light snacks for a break while exploring the city.", "tags": ["Coffee and tea", "City center"] }
+    "fa": { "name": "رستوران نمونه زند", "category": "رستوران", "address": "شیراز، خیابان زند، حوالی بازار وکیل", "description": "نمونه‌ای از رستوران با غذاهای ایرانی و چند غذای محلی شیراز.", "tags": ["غذای ایرانی", "غذای محلی"] },
+    "en": { "name": "Zand Sample Restaurant", "category": "Restaurant", "address": "Zand Street near Vakil Bazaar, Shiraz", "description": "An example restaurant serving Persian dishes and Shirazi local food.", "tags": ["Persian food", "Local cuisine"] }
   },
   {
-    "id": "shiraz-pars-restaurant",
-    "phone": "07100000004",
-    "rating": 4.9,
+    "id": "shiraz-maali-restaurant",
+    "phone": "+98-71-0000-3008",
+    "rating": 4.6,
     "city": { "fa": "شیراز", "en": "Shiraz" },
-    "fa": { "name": "رستوران پارس", "category": "رستوران", "address": "شیراز، بلوار چمران، نزدیک پارک آزادی", "description": "رستورانی با غذاهای ایرانی و منوی متنوع؛ برای گروه‌های بزرگ بهتر است از قبل هماهنگ کنید.", "tags": ["غذای ایرانی", "رزرو گروهی"] },
-    "en": { "name": "Pars Table", "category": "Restaurant", "address": "Chamran Boulevard near Azadi Park, Shiraz", "description": "A restaurant with a varied Persian menu; groups should check availability in advance.", "tags": ["Persian food", "Group bookings"] }
+    "fa": { "name": "آشپزخانه نمونه معالی‌آباد", "category": "رستوران", "address": "شیراز، معالی‌آباد، خیابان پزشکان", "description": "نمونه‌ای از رستوران محلی با وعده‌های روزانه و انتخاب‌های خانوادگی.", "tags": ["وعده روزانه", "مناسب خانواده"] },
+    "en": { "name": "Maali Abad Sample Kitchen", "category": "Restaurant", "address": "Pezeshkan Street, Maali Abad, Shiraz", "description": "An example neighborhood restaurant with daily meals and family options.", "tags": ["Daily meals", "Family dining"] }
   }
 ]

@@ -1,6 +1,35 @@
 (function () {
   "use strict";
 
+  function setCanonical() {
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    const configUrl = window.CONFIG && window.CONFIG.siteUrl;
+    const params = new URLSearchParams(window.location.search);
+    params.delete("lang");
+    if (configUrl) {
+      let pagePath = window.location.pathname;
+      try {
+        const configuredPath = new URL(configUrl).pathname.replace(/\/$/, "");
+        if (configuredPath && pagePath.indexOf(configuredPath) === 0) {
+          pagePath = pagePath.slice(configuredPath.length);
+        }
+      } catch (error) {
+        // Use the relative page path when siteUrl is not a valid URL.
+      }
+      canonical.href = configUrl.replace(/\/$/, "") +
+        (pagePath.startsWith("/") ? pagePath : "/" + pagePath) +
+        (params.size ? "?" + params.toString() : "");
+    } else {
+      canonical.href = window.location.origin + window.location.pathname +
+        (params.size ? "?" + params.toString() : "");
+    }
+  }
+
   function setMeta(selector, content) {
     let element = document.querySelector(selector);
     if (!element) {
@@ -13,24 +42,23 @@
   }
 
   function setPage(options) {
+    const config = window.CONFIG || {};
+    const configuredName = config.siteName;
+    const siteName = typeof configuredName === "string"
+      ? configuredName
+      : configuredName && (configuredName[document.documentElement.lang] || configuredName.en);
     document.title = options.title;
     setMeta('meta[name="description"]', options.description);
     setMeta('meta[property="og:title"]', options.title);
     setMeta('meta[property="og:description"]', options.description);
     setMeta('meta[property="og:type"]', options.type || "website");
     setMeta('meta[property="og:url"]', window.location.href);
-    setMeta('meta[property="og:site_name"]', window.siteConfig && window.siteConfig.siteName || "Tehran Local");
+    setMeta('meta[property="og:site_name"]', siteName || "Tehran Local");
     setMeta('meta[name="twitter:card"]', "summary");
     setMeta('meta[name="twitter:title"]', options.title);
     setMeta('meta[name="twitter:description"]', options.description);
 
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = window.location.href;
+    setCanonical();
 
     let structuredData = document.getElementById("structured-data");
     if (options.structuredData) {
@@ -46,5 +74,5 @@
     }
   }
 
-  window.SEO = { setPage: setPage };
+  window.SEO = { setPage: setPage, setCanonical: setCanonical };
 })();

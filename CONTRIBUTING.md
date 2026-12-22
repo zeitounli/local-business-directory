@@ -39,11 +39,11 @@ Each record uses this schema:
 }
 ```
 
-Keep IDs unique and URL-friendly. Use the city and category values configured in `config.json`; add corresponding city/category configuration before introducing a new combination. Provide accurate, reviewed translations in both language objects. Ratings and phone numbers must be real, public business details with permission to publish; never use the illustrative sample ratings as verified claims.
+Keep IDs unique and URL-friendly. Use city and category values supported by `cityContent` and `categories` in `scripts/generate-seo-pages.js`; update those definitions when introducing a new city or category. Provide accurate, reviewed translations in both language objects. Ratings and phone numbers must be real, public business details with permission to publish; never use illustrative sample ratings as verified claims.
 
 ## Generate and validate pages
 
-After changing the data, city/category configuration, or page template, regenerate the static pages and sitemap:
+After changing the data, city/category definitions, or page template, regenerate the static pages and sitemap:
 
 ```bash
 node scripts/generate-seo-pages.js

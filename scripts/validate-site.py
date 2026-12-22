@@ -122,9 +122,9 @@ def validate_sitemap():
             continue
         parsed = urllib.parse.urlparse(location)
         if parsed.netloc == urllib.parse.urlparse(CONFIG["siteUrl"]).netloc:
-            base_path = urllib.parse.urlparse(CONFIG["siteUrl"]).path
-            relative_path = urllib.parse.unquote(parsed.path).removeprefix(base_path)
-            if relative_path and relative_path not in {"index.html"} and not (ROOT / relative_path).is_file():
+            base_path = urllib.parse.urlparse(CONFIG["siteUrl"]).path.rstrip("/") + "/"
+            relative_path = urllib.parse.unquote(parsed.path).removeprefix(base_path).lstrip("/")
+            if relative_path and relative_path != "index.html" and not (ROOT / relative_path).is_file():
                 fail(f"sitemap.xml references missing page {location}.")
         if location.endswith(".html") and re.search(r"(?:tehran|isfahan|shiraz)-", location):
             alternates = {
@@ -135,7 +135,7 @@ def validate_sitemap():
                 fail(f"sitemap.xml lacks language alternates for {location}.")
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-    expected_sitemap = urllib.parse.urljoin(CONFIG["siteUrl"], "sitemap.xml")
+    expected_sitemap = urllib.parse.urljoin(CONFIG["siteUrl"].rstrip("/") + "/", "sitemap.xml")
     if expected_sitemap not in robots:
         fail(f"robots.txt must reference {expected_sitemap}.")
 
