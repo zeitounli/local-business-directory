@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zeitounli.github.io/local-business-directory/sitemap.xml

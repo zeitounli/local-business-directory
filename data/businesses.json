@@ -1,0 +1,66 @@
+[
+  {
+    "id": "barber-ali",
+    "phone": "02112345678",
+    "rating": 4.8,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "آرایشگاه علی", "category": "آرایشگاه", "address": "خیابان ولیعصر، پلاک ۱۲۳", "description": "آرایشگاه مردانه با ۱۵ سال سابقه، برش‌های مدرن و کلاسیک.", "tags": ["مردانه", "برش مدرن"] },
+    "en": { "name": "Ali Barbershop", "category": "Barbershop", "address": "Valiasr St., No. 123", "description": "Men's barbershop with 15 years of experience.", "tags": ["Men", "Modern Cut"] }
+  },
+  {
+    "id": "mehr-auto",
+    "phone": "02122345678",
+    "rating": 4.6,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "تعمیرگاه خودرو مهر", "category": "تعمیرگاه خودرو", "address": "خیابان شریعتی، کوچه بهار، پلاک ۴۰", "description": "خدمات تعمیر و نگهداری خودرو با تیمی باتجربه و خوش‌قول.", "tags": ["تعمیر خودرو", "سرویس دوره‌ای"] },
+    "en": { "name": "Mehr Auto Repair", "category": "Auto Repair", "address": "Shariati St., Bahar Alley, No. 40", "description": "Reliable car repair and maintenance from an experienced team.", "tags": ["Car Repair", "Maintenance"] }
+  },
+  {
+    "id": "roshan-cafe",
+    "phone": "02133445566",
+    "rating": 4.7,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "کافه روشن", "category": "کافه", "address": "خیابان انقلاب، پلاک ۲۸", "description": "قهوه تازه، چای ایرانی و شیرینی خانگی در فضایی دنج.", "tags": ["قهوه تخصصی", "شیرینی خانگی"] },
+    "en": { "name": "Roshan Café", "category": "Café", "address": "Enghelab St., No. 28", "description": "Fresh coffee, Persian tea, and homemade pastries in a cozy space.", "tags": ["Specialty Coffee", "Homemade Pastry"] }
+  },
+  {
+    "id": "darya-kitchen",
+    "phone": "02144556677",
+    "rating": 4.9,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "رستوران دریایی دریا", "category": "رستوران", "address": "خیابان پاسداران، نبش گلستان پنجم", "description": "غذاهای ایرانی و دریایی تازه با مواد اولیه روز.", "tags": ["غذای ایرانی", "غذای دریایی"] },
+    "en": { "name": "Darya Kitchen", "category": "Restaurant", "address": "Pasdaran St., corner of 5th Golestan", "description": "Fresh Persian and seafood dishes made with daily ingredients.", "tags": ["Persian Food", "Seafood"] }
+  },
+  {
+    "id": "gol-market",
+    "phone": "02155667788",
+    "rating": 4.5,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "گل‌فروشی بهار", "category": "گل‌فروشی", "address": "میدان هفت‌تیر، خیابان کریم‌خان، پلاک ۶۰", "description": "گل‌های تازه روز و دسته‌گل‌های دست‌ساز برای مناسبت‌های شما.", "tags": ["گل تازه", "دسته‌گل"] },
+    "en": { "name": "Bahar Flower Shop", "category": "Florist", "address": "Haft-e Tir Sq., Karim Khan St., No. 60", "description": "Fresh daily flowers and handcrafted bouquets for every occasion.", "tags": ["Fresh Flowers", "Bouquets"] }
+  },
+  {
+    "id": "ketab-bookshop",
+    "phone": "02166778899",
+    "rating": 4.6,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "کتاب‌فروشی کتاب", "category": "کتاب‌فروشی", "address": "خیابان انقلاب، خیابان دانشگاه، پلاک ۱۵", "description": "مجموعه‌ای از کتاب‌های فارسی، ادبیات جهان و کتاب‌های کودک.", "tags": ["کتاب فارسی", "ادبیات"] },
+    "en": { "name": "Ketab Bookshop", "category": "Bookshop", "address": "Enghelab St., Daneshgah St., No. 15", "description": "A thoughtful selection of Persian books, world literature, and children's titles.", "tags": ["Persian Books", "Literature"] }
+  },
+  {
+    "id": "omid-bakery",
+    "phone": "02177889900",
+    "rating": 4.4,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "نان‌آوران امید", "category": "نانوایی", "address": "خیابان یوسف‌آباد، خیابان اسدآبادی، پلاک ۹۱", "description": "نان تازه و شیرینی‌های سنتی، هر روز پخته‌شده در محل.", "tags": ["نان تازه", "شیرینی سنتی"] },
+    "en": { "name": "Omid Bakery", "category": "Bakery", "address": "Yousef Abad, Asad Abadi St., No. 91", "description": "Fresh bread and traditional pastries baked on site every day.", "tags": ["Fresh Bread", "Traditional Pastry"] }
+  },
+  {
+    "id": "mehran-clinic",
+    "phone": "02188990011",
+    "rating": 4.7,
+    "city": { "fa": "تهران", "en": "Tehran" },
+    "fa": { "name": "کلینیک دامپزشکی مهران", "category": "دامپزشکی", "address": "خیابان جردن، کوچه ناهید، پلاک ۲۲", "description": "مراقبت و خدمات دامپزشکی برای حیوانات خانگی با نوبت‌دهی.", "tags": ["حیوانات خانگی", "مراقبت"] },
+    "en": { "name": "Mehran Veterinary Clinic", "category": "Veterinary", "address": "Jordan St., Nahid Alley, No. 22", "description": "Veterinary care and appointments for your beloved pets.", "tags": ["Pets", "Care"] }
+  }
+]

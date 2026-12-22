@@ -1,0 +1,10 @@
+{
+  "name": "Tehran Local Business Directory",
+  "short_name": "Tehran Local",
+  "description": "Discover neighborhood businesses in Tehran, in Persian and English.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#11675d",
+  "lang": "en"
+}

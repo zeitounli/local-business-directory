@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get in touch with Tehran Local about the business directory, listing updates, or feedback.">
+  <title>Contact | Tehran Local</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css">
+  <script defer src="js/i18n.js"></script><script defer src="js/seo.js"></script><script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html" data-i18n="navHome">Home</a><a href="businesses.html" data-i18n="navDirectory">Directory</a><a href="advertise.html" data-i18n="navAdvertise">Advertise</a><a href="about.html" data-i18n="navAbout">About</a><a class="active" href="contact.html" data-i18n="navContact">Contact</a></nav>
+    <div class="language-switch" aria-label="Language"><button type="button" data-lang-switch="fa" aria-label="فارسی">FA</button><span aria-hidden="true">|</span><button type="button" data-lang-switch="en" aria-label="English">EN</button></div>
+  </div></header>
+  <main id="main">
+    <section class="page-banner"><div class="container"><p class="eyebrow" data-i18n="contactEyebrow">WE'RE HERE TO HELP</p><h1 data-i18n="contactTitle">Let's get in touch</h1><p data-i18n="contactCopy">Have a question, correction, or idea? Send us a note.</p></div></section>
+    <section class="section container narrow">
+      <form class="form-card" id="contact-form">
+        <label for="contact-name" data-i18n="yourNameLabel">Your name</label><input id="contact-name" name="name" required autocomplete="name">
+        <label for="contact-email" data-i18n="emailLabel">Email address</label><input id="contact-email" name="email" type="email" required autocomplete="email">
+        <label for="contact-message" data-i18n="messageLabel">Message</label><textarea id="contact-message" name="message" rows="5" required></textarea>
+        <button class="button button-primary" type="submit" data-i18n="sendMessage">Send message</button>
+        <p class="form-note" data-i18n="staticFormNote">This demo has no submission server; your information is not sent or stored.</p>
+        <p class="form-status" id="contact-status" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a><p data-i18n="footerNote">A better way to find your neighborhood favorites.</p><div class="footer-links"><a href="businesses.html" data-i18n="navDirectory">Directory</a><a href="about.html" data-i18n="navAbout">About</a><a href="advertise.html" data-i18n="navAdvertise">Advertise</a></div><small>© <span id="current-year"></span> <span data-i18n="brand">Tehran Local</span></small></div></footer>
+</body>
+</html>

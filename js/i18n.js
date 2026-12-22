@@ -1,0 +1,104 @@
+(function () {
+  "use strict";
+
+  const translations = {
+    en: {
+      brand: "Tehran Local", skip: "Skip to content", navHome: "Home", navDirectory: "Directory", navAdvertise: "Advertise", navAbout: "About", navContact: "Contact", navLabel: "Main navigation", languageLabel: "Language", langPersian: "Persian", langEnglish: "English",
+      heroEyebrow: "YOUR NEIGHBORHOOD, DISCOVERED", heroTitle: "Find the right local business", heroCopy: "Discover trusted shops, cafés, restaurants, and services around Tehran.",
+      searchLabel: "Search businesses", searchPlaceholder: "Try “café” or “car repair”", searchButton: "Search", browseAll: "Browse all businesses",
+      curatedEyebrow: "HAND-PICKED PLACES", featuredTitle: "Featured businesses", viewDirectory: "View directory", noBusinesses: "No businesses found.",
+      ctaTitle: "Do you run a local business?", ctaCopy: "Help your neighbors find you. Get your business listed in our directory.", ctaButton: "List your business",
+      footerNote: "A better way to find your neighborhood favorites.", directoryEyebrow: "TEHRAN, IRAN", directoryTitle: "Explore the directory", directoryCopy: "Find a great local business, right around the corner.",
+      categoryLabel: "Category", cityLabel: "City", allCategories: "All categories", allCities: "All cities", noResults: "No matches yet. Try a different search or filter.",
+      resultCount: "{count} businesses found", ratingLabel: "Rating", viewDetails: "View details", callBusiness: "Call business", addressLabel: "Address", categoryCaption: "Category",
+      backToDirectory: "Back to directory", businessNotFound: "Business not found", businessNotFoundCopy: "This listing may have been removed or the link may be incorrect.",
+      advertiseEyebrow: "GROW WITH YOUR COMMUNITY", advertiseTitle: "Put your business on the map", advertiseCopy: "Help nearby customers discover what makes your business special.",
+      advertiseBenefitsTitle: "Be easier to find", advertiseBenefitsCopy: "A clear profile gives local customers your business details, location, and a direct way to get in touch.",
+      advertiseFormTitle: "Tell us about your business", businessNameLabel: "Business name", emailLabel: "Email address", messageLabel: "Message", sendRequest: "Send inquiry",
+      staticFormNote: "This demo has no submission server; your information is not sent or stored.", formNotSent: "Thanks for your interest. This static demo cannot receive submissions, so nothing was sent.",
+      aboutEyebrow: "LOCAL, BY DESIGN", aboutTitle: "Good neighborhoods are built together", aboutCopy: "We make it easier to find and support the independent businesses that make Tehran feel like home.",
+      aboutMissionTitle: "A directory for everyday discoveries", aboutMissionCopy: "From your morning coffee to the trusted mechanic around the corner, local businesses make daily life richer. Tehran Local brings useful business information together in one simple place, in Persian and English.",
+      aboutValuesTitle: "Useful, clear, and community-minded", aboutValuesCopy: "Our goal is to help people find nearby services quickly and help independent businesses be seen. Listings are presented with practical details so customers can decide how to connect.",
+      exploreDirectory: "Explore the directory", contactEyebrow: "WE'RE HERE TO HELP", contactTitle: "Let's get in touch", contactCopy: "Have a question, correction, or idea? Send us a note.",
+      yourNameLabel: "Your name", sendMessage: "Send message", notFoundTitle: "We can't find that page", notFoundCopy: "The page may have moved or the address may be incorrect.", backHome: "Back to home",
+      dataLoadError: "We couldn't load the business directory. Please try again later.", directions: "Get directions", tagsLabel: "What they offer", shareBusiness: "Local business profile",
+      categoryBarbershop: "Barbershop", categoryAutoRepair: "Auto Repair", categoryCafe: "Café", categoryRestaurant: "Restaurant", categoryFlorist: "Florist", categoryBookshop: "Bookshop", categoryBakery: "Bakery", categoryVeterinary: "Veterinary"
+    },
+    fa: {
+      brand: "تهران محلی", skip: "رفتن به محتوای اصلی", navHome: "خانه", navDirectory: "فهرست کسب‌وکارها", navAdvertise: "ثبت کسب‌وکار", navAbout: "درباره ما", navContact: "تماس با ما", navLabel: "پیمایش اصلی", languageLabel: "زبان", langPersian: "فارسی", langEnglish: "انگلیسی",
+      heroEyebrow: "محله‌تان را بهتر بشناسید", heroTitle: "کسب‌وکار محلی موردنظرتان را پیدا کنید", heroCopy: "فروشگاه‌ها، کافه‌ها، رستوران‌ها و خدمات معتبر تهران را پیدا کنید.",
+      searchLabel: "جست‌وجوی کسب‌وکارها", searchPlaceholder: "مثلاً «کافه» یا «تعمیر خودرو»", searchButton: "جست‌وجو", browseAll: "مشاهده همه کسب‌وکارها",
+      curatedEyebrow: "پیشنهادهای منتخب", featuredTitle: "کسب‌وکارهای ویژه", viewDirectory: "مشاهده فهرست", noBusinesses: "کسب‌وکاری پیدا نشد.",
+      ctaTitle: "صاحب یک کسب‌وکار محلی هستید؟", ctaCopy: "به همسایه‌ها کمک کنید شما را پیدا کنند. کسب‌وکارتان را در فهرست ما ثبت کنید.", ctaButton: "ثبت کسب‌وکار",
+      footerNote: "راهی بهتر برای پیدا کردن کسب‌وکارهای محبوب محله.", directoryEyebrow: "تهران، ایران", directoryTitle: "در فهرست جست‌وجو کنید", directoryCopy: "کسب‌وکار محلی مناسبتان را همین نزدیکی پیدا کنید.",
+      categoryLabel: "دسته‌بندی", cityLabel: "شهر", allCategories: "همه دسته‌بندی‌ها", allCities: "همه شهرها", noResults: "موردی پیدا نشد. عبارت یا فیلتر دیگری را امتحان کنید.",
+      resultCount: "{count} کسب‌وکار پیدا شد", ratingLabel: "امتیاز", viewDetails: "مشاهده جزئیات", callBusiness: "تماس با کسب‌وکار", addressLabel: "نشانی", categoryCaption: "دسته‌بندی",
+      backToDirectory: "بازگشت به فهرست", businessNotFound: "کسب‌وکار پیدا نشد", businessNotFoundCopy: "ممکن است این آگهی حذف شده باشد یا نشانی پیوند اشتباه باشد.",
+      advertiseEyebrow: "همراه با جامعه محلی رشد کنید", advertiseTitle: "کسب‌وکارتان را به دیگران معرفی کنید", advertiseCopy: "به مشتریان نزدیک کمک کنید با ویژگی‌های کسب‌وکار شما آشنا شوند.",
+      advertiseBenefitsTitle: "راحت‌تر پیدا شوید", advertiseBenefitsCopy: "یک صفحه کامل، اطلاعات کسب‌وکار، موقعیت و راه ارتباطی مستقیم را در اختیار مشتریان محلی می‌گذارد.",
+      advertiseFormTitle: "درباره کسب‌وکارتان بگویید", businessNameLabel: "نام کسب‌وکار", emailLabel: "نشانی ایمیل", messageLabel: "پیام", sendRequest: "ارسال درخواست",
+      staticFormNote: "این نسخه آزمایشی سرور دریافت فرم ندارد؛ اطلاعات شما ارسال یا ذخیره نمی‌شود.", formNotSent: "از علاقه‌مندی شما سپاسگزاریم. این نسخه ایستا امکان دریافت فرم ندارد و چیزی ارسال نشد.",
+      aboutEyebrow: "محلی، برای همه", aboutTitle: "محله‌های خوب را با هم می‌سازیم", aboutCopy: "پیدا کردن و حمایت از کسب‌وکارهای مستقلی را که تهران را خانه ما می‌کنند، آسان‌تر می‌کنیم.",
+      aboutMissionTitle: "فهرستی برای کشف‌های روزمره", aboutMissionCopy: "از قهوه صبحگاهی تا تعمیرکار قابل‌اعتماد محله، کسب‌وکارهای محلی زندگی روزانه را دلپذیرتر می‌کنند. تهران محلی اطلاعات کاربردی کسب‌وکارها را به فارسی و انگلیسی در یک جا گرد هم می‌آورد.",
+      aboutValuesTitle: "کاربردی، شفاف و همراه جامعه", aboutValuesCopy: "هدف ما کمک به پیدا کردن سریع خدمات نزدیک و معرفی کسب‌وکارهای مستقل است. اطلاعات کاربردی هر کسب‌وکار کمک می‌کند مشتریان راه ارتباطی مناسب را انتخاب کنند.",
+      exploreDirectory: "مشاهده فهرست کسب‌وکارها", contactEyebrow: "برای کمک در کنار شما هستیم", contactTitle: "با ما در ارتباط باشید", contactCopy: "پرسش، اصلاح یا پیشنهادی دارید؟ برایمان پیام بفرستید.",
+      yourNameLabel: "نام شما", sendMessage: "ارسال پیام", notFoundTitle: "این صفحه پیدا نشد", notFoundCopy: "ممکن است صفحه جابه‌جا شده باشد یا نشانی آن اشتباه باشد.", backHome: "بازگشت به خانه",
+      dataLoadError: "بارگیری فهرست کسب‌وکارها ممکن نشد. لطفاً بعداً دوباره تلاش کنید.", directions: "مسیریابی", tagsLabel: "خدمات و ویژگی‌ها", shareBusiness: "صفحه کسب‌وکار محلی",
+      categoryBarbershop: "آرایشگاه", categoryAutoRepair: "تعمیرگاه خودرو", categoryCafe: "کافه", categoryRestaurant: "رستوران", categoryFlorist: "گل‌فروشی", categoryBookshop: "کتاب‌فروشی", categoryBakery: "نانوایی", categoryVeterinary: "دامپزشکی"
+    }
+  };
+
+  function getSavedLanguage() {
+    try {
+      const saved = localStorage.getItem("tehran-local-language");
+      return saved === "fa" || saved === "en" ? saved : "en";
+    } catch (error) {
+      return "en";
+    }
+  }
+
+  let current = getSavedLanguage();
+
+  function translate(key) {
+    return (translations[current] && translations[current][key]) || translations.en[key] || key;
+  }
+
+  function apply() {
+    document.documentElement.lang = current;
+    document.documentElement.dir = current === "fa" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function (element) {
+      element.textContent = translate(element.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (element) {
+      element.setAttribute("placeholder", translate(element.dataset.i18nPlaceholder));
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (element) {
+      element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));
+    });
+    document.querySelectorAll("[data-lang-switch]").forEach(function (button) {
+      const selected = button.dataset.langSwitch === current;
+      button.setAttribute("aria-pressed", String(selected));
+      button.classList.toggle("selected", selected);
+    });
+  }
+
+  function set(language) {
+    if (language !== "fa" && language !== "en") return;
+    current = language;
+    try {
+      localStorage.setItem("tehran-local-language", current);
+    } catch (error) {
+      // Language switching still works for this page when storage is unavailable.
+    }
+    apply();
+    window.dispatchEvent(new CustomEvent("languagechange", { detail: { language: current } }));
+  }
+
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest("[data-lang-switch]");
+    if (button) set(button.dataset.langSwitch);
+  });
+
+  window.I18N = { apply: apply, set: set, t: translate, getLanguage: function () { return current; } };
+  apply();
+})();

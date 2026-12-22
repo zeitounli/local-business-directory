@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and search local businesses in Tehran, including cafés, restaurants, barbershops, and auto repair services.">
+  <title>Business directory | Tehran Local</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css">
+  <script defer src="js/i18n.js"></script><script defer src="js/seo.js"></script><script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html" data-i18n="navHome">Home</a><a class="active" href="businesses.html" data-i18n="navDirectory">Directory</a><a href="advertise.html" data-i18n="navAdvertise">Advertise</a><a href="about.html" data-i18n="navAbout">About</a><a href="contact.html" data-i18n="navContact">Contact</a></nav>
+    <div class="language-switch" aria-label="Language"><button type="button" data-lang-switch="fa" aria-label="فارسی">FA</button><span aria-hidden="true">|</span><button type="button" data-lang-switch="en" aria-label="English">EN</button></div>
+  </div></header>
+  <main id="main">
+    <section class="page-banner"><div class="container"><p class="eyebrow" data-i18n="directoryEyebrow">TEHRAN, IRAN</p><h1 data-i18n="directoryTitle">Explore the directory</h1><p data-i18n="directoryCopy">Find a great local business, right around the corner.</p></div></section>
+    <section class="section container">
+      <form class="filter-bar" id="directory-filters" role="search">
+        <label class="filter-search"><span class="visually-hidden" data-i18n="searchLabel">Search businesses</span><input id="directory-search" type="search" name="q" data-i18n-placeholder="searchPlaceholder" placeholder="Try “café” or “car repair”"></label>
+        <label><span class="visually-hidden" data-i18n="categoryLabel">Category</span><select id="category-filter" name="category"><option value="" data-i18n="allCategories">All categories</option></select></label>
+        <label><span class="visually-hidden" data-i18n="cityLabel">City</span><select id="city-filter" name="city"><option value="" data-i18n="allCities">All cities</option></select></label>
+        <button class="button button-primary" type="submit" data-i18n="searchButton">Search</button>
+      </form>
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+      <div class="business-grid" id="business-list" aria-live="polite"></div>
+      <p class="empty-state" id="business-empty" hidden data-i18n="noResults">No matches yet. Try a different search or filter.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a><p data-i18n="footerNote">A better way to find your neighborhood favorites.</p><div class="footer-links"><a href="about.html" data-i18n="navAbout">About</a><a href="contact.html" data-i18n="navContact">Contact</a><a href="advertise.html" data-i18n="navAdvertise">Advertise</a></div><small>© <span id="current-year"></span> <span data-i18n="brand">Tehran Local</span></small></div></footer>
+</body>
+</html>

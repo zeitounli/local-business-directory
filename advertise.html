@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get your Tehran business discovered by local customers. Learn how to list your business in Tehran Local.">
+  <title>List your business | Tehran Local</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css">
+  <script defer src="js/i18n.js"></script><script defer src="js/seo.js"></script><script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html" data-i18n="navHome">Home</a><a href="businesses.html" data-i18n="navDirectory">Directory</a><a class="active" href="advertise.html" data-i18n="navAdvertise">Advertise</a><a href="about.html" data-i18n="navAbout">About</a><a href="contact.html" data-i18n="navContact">Contact</a></nav>
+    <div class="language-switch" aria-label="Language"><button type="button" data-lang-switch="fa" aria-label="فارسی">FA</button><span aria-hidden="true">|</span><button type="button" data-lang-switch="en" aria-label="English">EN</button></div>
+  </div></header>
+  <main id="main">
+    <section class="page-banner"><div class="container"><p class="eyebrow" data-i18n="advertiseEyebrow">GROW WITH YOUR COMMUNITY</p><h1 data-i18n="advertiseTitle">Put your business on the map</h1><p data-i18n="advertiseCopy">Help nearby customers discover what makes your business special.</p></div></section>
+    <section class="section container narrow">
+      <div class="info-card"><span class="info-icon" aria-hidden="true">✦</span><h2 data-i18n="advertiseBenefitsTitle">Be easier to find</h2><p data-i18n="advertiseBenefitsCopy">A clear profile gives local customers your business details, location, and a direct way to get in touch.</p></div>
+      <form class="form-card" id="advertise-form">
+        <h2 data-i18n="advertiseFormTitle">Tell us about your business</h2>
+        <label for="ad-name" data-i18n="businessNameLabel">Business name</label><input id="ad-name" name="businessName" required autocomplete="organization">
+        <label for="ad-email" data-i18n="emailLabel">Email address</label><input id="ad-email" name="email" type="email" required autocomplete="email">
+        <label for="ad-message" data-i18n="messageLabel">Message</label><textarea id="ad-message" name="message" rows="4" required></textarea>
+        <button class="button button-primary" type="submit" data-i18n="sendRequest">Send inquiry</button>
+        <p class="form-note" data-i18n="staticFormNote">This demo has no submission server; your information is not sent or stored.</p>
+        <p class="form-status" id="advertise-status" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a><p data-i18n="footerNote">A better way to find your neighborhood favorites.</p><div class="footer-links"><a href="about.html" data-i18n="navAbout">About</a><a href="contact.html" data-i18n="navContact">Contact</a><a href="businesses.html" data-i18n="navDirectory">Directory</a></div><small>© <span id="current-year"></span> <span data-i18n="brand">Tehran Local</span></small></div></footer>
+</body>
+</html>
