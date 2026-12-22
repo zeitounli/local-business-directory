@@ -26,7 +26,7 @@
     },
     fa: {
       brand: "تهران محلی", skip: "رفتن به محتوای اصلی", navHome: "خانه", navDirectory: "فهرست کسب‌وکارها", navAdvertise: "ثبت کسب‌وکار", navAbout: "درباره ما", navContact: "تماس با ما", navLabel: "پیمایش اصلی", languageLabel: "زبان", langPersian: "فارسی", langEnglish: "انگلیسی",
-      heroEyebrow: "محله‌تان را بهتر بشناسید", heroTitle: "کسب‌وکار محلی موردنظرتان را پیدا کنید", heroCopy: "فروشگاه‌ها، کافه‌ها، رستوران‌ها و خدمات معتبر تهران را پیدا کنید.",
+      heroEyebrow: "محله‌تان را بهتر بشناسید", heroTitle: "کسب‌وکار محلی مورد نظرتان را پیدا کنید", heroCopy: "فروشگاه‌ها، کافه‌ها، رستوران‌ها و خدمات معتبر تهران را پیدا کنید.",
       searchLabel: "جست‌وجوی کسب‌وکارها", searchPlaceholder: "مثلاً «کافه» یا «تعمیر خودرو»", searchButton: "جست‌وجو", browseAll: "مشاهده همه کسب‌وکارها",
       curatedEyebrow: "پیشنهادهای منتخب", featuredTitle: "کسب‌وکارهای ویژه", viewDirectory: "مشاهده فهرست", noBusinesses: "کسب‌وکاری پیدا نشد.",
       ctaTitle: "صاحب یک کسب‌وکار محلی هستید؟", ctaCopy: "به همسایه‌ها کمک کنید شما را پیدا کنند. کسب‌وکارتان را در فهرست ما ثبت کنید.", ctaButton: "ثبت کسب‌وکار",
@@ -74,6 +74,9 @@
     });
     document.querySelectorAll("[data-i18n-aria-label]").forEach(function (element) {
       element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));
+    });
+    document.querySelectorAll("[data-locale]").forEach(function (element) {
+      element.hidden = element.dataset.locale !== current;
     });
     document.querySelectorAll("[data-lang-switch]").forEach(function (button) {
       const selected = button.dataset.langSwitch === current;

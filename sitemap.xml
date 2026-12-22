@@ -1,17 +1,129 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zeitounli.github.io/local-business-directory/</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/businesses.html</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/business.html</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/business.html?id=barber-ali</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/business.html?id=mehr-auto</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/business.html?id=roshan-cafe</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/business.html?id=darya-kitchen</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/business.html?id=gol-market</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/business.html?id=ketab-bookshop</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/business.html?id=omid-bakery</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/business.html?id=mehran-clinic</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/advertise.html</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/about.html</loc></url>
-  <url><loc>https://zeitounli.github.io/local-business-directory/contact.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/businesses.html</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/advertise.html</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/about.html</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/contact.html</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/404.html</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=tehran-ali-barber</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=tehran-mehr-auto</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=tehran-roshan-cafe</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=tehran-darya-restaurant</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=isfahan-naghsh-barber</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=isfahan-zayandeh-auto</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=isfahan-gonbad-cafe</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=isfahan-haft-bagh-restaurant</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=shiraz-hafez-barber</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=shiraz-saadi-auto</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=shiraz-bagh-cafe</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/business.html?id=shiraz-pars-restaurant</loc>
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/tehran-barbershops.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/tehran-barbershops.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/tehran-barbershops.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/tehran-barbershops.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/tehran-auto-repair.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/tehran-auto-repair.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/tehran-auto-repair.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/tehran-auto-repair.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/tehran-cafes.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/tehran-cafes.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/tehran-cafes.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/tehran-cafes.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/tehran-restaurants.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/tehran-restaurants.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/tehran-restaurants.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/tehran-restaurants.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/isfahan-barbershops.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/isfahan-barbershops.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/isfahan-barbershops.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/isfahan-barbershops.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/isfahan-auto-repair.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/isfahan-auto-repair.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/isfahan-auto-repair.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/isfahan-auto-repair.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/isfahan-cafes.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/isfahan-cafes.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/isfahan-cafes.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/isfahan-cafes.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/isfahan-restaurants.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/isfahan-restaurants.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/isfahan-restaurants.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/isfahan-restaurants.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/shiraz-barbershops.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/shiraz-barbershops.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/shiraz-barbershops.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/shiraz-barbershops.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/shiraz-auto-repair.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/shiraz-auto-repair.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/shiraz-auto-repair.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/shiraz-auto-repair.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/shiraz-cafes.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/shiraz-cafes.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/shiraz-cafes.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/shiraz-cafes.html" />
+  </url>
+  <url>
+    <loc>https://zeitounli.github.io/local-business-directory/shiraz-restaurants.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/shiraz-restaurants.html" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/shiraz-restaurants.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/shiraz-restaurants.html" />
+  </url>
 </urlset>

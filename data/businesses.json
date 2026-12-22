@@ -1,66 +1,98 @@
 [
   {
-    "id": "barber-ali",
-    "phone": "02112345678",
+    "id": "tehran-ali-barber",
+    "phone": "02100000001",
     "rating": 4.8,
     "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "آرایشگاه علی", "category": "آرایشگاه", "address": "خیابان ولیعصر، پلاک ۱۲۳", "description": "آرایشگاه مردانه با ۱۵ سال سابقه، برش‌های مدرن و کلاسیک.", "tags": ["مردانه", "برش مدرن"] },
-    "en": { "name": "Ali Barbershop", "category": "Barbershop", "address": "Valiasr St., No. 123", "description": "Men's barbershop with 15 years of experience.", "tags": ["Men", "Modern Cut"] }
+    "fa": { "name": "آرایشگاه علی", "category": "آرایشگاه", "address": "تهران، خیابان ولیعصر، حوالی میدان ونک", "description": "آرایشگاه محلی با خدمات کوتاهی کلاسیک و مدرن و امکان هماهنگی پیش از مراجعه.", "tags": ["اصلاح مردانه", "کوتاهی مو"] },
+    "en": { "name": "Ali Neighborhood Barbershop", "category": "Barbershop", "address": "Valiasr Street near Vanak Square, Tehran", "description": "A neighborhood barbershop offering classic and modern cuts with appointments available by arrangement.", "tags": ["Men's grooming", "Haircuts"] }
   },
   {
-    "id": "mehr-auto",
-    "phone": "02122345678",
+    "id": "tehran-mehr-auto",
+    "phone": "02100000002",
     "rating": 4.6,
     "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "تعمیرگاه خودرو مهر", "category": "تعمیرگاه خودرو", "address": "خیابان شریعتی، کوچه بهار، پلاک ۴۰", "description": "خدمات تعمیر و نگهداری خودرو با تیمی باتجربه و خوش‌قول.", "tags": ["تعمیر خودرو", "سرویس دوره‌ای"] },
-    "en": { "name": "Mehr Auto Repair", "category": "Auto Repair", "address": "Shariati St., Bahar Alley, No. 40", "description": "Reliable car repair and maintenance from an experienced team.", "tags": ["Car Repair", "Maintenance"] }
+    "fa": { "name": "تعمیرگاه خودرو مهر", "category": "تعمیرگاه خودرو", "address": "تهران، خیابان شریعتی، حوالی پل سیدخندان", "description": "خدمات عیب‌یابی و نگهداری دوره‌ای خودرو با توضیح هزینه پیش از شروع کار.", "tags": ["عیب‌یابی", "سرویس دوره‌ای"] },
+    "en": { "name": "Mehr Auto Service", "category": "Auto Repair", "address": "Shariati Street near Seyyed Khandan Bridge, Tehran", "description": "Vehicle diagnostics and routine maintenance, with an estimate discussed before work begins.", "tags": ["Diagnostics", "Routine service"] }
   },
   {
-    "id": "roshan-cafe",
-    "phone": "02133445566",
+    "id": "tehran-roshan-cafe",
+    "phone": "02100000003",
     "rating": 4.7,
     "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "کافه روشن", "category": "کافه", "address": "خیابان انقلاب، پلاک ۲۸", "description": "قهوه تازه، چای ایرانی و شیرینی خانگی در فضایی دنج.", "tags": ["قهوه تخصصی", "شیرینی خانگی"] },
-    "en": { "name": "Roshan Café", "category": "Café", "address": "Enghelab St., No. 28", "description": "Fresh coffee, Persian tea, and homemade pastries in a cozy space.", "tags": ["Specialty Coffee", "Homemade Pastry"] }
+    "fa": { "name": "کافه روشن", "category": "کافه", "address": "تهران، خیابان انقلاب، نزدیک خیابان دانشگاه", "description": "کافه‌ای دنج با قهوه، چای و خوراکی‌های سبک در محدوده دانشگاه تهران.", "tags": ["قهوه", "خوراکی سبک"] },
+    "en": { "name": "Roshan Cafe", "category": "Café", "address": "Enghelab Street near Daneshgah Street, Tehran", "description": "A relaxed cafe serving coffee, tea, and light bites near the University of Tehran.", "tags": ["Coffee", "Light bites"] }
   },
   {
-    "id": "darya-kitchen",
-    "phone": "02144556677",
+    "id": "tehran-darya-restaurant",
+    "phone": "02100000004",
     "rating": 4.9,
     "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "رستوران دریایی دریا", "category": "رستوران", "address": "خیابان پاسداران، نبش گلستان پنجم", "description": "غذاهای ایرانی و دریایی تازه با مواد اولیه روز.", "tags": ["غذای ایرانی", "غذای دریایی"] },
-    "en": { "name": "Darya Kitchen", "category": "Restaurant", "address": "Pasdaran St., corner of 5th Golestan", "description": "Fresh Persian and seafood dishes made with daily ingredients.", "tags": ["Persian Food", "Seafood"] }
+    "fa": { "name": "رستوران دریایی دریا", "category": "رستوران", "address": "تهران، خیابان پاسداران، نزدیک گلستان پنجم", "description": "رستورانی محلی با غذاهای ایرانی و دریایی و منویی که بسته به مواد تازه روز تغییر می‌کند.", "tags": ["غذای ایرانی", "غذای دریایی"] },
+    "en": { "name": "Darya Kitchen", "category": "Restaurant", "address": "Pasdaran Street near Golestan-e Panjom, Tehran", "description": "A neighborhood restaurant serving Persian and seafood dishes with a menu that follows fresh ingredients.", "tags": ["Persian food", "Seafood"] }
   },
   {
-    "id": "gol-market",
-    "phone": "02155667788",
-    "rating": 4.5,
-    "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "گل‌فروشی بهار", "category": "گل‌فروشی", "address": "میدان هفت‌تیر، خیابان کریم‌خان، پلاک ۶۰", "description": "گل‌های تازه روز و دسته‌گل‌های دست‌ساز برای مناسبت‌های شما.", "tags": ["گل تازه", "دسته‌گل"] },
-    "en": { "name": "Bahar Flower Shop", "category": "Florist", "address": "Haft-e Tir Sq., Karim Khan St., No. 60", "description": "Fresh daily flowers and handcrafted bouquets for every occasion.", "tags": ["Fresh Flowers", "Bouquets"] }
-  },
-  {
-    "id": "ketab-bookshop",
-    "phone": "02166778899",
-    "rating": 4.6,
-    "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "کتاب‌فروشی کتاب", "category": "کتاب‌فروشی", "address": "خیابان انقلاب، خیابان دانشگاه، پلاک ۱۵", "description": "مجموعه‌ای از کتاب‌های فارسی، ادبیات جهان و کتاب‌های کودک.", "tags": ["کتاب فارسی", "ادبیات"] },
-    "en": { "name": "Ketab Bookshop", "category": "Bookshop", "address": "Enghelab St., Daneshgah St., No. 15", "description": "A thoughtful selection of Persian books, world literature, and children's titles.", "tags": ["Persian Books", "Literature"] }
-  },
-  {
-    "id": "omid-bakery",
-    "phone": "02177889900",
-    "rating": 4.4,
-    "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "نان‌آوران امید", "category": "نانوایی", "address": "خیابان یوسف‌آباد، خیابان اسدآبادی، پلاک ۹۱", "description": "نان تازه و شیرینی‌های سنتی، هر روز پخته‌شده در محل.", "tags": ["نان تازه", "شیرینی سنتی"] },
-    "en": { "name": "Omid Bakery", "category": "Bakery", "address": "Yousef Abad, Asad Abadi St., No. 91", "description": "Fresh bread and traditional pastries baked on site every day.", "tags": ["Fresh Bread", "Traditional Pastry"] }
-  },
-  {
-    "id": "mehran-clinic",
-    "phone": "02188990011",
+    "id": "isfahan-naghsh-barber",
+    "phone": "03100000001",
     "rating": 4.7,
-    "city": { "fa": "تهران", "en": "Tehran" },
-    "fa": { "name": "کلینیک دامپزشکی مهران", "category": "دامپزشکی", "address": "خیابان جردن، کوچه ناهید، پلاک ۲۲", "description": "مراقبت و خدمات دامپزشکی برای حیوانات خانگی با نوبت‌دهی.", "tags": ["حیوانات خانگی", "مراقبت"] },
-    "en": { "name": "Mehran Veterinary Clinic", "category": "Veterinary", "address": "Jordan St., Nahid Alley, No. 22", "description": "Veterinary care and appointments for your beloved pets.", "tags": ["Pets", "Care"] }
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
+    "fa": { "name": "آرایشگاه نقش جهان", "category": "آرایشگاه", "address": "اصفهان، خیابان چهارباغ عباسی، نزدیک میدان انقلاب", "description": "آرایشگاه محلی با خدمات اصلاح و کوتاهی مو و امکان پرس‌وجو درباره نوبت‌های روز.", "tags": ["اصلاح", "کوتاهی مو"] },
+    "en": { "name": "Naqsh Jahan Barbershop", "category": "Barbershop", "address": "Chaharbagh-e Abbasi near Enghelab Square, Isfahan", "description": "A local barbershop for grooming and haircuts; ask about same-day availability.", "tags": ["Grooming", "Haircuts"] }
+  },
+  {
+    "id": "isfahan-zayandeh-auto",
+    "phone": "03100000002",
+    "rating": 4.5,
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
+    "fa": { "name": "خدمات خودروی زاینده‌رود", "category": "تعمیرگاه خودرو", "address": "اصفهان، خیابان بزرگمهر، نزدیک پل بزرگمهر", "description": "تعمیر و سرویس خودرو با بررسی اولیه و اعلام برآورد هزینه پیش از انجام تعمیر.", "tags": ["تعمیر خودرو", "بررسی اولیه"] },
+    "en": { "name": "Zayandeh Auto Care", "category": "Auto Repair", "address": "Bozorgmehr Street near Bozorgmehr Bridge, Isfahan", "description": "Auto repairs and servicing with an initial inspection and estimate before work.", "tags": ["Auto repair", "Inspection"] }
+  },
+  {
+    "id": "isfahan-gonbad-cafe",
+    "phone": "03100000003",
+    "rating": 4.8,
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
+    "fa": { "name": "کافه گنبد فیروزه‌ای", "category": "کافه", "address": "اصفهان، محله جلفا، خیابان حکیم نظامی", "description": "کافه‌ای در محله جلفا با نوشیدنی‌های گرم و سرد و فضای مناسب برای دیدار دوستان.", "tags": ["نوشیدنی", "محله جلفا"] },
+    "en": { "name": "Turquoise Dome Cafe", "category": "Café", "address": "Hakim Nezami Street, Jolfa district, Isfahan", "description": "A Jolfa cafe serving hot and cold drinks in a comfortable setting for meeting friends.", "tags": ["Drinks", "Jolfa"] }
+  },
+  {
+    "id": "isfahan-haft-bagh-restaurant",
+    "phone": "03100000004",
+    "rating": 4.6,
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
+    "fa": { "name": "رستوران هفت‌باغ", "category": "رستوران", "address": "اصفهان، خیابان چهارباغ بالا، نزدیک سی‌وسه‌پل", "description": "رستورانی با غذاهای ایرانی و گزینه‌های مناسب برای وعده‌های خانوادگی.", "tags": ["غذای ایرانی", "وعده خانوادگی"] },
+    "en": { "name": "Haft Bagh Restaurant", "category": "Restaurant", "address": "Chaharbagh-e Bala near Si-o-se Pol, Isfahan", "description": "A restaurant serving Persian dishes with options suited to a family meal.", "tags": ["Persian food", "Family dining"] }
+  },
+  {
+    "id": "shiraz-hafez-barber",
+    "phone": "07100000001",
+    "rating": 4.6,
+    "city": { "fa": "شیراز", "en": "Shiraz" },
+    "fa": { "name": "آرایشگاه حافظ", "category": "آرایشگاه", "address": "شیراز، خیابان عفیف‌آباد، نزدیک خیابان قصردشت", "description": "آرایشگاه محلی برای اصلاح و کوتاهی مو؛ پیش از مراجعه از ساعت کاری مطمئن شوید.", "tags": ["اصلاح مو", "کوتاهی"] },
+    "en": { "name": "Hafez Barbershop", "category": "Barbershop", "address": "Afif-Abad Street near Qasr Dasht, Shiraz", "description": "A neighborhood shop for grooming and haircuts; check opening hours before visiting.", "tags": ["Grooming", "Haircuts"] }
+  },
+  {
+    "id": "shiraz-saadi-auto",
+    "phone": "07100000002",
+    "rating": 4.7,
+    "city": { "fa": "شیراز", "en": "Shiraz" },
+    "fa": { "name": "تعمیرگاه سعدی", "category": "تعمیرگاه خودرو", "address": "شیراز، بلوار مدرس، نزدیک میدان ولیعصر", "description": "خدمات نگهداری و عیب‌یابی خودرو با هماهنگی قبلی برای بررسی‌های تخصصی‌تر.", "tags": ["نگهداری", "عیب‌یابی"] },
+    "en": { "name": "Saadi Auto Workshop", "category": "Auto Repair", "address": "Modarres Boulevard near Vali Asr Square, Shiraz", "description": "Vehicle maintenance and diagnostics, with advance appointments for more involved inspections.", "tags": ["Maintenance", "Diagnostics"] }
+  },
+  {
+    "id": "shiraz-bagh-cafe",
+    "phone": "07100000003",
+    "rating": 4.8,
+    "city": { "fa": "شیراز", "en": "Shiraz" },
+    "fa": { "name": "کافه باغ نارنج", "category": "کافه", "address": "شیراز، خیابان زند، نزدیک ارگ کریم‌خان", "description": "کافه‌ای نزدیک مرکز شهر با قهوه، چای و خوراکی‌های سبک برای استراحت میان‌راه.", "tags": ["قهوه و چای", "مرکز شهر"] },
+    "en": { "name": "Narenj Garden Cafe", "category": "Café", "address": "Zand Street near Karim Khan Citadel, Shiraz", "description": "A central cafe serving coffee, tea, and light snacks for a break while exploring the city.", "tags": ["Coffee and tea", "City center"] }
+  },
+  {
+    "id": "shiraz-pars-restaurant",
+    "phone": "07100000004",
+    "rating": 4.9,
+    "city": { "fa": "شیراز", "en": "Shiraz" },
+    "fa": { "name": "رستوران پارس", "category": "رستوران", "address": "شیراز، بلوار چمران، نزدیک پارک آزادی", "description": "رستورانی با غذاهای ایرانی و منوی متنوع؛ برای گروه‌های بزرگ بهتر است از قبل هماهنگ کنید.", "tags": ["غذای ایرانی", "رزرو گروهی"] },
+    "en": { "name": "Pars Table", "category": "Restaurant", "address": "Chamran Boulevard near Azadi Park, Shiraz", "description": "A restaurant with a varied Persian menu; groups should check availability in advance.", "tags": ["Persian food", "Group bookings"] }
   }
 ]

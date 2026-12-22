@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <meta name="theme-color" content="#11675d">
+  <title>{{TITLE}}</title>
+  <link rel="canonical" href="{{CANONICAL}}">
+  <link rel="alternate" hreflang="en" href="{{CANONICAL}}">
+  <link rel="alternate" hreflang="fa" href="{{CANONICAL}}">
+  <link rel="alternate" hreflang="x-default" href="{{CANONICAL}}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/i18n.js"></script>
+  <script type="application/ld+json">{{JSON_LD}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="businesses.html" data-i18n="navDirectory">Directory</a>
+        <a href="advertise.html" data-i18n="navAdvertise">Advertise</a>
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="contact.html" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="language-switch" aria-label="Language">
+        <button type="button" data-lang-switch="fa" aria-label="فارسی">FA</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-lang-switch="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="container seo-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html"><span data-locale="en">Home</span><span data-locale="fa" hidden>خانه</span></a></li>
+        <li><a href="{{CITY_LINK}}"><span data-locale="en">{{CITY_EN}}</span><span data-locale="fa" hidden>{{CITY_FA}}</span></a></li>
+        <li aria-current="page"><span data-locale="en">{{CATEGORY_PLURAL_EN}}</span><span data-locale="fa" hidden>{{CATEGORY_PLURAL_FA}}</span></li>
+      </ol>
+    </nav>
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow"><span data-locale="en">{{CITY_EN}} · {{CATEGORY_PLURAL_EN}}</span><span data-locale="fa" hidden>{{CITY_FA}} · {{CATEGORY_PLURAL_FA}}</span></p>
+        <h1 data-locale="en">Best {{CATEGORY_EN_PLURAL_TITLE}} in {{CITY_EN}} — {{YEAR}} Guide</h1>
+        <h1 data-locale="fa" hidden>بهترین {{CATEGORY_FA}} در {{CITY_FA}} — راهنمای {{YEAR_FA}}</h1>
+        <p data-locale="en">{{INTRO_EN}}</p>
+        <p data-locale="fa" hidden>{{INTRO_FA}}</p>
+      </div>
+    </section>
+    <section class="section container">
+      <h2><span data-locale="en">{{CATEGORY_PLURAL_EN}} in {{CITY_EN}}</span><span data-locale="fa" hidden>{{CATEGORY_PLURAL_FA}} در {{CITY_FA}}</span></h2>
+      <p class="form-note"><span data-locale="en">Sample listings and ratings are illustrative, not verified endorsements. Confirm details directly before visiting.</span><span data-locale="fa" hidden>آگهی‌ها و امتیازها نمونه‌های نمایشی هستند و تأیید یا توصیه محسوب نمی‌شوند. پیش از مراجعه، اطلاعات را مستقیم بررسی کنید.</span></p>
+      <div class="business-grid">{{BUSINESS_CARDS}}</div>
+    </section>
+    <section class="section container seo-faq" id="faq">
+      <h2><span data-locale="en">Frequently asked questions</span><span data-locale="fa" hidden>پرسش‌های متداول</span></h2>
+      <div data-locale="en">{{FAQ_EN}}</div>
+      <div data-locale="fa" hidden>{{FAQ_FA}}</div>
+    </section>
+    <section class="section container seo-related">
+      <h2><span data-locale="en">Explore more local guides</span><span data-locale="fa" hidden>راهنماهای محلی دیگر</span></h2>
+      <h3><span data-locale="en">More in {{CITY_EN}}</span><span data-locale="fa" hidden>دسته‌بندی‌های دیگر در {{CITY_FA}}</span></h3>
+      <div class="footer-links">{{SAME_CITY_LINKS}}</div>
+      <h3><span data-locale="en">{{CATEGORY_PLURAL_EN}} in other cities</span><span data-locale="fa" hidden>{{CATEGORY_PLURAL_FA}} در شهرهای دیگر</span></h3>
+      <div class="footer-links">{{OTHER_CITY_LINKS}}</div>
+      <p><a href="businesses.html"><span data-locale="en">Browse the full directory</span><span data-locale="fa" hidden>مشاهده فهرست کامل</span></a></p>
+    </section>
+    <section class="section container seo-browse" aria-label="Browse by city and category">
+      <h2><span data-locale="en">Browse by city and category</span><span data-locale="fa" hidden>جست‌وجو بر اساس شهر و دسته‌بندی</span></h2>
+      {{BROWSE_LINKS}}
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a>
+      <p data-i18n="footerNote">A better way to find your neighborhood favorites.</p>
+      <div class="footer-links"><a href="about.html" data-i18n="navAbout">About</a><a href="contact.html" data-i18n="navContact">Contact</a><a href="advertise.html" data-i18n="navAdvertise">Advertise</a></div>
+      <small>© {{YEAR}} <span data-i18n="brand">Tehran Local</span></small>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function applyLocale(language) {
+        document.querySelectorAll("[data-locale]").forEach(function (element) {
+          element.hidden = element.dataset.locale !== language;
+        });
+        var metadata = document.querySelector('meta[name="description"]');
+        if (language === "fa") {
+          document.title = "{{TITLE_FA}}";
+          metadata.content = "{{META_DESCRIPTION_FA}}";
+        } else {
+          document.title = "{{TITLE}}";
+          metadata.content = "{{META_DESCRIPTION}}";
+        }
+      }
+      window.addEventListener("languagechange", function (event) {
+        applyLocale(event.detail.language);
+      });
+      document.addEventListener("DOMContentLoaded", function () {
+        applyLocale(window.I18N.getLanguage());
+      });
+    })();
+  </script>
+</body>
+</html>

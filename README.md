@@ -23,7 +23,8 @@ In the repository settings, enable GitHub Pages and deploy from the `main` branc
 - `business.html?id=...`: business profile, contact links, and local-business structured data.
 - `advertise.html`, `about.html`, `contact.html`, `404.html`: informational and support pages.
 - Language preference is saved in the browser. Choose FA or EN in the header to switch between Persian RTL and English LTR.
-- `data/businesses.json` is the editable sample directory. Each listing has Persian and English content.
+- `data/businesses.json` is the editable sample directory. Each listing has Persian and English content; sample contact details and ratings are illustrative placeholders and must be replaced with verified information before publication.
+- City/category guide pages are generated from `data/businesses.json`, `config.json`, and `templates/city-category.html`. Update the data and guide configuration, then run `node scripts/generate-seo-pages.js` to rebuild the guides, sitemap, and browse links.
 
 This is a static demonstration: contact and advertising forms validate locally and do not send or store submissions. Replace the sample listings, contact details, and canonical site URL as appropriate before launch.
 
