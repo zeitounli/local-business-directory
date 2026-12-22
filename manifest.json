@@ -1,0 +1,12 @@
+{
+  "name": "Local Showcase | ویترین محلی",
+  "short_name": "Local Showcase",
+  "description": "Find and support businesses in your neighborhood.",
+  "lang": "en",
+  "dir": "auto",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f8f2",
+  "theme_color": "#315d42"
+}
