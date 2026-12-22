@@ -9,6 +9,8 @@
       document.head.appendChild(canonical);
     }
     const configUrl = window.CONFIG && window.CONFIG.siteUrl;
+    const params = new URLSearchParams(window.location.search);
+    params.delete("lang");
     if (configUrl) {
       let pagePath = window.location.pathname;
       try {
@@ -21,9 +23,10 @@
       }
       canonical.href = configUrl.replace(/\/$/, "") +
         (pagePath.startsWith("/") ? pagePath : "/" + pagePath) +
-        window.location.search;
+        (params.size ? "?" + params.toString() : "");
     } else {
-      canonical.href = window.location.href;
+      canonical.href = window.location.origin + window.location.pathname +
+        (params.size ? "?" + params.toString() : "");
     }
   }
 

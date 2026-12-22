@@ -42,9 +42,20 @@ In the repository settings, enable GitHub Pages and deploy from the `main` branc
 - `index.html`: search entry point and featured businesses.
 - `businesses.html`: searchable, filterable directory.
 - `business.html?id=...`: business profile, contact links, and local-business structured data.
+- City/category guides such as `tehran-cafes.html` are generated from the directory data.
 - `advertise.html`, `about.html`, `contact.html`, `404.html`: informational and support pages.
 - Language preference is saved in the browser. Choose FA or EN in the header to switch between Persian RTL and English LTR.
-- `data/businesses.json` is the editable directory. Replace the sample listings and each listing has Persian and English content.
+- `data/businesses.json` is the editable directory. Each listing has Persian and English content. Current directory records, ratings, and 2025 price ranges are illustrative examples, not verified business information or live prices.
+
+## Generate city/category SEO pages
+
+Run the dependency-free Node.js generator from any working directory:
+
+```sh
+node scripts/generate-seo-pages.js
+```
+
+It reads `config.json`, `data/businesses.json`, and `templates/city-category.html`, generates one root-level page per populated city/category pair, updates the city/category links on the home and directory pages, and rebuilds `sitemap.xml`. Review generated content and verify the business details and price guidance before publishing.
 
 This is a static demonstration: contact and advertising forms validate locally and do not send or store submissions. Replace the sample listings and placeholder contact details before launch.
 

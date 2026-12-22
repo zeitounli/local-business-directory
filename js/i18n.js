@@ -55,6 +55,8 @@
   };
 
   function getSavedLanguage() {
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (requested === "fa" || requested === "en") return requested;
     try {
       const saved = localStorage.getItem("tehran-local-language");
       return saved === "fa" || saved === "en" ? saved : defaultConfig.defaultLang;
@@ -78,6 +80,9 @@
     document.documentElement.dir = current === "fa" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(function (element) {
       element.textContent = translate(element.dataset.i18n);
+    });
+    document.querySelectorAll("[data-lang-content]").forEach(function (element) {
+      element.hidden = element.dataset.langContent !== current;
     });
     const config = window.CONFIG || defaultConfig;
     document.querySelectorAll("[data-config-email]").forEach(function (element) {
@@ -109,6 +114,9 @@
     } catch (error) {
       // Language switching still works for this page when storage is unavailable.
     }
+    const params = new URLSearchParams(window.location.search);
+    params.set("lang", current);
+    window.history.replaceState(null, "", window.location.pathname + "?" + params.toString() + window.location.hash);
     apply();
     window.dispatchEvent(new CustomEvent("languagechange", { detail: { language: current } }));
   }
@@ -134,7 +142,8 @@
       } catch (error) {
         saved = null;
       }
-      if (!saved && (config.defaultLang === "fa" || config.defaultLang === "en")) {
+      const requested = new URLSearchParams(window.location.search).get("lang");
+      if (requested !== "fa" && requested !== "en" && !saved && (config.defaultLang === "fa" || config.defaultLang === "en")) {
         current = config.defaultLang;
       }
       apply();
