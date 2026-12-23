@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Local Directory</title>
+  <meta name="description" content="Manage bilingual business listings in the Local Directory.">
+  <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/admin.html">
+  <link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/admin.html?lang=en">
+  <link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/admin.html?lang=fa">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local Directory">
+  <meta property="og:title" content="Admin | Local Directory">
+  <meta property="og:description" content="Manage bilingual business listings in the Local Directory.">
+  <meta property="og:url" content="https://zeitounli.github.io/local-business-directory/admin.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Admin | Local Directory">
+  <meta name="twitter:description" content="Manage bilingual business listings in the Local Directory.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/admin.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Local Directory</span></a>
+      <div class="language-switch" aria-label="Language">
+        <button type="button" data-lang-switch="fa">فا</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang-switch="en">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="container narrow section">
+    <p class="eyebrow" data-i18n="adminTitle">Directory data management</p>
+    <h1 data-i18n="adminTitle">Directory data management</h1>
+    <p class="seo-page-intro" data-i18n="adminCopy">Add a bilingual business listing or import places to review before adding them.</p>
+    <p class="form-note" data-i18n="adminReviewNote">Review imported details and provide accurate Persian and English text before submitting.</p>
+    <label for="admin-token" data-i18n="adminToken">Admin access token</label>
+    <input id="admin-token" type="password" autocomplete="current-password" required>
+
+    <form id="business-form" class="form-card">
+      <label for="name-fa" data-i18n="adminNameFa">Business name (Persian)</label>
+      <input id="name-fa" name="name_fa" maxlength="160" required>
+      <label for="name-en" data-i18n="adminNameEn">Business name (English)</label>
+      <input id="name-en" name="name_en" maxlength="160" required>
+      <label for="category" data-i18n="adminCategory">Category</label>
+      <input id="category" name="category" maxlength="100" required>
+      <label for="city-fa" data-i18n="adminCityFa">City (Persian)</label>
+      <input id="city-fa" name="city_fa" maxlength="100" required>
+      <label for="city-en" data-i18n="adminCityEn">City (English)</label>
+      <input id="city-en" name="city_en" maxlength="100" required>
+      <label for="address-fa" data-i18n="adminAddressFa">Address (Persian)</label>
+      <textarea id="address-fa" name="address_fa" maxlength="500" required></textarea>
+      <label for="address-en" data-i18n="adminAddressEn">Address (English)</label>
+      <textarea id="address-en" name="address_en" maxlength="500" required></textarea>
+      <label for="description-fa" data-i18n="adminDescriptionFa">Description (Persian)</label>
+      <textarea id="description-fa" name="description_fa" maxlength="2000"></textarea>
+      <label for="description-en" data-i18n="adminDescriptionEn">Description (English)</label>
+      <textarea id="description-en" name="description_en" maxlength="2000"></textarea>
+      <label for="phone" data-i18n="adminPhone">Phone</label>
+      <input id="phone" name="phone" type="tel" maxlength="60">
+      <label for="rating" data-i18n="adminRating">Rating (0–5)</label>
+      <input id="rating" name="rating" type="number" min="0" max="5" step="0.1">
+      <label for="tags" data-i18n="adminTags">Tags (comma-separated)</label>
+      <input id="tags" name="tags">
+      <button class="button button-primary" type="submit" data-i18n="adminAdd">Add business</button>
+    </form>
+
+    <section class="section" aria-labelledby="fetch-title">
+      <h2 id="fetch-title" data-i18n="adminFetchTitle">Fetch places</h2>
+      <form id="places-form" class="form-card">
+        <label for="query" data-i18n="adminFetchQuery">Search query</label>
+        <input id="query" name="query" maxlength="200" required>
+        <label for="fetch-city" data-i18n="adminFetchCity">City</label>
+        <input id="fetch-city" name="city" maxlength="100" required>
+        <button class="button button-outline" type="submit" data-i18n="adminFetchGoogle">Fetch from Google Places</button>
+      </form>
+      <p id="admin-status" class="form-status" role="status" hidden></p>
+      <div id="place-results" class="business-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Local Directory</span></a>
+      <a href="index.html" data-i18n="backHome">Back to home</a>
+    </div>
+  </footer>
+</body>
+</html>

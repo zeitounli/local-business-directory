@@ -1,0 +1,352 @@
+const ALLOWED_ORIGIN = "https://zeitounli.github.io";
+const DATA_PATH = "data/businesses.json";
+const MAX_BODY_BYTES = 65536;
+
+class RequestError extends Error {
+  constructor(message, status = 400) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function jsonResponse(body, status, headers = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers }
+  });
+}
+
+function corsHeaders(request, env) {
+  const origin = request.headers.get("Origin");
+  if (env.ALLOW_ALL === "1") {
+    return {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "86400"
+    };
+  }
+  if (origin !== ALLOWED_ORIGIN) return null;
+  return {
+    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin"
+  };
+}
+
+function text(value, maximum = 500) {
+  return typeof value === "string" && value.trim().length > 0 && value.trim().length <= maximum;
+}
+
+function validTags(tags) {
+  return tags === undefined || (Array.isArray(tags) && tags.length <= 30 && tags.every((tag) => text(tag, 80)));
+}
+
+function normalizeBusiness(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Invalid business data.");
+  for (const language of ["fa", "en"]) {
+    const content = input[language];
+    if (!content || typeof content !== "object" || Array.isArray(content) ||
+        !text(content.name, 160) || !text(content.category, 100) || !text(content.address, 500) ||
+        (content.description !== undefined && typeof content.description !== "string") ||
+        !validTags(content.tags)) {
+      throw new Error("Each language must include a name, category, and address.");
+    }
+    if ((content.description || "").length > 2000) throw new Error("Descriptions must be 2000 characters or fewer.");
+  }
+  let city;
+  if (typeof input.city === "string" && text(input.city, 100)) {
+    city = { fa: input.city.trim(), en: input.city.trim() };
+  } else if (input.city && typeof input.city === "object" &&
+      text(input.city.fa, 100) && text(input.city.en, 100)) {
+    city = { fa: input.city.fa.trim(), en: input.city.en.trim() };
+  } else {
+    throw new Error("City must be a name or include Persian and English names.");
+  }
+  const tags = input.tags === undefined ? undefined : input.tags;
+  if (!validTags(tags)) throw new Error("Tags must be an array of up to 30 short strings.");
+  if (input.phone !== undefined && (typeof input.phone !== "string" || input.phone.length > 60)) {
+    throw new Error("Phone must be a string of 60 characters or fewer.");
+  }
+  if (input.rating !== undefined &&
+      (typeof input.rating !== "number" || !Number.isFinite(input.rating) || input.rating < 0 || input.rating > 5)) {
+    throw new Error("Rating must be a number between 0 and 5.");
+  }
+  const id = input.id === undefined ? crypto.randomUUID() : input.id;
+  if (!text(id, 120) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
+    throw new Error("ID must contain lowercase letters, numbers, and hyphens.");
+  }
+  const normalized = {
+    id,
+    phone: typeof input.phone === "string" ? input.phone.trim() : "",
+    rating: input.rating === undefined ? 0 : input.rating,
+    city
+  };
+  for (const language of ["fa", "en"]) {
+    normalized[language] = {
+      name: input[language].name.trim(),
+      category: input[language].category.trim(),
+      address: input[language].address.trim(),
+      description: (input[language].description || "").trim(),
+      tags: input[language].tags || tags || []
+    };
+  }
+  return normalized;
+}
+
+function githubConfig(env) {
+  const repo = env.GITHUB_REPO || "zeitounli/local-business-directory";
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error("Invalid GitHub repository configuration.");
+  return { repo, branch: env.GITHUB_BRANCH || "main" };
+}
+
+function githubHeaders(env, json = false) {
+  const headers = {
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "local-business-directory-worker"
+  };
+  if (env.GITHUB_TOKEN) headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
+  if (json) headers["Content-Type"] = "application/json";
+  return headers;
+}
+
+async function readGitHubBusinesses(env) {
+  const { repo, branch } = githubConfig(env);
+  const url = `https://api.github.com/repos/${repo}/contents/${DATA_PATH}?ref=${encodeURIComponent(branch)}`;
+  const response = await fetch(url, { headers: githubHeaders(env) });
+  if (!response.ok) throw new Error("Unable to read the business directory from GitHub.");
+  const file = await response.json();
+  if (file.encoding !== "base64" || typeof file.content !== "string") {
+    throw new Error("GitHub returned an unsupported business file format.");
+  }
+  const binary = atob(file.content.replace(/\s/g, ""));
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  const businesses = JSON.parse(new TextDecoder().decode(bytes));
+  if (!Array.isArray(businesses)) throw new Error("The business directory must be a JSON array.");
+  return { businesses, sha: file.sha, repo, branch };
+}
+
+function encodeBase64(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = "";
+  for (let offset = 0; offset < bytes.length; offset += 8192) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+  }
+  return btoa(binary);
+}
+
+async function addBusiness(request, env) {
+  if (!env.GITHUB_TOKEN) return jsonResponse({ error: "Business submissions are not configured." }, 503);
+  const input = await readJson(request);
+  let business;
+  try {
+    business = normalizeBusiness(input);
+  } catch (error) {
+    return jsonResponse({ error: error.message }, 400);
+  }
+  const current = await readGitHubBusinesses(env);
+  if (current.businesses.some((entry) => entry.id === business.id)) {
+    return jsonResponse({ error: "A business with this ID already exists." }, 409);
+  }
+  const updated = [...current.businesses, business];
+  const response = await fetch(
+    `https://api.github.com/repos/${current.repo}/contents/${DATA_PATH}`,
+    {
+      method: "PUT",
+      headers: githubHeaders(env, true),
+      body: JSON.stringify({
+        message: `Add business listing ${business.id}`,
+        content: encodeBase64(`${JSON.stringify(updated, null, 2)}\n`),
+        sha: current.sha,
+        branch: current.branch
+      })
+    }
+  );
+  if (response.status === 409 || response.status === 422) {
+    return jsonResponse({ error: "The directory changed while saving. Please retry." }, 409);
+  }
+  if (!response.ok) return jsonResponse({ error: "GitHub could not save the business listing." }, 502);
+  return jsonResponse({ ok: true, id: business.id }, 201);
+}
+
+async function readJson(request) {
+  const length = Number(request.headers.get("Content-Length") || 0);
+  if (length > MAX_BODY_BYTES) throw new RequestError("Request body is too large.", 413);
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) throw new RequestError("Request body is too large.", 413);
+  try {
+    const value = JSON.parse(raw);
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new RequestError("Request body must be a JSON object.");
+    return value;
+  } catch {
+    throw new RequestError("Request body must be a JSON object.");
+  }
+}
+
+function adminAuthResponse(request, env) {
+  if (!env.ADMIN_TOKEN) return jsonResponse({ error: "Admin access is not configured." }, 503);
+  const provided = new TextEncoder().encode(request.headers.get("Authorization") || "");
+  const expected = new TextEncoder().encode(`Bearer ${env.ADMIN_TOKEN}`);
+  let difference = provided.length ^ expected.length;
+  for (let index = 0; index < Math.max(provided.length, expected.length); index += 1) {
+    difference |= (provided[index] || 0) ^ (expected[index] || 0);
+  }
+  return difference === 0 ? null : jsonResponse({ error: "Admin authorization required." }, 401);
+}
+
+function slug(value) {
+  return String(value || "place").toLowerCase().normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || "place";
+}
+
+function normalizeExternalPlace(place, city, category) {
+  const name = String(place.name || place.displayName?.text || "Unnamed place").slice(0, 160);
+  const address = String(place.location?.formatted_address || place.formattedAddress || "").slice(0, 500);
+  const businessCategory = String(category || place.categories?.[0]?.name || place.types?.[0] || "Local business").slice(0, 100);
+  const phone = String(place.tel || place.nationalPhoneNumber || "").slice(0, 60);
+  const rating = Number.isFinite(place.rating)
+    ? Math.max(0, Math.min(5, place.rating > 5 ? place.rating / 2 : place.rating))
+    : 0;
+  return {
+    id: `import-${slug(name)}-${slug(place.fsq_id || place.id || crypto.randomUUID()).slice(0, 20)}`,
+    phone,
+    rating,
+    city: { fa: city, en: city },
+    fa: { name, category: businessCategory, address, description: "", tags: [] },
+    en: { name, category: businessCategory, address, description: "", tags: [] }
+  };
+}
+
+async function fetchPlaces(input, env) {
+  if (input.source === "manual") return jsonResponse({ ok: true, businesses: [] });
+  if (!text(input.query, 200) || !text(input.city, 100)) {
+    return jsonResponse({ error: "Query and city are required." }, 400);
+  }
+  if (input.source === "google_places") {
+    if (!env.GOOGLE_PLACES_KEY) return jsonResponse({ error: "Google Places is not configured." }, 503);
+    const response = await fetch("https://places.googleapis.com/v1/places:searchText", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY,
+        "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.rating,places.nationalPhoneNumber,places.types"
+      },
+      body: JSON.stringify({ textQuery: `${input.query} in ${input.city}`, pageSize: 10 })
+    });
+    if (!response.ok) return jsonResponse({ error: "Google Places could not complete the search." }, 502);
+    const result = await response.json();
+    const businesses = (result.places || []).map((place) => normalizeExternalPlace(place, input.city, place.types?.[0]));
+    return jsonResponse({ ok: true, businesses });
+  }
+  if (input.source === "foursquare") {
+    if (!env.FOURSQUARE_KEY) return jsonResponse({ error: "Foursquare is not configured." }, 503);
+    const url = new URL("https://api.foursquare.com/v3/places/search");
+    url.searchParams.set("query", input.query);
+    url.searchParams.set("near", input.city);
+    url.searchParams.set("limit", "10");
+    const response = await fetch(url, {
+      headers: { Accept: "application/json", Authorization: env.FOURSQUARE_KEY }
+    });
+    if (!response.ok) return jsonResponse({ error: "Foursquare could not complete the search." }, 502);
+    const result = await response.json();
+    const businesses = (result.results || []).map((place) =>
+      normalizeExternalPlace(place, input.city, place.categories?.[0]?.name));
+    return jsonResponse({ ok: true, businesses });
+  }
+  return jsonResponse({ error: "Source must be manual, google_places, or foursquare." }, 400);
+}
+
+async function generateContent(request, env) {
+  if (!env.LLM_API_KEY || !env.LLM_URL) {
+    return jsonResponse({ error: "Content generation is not configured." }, 503);
+  }
+  const input = await readJson(request);
+  const business = input.business;
+  if (!business || typeof business !== "object" ||
+      !text(business.en?.name, 160) || !text(business.fa?.name, 160) ||
+      !text(business.en?.category, 100) || !text(business.fa?.category, 100) ||
+      !text(business.city?.en || business.city, 100) || !text(business.city?.fa || business.city, 100)) {
+    return jsonResponse({ error: "Business names, categories, and city are required." }, 400);
+  }
+  let endpoint;
+  try {
+    endpoint = new URL(env.LLM_URL);
+    if (endpoint.protocol !== "https:") throw new Error();
+  } catch {
+    return jsonResponse({ error: "LLM_URL must be a valid HTTPS endpoint." }, 500);
+  }
+  const upstream = await fetch(endpoint, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.LLM_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: env.LLM_MODEL || "llama-3.3-70b-versatile",
+      response_format: { type: "json_object" },
+      messages: [
+        {
+          role: "system",
+          content: "Write concise, factual, non-promotional local-business descriptions in Persian and English. Do not invent facts. Return only JSON with string properties fa.description and en.description."
+        },
+        { role: "user", content: JSON.stringify(business) }
+      ]
+    })
+  });
+  if (!upstream.ok) return jsonResponse({ error: "The content provider could not generate descriptions." }, 502);
+  let result;
+  try {
+    result = await upstream.json();
+    const content = JSON.parse(result.choices?.[0]?.message?.content || "");
+    if (typeof content.fa?.description !== "string" || typeof content.en?.description !== "string" ||
+        content.fa.description.length > 2000 || content.en.description.length > 2000) throw new Error();
+    return jsonResponse({
+      ok: true,
+      fa: { description: content.fa.description },
+      en: { description: content.en.description }
+    });
+  } catch {
+    return jsonResponse({ error: "The content provider returned an invalid response." }, 502);
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const cors = corsHeaders(request, env);
+    if (!cors) return jsonResponse({ error: "Origin is not allowed." }, 403);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+
+    const url = new URL(request.url);
+    try {
+      if (url.pathname === "/api/businesses/list" && request.method === "GET") {
+        const { businesses } = await readGitHubBusinesses(env);
+        return jsonResponse(businesses, 200, cors);
+      }
+      if (url.pathname === "/api/businesses/add" && request.method === "POST") {
+        const denied = adminAuthResponse(request, env);
+        if (denied) return new Response(await denied.text(), { status: denied.status, headers: { ...Object.fromEntries(denied.headers), ...cors } });
+        const response = await addBusiness(request, env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      if (url.pathname === "/api/businesses/fetch" && request.method === "POST") {
+        const denied = adminAuthResponse(request, env);
+        if (denied) return new Response(await denied.text(), { status: denied.status, headers: { ...Object.fromEntries(denied.headers), ...cors } });
+        const response = await fetchPlaces(await readJson(request), env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      if (url.pathname === "/api/businesses/generate-content" && request.method === "POST") {
+        const denied = adminAuthResponse(request, env);
+        if (denied) return new Response(await denied.text(), { status: denied.status, headers: { ...Object.fromEntries(denied.headers), ...cors } });
+        const response = await generateContent(request, env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      return jsonResponse({ error: "Not found." }, 404, cors);
+    } catch (error) {
+      if (error instanceof RequestError) return jsonResponse({ error: error.message }, error.status, cors);
+      return jsonResponse({ error: "The request could not be completed." }, 500, cors);
+    }
+  }
+};

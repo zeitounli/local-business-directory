@@ -63,6 +63,30 @@ The interface and business records support **Persian (فارسی)** and **Englis
 
 Add a bilingual record to [`data/businesses.json`](data/businesses.json), following the schema and sourcing guidance in [`CONTRIBUTING.md`](CONTRIBUTING.md). Keep IDs unique and provide accurate business details with permission to publish. Listings and ratings currently in the repository are illustrative examples, not verified recommendations.
 
+## Data Management (Admin)
+
+The bilingual admin UI is available at [`/admin.html`](https://zeitounli.github.io/local-business-directory/admin.html). It submits approved listings to a Cloudflare Worker, which updates `data/businesses.json` through the GitHub Contents API. The admin page is public, so protect write and provider operations with the Worker `ADMIN_TOKEN`; enter that token into the page when managing listings. Do not put the token or any provider key in client-side files.
+
+To deploy the API, install Wrangler, run `npx wrangler login`, and from `worker/` configure the required secrets and deploy:
+
+```sh
+npx wrangler secret put GITHUB_TOKEN
+npx wrangler secret put ADMIN_TOKEN
+npx wrangler deploy
+```
+
+`GITHUB_TOKEN` must be a fine-grained PAT scoped to this repository with **Contents: Read and write** permission. `ADMIN_TOKEN` should be a separate high-entropy secret; the admin UI sends it in an Authorization header and does not save it. After deploying, set `WORKER_URL` in [`js/admin.js`](js/admin.js) to the Worker `workers.dev` URL and publish that change.
+
+Optional Worker configuration:
+
+- `GITHUB_REPO` and `GITHUB_BRANCH` default to `zeitounli/local-business-directory` and `main`.
+- `GOOGLE_PLACES_KEY` enables the admin page's Google Places fetch button.
+- `FOURSQUARE_KEY` enables the `/api/businesses/fetch` Foursquare source for API clients.
+- `LLM_API_KEY`, `LLM_URL`, and `LLM_MODEL` enable the OpenAI-compatible `/api/businesses/generate-content` endpoint. Generated Persian and English descriptions are returned for review and are not saved automatically.
+- `ALLOW_ALL=1` disables the Worker origin restriction for local testing only.
+
+Importing from Google Places or Foursquare returns normalized records for review; only submitting a reviewed record writes it to the repository. See [`worker/README.md`](worker/README.md) for endpoint details and deployment notes.
+
 ## Add a city or category
 
 1. Add the bilingual city/category data to `data/businesses.json`.
@@ -80,6 +104,7 @@ In repository **Settings → Pages**, choose **Deploy from a branch**, select `m
 ├── .github/                 # Issue/PR templates and validation workflow
 ├── config.json              # Site identity, URL, guide year, contact
 ├── data/businesses.json     # Bilingual business records
+├── worker/                  # Cloudflare Worker API and deployment guide
 ├── scripts/                 # SEO page generator and site validator
 ├── templates/               # City/category page template
 ├── screenshots/             # Real homepage and city/category screenshots
