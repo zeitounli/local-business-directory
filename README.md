@@ -1,23 +1,23 @@
-# Tehran Local
+# Local Business Directory · فهرست کسب‌وکارهای محلی
 
 **Discover neighborhood businesses in Persian and English. · کسب‌وکارهای محلی را به فارسی و انگلیسی پیدا کنید.**
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-ready-brightgreen?logo=github)](https://pages.github.com/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-brightgreen?logo=github)](https://zeitounli.github.io/local-business-directory/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Languages: 2](https://img.shields.io/badge/Languages-2%20(FA%20%7C%20EN)-blue)](#languages)
 [![Live Demo](https://img.shields.io/badge/Live-Demo-success)](https://zeitounli.github.io/local-business-directory/)
 
-An open-source, static local-business directory built with plain HTML, CSS, and JavaScript. No framework, backend, package install, or third-party runtime service is needed.
+A bilingual, static directory for discovering neighborhood businesses in Tehran, Isfahan, and Shiraz. Built with HTML, CSS, and JavaScript, it runs on GitHub Pages without a framework, backend, package installation, or third-party runtime service.
 
 ## Live demo
 
-Browse the site on [GitHub Pages](https://zeitounli.github.io/local-business-directory/).
+Explore the [live directory](https://zeitounli.github.io/local-business-directory/). The production URL, localized site name, and contact information are maintained in [`config.json`](config.json).
 
 ## Screenshots
 
-Add real screenshots at the paths below. The `screenshots/` directory is intentionally kept image-free until screenshots are captured from the live site.
+Screenshots are placeholders until captures are added. See [`screenshots/README.md`](screenshots/README.md).
 
-| View | Screenshot path |
+| View | Screenshot |
 | --- | --- |
 | Persian homepage | `screenshots/home-fa.png` |
 | English homepage | `screenshots/home-en.png` |
@@ -25,60 +25,81 @@ Add real screenshots at the paths below. The `screenshots/` directory is intenti
 
 ## Features
 
-- **Bilingual FA/EN** interface with consistent RTL/LTR layouts.
-- **SEO-first pages:** JSON-LD, hreflang, sitemap, robots.txt, Open Graph, and Twitter Cards.
-- **Programmatic SEO:** 12 city × category pages generated from business data.
-- **Static and zero-dependency:** ready to publish with GitHub Pages.
-- **Configuration:** localized site name and guide year are read from `config.json`.
-- **Persistent language choice:** the language switcher remembers your selection with `localStorage`.
-- **Accessible responsive navigation:** 44px link tap targets and layouts tested from 320px wide.
+- **Persian and English:** RTL/LTR layouts with a remembered language preference.
+- **Local discovery:** Search and filter businesses by city and category.
+- **Search-friendly pages:** Generated city/category guides, sitemap, robots file, JSON-LD, hreflang, Open Graph, and Twitter Cards.
+- **Static and lightweight:** Publish directly with GitHub Pages; no build dependencies or backend.
+- **Configurable identity:** Site name, demo URL, guide year, and contact details live in `config.json`.
+- **Accessible and responsive:** Keyboard-friendly navigation, visible focus, and mobile layouts.
 
 ## Quick start
 
 ```bash
 git clone https://github.com/zeitounli/local-business-directory.git
 cd local-business-directory
-# Edit config.json and data/businesses.json
-node scripts/generate-seo-pages.js
-# Open index.html (serve the folder for fetch), or push to main for GitHub Pages
-```
-
-For local development, serve the directory so browser `fetch()` calls work:
-
-```bash
 python3 -m http.server 8000
 ```
 
-Then visit <http://localhost:8000>.
+Open <http://localhost:8000>. Serving the folder is needed because the site loads its JSON configuration and business data with `fetch()`.
 
-## Languages
-
-The interface and business records support **Persian (فارسی)** and **English**. Choose FA or EN in the header; the site updates its direction and saves the preference in your browser.
-
-## Add or update listings
-
-Edit `data/businesses.json` and follow the bilingual schema in [CONTRIBUTING.md](CONTRIBUTING.md). City/category labels and guide content are defined alongside the generator; update them when expanding guide coverage, then run:
+To regenerate static guides after editing source data or templates:
 
 ```bash
 node scripts/generate-seo-pages.js
-```
-
-To check that generated pages and sitemap are current without writing files:
-
-```bash
 node scripts/generate-seo-pages.js --check
+python3 scripts/validate-site.py
 ```
 
-Listings and ratings currently in the repository are illustrative examples, not verified recommendations. Replace them with permissioned, accurate data before publishing.
+The `--check` option verifies generated pages and configured static metadata without writing files.
 
-## GitHub Pages deployment
+## Languages
 
-In repository **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save. The site uses relative asset and page links and is configured for this repository's Pages URL; update `config.json` and absolute metadata if deploying to a different domain.
+The interface and business records support **Persian (فارسی)** and **English**. Use the language switch in the header; the selection is saved in the browser.
+
+## Add a business
+
+Add a bilingual record to [`data/businesses.json`](data/businesses.json), following the schema and sourcing guidance in [`CONTRIBUTING.md`](CONTRIBUTING.md). Keep IDs unique and provide accurate business details with permission to publish. Listings and ratings currently in the repository are illustrative examples, not verified recommendations.
+
+## Add a city or category
+
+1. Add the bilingual city/category data to `data/businesses.json`.
+2. Add the city's slug, localized label, and neighborhood content—or category's slug and labels—in `scripts/generate-seo-pages.js`.
+3. Run the generator and validation commands above, then review the generated guides, homepage/directory links, and sitemap.
+
+## Deploy on GitHub Pages
+
+In repository **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. The validation workflow runs on pushes and pull requests. If deploying under a different URL, update `siteUrl` in `config.json` and regenerate the static pages and metadata.
+
+## Project structure
+
+```text
+.
+├── .github/                 # Issue/PR templates and validation workflow
+├── config.json              # Site identity, URL, guide year, contact
+├── data/businesses.json     # Bilingual business records
+├── scripts/                 # SEO page generator and site validator
+├── templates/               # City/category page template
+├── screenshots/             # Screenshot placeholders
+├── *.html                   # Static site pages and generated guides
+├── css/                     # Site styles
+└── js/                      # Directory, language, and SEO behavior
+```
+
+## Roadmap
+
+- Add real, permissioned screenshots.
+- Replace illustrative listings and ratings with verified business information.
+- Expand city and category coverage as sourced bilingual data becomes available.
+- Continue improving accessibility and the contributor workflow.
 
 ## Contributing
 
-Bug reports, feature ideas, and proposed listings are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the issue templates. Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before participating.
+Bug reports, feature ideas, and proposed listings are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md), then use the repository's issue templates or open a focused pull request.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [`LICENSE`](LICENSE).
+
+## Contact
+
+For project questions, use the email address shown on the [contact page](contact.html). That address and the site's other contact details are configured in [`config.json`](config.json).

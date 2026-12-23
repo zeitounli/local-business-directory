@@ -17,7 +17,7 @@
       fa: ["تهران محلی | کسب‌وکارهای محلی تهران", "فروشگاه‌ها، کافه‌ها، رستوران‌ها و خدمات معتبر تهران را به فارسی یا انگلیسی پیدا کنید."]
     },
     "businesses.html": {
-      en: ["Business directory | Tehran Local", "Browse and search local businesses in Tehran, including cafés, restaurants, barbershops, and auto repair services."],
+      en: ["Find local businesses | Tehran Local", "Browse and search local businesses in Tehran, including cafés, restaurants, barbershops, and auto repair services."],
       fa: ["فهرست کسب‌وکارها | تهران محلی", "کافه‌ها، رستوران‌ها، آرایشگاه‌ها، تعمیرگاه‌ها و کسب‌وکارهای محلی تهران را جست‌وجو کنید."]
     },
     "advertise.html": {
@@ -29,7 +29,7 @@
       fa: ["درباره ما | تهران محلی", "تهران محلی با فهرستی دوزبانه به شما کمک می‌کند کسب‌وکارهای مستقل محله را پیدا کنید."]
     },
     "contact.html": {
-      en: ["Contact | Tehran Local", "Get in touch with Tehran Local about the business directory, listing updates, or feedback."],
+      en: ["Contact | Tehran Local", "Contact us about business listings, updates, or feedback."],
       fa: ["تماس با ما | تهران محلی", "برای پرسش، اصلاح اطلاعات یا ارسال پیشنهاد با تهران محلی در ارتباط باشید."]
     },
     "404.html": {
@@ -37,7 +37,7 @@
       fa: ["صفحه پیدا نشد | تهران محلی", "این صفحه پیدا نشد. برای پیدا کردن کسب‌وکارهای محلی به تهران محلی برگردید."]
     },
     "business.html": {
-      en: ["Business details | Tehran Local", "View business details, location, and contact information in the Tehran Local directory."],
+      en: ["Business profile | Tehran Local", "View a local business profile, including location and contact information."],
       fa: ["جزئیات کسب‌وکار | تهران محلی", "اطلاعات، نشانی و راه تماس با کسب‌وکارهای محلی را در تهران محلی ببینید."]
     }
   };

@@ -29,11 +29,14 @@ class PageParser(HTMLParser):
         self.meta = {}
         self.json_ld = []
         self.script_parts = None
+        self.canonical = None
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
         if "href" in attributes:
             self.hrefs.append(attributes["href"])
+        if tag == "link" and attributes.get("rel") == "canonical":
+            self.canonical = attributes.get("href")
         if tag == "meta":
             key = attributes.get("property") or attributes.get("name")
             if key:
@@ -74,9 +77,19 @@ def validate_html_files():
         parser.feed(source)
         parser.close()
 
-        for metadata in ("og:title", "og:description", "og:url", "twitter:card", "twitter:title", "twitter:description"):
+        for metadata in (
+            "og:type", "og:site_name", "og:title", "og:description", "og:url",
+            "twitter:card", "twitter:title", "twitter:description",
+        ):
             if not parser.meta.get(metadata):
                 fail(f"{page.name}: missing {metadata} metadata.")
+        expected_url = CONFIG["siteUrl"].rstrip("/") + ("/" if page.name == "index.html" else f"/{page.name}")
+        if parser.canonical != expected_url:
+            fail(f"{page.name}: canonical URL must be {expected_url}.")
+        if parser.meta.get("og:url") != expected_url:
+            fail(f"{page.name}: og:url must match the configured canonical URL.")
+        if parser.meta.get("og:site_name") != CONFIG["siteName"]["en"]:
+            fail(f"{page.name}: og:site_name must match config.json.")
         for block in parser.json_ld:
             try:
                 json.loads(block)

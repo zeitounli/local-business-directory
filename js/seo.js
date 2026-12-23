@@ -28,6 +28,7 @@
       canonical.href = window.location.origin + window.location.pathname +
         (params.size ? "?" + params.toString() : "");
     }
+    setMeta('meta[property="og:url"]', canonical.href);
   }
 
   function setMeta(selector, content) {
@@ -53,7 +54,7 @@
     setMeta('meta[property="og:description"]', options.description);
     setMeta('meta[property="og:type"]', options.type || "website");
     setMeta('meta[property="og:url"]', window.location.href);
-    setMeta('meta[property="og:site_name"]', siteName || "Tehran Local");
+    setMeta('meta[property="og:site_name"]', siteName || "Local Directory");
     setMeta('meta[name="twitter:card"]', "summary");
     setMeta('meta[name="twitter:title"]', options.title);
     setMeta('meta[name="twitter:description"]', options.description);

@@ -9,7 +9,7 @@
 
   const translations = {
     en: {
-      brand: "Tehran Local", skip: "Skip to content", navHome: "Home", navDirectory: "Directory", navAdvertise: "Advertise", navAbout: "About", navContact: "Contact", navLabel: "Main navigation", languageLabel: "Language", langPersian: "Persian", langEnglish: "English",
+      brand: "Local Directory", skip: "Skip to content", navHome: "Home", navDirectory: "Directory", navAdvertise: "Advertise", navAbout: "About", navContact: "Contact", navLabel: "Main navigation", languageLabel: "Language", langPersian: "Persian", langEnglish: "English",
       heroEyebrow: "YOUR NEIGHBORHOOD, DISCOVERED", heroTitle: "Find the right local business", heroCopy: "Discover trusted shops, cafés, restaurants, and services around Tehran.",
       searchLabel: "Search businesses", searchPlaceholder: "Try “café” or “car repair”", searchButton: "Search", browseAll: "Browse all businesses",
       curatedEyebrow: "HAND-PICKED PLACES", featuredTitle: "Featured businesses", viewDirectory: "View directory", noBusinesses: "No businesses found.",

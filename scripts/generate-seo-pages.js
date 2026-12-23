@@ -64,6 +64,39 @@ function escapeHtml(value) {
   })[character]);
 }
 
+function setMetaContent(html, property, content) {
+  const pattern = new RegExp('<meta\\b(?=[^>]*\\bproperty="' + property + '")[^>]*>', "i");
+  const match = html.match(pattern);
+  if (!match) throw new Error("Missing meta property " + property + ".");
+  const tag = match[0].replace(/\bcontent="[^"]*"/i, 'content="' + escapeHtml(content) + '"');
+  return html.replace(pattern, tag);
+}
+
+function applyConfiguredMetadata(relativePath, html) {
+  const origin = config.siteUrl.replace(/\/+$/, "");
+  const pagePath = relativePath === "index.html" ? "/" : "/" + relativePath;
+  const canonicalUrl = origin + pagePath;
+  const englishName = escapeHtml(config.siteName.en);
+  const persianName = escapeHtml(config.siteName.fa);
+  const applyConfiguredName = (value) => value
+    .split("Tehran Local").join(englishName)
+    .split("تهران محلی").join(persianName);
+  html = html.replace(/<meta\b[^>]*>/gi, applyConfiguredName);
+  html = html.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, applyConfiguredName);
+  html = setMetaContent(html, "og:site_name", config.siteName.en);
+  html = setMetaContent(html, "og:url", canonicalUrl);
+
+  const canonicalTag = '<link rel="canonical" href="' + escapeHtml(canonicalUrl) + '">';
+  const canonicalPattern = /<link\b(?=[^>]*\brel="canonical")[^>]*>/i;
+  if (canonicalPattern.test(html)) {
+    return html.replace(canonicalPattern, canonicalTag);
+  }
+  if (!/<\/head>/i.test(html)) {
+    throw new Error("Could not add canonical metadata to " + relativePath + ".");
+  }
+  return html.replace(/<\/head>/i, "  " + canonicalTag + "\n</head>");
+}
+
 function safeJson(value) {
   return JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 }
@@ -437,6 +470,13 @@ function main() {
   outputs.set("index.html", injectBrowseLinks("index.html", '<section class="cta-band">', availablePages));
   outputs.set("businesses.html", injectBrowseLinks("businesses.html", '<form class="filter-bar" id="directory-filters" role="search">', availablePages));
   outputs.set("sitemap.xml", buildSitemap(pageSlugs));
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
+    const html = outputs.has(entry.name)
+      ? outputs.get(entry.name)
+      : fs.readFileSync(path.join(root, entry.name), "utf8");
+    outputs.set(entry.name, applyConfiguredMetadata(entry.name, html));
+  }
   const unknownArguments = process.argv.slice(2).filter((argument) => argument !== "--check");
   if (unknownArguments.length) {
     throw new Error("Unsupported option: " + unknownArguments.join(" "));
