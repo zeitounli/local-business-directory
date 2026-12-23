@@ -2,7 +2,7 @@
   "use strict";
 
   // Replace this with the deployed workers.dev URL before publishing the admin page.
-  const WORKER_URL = "https://local-business-directory-api.YOUR_ACCOUNT.workers.dev";
+  const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
   const status = document.getElementById("admin-status");
   const results = document.getElementById("place-results");
   const businessForm = document.getElementById("business-form");
