@@ -30,6 +30,7 @@ See [`screenshots/README.md`](screenshots/README.md) for bilingual captions.
 - **Persian and English:** RTL/LTR layouts with a remembered language preference.
 - **Local discovery:** Search and filter businesses by city and category.
 - **Search-friendly pages:** Generated city/category guides, sitemap, robots file, JSON-LD, hreflang, Open Graph, and Twitter Cards.
+- **Fast indexing:** Pushes to `main` submit the sitemap URL to Bing and Yandex through IndexNow; the verification key is in the repository-root [`indexnow.txt`](indexnow.txt).
 - **Static and lightweight:** Publish directly with GitHub Pages; no build dependencies or backend.
 - **Configurable identity:** Site name, demo URL, guide year, and contact details live in `config.json`.
 - **Accessible and responsive:** Keyboard-friendly navigation, visible focus, and mobile layouts.
