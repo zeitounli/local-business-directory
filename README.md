@@ -15,13 +15,15 @@ Explore the [live directory](https://zeitounli.github.io/local-business-director
 
 ## Screenshots
 
-Screenshots are placeholders until captures are added. See [`screenshots/README.md`](screenshots/README.md).
+See [`screenshots/README.md`](screenshots/README.md) for bilingual captions.
 
-| View | Screenshot |
-| --- | --- |
-| Persian homepage | `screenshots/home-fa.png` |
-| English homepage | `screenshots/home-en.png` |
-| City and category guide | `screenshots/city-category.png` |
+![Persian homepage · صفحهٔ اصلی فارسی](screenshots/home-fa.png)
+
+![English homepage · صفحهٔ اصلی انگلیسی](screenshots/home-en.png)
+
+![City/category guide · راهنمای شهر و دسته‌بندی](screenshots/city-category.png)
+
+![City/category guide, alternate view · نمای دیگر راهنمای شهر و دسته‌بندی](screenshots/city-category1.png)
 
 ## Features
 
@@ -79,7 +81,7 @@ In repository **Settings → Pages**, choose **Deploy from a branch**, select `m
 ├── data/businesses.json     # Bilingual business records
 ├── scripts/                 # SEO page generator and site validator
 ├── templates/               # City/category page template
-├── screenshots/             # Screenshot placeholders
+├── screenshots/             # Real homepage and city/category screenshots
 ├── *.html                   # Static site pages and generated guides
 ├── css/                     # Site styles
 └── js/                      # Directory, language, and SEO behavior
@@ -87,7 +89,6 @@ In repository **Settings → Pages**, choose **Deploy from a branch**, select `m
 
 ## Roadmap
 
-- Add real, permissioned screenshots.
 - Replace illustrative listings and ratings with verified business information.
 - Expand city and category coverage as sourced bilingual data becomes available.
 - Continue improving accessibility and the contributor workflow.
