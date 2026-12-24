@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  // Deployed Cloudflare Worker URL (تأیید شده)
   const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
 
   const status = document.getElementById("admin-status");
@@ -35,7 +34,6 @@
         body: JSON.stringify(payload)
       });
     } catch (networkError) {
-      // خطای شبکه یا CORS (Failed to fetch)
       throw new Error("خطای شبکه یا اتصال به Worker: " + networkError.message);
     }
 
@@ -59,6 +57,13 @@
     return businessForm.elements.namedItem(name).value.trim();
   }
 
+  const CATEGORY_FA = {
+    "Barbershop": "آرایشگاه",
+    "Auto Repair": "تعمیرگاه خودرو",
+    "Café": "کافه",
+    "Restaurant": "رستوران"
+  };
+
   businessForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     status.hidden = true;
@@ -73,7 +78,8 @@
       .map(function (tag) { return tag.trim(); })
       .filter(Boolean);
 
-    const category = formValue("category");
+    const categoryEn = formValue("category");
+    const categoryFa = CATEGORY_FA[categoryEn] || categoryEn;
 
     const payload = {
       city: { fa: formValue("city_fa"), en: formValue("city_en") },
@@ -82,14 +88,14 @@
       tags: tags,
       fa: {
         name: formValue("name_fa"),
-        category: category,
+        category: categoryFa,
         address: formValue("address_fa"),
         description: formValue("description_fa"),
         tags: tags
       },
       en: {
         name: formValue("name_en"),
-        category: category,
+        category: categoryEn,
         address: formValue("address_en"),
         description: formValue("description_en"),
         tags: tags
@@ -107,9 +113,12 @@
   });
 
   function usePlace(business) {
+    const categoryEn = business.en.category || business.fa.category || "";
+    const categoryFa = CATEGORY_FA[categoryEn] || business.fa.category || categoryEn;
+
     businessForm.elements.namedItem("name_fa").value = business.fa.name;
     businessForm.elements.namedItem("name_en").value = business.en.name;
-    businessForm.elements.namedItem("category").value = business.en.category;
+    businessForm.elements.namedItem("category").value = categoryEn;
     businessForm.elements.namedItem("city_fa").value = business.city.fa;
     businessForm.elements.namedItem("city_en").value = business.city.en;
     businessForm.elements.namedItem("address_fa").value = business.fa.address;
