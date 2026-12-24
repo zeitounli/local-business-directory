@@ -978,5 +978,28 @@
       "description": "",
       "tags": []
     }
+  },
+  {
+    "id": "8eab3109-5d16-4246-b2e7-fabdf0da17d2",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "Tehran",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه رضا",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه رضا",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
   }
 ]
