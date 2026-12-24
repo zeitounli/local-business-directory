@@ -716,13 +716,13 @@
     },
     "en": {
       "name": "Tehran Sample Barbershop",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Valiasr St., No. 123, Ground Floor",
       "description": "Men's barbershop with 15 years of experience, modern and classic cuts, clean environment and professional staff.",
       "tags": [
-        "مردانه",
-        "برش مدرن",
-        "کلاسیک"
+        "Men",
+        "Modern cut",
+        "Classic"
       ]
     }
   }
