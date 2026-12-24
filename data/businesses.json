@@ -932,5 +932,28 @@
       "description": "",
       "tags": []
     }
+  },
+  {
+    "id": "5e19b481-27c6-4c9d-980d-d57e651eb773",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "Tehran",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پیرایش سناتور",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش سناتور",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
   }
 ]
