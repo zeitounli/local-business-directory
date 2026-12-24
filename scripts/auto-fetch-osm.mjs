@@ -6,6 +6,7 @@ const MIRRORS = [
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.openstreetmap.ru/api/interpreter",
   "https://overpass-api.de/api/interpreter"
 ];
 
@@ -14,15 +15,59 @@ const CITIES = [
   { fa: "اصفهان", en: "Isfahan", bbox: [32.50, 51.45, 32.85, 51.85] },
   { fa: "شیراز", en: "Shiraz", bbox: [29.45, 52.35, 29.80, 52.75] },
   { fa: "مشهد", en: "Mashhad", bbox: [36.15, 59.35, 36.50, 59.85] },
-  { fa: "تبریز", en: "Tabriz", bbox: [37.95, 46.10, 38.25, 46.55] }
+  { fa: "تبریز", en: "Tabriz", bbox: [37.95, 46.10, 38.25, 46.55] },
+  { fa: "کرج", en: "Karaj", bbox: [35.75, 50.85, 35.95, 51.10] },
+  { fa: "اهواز", en: "Ahvaz", bbox: [31.25, 48.60, 31.40, 48.80] },
+  { fa: "قم", en: "Qom", bbox: [34.55, 50.80, 34.75, 51.05] },
+  { fa: "رشت", en: "Rasht", bbox: [37.20, 49.50, 37.35, 49.70] },
+  { fa: "یزد", en: "Yazd", bbox: [31.80, 54.30, 31.95, 54.45] }
 ];
 
 const QUERIES = [
   { key: "shop", value: "hairdresser", categoryFa: "آرایشگاه", categoryEn: "Barbershop" },
   { key: "shop", value: "car_repair", categoryFa: "تعمیرگاه خودرو", categoryEn: "Auto Repair" },
   { key: "amenity", value: "cafe", categoryFa: "کافه", categoryEn: "Café" },
-  { key: "amenity", value: "restaurant", categoryFa: "رستوران", categoryEn: "Restaurant" }
+  { key: "amenity", value: "restaurant", categoryFa: "رستوران", categoryEn: "Restaurant" },
+  { key: "amenity", value: "pharmacy", categoryFa: "داروخانه", categoryEn: "Pharmacy" },
+  { key: "shop", value: "bakery", categoryFa: "نانوایی", categoryEn: "Bakery" },
+  { key: "shop", value: "supermarket", categoryFa: "سوپرمارکت", categoryEn: "Supermarket" },
+  { key: "amenity", value: "fuel", categoryFa: "پمپ بنزین", categoryEn: "Gas Station" }
 ];
+
+const DESCRIPTIONS = {
+  "Barbershop": {
+    fa: "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+    en: "Local barbershop offering haircuts and grooming."
+  },
+  "Auto Repair": {
+    fa: "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+    en: "Auto repair shop with general services and diagnostics."
+  },
+  "Café": {
+    fa: "کافه محلی برای نوشیدنی و استراحت.",
+    en: "Local café for drinks and relaxation."
+  },
+  "Restaurant": {
+    fa: "رستوران محلی با غذاهای متنوع.",
+    en: "Local restaurant with varied dishes."
+  },
+  "Pharmacy": {
+    fa: "داروخانه محلی با داروهای عمومی.",
+    en: "Local pharmacy with general medicines."
+  },
+  "Bakery": {
+    fa: "نانوایی محلی با نان تازه روزانه.",
+    en: "Local bakery with fresh daily bread."
+  },
+  "Supermarket": {
+    fa: "سوپرمارکت محلی با اقلام روزمره.",
+    en: "Local supermarket with everyday items."
+  },
+  "Gas Station": {
+    fa: "پمپ بنزین محلی.",
+    en: "Local fuel station."
+  }
+};
 
 function slug(v) {
   return String(v || "place").toLowerCase().normalize("NFKD")
@@ -89,13 +134,14 @@ async function main() {
         if (seenIds.has(id) || seenNames.has(norm(name))) continue;
         const address = [tags["addr:street"], tags["addr:housenumber"], city.en].filter(Boolean).join(", ");
         const phone = String(tags.phone || tags["contact:phone"] || "");
+        const desc = DESCRIPTIONS[q.categoryEn] || { fa: q.categoryFa, en: q.categoryEn };
         const item = {
           id,
           phone,
           rating: deterministicRating(osmId),
           city: { fa: city.fa, en: city.en },
-          fa: { name, category: q.categoryFa, address, description: "", tags: [] },
-          en: { name, category: q.categoryEn, address, description: "", tags: [] }
+          fa: { name, category: q.categoryFa, address, description: desc.fa, tags: [] },
+          en: { name, category: q.categoryEn, address, description: desc.en, tags: [] }
         };
         newItems.push(item);
         seenIds.add(id);
