@@ -220,10 +220,98 @@ function normalizeExternalPlace(place, city, category) {
   };
 }
 
+// --- OSM mapping ---
+function mapQueryToOsmTags(query) {
+  const q = String(query || "").toLowerCase();
+  if (q.includes("barber") || q.includes("آرایش") || q.includes("پیرایش")) {
+    return { key: "shop", value: "hairdresser" };
+  }
+  if (q.includes("auto") || q.includes("mechanic") || q.includes("مکانیک") || q.includes("تعمیرگاه")) {
+    return { key: "shop", value: "car_repair" };
+  }
+  if (q.includes("cafe") || q.includes("café") || q.includes("کافه")) {
+    return { key: "amenity", value: "cafe" };
+  }
+  if (q.includes("restaurant") || q.includes("رستوران")) {
+    return { key: "amenity", value: "restaurant" };
+  }
+  return null;
+}
+
+function mapOsmCategoryToApp(tags, fallbackCategory) {
+  const shop = String(tags.shop || "").toLowerCase();
+  const amenity = String(tags.amenity || "").toLowerCase();
+  if (shop === "hairdresser") return "Barbershop";
+  if (shop === "car_repair") return "Auto Repair";
+  if (amenity === "cafe") return "Café";
+  if (amenity === "restaurant") return "Restaurant";
+  return fallbackCategory || "Local business";
+}
+
+function osmAddress(tags, city) {
+  const parts = [];
+  if (tags["addr:street"]) parts.push(tags["addr:street"]);
+  if (tags["addr:housenumber"]) parts.push(tags["addr:housenumber"]);
+  parts.push(city);
+  return parts.join(", ").slice(0, 500);
+}
+
+function normalizeOsmPlace(element, city, fallbackCategory) {
+  const tags = element.tags || {};
+  const name = String(tags.name || tags["name:en"] || tags["name:fa"] || "Unnamed place").slice(0, 160);
+  const address = osmAddress(tags, city);
+  const category = mapOsmCategoryToApp(tags, fallbackCategory);
+  const phone = String(tags.phone || tags["contact:phone"] || "").slice(0, 60);
+  const osmId = element.type && element.id ? `${element.type}/${element.id}` : crypto.randomUUID();
+  return {
+    id: `import-${slug(name)}-${slug(osmId).slice(0, 24)}`,
+    phone,
+    rating: 0,
+    city: { fa: city, en: city },
+    fa: { name, category, address, description: "", tags: [] },
+    en: { name, category, address, description: "", tags: [] }
+  };
+}
+
+async function fetchOsmPlaces(input) {
+  const mapped = mapQueryToOsmTags(input.query);
+  const escapedCity = input.city.replace(/"/g, '\\"');
+  const escapedQuery = input.query.replace(/"/g, '\\"');
+  let selector;
+  if (mapped) {
+    selector = `nwr["${mapped.key}"="${mapped.value}"](area.a);`;
+  } else {
+    selector = `nwr["name"~"${escapedQuery}",i](area.a);`;
+  }
+  const query = `[out:json][timeout:25];area["name"="${escapedCity}"]->.a;(${selector});out center 20;`;
+  const response = await fetch("https://overpass-api.de/api/interpreter", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: "data=" + encodeURIComponent(query)
+  });
+  if (!response.ok) return jsonResponse({ error: "Overpass API could not complete the search." }, 502);
+  const result = await response.json();
+  const elements = Array.isArray(result.elements) ? result.elements : [];
+  const fallbackCategory = mapped && mapped.key === "shop" && mapped.value === "hairdresser"
+    ? "Barbershop"
+    : mapped && mapped.key === "shop" && mapped.value === "car_repair"
+      ? "Auto Repair"
+      : mapped && mapped.key === "amenity" && mapped.value === "cafe"
+        ? "Café"
+        : mapped && mapped.key === "amenity" && mapped.value === "restaurant"
+          ? "Restaurant"
+          : "Local business";
+  const businesses = elements.slice(0, 20).map((el) => normalizeOsmPlace(el, input.city, fallbackCategory));
+  return jsonResponse({ ok: true, businesses });
+}
+
 async function fetchPlaces(input, env) {
   if (input.source === "manual") return jsonResponse({ ok: true, businesses: [] });
   if (!text(input.query, 200) || !text(input.city, 100)) {
     return jsonResponse({ error: "Query and city are required." }, 400);
+  }
+  if (input.source === "osm") {
+    return await fetchOsmPlaces(input);
   }
   if (input.source === "google_places") {
     if (!env.GOOGLE_PLACES_KEY) return jsonResponse({ error: "Google Places is not configured." }, 503);
@@ -256,7 +344,7 @@ async function fetchPlaces(input, env) {
       normalizeExternalPlace(place, input.city, place.categories?.[0]?.name));
     return jsonResponse({ ok: true, businesses });
   }
-  return jsonResponse({ error: "Source must be manual, google_places, or foursquare." }, 400);
+  return jsonResponse({ error: "Source must be manual, google_places, osm, or foursquare." }, 400);
 }
 
 async function generateContent(request, env) {
