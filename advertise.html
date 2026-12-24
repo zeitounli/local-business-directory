@@ -1,41 +1,140 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Get your Tehran business discovered by local customers. Learn how to list your business in Local Directory.">
-  <title>List your business | Local Directory</title>
-  <meta property="og:type" content="website"><meta property="og:site_name" content="Local Directory">
-  <meta property="og:title" content="List your business | Local Directory"><meta property="og:description" content="Get your Tehran business discovered by local customers. Learn how to list your business in Local Directory.">
-  <meta property="og:url" content="https://zeitounli.github.io/local-business-directory/advertise.html">
-  <meta name="twitter:card" content="summary"><meta name="twitter:title" content="List your business | Local Directory">
-  <meta name="twitter:description" content="Get your Tehran business discovered by local customers. Learn how to list your business in Local Directory.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css">
-  <script defer src="js/i18n.js"></script><script defer src="js/seo.js"></script><script defer src="js/main.js"></script>
-  <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/advertise.html">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ثبت کسب‌وکار | ویترین محلی</title>
+  <meta name="description" content="کسب‌وکار خود را در ویترین محلی ثبت کنید و در صفحات سئو دیده شوید.">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/i18n.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
-  <header class="site-header"><div class="container header-inner">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="index.html" data-i18n="navHome">Home</a><a href="businesses.html" data-i18n="navDirectory">Directory</a><a class="active" href="advertise.html" data-i18n="navAdvertise">Advertise</a><a href="about.html" data-i18n="navAbout">About</a><a href="contact.html" data-i18n="navContact">Contact</a></nav>
-    <div class="language-switch" aria-label="Language"><button type="button" data-lang-switch="fa" aria-label="فارسی">FA</button><span aria-hidden="true">|</span><button type="button" data-lang-switch="en" aria-label="English">EN</button></div>
-  </div></header>
-  <main id="main">
-    <section class="page-banner"><div class="container"><p class="eyebrow" data-i18n="advertiseEyebrow">GROW WITH YOUR COMMUNITY</p><h1 data-i18n="advertiseTitle">Put your business on the map</h1><p data-i18n="advertiseCopy">Help nearby customers discover what makes your business special.</p></div></section>
-    <section class="section container narrow">
-      <div class="info-card"><span class="info-icon" aria-hidden="true">✦</span><h2 data-i18n="advertiseBenefitsTitle">Be easier to find</h2><p data-i18n="advertiseBenefitsCopy">A clear profile gives local customers your business details, location, and a direct way to get in touch.</p></div>
-      <form class="form-card" id="advertise-form">
-        <h2 data-i18n="advertiseFormTitle">Tell us about your business</h2>
-        <label for="ad-name" data-i18n="businessNameLabel">Business name</label><input id="ad-name" name="businessName" required autocomplete="organization">
-        <label for="ad-email" data-i18n="emailLabel">Email address</label><input id="ad-email" name="email" type="email" required autocomplete="email">
-        <label for="ad-message" data-i18n="messageLabel">Message</label><textarea id="ad-message" name="message" rows="4" required></textarea>
-        <button class="button button-primary" type="submit" data-i18n="sendRequest">Send inquiry</button>
-        <p class="form-note" data-i18n="staticFormNote">This demo has no submission server; your information is not sent or stored.</p>
-        <p class="form-status" id="advertise-status" role="status" hidden></p>
-      </form>
-    </section>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Local Directory</span></a>
+      <div class="language-switch" aria-label="Language">
+        <button type="button" data-lang-switch="fa">فا</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang-switch="en">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="container narrow section">
+    <h1 data-i18n="advertiseTitle">ثبت کسب‌وکار در ویترین محلی</h1>
+    <p data-i18n="advertiseCopy">اطلاعات کسب‌وکار خود را وارد کنید تا در سایت نمایش داده شود.</p>
+
+    <form id="advertise-form" class="form-card">
+      <label for="name_fa">نام کسب‌وکار (فارسی) *</label>
+      <input id="name_fa" name="name_fa" maxlength="160" required>
+
+      <label for="name_en">نام کسب‌وکار (English) *</label>
+      <input id="name_en" name="name_en" maxlength="160" required>
+
+      <label for="category">دسته‌بندی *</label>
+      <select id="category" name="category" required>
+        <option value="">انتخاب کنید</option>
+        <option value="Barbershop">آرایشگاه</option>
+        <option value="Auto Repair">تعمیرگاه خودرو</option>
+        <option value="Café">کافه</option>
+        <option value="Restaurant">رستوران</option>
+        <option value="Pharmacy">داروخانه</option>
+        <option value="Bakery">نانوایی</option>
+        <option value="Supermarket">سوپرمارکت</option>
+        <option value="Gas Station">پمپ بنزین</option>
+      </select>
+
+      <label for="city_fa">شهر (فارسی) *</label>
+      <input id="city_fa" name="city_fa" maxlength="100" required>
+
+      <label for="city_en">شهر (English) *</label>
+      <input id="city_en" name="city_en" maxlength="100" required>
+
+      <label for="address_fa">آدرس (فارسی) *</label>
+      <textarea id="address_fa" name="address_fa" maxlength="500" required></textarea>
+
+      <label for="address_en">آدرس (English) *</label>
+      <textarea id="address_en" name="address_en" maxlength="500" required></textarea>
+
+      <label for="description_fa">توضیحات (فارسی)</label>
+      <textarea id="description_fa" name="description_fa" maxlength="2000"></textarea>
+
+      <label for="description_en">توضیحات (English)</label>
+      <textarea id="description_en" name="description_en" maxlength="2000"></textarea>
+
+      <label for="phone">شماره تماس</label>
+      <input id="phone" name="phone" type="tel" maxlength="60">
+
+      <label for="tags">تگ‌ها (با کاما جدا کنید)</label>
+      <input id="tags" name="tags">
+
+      <button class="button button-primary" type="submit">ارسال درخواست</button>
+    </form>
+
+    <p id="form-status" class="form-status" role="status" hidden></p>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Tehran Local</span></a><p data-i18n="footerNote">A better way to find your neighborhood favorites.</p><div class="footer-links"><a href="about.html" data-i18n="navAbout">About</a><a href="contact.html" data-i18n="navContact">Contact</a><a href="businesses.html" data-i18n="navDirectory">Directory</a></div><small>© <span id="current-year"></span> <span data-i18n="brand">Tehran Local</span></small></div></footer>
+  <script>
+    (function () {
+      "use strict";
+      const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
+      const form = document.getElementById("advertise-form");
+      const status = document.getElementById("form-status");
+      const CATEGORY_FA = {
+        "Barbershop": "آرایشگاه",
+        "Auto Repair": "تعمیرگاه خودرو",
+        "Café": "کافه",
+        "Restaurant": "رستوران",
+        "Pharmacy": "داروخانه",
+        "Bakery": "نانوایی",
+        "Supermarket": "سوپرمارکت",
+        "Gas Station": "پمپ بنزین"
+      };
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        status.hidden = true;
+        const fd = new FormData(form);
+        const tags = String(fd.get("tags") || "").split(",").map(t => t.trim()).filter(Boolean);
+        const categoryEn = String(fd.get("category") || "");
+        const categoryFa = CATEGORY_FA[categoryEn] || categoryEn;
+        const payload = {
+          city: { fa: String(fd.get("city_fa") || "").trim(), en: String(fd.get("city_en") || "").trim() },
+          phone: String(fd.get("phone") || "").trim(),
+          rating: 0,
+          tags,
+          fa: {
+            name: String(fd.get("name_fa") || "").trim(),
+            category: categoryFa,
+            address: String(fd.get("address_fa") || "").trim(),
+            description: String(fd.get("description_fa") || "").trim(),
+            tags
+          },
+          en: {
+            name: String(fd.get("name_en") || "").trim(),
+            category: categoryEn,
+            address: String(fd.get("address_en") || "").trim(),
+            description: String(fd.get("description_en") || "").trim(),
+            tags
+          }
+        };
+        try {
+          const res = await fetch(WORKER_URL + "/api/businesses/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "خطا در ارسال");
+          status.textContent = "✅ کسب‌وکار شما ثبت شد. به‌زودی در سایت نمایش داده می‌شود.";
+          status.style.color = "green";
+          status.hidden = false;
+          form.reset();
+        } catch (err) {
+          status.textContent = "خطا: " + err.message;
+          status.style.color = "red";
+          status.hidden = false;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
