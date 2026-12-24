@@ -275,10 +275,11 @@ function normalizeOsmPlace(element, city, fallbackCategory) {
 
 // --- Overpass mirrors (چرخشی مثل کاویرا) ---
 const OSM_MIRRORS = [
-  "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
   "https://overpass.openstreetmap.ru/api/interpreter",
+  "https://overpass-api.de/api/interpreter",
   "https://overpass.osm.ch/api/interpreter"
 ];
 
