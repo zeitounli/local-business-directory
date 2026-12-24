@@ -1,0 +1,53 @@
+name: Generate descriptions with Groq
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max businesses per run'
+        required: false
+        default: '20'
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generate descriptions with Groq
+        env:
+          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
+        run: node scripts/generate-descriptions-groq.mjs --limit=${{ github.event.inputs.limit || 20 }}
+      - name: Commit updated businesses if any
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No description changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/businesses.json
+          git commit -m "chore: generate unique descriptions with Groq [skip ci]"
+          git push
+      - name: Regenerate SEO pages
+        run: node scripts/generate-seo-pages.js
+      - name: Commit regenerated SEO pages if any
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No SEO changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: regenerate SEO pages after description update"
+          git push
