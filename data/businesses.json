@@ -955,5 +955,28 @@
       "description": "",
       "tags": []
     }
+  },
+  {
+    "id": "733c57a8-364d-441a-a79b-828f96cb2ff3",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "Tehran",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه مردانه",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مردانه",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
   }
 ]
