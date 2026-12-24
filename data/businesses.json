@@ -909,5 +909,28 @@
       "description": "",
       "tags": []
     }
+  },
+  {
+    "id": "70243061-8bd9-40b4-8a11-183b9c18d6a3",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "Tehran",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه مو آرا",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مو آرا",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
   }
 ]
