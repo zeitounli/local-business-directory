@@ -863,5 +863,28 @@
       "description": "",
       "tags": []
     }
+  },
+  {
+    "id": "f3144fc7-fd3d-4259-8019-4810faeba34b",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "Tehran",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه",
+      "category": "آرایشگاه",
+      "address": "حبیب الله غیبی, Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه",
+      "category": "Barbershop",
+      "address": "حبیب الله غیبی, Tehran",
+      "description": "",
+      "tags": []
+    }
   }
 ]
