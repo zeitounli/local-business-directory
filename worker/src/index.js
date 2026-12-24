@@ -284,10 +284,12 @@ async function fetchOsmPlaces(input) {
     selector = `nwr["name"~"${escapedQuery}",i](area.a);`;
   }
   const query = `[out:json][timeout:25];area["name"="${escapedCity}"]->.a;(${selector});out center 20;`;
-  const response = await fetch("https://overpass-api.de/api/interpreter", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: "data=" + encodeURIComponent(query)
+  const response = await fetch("https://overpass-api.de/api/interpreter?data=" + encodeURIComponent(query), {
+    method: "GET",
+    headers: {
+      "Accept": "application/json",
+      "User-Agent": "local-business-directory-worker"
+    }
   });
   if (!response.ok) return jsonResponse({ error: "Overpass API could not complete the search." }, 502);
   const result = await response.json();
