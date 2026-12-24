@@ -4,5 +4,5 @@ compatibility_date = "2025-01-01"
 
 [vars]
 ALLOWED_ORIGIN = "https://zeitounli.github.io"
-GITHUB_REPO = "zeitounli/local-business-directory"
 GITHUB_BRANCH = "main"
+GITHUB_REPO = "zeitounli/local-business-directory"
