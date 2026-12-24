@@ -794,5 +794,28 @@
       "description": "",
       "tags": []
     }
+  },
+  {
+    "id": "4a8f78be-47f9-46cf-825d-3071ff4ce030",
+    "phone": "+98 912 290 5134",
+    "rating": 4.7,
+    "city": {
+      "fa": "Tehran",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه مردانه فلورانس",
+      "category": "آرایشگاه",
+      "address": "میدان آرژانتین, Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مردانه فلورانس",
+      "category": "Barbershop",
+      "address": "میدان آرژانتین, Tehran",
+      "description": "",
+      "tags": []
+    }
   }
 ]
