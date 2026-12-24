@@ -748,5 +748,28 @@
       "description": "",
       "tags": []
     }
+  },
+  {
+    "id": "0342a47c-537e-4964-8a59-a20da8e155a0",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "Tehran",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "اکسیژن ۲",
+      "category": "آرایشگاه",
+      "address": "Kaj Bulvard, 55, Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "اکسیژن ۲",
+      "category": "Barbershop",
+      "address": "Kaj Bulvard, 55, Tehran",
+      "description": "",
+      "tags": []
+    }
   }
 ]
