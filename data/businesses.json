@@ -1001,5 +1001,1155 @@
       "description": "",
       "tags": []
     }
+  },
+  {
+    "id": "import-place-node-747885294",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "مجموعه تعمیرگاهی تخصصی المپیک",
+      "category": "تعمیرگاه خودرو",
+      "address": "اسکندری, Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "مجموعه تعمیرگاهی تخصصی المپیک",
+      "category": "Auto Repair",
+      "address": "اسکندری, Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2150464782",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "تعمیرگاه سایپا",
+      "category": "تعمیرگاه خودرو",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "تعمیرگاه سایپا",
+      "category": "Auto Repair",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2501702743",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "ایران خودرو",
+      "category": "تعمیرگاه خودرو",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "ایران خودرو",
+      "category": "Auto Repair",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2501702744",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "سایپا",
+      "category": "تعمیرگاه خودرو",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "سایپا",
+      "category": "Auto Repair",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2843406726",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "تعمیرگاه مرکزی شماره ۱ سایپایدک",
+      "category": "تعمیرگاه خودرو",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "تعمیرگاه مرکزی شماره ۱ سایپایدک",
+      "category": "Auto Repair",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3636933362",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "تعویض روغن و پنچرگیری",
+      "category": "تعمیرگاه خودرو",
+      "address": "نادر زربافیان, Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "تعویض روغن و پنچرگیری",
+      "category": "Auto Repair",
+      "address": "نادر زربافیان, Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3636933363",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "صافکاری نقاشی",
+      "category": "تعمیرگاه خودرو",
+      "address": "نادر زربافیان, Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "صافکاری نقاشی",
+      "category": "Auto Repair",
+      "address": "نادر زربافیان, Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3636933364",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "باطری‌سازی علی",
+      "category": "تعمیرگاه خودرو",
+      "address": "ایروانی, Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "باطری‌سازی علی",
+      "category": "Auto Repair",
+      "address": "ایروانی, Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3733493919",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "گاراژ امیر",
+      "category": "تعمیرگاه خودرو",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "گاراژ امیر",
+      "category": "Auto Repair",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3860614507",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "خدمات برق و باتری خودرو سعید منتظری",
+      "category": "تعمیرگاه خودرو",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "خدمات برق و باتری خودرو سعید منتظری",
+      "category": "Auto Repair",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3925629304",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "لوازم یدکی تیبا و پراید",
+      "category": "تعمیرگاه خودرو",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "لوازم یدکی تیبا و پراید",
+      "category": "Auto Repair",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3925630562",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کلینیک تخصصی رنگ خودرو",
+      "category": "تعمیرگاه خودرو",
+      "address": "۴۲, Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کلینیک تخصصی رنگ خودرو",
+      "category": "Auto Repair",
+      "address": "۴۲, Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3939585064",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "تعمیرگاه خودرو",
+      "category": "تعمیرگاه خودرو",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-1190-node-4100503997",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کلینیک تخصصی هیوندای و کیا عاملیت 1190",
+      "category": "تعمیرگاه خودرو",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کلینیک تخصصی هیوندای و کیا عاملیت 1190",
+      "category": "Auto Repair",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4299949347",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "تعویض روغن",
+      "category": "تعمیرگاه خودرو",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "تعویض روغن",
+      "category": "Auto Repair",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-355604340",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کافه گالری",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه گالری",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-746207687",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "رش",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "رش",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1334364363",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "سدل روم",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "سدل روم",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1334442660",
+    "phone": "",
+    "rating": 4.8,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آمیستریس",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "آمیستریس",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1727303790",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کافه گاندی",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه گاندی",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1840233514",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "لمیز",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "لمیز",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3351727092",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کافه میلان",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه میلان",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3424949604",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "امیر شکلات",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "امیر شکلات",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3440411691",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کافه پاپ",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه پاپ",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3722734193",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کافی شاپ فنجون",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کافی شاپ فنجون",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3722734198",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کافی شاپ یاس",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کافی شاپ یاس",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3777178307",
+    "phone": "",
+    "rating": 3.8,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پشت‌بوم",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "پشت‌بوم",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3851341059",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "بن ایس",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "بن ایس",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3854683539",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "سام کافه",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "سام کافه",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3854683566",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کافه ویونا",
+      "category": "کافه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه ویونا",
+      "category": "Café",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3858819061",
+    "phone": "+982122382050",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "دل پیانو",
+      "category": "کافه",
+      "address": "سوری, ۲۰, Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "دل پیانو",
+      "category": "Café",
+      "address": "سوری, ۲۰, Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-26815771",
+    "phone": "",
+    "rating": 4.8,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "چلوکباب نایب",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "چلوکباب نایب",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-27656868",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "دیزی سرا",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "دیزی سرا",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-29364417",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "فرد تهران",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "فرد تهران",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-282717618",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "رستوران مروارید",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران مروارید",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-282717621",
+    "phone": "+98 21 4423 8400",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "رستوران سنتی ماهان",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران سنتی ماهان",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-712054719",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "رستوران بزرگ آ.اس.پ",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران بزرگ آ.اس.پ",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-746195605",
+    "phone": "",
+    "rating": 3.8,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "رستوران پینت بال",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران پینت بال",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-768559233",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "سفره‌خانه شبستان",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "سفره‌خانه شبستان",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-830636435",
+    "phone": "+98 21 4414 5500",
+    "rating": 4.3,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "شنتیا",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "شنتیا",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1277302485",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "سلف سرویس اساتید",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "سلف سرویس اساتید",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1450589530",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "رستوران چنگال",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران چنگال",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1450590514",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "ناز خاتون",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "ناز خاتون",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1760770337",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "رستوران اس.پی.یو.",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران اس.پی.یو.",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-k-node-2187547076",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پیتزا K۱",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "پیتزا K۱",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2419542844",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کلاتتر",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کلاتتر",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2472203207",
+    "phone": "",
+    "rating": 4.8,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پیتزا یوسف",
+      "category": "رستوران",
+      "address": "بلوار شهرداری, خیابان یازدهم, Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "پیتزا یوسف",
+      "category": "Restaurant",
+      "address": "بلوار شهرداری, خیابان یازدهم, Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2682621832",
+    "phone": "+982144337766",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "تهیه غذای طهورا",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "تهیه غذای طهورا",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2866146296",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "کبابی پارک",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "کبابی پارک",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2888616130",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "رستوران زیتون",
+      "category": "رستوران",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران زیتون",
+      "category": "Restaurant",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
   }
 ]
