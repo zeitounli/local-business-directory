@@ -725,5 +725,28 @@
         "Classic"
       ]
     }
+  },
+  {
+    "id": "e2639827-4431-42db-8533-3e24436f0675",
+    "phone": "",
+    "rating": 0,
+    "city": {
+      "fa": "Tehran",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه ویلا",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه ویلا",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "",
+      "tags": []
+    }
   }
 ]
