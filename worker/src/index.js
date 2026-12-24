@@ -245,6 +245,18 @@ function mapQueryToOsmTags(query) {
   if (q.includes("restaurant") || q.includes("رستوران")) {
     return { key: "amenity", value: "restaurant" };
   }
+  if (q.includes("pharmacy") || q.includes("داروخانه")) {
+    return { key: "amenity", value: "pharmacy" };
+  }
+  if (q.includes("bakery") || q.includes("نانوایی")) {
+    return { key: "shop", value: "bakery" };
+  }
+  if (q.includes("supermarket") || q.includes("سوپرمارکت")) {
+    return { key: "shop", value: "supermarket" };
+  }
+  if (q.includes("fuel") || q.includes("gas") || q.includes("پمپ")) {
+    return { key: "amenity", value: "fuel" };
+  }
   return null;
 }
 
@@ -255,6 +267,10 @@ function mapOsmCategoryToApp(tags, fallbackCategory) {
   if (shop === "car_repair") return "Auto Repair";
   if (amenity === "cafe") return "Café";
   if (amenity === "restaurant") return "Restaurant";
+  if (amenity === "pharmacy") return "Pharmacy";
+  if (shop === "bakery") return "Bakery";
+  if (shop === "supermarket") return "Supermarket";
+  if (amenity === "fuel") return "Gas Station";
   return fallbackCategory || "Local business";
 }
 
@@ -304,7 +320,17 @@ const CITY_BBOX = {
   "mashhad": [36.15, 59.35, 36.50, 59.85],
   "مشهد": [36.15, 59.35, 36.50, 59.85],
   "tabriz": [37.95, 46.10, 38.25, 46.55],
-  "تبریز": [37.95, 46.10, 38.25, 46.55]
+  "تبریز": [37.95, 46.10, 38.25, 46.55],
+  "karaj": [35.75, 50.85, 35.95, 51.10],
+  "کرج": [35.75, 50.85, 35.95, 51.10],
+  "ahvaz": [31.25, 48.60, 31.40, 48.80],
+  "اهواز": [31.25, 48.60, 31.40, 48.80],
+  "qom": [34.55, 50.80, 34.75, 51.05],
+  "قم": [34.55, 50.80, 34.75, 51.05],
+  "rasht": [37.20, 49.50, 37.35, 49.70],
+  "رشت": [37.20, 49.50, 37.35, 49.70],
+  "yazd": [31.80, 54.30, 31.95, 54.45],
+  "یزد": [31.80, 54.30, 31.95, 54.45]
 };
 
 function buildOverpassQuery(input, mapped) {
@@ -356,7 +382,15 @@ async function fetchOsmPlaces(input) {
             ? "Café"
             : mapped && mapped.key === "amenity" && mapped.value === "restaurant"
               ? "Restaurant"
-              : "Local business";
+              : mapped && mapped.key === "amenity" && mapped.value === "pharmacy"
+                ? "Pharmacy"
+                : mapped && mapped.key === "shop" && mapped.value === "bakery"
+                  ? "Bakery"
+                  : mapped && mapped.key === "shop" && mapped.value === "supermarket"
+                    ? "Supermarket"
+                    : mapped && mapped.key === "amenity" && mapped.value === "fuel"
+                      ? "Gas Station"
+                      : "Local business";
       const businesses = elements.slice(0, 20).map((el) => normalizeOsmPlace(el, input.city, fallbackCategory));
       return jsonResponse({ ok: true, businesses, mirror });
     } catch (error) {
