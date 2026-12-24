@@ -1875,5 +1875,1155 @@
       "description": "Restaurant",
       "tags": []
     }
+  },
+  {
+    "id": "import-place-node-3453317504",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه ویلا",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه ویلا",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3510526806",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "اکسیژن ۲",
+      "category": "آرایشگاه",
+      "address": "Kaj Bulvard, 55, Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "اکسیژن ۲",
+      "category": "Barbershop",
+      "address": "Kaj Bulvard, 55, Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3635370860",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آٰرایشگاه مردانه",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آٰرایشگاه مردانه",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4281487590",
+    "phone": "+98 912 290 5134",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه مردانه فلورانس",
+      "category": "آرایشگاه",
+      "address": "میدان آرژانتین, Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مردانه فلورانس",
+      "category": "Barbershop",
+      "address": "میدان آرژانتین, Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4299948725",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه",
+      "category": "آرایشگاه",
+      "address": "حبیب الله غیبی, Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه",
+      "category": "Barbershop",
+      "address": "حبیب الله غیبی, Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4348698693",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه مردانه",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مردانه",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4359639194",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه مو آرا",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مو آرا",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4417433318",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پیرایش سناتور",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش سناتور",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4481986589",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه رضا",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه رضا",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4497142007",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "فرشاد",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "فرشاد",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4503885873",
+    "phone": "+98 21 7789 8772",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "سالن آرایشگاه شونه قیچی",
+      "category": "آرایشگاه",
+      "address": "فرجام, 460, Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "سالن آرایشگاه شونه قیچی",
+      "category": "Barbershop",
+      "address": "فرجام, 460, Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4504650823",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "امیر",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "امیر",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4539993912",
+    "phone": "+982188610228",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه مردانه آرش",
+      "category": "آرایشگاه",
+      "address": "آقا علیخانی, 18, Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مردانه آرش",
+      "category": "Barbershop",
+      "address": "آقا علیخانی, 18, Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4673476590",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه آرش",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه آرش",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4707473053",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایش مردانه شیوا",
+      "category": "آرایشگاه",
+      "address": "Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایش مردانه شیوا",
+      "category": "Barbershop",
+      "address": "Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4854491924",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پیرایش عرشیا",
+      "category": "آرایشگاه",
+      "address": "سیدعلی جعفری, Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش عرشیا",
+      "category": "Barbershop",
+      "address": "سیدعلی جعفری, Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4979303824",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "آرایشگاه شهروز",
+      "category": "آرایشگاه",
+      "address": "سلمان فارسی, Tehran",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه شهروز",
+      "category": "Barbershop",
+      "address": "سلمان فارسی, Tehran",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-26016253",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه شبانه‌روزی قانون",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه شبانه‌روزی قانون",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-234515647",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه مرکزی جمعیت هلال احمر",
+      "category": "داروخانه",
+      "address": "Taleghani, Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه مرکزی جمعیت هلال احمر",
+      "category": "Pharmacy",
+      "address": "Taleghani, Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-643684216",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه شبانه‌روزی دکتر یوسف‌زاده",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه شبانه‌روزی دکتر یوسف‌زاده",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-654084340",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه دکتر الله وردی",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه دکتر الله وردی",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-655300924",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه دکتر همتیان",
+      "category": "داروخانه",
+      "address": "نواب صفوی, Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه دکتر همتیان",
+      "category": "Pharmacy",
+      "address": "نواب صفوی, Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-712611938",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه پاسداران",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه پاسداران",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-723987493",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه دکتر موسوی",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه دکتر موسوی",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-743280691",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "دواپیک ( داروخانه دکتر ختمی )",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "دواپیک ( داروخانه دکتر ختمی )",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-743307810",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه جلال آل احمد",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه جلال آل احمد",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-864664863",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه دکتر نائینی",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه دکتر نائینی",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-959393086",
+    "phone": "+98 21 8821 2515",
+    "rating": 4.2,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه عدالت",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه عدالت",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1701655916",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه دکتر نسرین بهاور",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه دکتر نسرین بهاور",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2120629808",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه فلمینگ",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه فلمینگ",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2120643781",
+    "phone": "+98 21 2255 5869;+98 21 2288 0297;+98 21 2288 0298;+98 21 2288 0299;+98 21 2286 7155;+98 21 2286 7406;+98 21 2288 1616;+98 21 7140 0975;+98 21 75154",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه شبانه روزی تک پاسداران",
+      "category": "داروخانه",
+      "address": "گیلان غربی, 4, Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه شبانه روزی تک پاسداران",
+      "category": "Pharmacy",
+      "address": "گیلان غربی, 4, Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2144409155",
+    "phone": "",
+    "rating": 3.8,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه کریستال",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه کریستال",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2145192899",
+    "phone": "",
+    "rating": 3.8,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه پیام",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه پیام",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2150473837",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "داروخانه گرگان",
+      "category": "داروخانه",
+      "address": "Tehran",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه گرگان",
+      "category": "Pharmacy",
+      "address": "Tehran",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2148994937",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "نانوایی بربری",
+      "category": "نانوایی",
+      "address": "Tehran",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نانوایی بربری",
+      "category": "Bakery",
+      "address": "Tehran",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2148996994",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "نانوایی",
+      "category": "نانوایی",
+      "address": "Tehran",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نانوایی",
+      "category": "Bakery",
+      "address": "Tehran",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2155881873",
+    "phone": "",
+    "rating": 4.8,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "نانوایی سنگکی",
+      "category": "نانوایی",
+      "address": "Tehran",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نانوایی سنگکی",
+      "category": "Bakery",
+      "address": "Tehran",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2284369080",
+    "phone": "+98 21 44492446",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "نان فانتزی توتک",
+      "category": "نانوایی",
+      "address": "جنت آباد جنوبی, Tehran",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نان فانتزی توتک",
+      "category": "Bakery",
+      "address": "جنت آباد جنوبی, Tehran",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2296673824",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "نان لواش",
+      "category": "نانوایی",
+      "address": "Tehran",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نان لواش",
+      "category": "Bakery",
+      "address": "Tehran",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2300585348",
+    "phone": "",
+    "rating": 4.8,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "نان سنگک",
+      "category": "نانوایی",
+      "address": "Tehran",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نان سنگک",
+      "category": "Bakery",
+      "address": "Tehran",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2301024536",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "عسگری",
+      "category": "نانوایی",
+      "address": "Tehran",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "عسگری",
+      "category": "Bakery",
+      "address": "Tehran",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2847988493",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "نانوایی بربری ویلاشهر",
+      "category": "نانوایی",
+      "address": "Tehran",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نانوایی بربری ویلاشهر",
+      "category": "Bakery",
+      "address": "Tehran",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2847988494",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "نان فانتزی",
+      "category": "نانوایی",
+      "address": "Tehran",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نان فانتزی",
+      "category": "Bakery",
+      "address": "Tehran",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2874054466",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "نانوایی باگت",
+      "category": "نانوایی",
+      "address": "Tehran",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نانوایی باگت",
+      "category": "Bakery",
+      "address": "Tehran",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1498989387",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ گازوییل اختصاصی توقفگاه سامانه ۱ شرکت واحد تهران",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ گازوییل اختصاصی توقفگاه سامانه ۱ شرکت واحد تهران",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1647696936",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ بنزین",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1680729356",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "جایگاه گاز طبیعی بابایی شمالی",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "جایگاه گاز طبیعی بابایی شمالی",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1760744811",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ‌بنزین",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ‌بنزین",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-cng-node-2192616837",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "CNG",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "CNG",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2574706217",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ بنزین یوسف آباد - جایگاه ۱۴۵",
+      "category": "پمپ بنزین",
+      "address": "سید جمال‌الدین اسدآبادی, Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین یوسف آباد - جایگاه ۱۴۵",
+      "category": "Gas Station",
+      "address": "سید جمال‌الدین اسدآبادی, Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
   }
 ]
