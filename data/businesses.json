@@ -1106,7 +1106,7 @@
       "name": "رش",
       "category": "کافه",
       "address": "Tehran",
-      "description": "رش یک کافه در تهران است.",
+      "description": "رش یک کافه در تهران است که در آدرس تهران واقع شده است.",
       "tags": []
     },
     "en": {
@@ -1198,14 +1198,14 @@
       "name": "لمیز",
       "category": "کافه",
       "address": "Tehran",
-      "description": "کافه",
+      "description": "لمیز یک کافه در تهران است که در مرکز شهر واقع شده است.",
       "tags": []
     },
     "en": {
       "name": "لمیز",
       "category": "Café",
       "address": "Tehran",
-      "description": "Café",
+      "description": "Lameez is a café located in Tehran, Iran.",
       "tags": []
     }
   },
@@ -1221,14 +1221,14 @@
       "name": "کافه میلان",
       "category": "کافه",
       "address": "Tehran",
-      "description": "کافه",
+      "description": "کافه میلان یک کافه در تهران است که فضای آرامی برای نشستن و لذت بردن از قهوه فراهم می‌کند.",
       "tags": []
     },
     "en": {
       "name": "کافه میلان",
       "category": "Café",
       "address": "Tehran",
-      "description": "Café",
+      "description": "Café Milan is a café in Tehran offering a relaxed setting for coffee and light refreshments.",
       "tags": []
     }
   },
@@ -1244,14 +1244,14 @@
       "name": "امیر شکلات",
       "category": "کافه",
       "address": "Tehran",
-      "description": "کافه",
+      "description": "امیر شکلات یک کافه در تهران است.",
       "tags": []
     },
     "en": {
       "name": "امیر شکلات",
       "category": "Café",
       "address": "Tehran",
-      "description": "Café",
+      "description": "Amir Chocolate is a café located in Tehran.",
       "tags": []
     }
   },
@@ -1267,14 +1267,14 @@
       "name": "کافه پاپ",
       "category": "کافه",
       "address": "Tehran",
-      "description": "کافه",
+      "description": "کافه پاپ یک کافه در تهران است.",
       "tags": []
     },
     "en": {
       "name": "کافه پاپ",
       "category": "Café",
       "address": "Tehran",
-      "description": "Café",
+      "description": "Cafe Pop is a café located in Tehran.",
       "tags": []
     }
   },
@@ -1290,14 +1290,14 @@
       "name": "کافی شاپ فنجون",
       "category": "کافه",
       "address": "Tehran",
-      "description": "کافه",
+      "description": "کافی شاپ فنجون یک کافه در تهران است.",
       "tags": []
     },
     "en": {
       "name": "کافی شاپ فنجون",
       "category": "Café",
       "address": "Tehran",
-      "description": "Café",
+      "description": "Fanjun Coffee Shop is a café located in Tehran.",
       "tags": []
     }
   },
@@ -1313,14 +1313,14 @@
       "name": "کافی شاپ یاس",
       "category": "کافه",
       "address": "Tehran",
-      "description": "کافه",
+      "description": "کافی شاپ یاس در تهران واقع شده و به عنوان یک کافه محلی سرویس می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "کافی شاپ یاس",
       "category": "Café",
       "address": "Tehran",
-      "description": "Café",
+      "description": "Jasmine Café is located in Tehran and serves as a local café.",
       "tags": []
     }
   },
@@ -1336,14 +1336,14 @@
       "name": "پشت‌بوم",
       "category": "کافه",
       "address": "Tehran",
-      "description": "کافه",
+      "description": "پشت‌بوم یک کافه در شهر تهران است.",
       "tags": []
     },
     "en": {
       "name": "پشت‌بوم",
       "category": "Café",
       "address": "Tehran",
-      "description": "Café",
+      "description": "Pashteboom is a café located in Tehran.",
       "tags": []
     }
   },
@@ -1359,14 +1359,14 @@
       "name": "بن ایس",
       "category": "کافه",
       "address": "Tehran",
-      "description": "کافه",
+      "description": "بن ایس یک کافه در تهران است که در مرکز شهر واقع شده است.",
       "tags": []
     },
     "en": {
       "name": "بن ایس",
       "category": "Café",
       "address": "Tehran",
-      "description": "Café",
+      "description": "Ben Ice is a café located in Tehran.",
       "tags": []
     }
   },
@@ -1382,14 +1382,14 @@
       "name": "سام کافه",
       "category": "کافه",
       "address": "Tehran",
-      "description": "کافه",
+      "description": "سام کافه یک کافه در شهر تهران است که به مشتریان فضای آرام برای نوشیدنی و قهوه ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "سام کافه",
       "category": "Café",
       "address": "Tehran",
-      "description": "Café",
+      "description": "Sam Café is a café in Tehran offering a quiet space for coffee and drinks.",
       "tags": []
     }
   },
@@ -1405,14 +1405,14 @@
       "name": "کافه ویونا",
       "category": "کافه",
       "address": "Tehran",
-      "description": "کافه",
+      "description": "کافه ویونا یک کافه در تهران است.",
       "tags": []
     },
     "en": {
       "name": "کافه ویونا",
       "category": "Café",
       "address": "Tehran",
-      "description": "Café",
+      "description": "Viuna Café is a café located in Tehran.",
       "tags": []
     }
   },
@@ -1428,14 +1428,14 @@
       "name": "دل پیانو",
       "category": "کافه",
       "address": "سوری, ۲۰, Tehran",
-      "description": "کافه",
+      "description": "دل پیانو یک کافه در خیابان سوری، شماره 20، تهران است.",
       "tags": []
     },
     "en": {
       "name": "دل پیانو",
       "category": "Café",
       "address": "سوری, ۲۰, Tehran",
-      "description": "Café",
+      "description": "Del Piano is a café located at 20 Souri Street, Tehran.",
       "tags": []
     }
   },
@@ -1451,14 +1451,14 @@
       "name": "چلوکباب نایب",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "رستوران چلوکباب نایب در تهران، تخصص در چلوکباب و غذاهای سنتی ایرانی.",
       "tags": []
     },
     "en": {
       "name": "چلوکباب نایب",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Chalow Kabab Naib is a restaurant in Tehran, specializing in traditional Iranian rice and kebab dishes.",
       "tags": []
     }
   },
@@ -1474,14 +1474,14 @@
       "name": "دیزی سرا",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "دیزی سرا یک رستوران سنتی در تهران است که غذاهای ایرانی، به‌ویژه دیزی، را سرو می‌کند.",
       "tags": []
     },
     "en": {
       "name": "دیزی سرا",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Dizi Sara is a traditional restaurant in Tehran serving Iranian dishes, especially dizi.",
       "tags": []
     }
   },
@@ -1497,14 +1497,14 @@
       "name": "فرد تهران",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "فرد تهران یک رستوران در شهر تهران است که در آدرس تهران واقع شده است.",
       "tags": []
     },
     "en": {
       "name": "فرد تهران",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Fard Tehran is a restaurant located in Tehran.",
       "tags": []
     }
   },
@@ -1520,14 +1520,14 @@
       "name": "رستوران مروارید",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "رستوران مروارید در تهران واقع شده و غذاهای سنتی ایرانی را ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "رستوران مروارید",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Maravard Restaurant is located in Tehran and serves traditional Iranian cuisine.",
       "tags": []
     }
   },
@@ -1543,14 +1543,14 @@
       "name": "رستوران سنتی ماهان",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "رستوران سنتی ماهان در تهران، یک رستوران با منوی غذاهای سنتی ایرانی است.",
       "tags": []
     },
     "en": {
       "name": "رستوران سنتی ماهان",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Mahan Traditional Restaurant in Tehran offers a menu of classic Iranian dishes.",
       "tags": []
     }
   },
@@ -1566,14 +1566,14 @@
       "name": "رستوران بزرگ آ.اس.پ",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "رستوران بزرگ آ.اس.پ یک رستوران در تهران است که در مرکز شهر واقع شده است.",
       "tags": []
     },
     "en": {
       "name": "رستوران بزرگ آ.اس.پ",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Bazar Asap Restaurant is a restaurant located in Tehran, Iran.",
       "tags": []
     }
   },
@@ -1589,14 +1589,14 @@
       "name": "رستوران پینت بال",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "رستوران پینت بال یک رستوران در تهران است که در مرکز شهر واقع شده است.",
       "tags": []
     },
     "en": {
       "name": "رستوران پینت بال",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Paintball Restaurant is a restaurant located in Tehran, situated in the city center.",
       "tags": []
     }
   },
@@ -1612,14 +1612,14 @@
       "name": "سفره‌خانه شبستان",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "سفره‌خانه شبستان یک رستوران در تهران است.",
       "tags": []
     },
     "en": {
       "name": "سفره‌خانه شبستان",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Sabreh Khaneh Shabestan is a restaurant located in Tehran.",
       "tags": []
     }
   },
@@ -1635,14 +1635,14 @@
       "name": "شنتیا",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "شنتیا یک رستوران در تهران است.",
       "tags": []
     },
     "en": {
       "name": "شنتیا",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Shentia is a restaurant located in Tehran.",
       "tags": []
     }
   },
@@ -1658,14 +1658,14 @@
       "name": "سلف سرویس اساتید",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "سلف سرویس اساتید یک رستوران سلف سرویس در تهران است.",
       "tags": []
     },
     "en": {
       "name": "سلف سرویس اساتید",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Self Service Asatid is a self‑service restaurant located in Tehran.",
       "tags": []
     }
   },
@@ -1681,14 +1681,14 @@
       "name": "رستوران چنگال",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "رستوران چنگال در تهران واقع شده و غذاهای سنتی ایرانی را ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "رستوران چنگال",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Restaurant Changal is located in Tehran and serves traditional Iranian cuisine.",
       "tags": []
     }
   },
@@ -1704,14 +1704,14 @@
       "name": "ناز خاتون",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "ناز خاتون یک رستوران در تهران است.",
       "tags": []
     },
     "en": {
       "name": "ناز خاتون",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Naz Khatun is a restaurant located in Tehran.",
       "tags": []
     }
   },
@@ -1727,14 +1727,14 @@
       "name": "رستوران اس.پی.یو.",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "رستوران اس.پی.یو. یک رستوران در تهران است.",
       "tags": []
     },
     "en": {
       "name": "رستوران اس.پی.یو.",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "SPU Restaurant is a restaurant located in Tehran.",
       "tags": []
     }
   },
@@ -1750,14 +1750,14 @@
       "name": "پیتزا K۱",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "پیتزا K۱ یک رستوران پیتزا در تهران است.",
       "tags": []
     },
     "en": {
       "name": "پیتزا K۱",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Pizza K1 is a pizza restaurant located in Tehran.",
       "tags": []
     }
   },
@@ -1773,14 +1773,14 @@
       "name": "کلاتتر",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "کلاتتر یک رستوران در تهران است.",
       "tags": []
     },
     "en": {
       "name": "کلاتتر",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Klatatr is a restaurant located in Tehran.",
       "tags": []
     }
   },
@@ -1796,14 +1796,14 @@
       "name": "پیتزا یوسف",
       "category": "رستوران",
       "address": "بلوار شهرداری, خیابان یازدهم, Tehran",
-      "description": "رستوران",
+      "description": "پیتزا یوسف یک رستوران پیتزا در تهران است که در بلوار شهرداری، خیابان یازدهم واقع شده است.",
       "tags": []
     },
     "en": {
       "name": "پیتزا یوسف",
       "category": "Restaurant",
       "address": "بلوار شهرداری, خیابان یازدهم, Tehran",
-      "description": "Restaurant",
+      "description": "Pizza Yusef is a restaurant in Tehran located on Municipality Boulevard, 11th Street.",
       "tags": []
     }
   },
@@ -1819,14 +1819,14 @@
       "name": "تهیه غذای طهورا",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "تهیه غذای طهورا یک رستوران در تهران می‌باشد.",
       "tags": []
     },
     "en": {
       "name": "تهیه غذای طهورا",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Tahieh Ghazaye Tahora is a restaurant located in Tehran.",
       "tags": []
     }
   },
@@ -1842,14 +1842,14 @@
       "name": "کبابی پارک",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "کبابی پارک یک رستوران در تهران است که تخصص در کباب دارد.",
       "tags": []
     },
     "en": {
       "name": "کبابی پارک",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Kebabi Park is a restaurant in Tehran specializing in kebabs.",
       "tags": []
     }
   },
@@ -1865,14 +1865,14 @@
       "name": "رستوران زیتون",
       "category": "رستوران",
       "address": "Tehran",
-      "description": "رستوران",
+      "description": "رستوران زیتون یک رستوران در تهران است.",
       "tags": []
     },
     "en": {
       "name": "رستوران زیتون",
       "category": "Restaurant",
       "address": "Tehran",
-      "description": "Restaurant",
+      "description": "Olive Restaurant is a restaurant located in Tehran.",
       "tags": []
     }
   },
@@ -2900,14 +2900,14 @@
       "name": "پمپ گازوییل اختصاصی توقفگاه سامانه ۱ شرکت واحد تهران",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ گازوییل اختصاصی توقفگاه سامانه ۱ شرکت واحد تهران در تهران واقع است و خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "پمپ گازوییل اختصاصی توقفگاه سامانه ۱ شرکت واحد تهران",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "The Gas Oil Pump at System 1 Stop of Tehran Unit Company is located in Tehran and provides fuel services for vehicles.",
       "tags": []
     }
   },
@@ -2923,14 +2923,14 @@
       "name": "پمپ بنزین",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ بنزین در تهران، خدمات سوخت‌رسانی به خودروها را ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "پمپ بنزین",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "The gas station in Tehran provides fuel services for vehicles.",
       "tags": []
     }
   },
@@ -2946,14 +2946,14 @@
       "name": "جایگاه گاز طبیعی بابایی شمالی",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "جایگاه گاز طبیعی بابایی شمالی یک ایستگاه گاز طبیعی در تهران است.",
       "tags": []
     },
     "en": {
       "name": "جایگاه گاز طبیعی بابایی شمالی",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "Babaei Northern Natural Gas Station is a natural gas station located in Tehran.",
       "tags": []
     }
   },
@@ -2969,14 +2969,14 @@
       "name": "پمپ‌بنزین",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ‌بنزین یک ایستگاه سرویس بنزین در شهر تهران است که به رانندگان سوخت و خدمات پایه‌ای ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "پمپ‌بنزین",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "Pump-Benzin is a gas station in Tehran offering fuel and basic services to motorists.",
       "tags": []
     }
   },
@@ -2992,14 +2992,14 @@
       "name": "CNG",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "CNG یک پمپ بنزین در تهران است که خدمات سوخت‌گیری گاز طبیعی فشرده (CNG) را ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "CNG",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "CNG is a gas station in Tehran that provides CNG refueling services.",
       "tags": []
     }
   },
@@ -3015,14 +3015,14 @@
       "name": "پمپ بنزین یوسف آباد - جایگاه ۱۴۵",
       "category": "پمپ بنزین",
       "address": "سید جمال‌الدین اسدآبادی, Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ بنزین یوسف آباد - جایگاه ۱۴۵ در تهران، واقع در خیابان سید جمال‌الدین اسدآبادی، خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "پمپ بنزین یوسف آباد - جایگاه ۱۴۵",
       "category": "Gas Station",
       "address": "سید جمال‌الدین اسدآبادی, Tehran",
-      "description": "Local fuel station.",
+      "description": "Yousefabad Gas Station - Position 145 is located in Tehran on Seyed Jamal‑al‑Din Asadabadi Street, providing fuel services.",
       "tags": []
     }
   },
@@ -3038,14 +3038,14 @@
       "name": "پمپ بنزین میدان فردوسی ۱۱۵",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ بنزین میدان فردوسی ۱۱۵ در تهران، واقع در میدان فردوسی، خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "پمپ بنزین میدان فردوسی ۱۱۵",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "Ferdowsi Square Gas Station 115 in Tehran provides fuel services for vehicles.",
       "tags": []
     }
   },
@@ -3061,14 +3061,14 @@
       "name": "پمپ گاز بابایی",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ گاز بابایی یک پمپ بنزین در تهران است. در مرکز شهر تهران واقع شده است.",
       "tags": []
     },
     "en": {
       "name": "پمپ گاز بابایی",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "Babayi Gas Pump is a gas station located in Tehran. It is situated in the city center.",
       "tags": []
     }
   },
@@ -3084,14 +3084,14 @@
       "name": "پمپ گازوئیل",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ گازوئیل در تهران، خدمات پمپ بنزین را ارائه می‌دهد. این مکان در شهر تهران قرار دارد.",
       "tags": []
     },
     "en": {
       "name": "پمپ گازوئیل",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "Pamp Gazoil is a gas station located in Tehran. It offers fuel services in the city.",
       "tags": []
     }
   },
@@ -3107,14 +3107,14 @@
       "name": "CNG جایگاه",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ بنزین CNG جایگاه در تهران، خدمات سوخت‌گیری گاز طبیعی فشرده (CNG) و بنزین ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "CNG جایگاه",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "CNG جایگاه is a gas station in Tehran offering CNG and gasoline fuel services.",
       "tags": []
     }
   },
@@ -3130,14 +3130,14 @@
       "name": "پمپ بنزین میرداماد",
       "category": "پمپ بنزین",
       "address": "میرداماد, Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ بنزین میرداماد در میرداماد، تهران واقع شده و خدمات سوخت‌رسانی به خودروها را ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "پمپ بنزین میرداماد",
       "category": "Gas Station",
       "address": "میرداماد, Tehran",
-      "description": "Local fuel station.",
+      "description": "Mirdamad Gas Station is located in Mirdamad, Tehran, providing fuel services for vehicles.",
       "tags": []
     }
   },
@@ -3153,14 +3153,14 @@
       "name": "پمپ بنزین آپادانا",
       "category": "پمپ بنزین",
       "address": "خرمشهر, Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ بنزین آپادانا در خرمشهر، تهران واقع شده و خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "پمپ بنزین آپادانا",
       "category": "Gas Station",
       "address": "خرمشهر, Tehran",
-      "description": "Local fuel station.",
+      "description": "Apadana Gas Station is located in Khorramshahr, Tehran, providing fuel services for vehicles.",
       "tags": []
     }
   },
@@ -3176,14 +3176,14 @@
       "name": "جایگاه اختصاصی امام رضا 168",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "جایگاه اختصاصی امام رضا 168 یک پمپ بنزین در تهران است که خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "جایگاه اختصاصی امام رضا 168",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "Jayegh‑e Ekhtesasi Imam Reza 168 is a gas station in Tehran providing fuel services for vehicles.",
       "tags": []
     }
   },
@@ -3199,14 +3199,14 @@
       "name": "پمپ گاز مسعودیه",
       "category": "پمپ بنزین",
       "address": "ابومسلم خراسانی, Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ گاز مسعودیه در خیابان ابومسلم خراسانی، تهران مستقر است و خدمات سوخت‌رسانی به خودروها را ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "پمپ گاز مسعودیه",
       "category": "Gas Station",
       "address": "ابومسلم خراسانی, Tehran",
-      "description": "Local fuel station.",
+      "description": "Masoudieh Gas Station is located on Abou Maslam Khorasani Street in Tehran, providing fuel services for vehicles.",
       "tags": []
     }
   },
@@ -3222,14 +3222,14 @@
       "name": "پمپ بنزین غیر عمومی شهرک شهید فلاحی",
       "category": "پمپ بنزین",
       "address": "Tehran",
-      "description": "پمپ بنزین محلی.",
+      "description": "پمپ بنزین غیر عمومی شهرک شهید فلاحی در تهران، خدمات سوخت‌رسانی به وسایل نقلیه ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "پمپ بنزین غیر عمومی شهرک شهید فلاحی",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "Local fuel station.",
+      "description": "The non‑public gas station in Shahrak Shahid Fallahi, Tehran, provides fuel services for vehicles.",
       "tags": []
     }
   },
