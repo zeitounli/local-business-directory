@@ -16,7 +16,11 @@ const categories = {
   Barbershop: { key: "Barbershop", slug: "barbershops", en: "Barbershops", fa: "آرایشگاه‌ها", faSingular: "آرایشگاه", icon: "✂" },
   "Auto Repair": { key: "Auto Repair", slug: "auto-repair", en: "Auto Repair", fa: "تعمیرگاه‌های خودرو", faSingular: "تعمیرگاه خودرو", icon: "⚙" },
   "Café": { key: "Café", slug: "cafes", en: "Cafes", fa: "کافه‌ها", faSingular: "کافه", icon: "☕" },
-  Restaurant: { key: "Restaurant", slug: "restaurants", en: "Restaurants", fa: "رستوران‌ها", faSingular: "رستوران", icon: "🍽" }
+  Restaurant: { key: "Restaurant", slug: "restaurants", en: "Restaurants", fa: "رستوران‌ها", faSingular: "رستوران", icon: "🍽" },
+  Pharmacy: { key: "Pharmacy", slug: "pharmacies", en: "Pharmacies", fa: "داروخانه‌ها", faSingular: "داروخانه", icon: "💊" },
+  Bakery: { key: "Bakery", slug: "bakeries", en: "Bakeries", fa: "نانوایی‌ها", faSingular: "نانوایی", icon: "🥖" },
+  Supermarket: { key: "Supermarket", slug: "supermarkets", en: "Supermarkets", fa: "سوپرمارکت‌ها", faSingular: "سوپرمارکت", icon: "🛒" },
+  "Gas Station": { key: "Gas Station", slug: "gas-stations", en: "Gas Stations", fa: "پمپ‌های بنزین", faSingular: "پمپ بنزین", icon: "⛽" }
 };
 
 const cityContent = {
@@ -34,6 +38,41 @@ const cityContent = {
     slug: "shiraz", fa: "شیراز",
     neighborhoods: ["Zand Boulevard", "Eram", "Qasr-e Dasht", "Maali Abad", "Anvari", "Vakil Bazaar"],
     neighborhoodsFa: ["بلوار زند", "ارم", "قصردشت", "معالی‌آباد", "انوری", "بازار وکیل"]
+  },
+  Mashhad: {
+    slug: "mashhad", fa: "مشهد",
+    neighborhoods: ["Imam Reza", "Ahmadabad", "Vakilabad", "Kouhsangi", "Sajjad", "Tarbiat"],
+    neighborhoodsFa: ["امام رضا", "احمدآباد", "وکیل‌آباد", "کوهسنگی", "سجاد", "تربیت"]
+  },
+  Tabriz: {
+    slug: "tabriz", fa: "تبریز",
+    neighborhoods: ["Eel Goli", "Valiasr", "Imam Khomeini", "Bagh-e Gol", "Shahnaz", "Azerbaijan"],
+    neighborhoodsFa: ["ائل‌گلی", "ولیعصر", "امام خمینی", "باغ گل", "شهناز", "آذربایجان"]
+  },
+  Karaj: {
+    slug: "karaj", fa: "کرج",
+    neighborhoods: ["Gohardasht", "Azimiyeh", "Fardis", "Mehrshahr", "Rajaei Shahr", "Kalak"],
+    neighborhoodsFa: ["گوهردشت", "عظیمیه", "فردیس", "مهرشهر", "رجایی‌شهر", "کلاک"]
+  },
+  Ahvaz: {
+    slug: "ahvaz", fa: "اهواز",
+    neighborhoods: ["Kianpars", "Zeytoon", "Amanieh", "Naderi", "Karmandan", "Padadshahr"],
+    neighborhoodsFa: ["کیانپارس", "زیتون", "امانیه", "نادری", "کارمندان", "پادادشهر"]
+  },
+  Qom: {
+    slug: "qom", fa: "قم",
+    neighborhoods: ["Haram", "Pardisan", "Safashahr", "Shahid Beheshti", "19 Dey", "Jomhouri"],
+    neighborhoodsFa: ["حرم", "پردیسان", "صفاشهر", "شهید بهشتی", "۱۹ دی", "جمهوری"]
+  },
+  Rasht: {
+    slug: "rasht", fa: "رشت",
+    neighborhoods: ["Golsar", "Manzariyeh", "Pirsara", "Saqqarisazi", "Sabzeh Meydan", "Chamarsara"],
+    neighborhoodsFa: ["گلسار", "منظریه", "پیرسرا", "ثقاری‌سازی", "سبزه‌میدان", "چمارسرا"]
+  },
+  Yazd: {
+    slug: "yazd", fa: "یزد",
+    neighborhoods: ["Amir Chakhmaq", "Safaieh", "Fahadan", "Azadshahr", "Kouhpayeh", "Mozafari"],
+    neighborhoodsFa: ["امیرچقماق", "صفائیه", "فهادان", "آزادشهر", "کوهپایه", "مظفری"]
   }
 };
 
@@ -41,20 +80,87 @@ const priceRanges = {
   Tehran: {
     Barbershop: ["250,000–700,000 toman per visit", "حدود ۲۵۰ تا ۷۰۰ هزار تومان برای هر نوبت"],
     "Auto Repair": ["1,500,000–8,000,000 toman for common service work", "حدود ۱٫۵ تا ۸ میلیون تومان برای خدمات متداول"],
-    "Café": ["150,000–500,000 toman per person", "حدود ۱۵۰ تا ۵۰۰ هزار تومان برای هر نفر"],
-    Restaurant: ["300,000–1,200,000 toman per person", "حدود ۳۰۰ هزار تا ۱٫۲ میلیون تومان برای هر نفر"]
+    "Café": ["150,000–500,000 toman per person", "حدود ۱۵۰ تا 500 هزار تومان برای هر نفر"],
+    Restaurant: ["300,000–1,200,000 toman per person", "حدود ۳۰۰ هزار تا ۱٫۲ میلیون تومان برای هر نفر"],
+    Pharmacy: ["50,000–500,000 toman for common medicines", "حدود ۵۰ تا ۵۰۰ هزار تومان برای داروهای متداول"],
+    Bakery: ["20,000–150,000 toman per purchase", "حدود ۲۰ تا ۱۵۰ هزار تومان برای هر خرید"],
+    Supermarket: ["200,000–2,000,000 toman per basket", "حدود ۲۰۰ هزار تا ۲ میلیون تومان برای هر سبد"],
+    "Gas Station": ["Free – 1,000,000 toman for fuel top-up", "رایگان تا حدود ۱ میلیون تومان برای سوخت‌گیری"]
   },
   Isfahan: {
     Barbershop: ["200,000–600,000 toman per visit", "حدود ۲۰۰ تا ۶۰۰ هزار تومان برای هر نوبت"],
     "Auto Repair": ["1,200,000–7,000,000 toman for common service work", "حدود ۱٫۲ تا ۷ میلیون تومان برای خدمات متداول"],
     "Café": ["120,000–420,000 toman per person", "حدود ۱۲۰ تا ۴۲۰ هزار تومان برای هر نفر"],
-    Restaurant: ["250,000–950,000 toman per person", "حدود ۲۵۰ تا ۹۵۰ هزار تومان برای هر نفر"]
+    Restaurant: ["250,000–950,000 toman per person", "حدود ۲۵۰ تا ۹۵۰ هزار تومان برای هر نفر"],
+    Pharmacy: ["40,000–450,000 toman for common medicines", "حدود ۴۰ تا ۴۵۰ هزار تومان برای داروهای متداول"],
+    Bakery: ["15,000–130,000 toman per purchase", "حدود ۱۵ تا ۱۳۰ هزار تومان برای هر خرید"],
+    Supermarket: ["180,000–1,800,000 toman per basket", "حدود ۱۸۰ هزار تا ۱٫۸ میلیون تومان برای هر سبد"],
+    "Gas Station": ["Free – 1,000,000 toman for fuel top-up", "رایگان تا حدود ۱ میلیون تومان برای سوخت‌گیری"]
   },
   Shiraz: {
     Barbershop: ["200,000–600,000 toman per visit", "حدود ۲۰۰ تا ۶۰۰ هزار تومان برای هر نوبت"],
     "Auto Repair": ["1,200,000–7,000,000 toman for common service work", "حدود ۱٫۲ تا ۷ میلیون تومان برای خدمات متداول"],
     "Café": ["120,000–450,000 toman per person", "حدود ۱۲۰ تا ۴۵۰ هزار تومان برای هر نفر"],
-    Restaurant: ["250,000–1,000,000 toman per person", "حدود ۲۵۰ هزار تا ۱ میلیون تومان برای هر نفر"]
+    Restaurant: ["250,000–1,000,000 toman per person", "حدود ۲۵۰ هزار تا ۱ میلیون تومان برای هر نفر"],
+    Pharmacy: ["40,000–450,000 toman for common medicines", "حدود ۴۰ تا ۴۵۰ هزار تومان برای داروهای متداول"],
+    Bakery: ["15,000–130,000 toman per purchase", "حدود ۱۵ تا ۱۳۰ هزار تومان برای هر خرید"],
+    Supermarket: ["180,000–1,800,000 toman per basket", "حدود ۱۸۰ هزار تا ۱٫۸ میلیون تومان برای هر سبد"],
+    "Gas Station": ["Free – 1,000,000 toman for fuel top-up", "رایگان تا حدود ۱ میلیون تومان برای سوخت‌گیری"]
+  },
+  Mashhad: {
+    Barbershop: ["200,000–600,000 toman per visit", "حدود ۲۰۰ تا ۶۰۰ هزار تومان برای هر نوبت"],
+    "Auto Repair": ["1,200,000–7,000,000 toman for common service work", "حدود ۱٫۲ تا ۷ میلیون تومان برای خدمات متداول"],
+    "Café": ["120,000–420,000 toman per person", "حدود ۱۲۰ تا ۴۲۰ هزار تومان برای هر نفر"],
+    Restaurant: ["250,000–950,000 toman per person", "حدود ۲۵۰ تا ۹۵۰ هزار تومان برای هر نفر"],
+    Pharmacy: ["40,000–450,000 toman for common medicines", "حدود ۴۰ تا ۴۵۰ هزار تومان برای داروهای متداول"],
+    Bakery: ["15,000–130,000 toman per purchase", "حدود ۱۵ تا ۱۳۰ هزار تومان برای هر خرید"],
+    Supermarket: ["180,000–1,800,000 toman per basket", "حدود ۱۸۰ هزار تا ۱٫۸ میلیون تومان برای هر سبد"],
+    "Gas Station": ["Free – 1,000,000 toman for fuel top-up", "رایگان تا حدود ۱ میلیون تومان برای سوخت‌گیری"]
+  },
+  Tabriz: {
+    Barbershop: ["180,000–550,000 toman per visit", "حدود ۱۸۰ تا ۵۵۰ هزار تومان برای هر نوبت"],
+    "Auto Repair": ["1,100,000–6,500,000 toman for common service work", "حدود ۱٫۱ تا ۶٫۵ میلیون تومان برای خدمات متداول"],
+    "Café": ["110,000–400,000 toman per person", "حدود ۱۱۰ تا ۴۰۰ هزار تومان برای هر نفر"],
+    Restaurant: ["220,000–900,000 toman per person", "حدود ۲۲۰ تا ۹۰۰ هزار تومان برای هر نفر"],
+    Pharmacy: ["40,000–450,000 toman for common medicines", "حدود ۴۰ تا ۴۵۰ هزار تومان برای داروهای متداول"],
+    Bakery: ["15,000–130,000 toman per purchase", "حدود ۱۵ تا ۱۳۰ هزار تومان برای هر خرید"],
+    Supermarket: ["180,000–1,800,000 toman per basket", "حدود ۱۸۰ هزار تا ۱٫۸ میلیون تومان برای هر سبد"],
+    "Gas Station": ["Free – 1,000,000 toman for fuel top-up", "رایگان تا حدود ۱ میلیون تومان برای سوخت‌گیری"]
+  },
+  Karaj: {
+    Barbershop: ["180,000–550,000 toman per visit", "حدود ۱۸۰ تا ۵۵۰ هزار تومان برای هر نوبت"],
+    "Auto Repair": ["1,100,000–6,500,000 toman for common service work", "حدود ۱٫۱ تا ۶٫۵ میلیون تومان برای خدمات متداول"],
+    "Café": ["110,000–400,000 toman per person", "حدود ۱۱۰ تا ۴۰۰ هزار تومان برای هر نفر"],
+    Restaurant: ["220,000–900,000 toman per person", "حدود ۲۲۰ تا ۹۰۰ هزار تومان برای هر نفر"],
+    Pharmacy: ["40,000–450,000 toman for common medicines", "حدود ۴۰ تا ۴۵۰ هزار تومان برای داروهای متداول"],
+    Bakery: ["15,000–130,000 toman per purchase", "حدود ۱۵ تا ۱۳۰ هزار تومان برای هر خرید"],
+    Supermarket: ["180,000–1,800,000 toman per basket", "حدود ۱۸۰ هزار تا ۱٫۸ میلیون تومان برای هر سبد"],
+    "Gas Station": ["Free – 1,000,000 toman for fuel top-up", "رایگان تا حدود ۱ میلیون تومان برای سوخت‌گیری"]
+  },
+  Ahvaz: {
+    Barbershop: ["150,000–500,000 toman per visit", "حدود ۱۵۰ تا ۵۰۰ هزار تومان برای هر نوبت"],
+    "Auto Repair": ["1,000,000–6,000,000 toman for common service work", "حدود ۱ تا ۶ میلیون تومان برای خدمات متداول"],
+    "Café": ["100,000–380,000 toman per person", "حدود ۱۰۰ تا ۳۸۰ هزار تومان برای هر نفر"],
+    Restaurant: ["200,000–850,000 toman per person", "حدود ۲۰۰ تا ۸۵۰ هزار تومان برای هر نفر"],
+    Pharmacy: ["40,000–450,000 toman for common medicines", "حدود ۴۰ تا ۴۵۰ هزار تومان برای داروهای متداول"],
+    Bakery: ["15,000–130,000 toman per purchase", "حدود ۱۵ تا ۱۳۰ هزار تومان برای هر خرید"],
+    Supermarket: ["180,000–1,800,000 toman per basket", "حدود ۱۸۰ هزار تا ۱٫۸ میلیون تومان برای هر سبد"],
+    "Gas Station": ["Free – 1,000,000 toman for fuel top-up", "رایگان تا حدود ۱ میلیون تومان برای سوخت‌گیری"]
+  },
+  Qom: {
+    slug: "qom", fa: "قم",
+    neighborhoods: ["Haram", "Pardisan", "Safashahr", "Shahid Beheshti", "19 Dey", "Jomhouri"],
+    neighborhoodsFa: ["حرم", "پردیسان", "صفاشهر", "شهید بهشتی", "۱۹ دی", "جمهوری"]
+  },
+  Rasht: {
+    slug: "rasht", fa: "رشت",
+    neighborhoods: ["Golsar", "Manzariyeh", "Pirsara", "Saqqarisazi", "Sabzeh Meydan", "Chamarsara"],
+    neighborhoodsFa: ["گلسار", "منظریه", "پیرسرا", "ثقاری‌سازی", "سبزه‌میدان", "چمارسرا"]
+  },
+  Yazd: {
+    slug: "yazd", fa: "یزد",
+    neighborhoods: ["Amir Chakhmaq", "Safaieh", "Fahadan", "Azadshahr", "Kouhpayeh", "Mozafari"],
+    neighborhoodsFa: ["امیرچقماق", "صفائیه", "فهادان", "آزادشهر", "کوهپایه", "مظفری"]
   }
 };
 
