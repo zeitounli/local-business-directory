@@ -25,7 +25,7 @@ jobs:
           node-version: '20'
       - name: Generate descriptions with Groq
         env:
-          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
+          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS || secrets.GROQ_API_KEY }}
         run: node scripts/generate-descriptions-groq.mjs --limit=${{ github.event.inputs.limit || 20 }}
       - name: Commit updated businesses if any
         run: |
