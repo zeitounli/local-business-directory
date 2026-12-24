@@ -273,6 +273,15 @@ function normalizeOsmPlace(element, city, fallbackCategory) {
   };
 }
 
+// --- Overpass mirrors (چرخشی مثل کاویرا) ---
+const OSM_MIRRORS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.openstreetmap.ru/api/interpreter",
+  "https://overpass.osm.ch/api/interpreter"
+];
+
 async function fetchOsmPlaces(input) {
   const mapped = mapQueryToOsmTags(input.query);
   const escapedCity = input.city.replace(/"/g, '\\"');
@@ -284,27 +293,39 @@ async function fetchOsmPlaces(input) {
     selector = `nwr["name"~"${escapedQuery}",i](area.a);`;
   }
   const query = `[out:json][timeout:25];area["name"="${escapedCity}"]->.a;(${selector});out center 20;`;
-  const response = await fetch("https://overpass-api.de/api/interpreter?data=" + encodeURIComponent(query), {
-    method: "GET",
-    headers: {
-      "Accept": "application/json",
-      "User-Agent": "local-business-directory-worker"
+
+  const errors = [];
+  for (const mirror of OSM_MIRRORS) {
+    try {
+      const response = await fetch(mirror + "?data=" + encodeURIComponent(query), {
+        method: "GET",
+        headers: {
+          "Accept": "application/json",
+          "User-Agent": "local-business-directory-worker"
+        }
+      });
+      if (!response.ok) {
+        errors.push(`${mirror}: HTTP ${response.status}`);
+        continue;
+      }
+      const result = await response.json();
+      const elements = Array.isArray(result.elements) ? result.elements : [];
+      const fallbackCategory = mapped && mapped.key === "shop" && mapped.value === "hairdresser"
+        ? "Barbershop"
+        : mapped && mapped.key === "shop" && mapped.value === "car_repair"
+          ? "Auto Repair"
+          : mapped && mapped.key === "amenity" && mapped.value === "cafe"
+            ? "Café"
+            : mapped && mapped.key === "amenity" && mapped.value === "restaurant"
+              ? "Restaurant"
+              : "Local business";
+      const businesses = elements.slice(0, 20).map((el) => normalizeOsmPlace(el, input.city, fallbackCategory));
+      return jsonResponse({ ok: true, businesses, mirror });
+    } catch (error) {
+      errors.push(`${mirror}: ${error.message}`);
     }
-  });
-  if (!response.ok) return jsonResponse({ error: "Overpass API could not complete the search." }, 502);
-  const result = await response.json();
-  const elements = Array.isArray(result.elements) ? result.elements : [];
-  const fallbackCategory = mapped && mapped.key === "shop" && mapped.value === "hairdresser"
-    ? "Barbershop"
-    : mapped && mapped.key === "shop" && mapped.value === "car_repair"
-      ? "Auto Repair"
-      : mapped && mapped.key === "amenity" && mapped.value === "cafe"
-        ? "Café"
-        : mapped && mapped.key === "amenity" && mapped.value === "restaurant"
-          ? "Restaurant"
-          : "Local business";
-  const businesses = elements.slice(0, 20).map((el) => normalizeOsmPlace(el, input.city, fallbackCategory));
-  return jsonResponse({ ok: true, businesses });
+  }
+  return jsonResponse({ error: "همه آینه‌های Overpass ناموفق بودند.", details: errors }, 502);
 }
 
 async function fetchPlaces(input, env) {
