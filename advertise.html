@@ -47,6 +47,10 @@
       <label for="name_en">نام کسب‌وکار (English) *</label>
       <input id="name_en" name="name_en" maxlength="160" required>
 
+      <label for="category_search">جستجوی دسته‌بندی</label>
+      <input id="category_search" type="text" placeholder="مثلاً: برنج، آرایشگاه، کافه..." autocomplete="off">
+      <p id="category_search_hint" class="hint" style="font-size:12px;color:#666;margin:4px 0 8px;"></p>
+
       <label for="category">دسته‌بندی *</label>
       <select id="category" name="category" required>
         <option value="">انتخاب کنید</option>
@@ -451,6 +455,60 @@
 
       const form = document.getElementById("advertise-form");
       const status = document.getElementById("form-status");
+      const categorySearch = document.getElementById("category_search");
+      const categorySearchHint = document.getElementById("category_search_hint");
+      const categorySelect = document.getElementById("category");
+
+      // === جستجوی هوشمند در دسته‌بندی ===
+      function searchCategory(query) {
+        const q = String(query || "").trim().toLowerCase();
+        if (!q) {
+          categorySearchHint.textContent = "";
+          return;
+        }
+
+        // جستجو در CATEGORY_FA (نام فارسی)
+        const matches = Object.entries(CATEGORY_FA).filter(([en, fa]) => {
+          return en.toLowerCase().includes(q) || fa.toLowerCase().includes(q);
+        });
+
+        if (matches.length === 0) {
+          categorySearchHint.textContent = "❌ دسته‌ای با این نام پیدا نشد";
+          categorySearchHint.style.color = "#ef4444";
+          return;
+        }
+
+        if (matches.length === 1) {
+          // فقط یک نتیجه — خودکار انتخاب کن
+          const [en, fa] = matches[0];
+          categorySelect.value = en;
+          categorySearchHint.textContent = `✅ انتخاب شد: ${fa}`;
+          categorySearchHint.style.color = "#22c55e";
+          return;
+        }
+
+        // چند نتیجه — نمایش لیست
+        const topMatches = matches.slice(0, 5);
+        categorySearchHint.innerHTML = "🔍 نتایج: " + topMatches.map(([en, fa]) =>
+          `<a href="#" data-cat="${en}" style="color:#38bdf8;text-decoration:underline;margin-left:8px;">${fa}</a>`
+        ).join("");
+        categorySearchHint.style.color = "#94a3b8";
+
+        // کلیک روی هر نتیجه — انتخاب خودکار
+        categorySearchHint.querySelectorAll("a[data-cat]").forEach(link => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const en = link.getAttribute("data-cat");
+            categorySelect.value = en;
+            categorySearchHint.textContent = `✅ انتخاب شد: ${CATEGORY_FA[en]}`;
+            categorySearchHint.style.color = "#22c55e";
+          });
+        });
+      }
+
+      categorySearch.addEventListener("input", (e) => {
+        searchCategory(e.target.value);
+      });
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -496,6 +554,7 @@
           status.style.color = "green";
           status.hidden = false;
           form.reset();
+          categorySearchHint.textContent = "";
         } catch (err) {
           status.textContent = "خطا: " + err.message;
           status.style.color = "red";
