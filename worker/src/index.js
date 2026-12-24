@@ -283,17 +283,44 @@ const OSM_MIRRORS = [
   "https://overpass.osm.ch/api/interpreter"
 ];
 
-async function fetchOsmPlaces(input) {
-  const mapped = mapQueryToOsmTags(input.query);
+// Bounding boxes for major Iranian cities (south, west, north, east)
+const CITY_BBOX = {
+  "tehran": [35.55, 51.15, 35.85, 51.65],
+  "تهران": [35.55, 51.15, 35.85, 51.65],
+  "isfahan": [32.50, 51.45, 32.85, 51.85],
+  "اصفهان": [32.50, 51.45, 32.85, 51.85],
+  "shiraz": [29.45, 52.35, 29.80, 52.75],
+  "شیراز": [29.45, 52.35, 29.80, 52.75],
+  "mashhad": [36.15, 59.35, 36.50, 59.85],
+  "مشهد": [36.15, 59.35, 36.50, 59.85],
+  "tabriz": [37.95, 46.10, 38.25, 46.55],
+  "تبریز": [37.95, 46.10, 38.25, 46.55]
+};
+
+function buildOverpassQuery(input, mapped) {
+  const cityKey = String(input.city || "").trim().toLowerCase();
+  const bbox = CITY_BBOX[cityKey];
   const escapedCity = input.city.replace(/"/g, '\\"');
   const escapedQuery = input.query.replace(/"/g, '\\"');
+
   let selector;
   if (mapped) {
-    selector = `nwr["${mapped.key}"="${mapped.value}"](area.a);`;
+    selector = `nwr["${mapped.key}"="${mapped.value}"]`;
   } else {
-    selector = `nwr["name"~"${escapedQuery}",i](area.a);`;
+    selector = `nwr["name"~"${escapedQuery}",i]`;
   }
-  const query = `[out:json][timeout:25];area["name"="${escapedCity}"]->.a;(${selector});out center 20;`;
+
+  if (bbox) {
+    const [s, w, n, e] = bbox;
+    return `[out:json][timeout:25];(${selector}(${s},${w},${n},${e}););out center 20;`;
+  }
+
+  return `[out:json][timeout:25];(area["name:en"="${escapedCity}"];area["name"="${escapedCity}"];)->.a;(${selector}(area.a););out center 20;`;
+}
+
+async function fetchOsmPlaces(input) {
+  const mapped = mapQueryToOsmTags(input.query);
+  const query = buildOverpassQuery(input, mapped);
 
   const errors = [];
   for (const mirror of OSM_MIRRORS) {
