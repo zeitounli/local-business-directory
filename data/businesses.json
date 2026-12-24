@@ -4176,4 +4176,27 @@
       "tags": []
     }
   }
+  {
+  "id": "monirdiamond-rice",
+  "phone": "09370906942",
+  "rating": 5,
+  "city": {
+    "fa": "گنبدکاووس",
+    "en": "Gonbad-e Kavus"
+  },
+  "fa": {
+    "name": "منیر دایموند",
+    "category": "سوپرمارکت",
+    "address": "گلستان، گنبدکاووس، خیابان خیام شمالی، کوچه ۵۴، پلاک ۳۴۳",
+    "description": "تولید مستقیم برنج ایرانی با ۱۵ سال تجربه. برنج ممتاز دم‌سیاه، هاشمی، طارم، فجر، شیرودی، ندا، عنبربو. فروش عمده و خرده و صادرات برنج ایرانی.",
+    "tags": ["برنج ایرانی", "برنج هاشمی", "برنج طارم", "فروش عمده", "صادرات"]
+  },
+  "en": {
+    "name": "MonirDiamond",
+    "category": "Supermarket",
+    "address": "Golestan, Gonbad-e Kavus, North Khayyam St., Alley 54, No. 343",
+    "description": "Direct producer of Persian rice with 15 years of experience. Premium rice varieties: Dom Siah, Hashemi, Tarom, Fajr, Shiroudi, Neda, Anbarbou. Wholesale, retail, and export.",
+    "tags": ["Iranian rice", "Hashemi rice", "Tarom rice", "wholesale", "export"]
+  }
+  }
 ]
