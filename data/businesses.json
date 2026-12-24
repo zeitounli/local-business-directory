@@ -3025,5 +3025,1155 @@
       "description": "Local fuel station.",
       "tags": []
     }
+  },
+  {
+    "id": "import-place-node-3133138859",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ بنزین میدان فردوسی ۱۱۵",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین میدان فردوسی ۱۱۵",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3404885117",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ گاز بابایی",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ گاز بابایی",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3404885118",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ گازوئیل",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ گازوئیل",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-cng-node-4015844505",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "CNG جایگاه",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "CNG جایگاه",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4064073700",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ بنزین میرداماد",
+      "category": "پمپ بنزین",
+      "address": "میرداماد, Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین میرداماد",
+      "category": "Gas Station",
+      "address": "میرداماد, Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4105316989",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ بنزین آپادانا",
+      "category": "پمپ بنزین",
+      "address": "خرمشهر, Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین آپادانا",
+      "category": "Gas Station",
+      "address": "خرمشهر, Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-168-node-4167356989",
+    "phone": "",
+    "rating": 4.8,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "جایگاه اختصاصی امام رضا 168",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "جایگاه اختصاصی امام رضا 168",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4200077516",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ گاز مسعودیه",
+      "category": "پمپ بنزین",
+      "address": "ابومسلم خراسانی, Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ گاز مسعودیه",
+      "category": "Gas Station",
+      "address": "ابومسلم خراسانی, Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4222227686",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "پمپ بنزین غیر عمومی شهرک شهید فلاحی",
+      "category": "پمپ بنزین",
+      "address": "Tehran",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین غیر عمومی شهرک شهید فلاحی",
+      "category": "Gas Station",
+      "address": "Tehran",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4516839591",
+    "phone": "+98 913 167 1839",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پیرایش رسول",
+      "category": "آرایشگاه",
+      "address": "Jami Street, Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش رسول",
+      "category": "Barbershop",
+      "address": "Jami Street, Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4579721991",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "آرایشگاه مولند",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مولند",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4587024403",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "آرایشگاه مصطفی",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مصطفی",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4659346357",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پیرایش ابراهیم",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش ابراهیم",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4740342521",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "فلور",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "فلور",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4966708423",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پیرایش ماه",
+      "category": "آرایشگاه",
+      "address": "پنج رمضان, Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش ماه",
+      "category": "Barbershop",
+      "address": "پنج رمضان, Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4966708424",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پیرایش شاندیز",
+      "category": "آرایشگاه",
+      "address": "پنج رمضان, Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش شاندیز",
+      "category": "Barbershop",
+      "address": "پنج رمضان, Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5001587221",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پیرایش مردانه",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش مردانه",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5064716021",
+    "phone": "+989136027803",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "آرایشگاه موهام (پیرایش تخصصی داماد)",
+      "category": "آرایشگاه",
+      "address": "چهارباغ بالا, 467, Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه موهام (پیرایش تخصصی داماد)",
+      "category": "Barbershop",
+      "address": "چهارباغ بالا, 467, Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5117715023",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "میکات",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "میکات",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5122431737",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پیرایش کسا",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش کسا",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5122437936",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "سالن زیبایی کمند",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "سالن زیبایی کمند",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5122438039",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "آرایشگاه گل رز",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه گل رز",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5282374328",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "ارایشگاه سیامک",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "ارایشگاه سیامک",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5285616021",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "مدل موهای سالار",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "مدل موهای سالار",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5290319622",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "قیچی طلا",
+      "category": "آرایشگاه",
+      "address": "گلستان چهارم, Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "قیچی طلا",
+      "category": "Barbershop",
+      "address": "گلستان چهارم, Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5290354721",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "آرایشگاه امید",
+      "category": "آرایشگاه",
+      "address": "Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه امید",
+      "category": "Barbershop",
+      "address": "Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5983504985",
+    "phone": "+98 913 014 4963",
+    "rating": 3.8,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پیرایش شهریار",
+      "category": "آرایشگاه",
+      "address": "شهریار, Isfahan",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش شهریار",
+      "category": "Barbershop",
+      "address": "شهریار, Isfahan",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4396993292",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "تعمیرگاه",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "تعمیرگاه",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4397036195",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "تعمیرگاه و تعویض روغنی",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "تعمیرگاه و تعویض روغنی",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4412909494",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "صافکاری و نقاشی",
+      "category": "تعمیرگاه خودرو",
+      "address": "جی, Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "صافکاری و نقاشی",
+      "category": "Auto Repair",
+      "address": "جی, Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4431150790",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "مجتمع تعمیرگاهی فجر",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "مجتمع تعمیرگاهی فجر",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4589844002",
+    "phone": "+98 31 3333 5080",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "فروشگاه باطری کوثر",
+      "category": "تعمیرگاه خودرو",
+      "address": "بزرگراه امام خمینی, Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "فروشگاه باطری کوثر",
+      "category": "Auto Repair",
+      "address": "بزرگراه امام خمینی, Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4635448230",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "نمایندگی ایران خودرو",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "نمایندگی ایران خودرو",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4714621433",
+    "phone": "",
+    "rating": 3.8,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "تعمیرگاه ساحل",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "تعمیرگاه ساحل",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5001551625",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "گاراژ تعمیرگاه",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "گاراژ تعمیرگاه",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5001587421",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "باطری سازی",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "باطری سازی",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5091139567",
+    "phone": "",
+    "rating": 3.8,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "تعویض روغنی علی",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "تعویض روغنی علی",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5106703824",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "معاینه فنی خودروهای سبک",
+      "category": "تعمیرگاه خودرو",
+      "address": "تلاش, Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "معاینه فنی خودروهای سبک",
+      "category": "Auto Repair",
+      "address": "تلاش, Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5122423926",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "باطری سازی سعید",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "باطری سازی سعید",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5122423973",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "باتری سازی یزدانی",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "باتری سازی یزدانی",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5122423982",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "نقاشی اتومبیل امینی",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "نقاشی اتومبیل امینی",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5122423996",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "زیرو بند سازی رضایی",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "زیرو بند سازی رضایی",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5122431723",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "جایگاه صافکاری میلاد. محمدرضا اسدی",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "جایگاه صافکاری میلاد. محمدرضا اسدی",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5122431725",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "تعمیرگاه مهدی(باطری سازی تیموری)",
+      "category": "تعمیرگاه خودرو",
+      "address": "Isfahan",
+      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
+      "tags": []
+    },
+    "en": {
+      "name": "تعمیرگاه مهدی(باطری سازی تیموری)",
+      "category": "Auto Repair",
+      "address": "Isfahan",
+      "description": "Auto repair shop with general services and diagnostics.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-90-node-455994176",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کافه 90",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه 90",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-455994526",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "سی و سه پل",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "سی و سه پل",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2052084726",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کافه ۲۴",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه ۲۴",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2052404615",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کافه تریا صفه",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه تریا صفه",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2085837404",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "ستاره",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "ستاره",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2085837405",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "آشوب",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "آشوب",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
   }
 ]
