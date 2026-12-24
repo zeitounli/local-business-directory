@@ -264,47 +264,327 @@ function normalizeExternalPlace(place, city, category) {
   };
 }
 
-// --- OSM mapping ---
+// --- نگاشت query فارسی/انگلیسی به تگ OSM (۱۸۶ دسته) ---
 function mapQueryToOsmTags(query) {
   const q = String(query || "").toLowerCase();
-  if (q.includes("barber") || q.includes("آرایش") || q.includes("پیرایش")) {
-    return { key: "shop", value: "hairdresser" };
-  }
-  if (q.includes("auto") || q.includes("mechanic") || q.includes("مکانیک") || q.includes("تعمیرگاه")) {
-    return { key: "shop", value: "car_repair" };
-  }
-  if (q.includes("cafe") || q.includes("café") || q.includes("کافه")) {
-    return { key: "amenity", value: "cafe" };
-  }
-  if (q.includes("restaurant") || q.includes("رستوران")) {
-    return { key: "amenity", value: "restaurant" };
-  }
-  if (q.includes("pharmacy") || q.includes("داروخانه")) {
-    return { key: "amenity", value: "pharmacy" };
-  }
-  if (q.includes("bakery") || q.includes("نانوایی")) {
-    return { key: "shop", value: "bakery" };
-  }
-  if (q.includes("supermarket") || q.includes("سوپرمارکت")) {
-    return { key: "shop", value: "supermarket" };
-  }
-  if (q.includes("fuel") || q.includes("gas") || q.includes("پمپ")) {
-    return { key: "amenity", value: "fuel" };
-  }
+
+  // === Food & Drink ===
+  if (q.includes("رستوران") || q.includes("restaurant")) return { key: "amenity", value: "restaurant" };
+  if (q.includes("فست") || q.includes("fast")) return { key: "amenity", value: "fast_food" };
+  if (q.includes("کافه") || q.includes("cafe") || q.includes("café")) return { key: "amenity", value: "cafe" };
+  if (q.includes("قهوه") || q.includes("coffee")) return { key: "amenity", value: "cafe" };
+  if (q.includes("چای") || q.includes("tea")) return { key: "amenity", value: "cafe" };
+  if (q.includes("بستنی") || q.includes("ice cream")) return { key: "amenity", value: "ice_cream" };
+  if (q.includes("قنادی") || q.includes("شیرینی") || q.includes("pastry") || q.includes("confectionery")) return { key: "shop", value: "confectionery" };
+  if (q.includes("نانوایی") || q.includes("bakery")) return { key: "shop", value: "bakery" };
+  if (q.includes("کباب") || q.includes("kebab")) return { key: "amenity", value: "restaurant" };
+  if (q.includes("پیتزا") || q.includes("pizza")) return { key: "amenity", value: "restaurant" };
+  if (q.includes("ساندویچ") || q.includes("sandwich")) return { key: "amenity", value: "fast_food" };
+  if (q.includes("برنج") || q.includes("rice")) return { key: "shop", value: "rice" };
+  if (q.includes("خواربار") || q.includes("grocery")) return { key: "shop", value: "grocery" };
+  if (q.includes("سوپرمارکت") || q.includes("supermarket")) return { key: "shop", value: "supermarket" };
+  if (q.includes("میوه") || q.includes("سبزی") || q.includes("greengrocer")) return { key: "shop", value: "greengrocer" };
+  if (q.includes("قصابی") || q.includes("butcher")) return { key: "shop", value: "butcher" };
+  if (q.includes("مرغ") || q.includes("ماهی") || q.includes("seafood")) return { key: "shop", value: "seafood" };
+  if (q.includes("لبنیات") || q.includes("dairy")) return { key: "shop", value: "dairy" };
+  if (q.includes("عطاری") || q.includes("herbal")) return { key: "shop", value: "herbalist" };
+  if (q.includes("ادویه") || q.includes("spice")) return { key: "shop", value: "spices" };
+  if (q.includes("خشکبار") || q.includes("آجیل") || q.includes("nuts")) return { key: "shop", value: "nuts" };
+  if (q.includes("نوشیدنی") || q.includes("beverage")) return { key: "shop", value: "beverages" };
+
+  // === Shopping & Fashion ===
+  if (q.includes("پوشاک") || q.includes("لباس") || q.includes("clothes") || q.includes("clothing")) return { key: "shop", value: "clothes" };
+  if (q.includes("کفش") || q.includes("shoe")) return { key: "shop", value: "shoes" };
+  if (q.includes("کیف") || q.includes("bag")) return { key: "shop", value: "bags" };
+  if (q.includes("ورزشی") || q.includes("sport")) return { key: "shop", value: "sports" };
+  if (q.includes("عروس") || q.includes("bridal")) return { key: "shop", value: "bridal" };
+  if (q.includes("پارچه") || q.includes("fabric")) return { key: "shop", value: "fabric" };
+  if (q.includes("خیاط") || q.includes("tailor")) return { key: "shop", value: "tailor" };
+  if (q.includes("طلا") || q.includes("جواهر") || q.includes("jewelry")) return { key: "shop", value: "jewelry" };
+  if (q.includes("نقره") || q.includes("silver")) return { key: "shop", value: "jewelry" };
+  if (q.includes("ساعت") || q.includes("watch")) return { key: "shop", value: "watches" };
+  if (q.includes("عینک") || q.includes("optician")) return { key: "shop", value: "optician" };
+  if (q.includes("آرایشی") || q.includes("بهداشتی") || q.includes("cosmetic")) return { key: "shop", value: "cosmetics" };
+  if (q.includes("عطر") || q.includes("ادکلن") || q.includes("perfume")) return { key: "shop", value: "perfumery" };
+  if (q.includes("لوازم خانگی") || q.includes("appliance")) return { key: "shop", value: "appliance" };
+  if (q.includes("آشپزخانه") || q.includes("kitchen")) return { key: "shop", value: "kitchen" };
+  if (q.includes("مبلمان") || q.includes("دکوراسیون") || q.includes("furniture")) return { key: "shop", value: "furniture" };
+  if (q.includes("فرش") || q.includes("موکت") || q.includes("carpet")) return { key: "shop", value: "carpet" };
+  if (q.includes("پرده") || q.includes("curtain")) return { key: "shop", value: "curtain" };
+  if (q.includes("لوازم برقی") || q.includes("الکترونیک") || q.includes("electronic")) return { key: "shop", value: "electronics" };
+  if (q.includes("موبایل") || q.includes("mobile")) return { key: "shop", value: "mobile_phone" };
+  if (q.includes("کامپیوتر") || q.includes("لپ‌تاپ") || q.includes("computer")) return { key: "shop", value: "computer" };
+  if (q.includes("کتاب") || q.includes("book")) return { key: "shop", value: "books" };
+  if (q.includes("التحریر") || q.includes("stationery")) return { key: "shop", value: "stationery" };
+  if (q.includes("اسباب‌بازی") || q.includes("toy")) return { key: "shop", value: "toys" };
+  if (q.includes("گل") || q.includes("flower") || q.includes("florist")) return { key: "shop", value: "florist" };
+  if (q.includes("هدیه") || q.includes("gift")) return { key: "shop", value: "gift" };
+  if (q.includes("دوچرخه") || q.includes("bicycle")) return { key: "shop", value: "bicycle" };
+
+  // === Services ===
+  if (q.includes("آرایشگاه") || q.includes("پیرایش") || q.includes("barber") || q.includes("hairdresser")) return { key: "shop", value: "hairdresser" };
+  if (q.includes("سالن زیبایی") || q.includes("beauty") || q.includes("salon")) return { key: "shop", value: "beauty" };
+  if (q.includes("ناخن") || q.includes("nail")) return { key: "shop", value: "beauty" };
+  if (q.includes("خالکوبی") || q.includes("tattoo")) return { key: "shop", value: "tattoo" };
+  if (q.includes("ماساژ") || q.includes("massage")) return { key: "shop", value: "massage" };
+  if (q.includes("سونا") || q.includes("spa") || q.includes("حمام")) return { key: "leisure", value: "spa" };
+  if (q.includes("خشکشویی") || q.includes("dry clean")) return { key: "shop", value: "dry_cleaning" };
+  if (q.includes("قالیشویی") || q.includes("carpet clean")) return { key: "shop", value: "dry_cleaning" };
+  if (q.includes("لباسشویی") || q.includes("laundry")) return { key: "shop", value: "laundry" };
+  if (q.includes("تعمیرگاه") || q.includes("مکانیک") || q.includes("mechanic")) return { key: "shop", value: "car_repair" };
+  if (q.includes("صافکاری") || q.includes("نقاشی") || q.includes("body shop")) return { key: "shop", value: "car_repair" };
+  if (q.includes("یدکی") || q.includes("auto part")) return { key: "shop", value: "car_parts" };
+  if (q.includes("لاستیک") || q.includes("tire")) return { key: "shop", value: "tyres" };
+  if (q.includes("تعمیر لوازم") || q.includes("appliance repair")) return { key: "craft", value: "electronics_repair" };
+  if (q.includes("تعمیر موبایل") || q.includes("phone repair")) return { key: "shop", value: "mobile_phone" };
+  if (q.includes("تعمیر کامپیوتر") || q.includes("computer repair")) return { key: "shop", value: "computer" };
+  if (q.includes("تعمیر ساعت") || q.includes("watch repair")) return { key: "shop", value: "watches" };
+  if (q.includes("کلید") || q.includes("قفل") || q.includes("locksmith")) return { key: "shop", value: "locksmith" };
+  if (q.includes("تعمیر کفش") || q.includes("shoe repair")) return { key: "shop", value: "shoe_repair" };
+  if (q.includes("عکاسی") || q.includes("عکس") || q.includes("photo")) return { key: "shop", value: "photo" };
+  if (q.includes("چاپ") || q.includes("پرینت") || q.includes("print")) return { key: "shop", value: "copyshop" };
+  if (q.includes("کپی") || q.includes("copy")) return { key: "shop", value: "copyshop" };
+  if (q.includes("ترجمه") || q.includes("translation")) return { key: "office", value: "translator" };
+  if (q.includes("حسابداری") || q.includes("accounting")) return { key: "office", value: "accountant" };
+  if (q.includes("وکالت") || q.includes("وکیل") || q.includes("lawyer")) return { key: "office", value: "lawyer" };
+  if (q.includes("مهندس") || q.includes("معماری") || q.includes("architect")) return { key: "office", value: "architect" };
+  if (q.includes("املاک") || q.includes("real estate")) return { key: "office", value: "estate_agent" };
+  if (q.includes("بیمه") || q.includes("insurance")) return { key: "office", value: "insurance" };
+  if (q.includes("صرافی") || q.includes("exchange")) return { key: "office", value: "financial" };
+  if (q.includes("بانک") || q.includes("bank")) return { key: "amenity", value: "bank" };
+  if (q.includes("پست") || q.includes("post")) return { key: "amenity", value: "post_office" };
+  if (q.includes("نظافت") || q.includes("cleaning")) return { key: "shop", value: "cleaning" };
+
+  // === Health & Medical ===
+  if (q.includes("داروخانه") || q.includes("pharmacy")) return { key: "amenity", value: "pharmacy" };
+  if (q.includes("پزشک") || q.includes("doctor")) return { key: "amenity", value: "doctors" };
+  if (q.includes("دندان") || q.includes("dentist")) return { key: "amenity", value: "dentist" };
+  if (q.includes("قلب") || q.includes("cardio")) return { key: "amenity", value: "doctors" };
+  if (q.includes("اطفال") || q.includes("pediatric")) return { key: "amenity", value: "doctors" };
+  if (q.includes("پوست") || q.includes("dermatolog")) return { key: "amenity", value: "doctors" };
+  if (q.includes("زنان") || q.includes("gynecolog")) return { key: "amenity", value: "doctors" };
+  if (q.includes("چشم") || q.includes("ophthalmolog")) return { key: "amenity", value: "doctors" };
+  if (q.includes("فیزیوتراپی") || q.includes("physio")) return { key: "amenity", value: "physiotherapist" };
+  if (q.includes("آزمایشگاه") || q.includes("laboratory")) return { key: "amenity", value: "laboratory" };
+  if (q.includes("رادیولوژی") || q.includes("radiology")) return { key: "amenity", value: "radiology" };
+  if (q.includes("سونوگرافی") || q.includes("sonograph")) return { key: "amenity", value: "doctors" };
+  if (q.includes("کلینیک") || q.includes("clinic")) return { key: "amenity", value: "clinic" };
+  if (q.includes("بیمارستان") || q.includes("hospital")) return { key: "amenity", value: "hospital" };
+  if (q.includes("دامپزشکی") || q.includes("veterinary") || q.includes("vet")) return { key: "amenity", value: "veterinary" };
+  if (q.includes("روان") || q.includes("psycholog")) return { key: "amenity", value: "doctors" };
+  if (q.includes("مامایی") || q.includes("midwif")) return { key: "amenity", value: "doctors" };
+
+  // === Education ===
+  if (q.includes("مهد") || q.includes("kindergarten")) return { key: "amenity", value: "kindergarten" };
+  if (q.includes("دبستان") || q.includes("دبیرستان") || q.includes("مدرسه") || q.includes("school")) return { key: "amenity", value: "school" };
+  if (q.includes("زبان") || q.includes("language")) return { key: "amenity", value: "language_school" };
+  if (q.includes("رانندگی") || q.includes("driving")) return { key: "amenity", value: "driving_school" };
+  if (q.includes("موسیقی") || q.includes("music")) return { key: "amenity", value: "music_school" };
+  if (q.includes("هنر") || q.includes("art")) return { key: "amenity", value: "art_school" };
+  if (q.includes("کامپیوتر") && q.includes("آموزش")) return { key: "amenity", value: "computer_school" };
+  if (q.includes("کنکور") || q.includes("test prep")) return { key: "amenity", value: "school" };
+  if (q.includes("فنی") || q.includes("حرفه") || q.includes("vocational")) return { key: "amenity", value: "school" };
+  if (q.includes("مربی") || q.includes("tutor")) return { key: "office", value: "educational_institution" };
+
+  // === Sports & Recreation ===
+  if (q.includes("بدنسازی") || q.includes("gym") || q.includes("fitness")) return { key: "leisure", value: "fitness_centre" };
+  if (q.includes("استخر") || q.includes("swim")) return { key: "leisure", value: "swimming_pool" };
+  if (q.includes("باشگاه") || q.includes("sport")) return { key: "leisure", value: "sports_centre" };
+  if (q.includes("فوتبال") || q.includes("football") || q.includes("soccer")) return { key: "leisure", value: "pitch" };
+  if (q.includes("رزمی") || q.includes("martial")) return { key: "leisure", value: "sports_centre" };
+  if (q.includes("یوگا") || q.includes("yoga")) return { key: "leisure", value: "fitness_centre" };
+  if (q.includes("پیلاتس") || q.includes("pilates")) return { key: "leisure", value: "fitness_centre" };
+  if (q.includes("شهربازی") || q.includes("amusement")) return { key: "leisure", value: "amusement_arcade" };
+  if (q.includes("پارک") || q.includes("playground")) return { key: "leisure", value: "playground" };
+  if (q.includes("سینما") || q.includes("cinema")) return { key: "amenity", value: "cinema" };
+  if (q.includes("تئاتر") || q.includes("theater") || q.includes("theatre")) return { key: "amenity", value: "theatre" };
+  if (q.includes("موزه") || q.includes("museum")) return { key: "tourism", value: "museum" };
+  if (q.includes("گالری") || q.includes("gallery")) return { key: "tourism", value: "gallery" };
+
+  // === Automotive ===
+  if (q.includes("نمایشگاه") || q.includes("car deal")) return { key: "shop", value: "car" };
+  if (q.includes("کارواش") || q.includes("car wash")) return { key: "amenity", value: "car_wash" };
+  if (q.includes("پارکینگ") || q.includes("parking")) return { key: "amenity", value: "parking" };
+  if (q.includes("تاکسی") || q.includes("taxi")) return { key: "amenity", value: "taxi" };
+  if (q.includes("اجاره خودرو") || q.includes("car rental")) return { key: "amenity", value: "car_rental" };
+  if (q.includes("موتور") || q.includes("motorcycle")) return { key: "shop", value: "motorcycle" };
+
+  // === Accommodation ===
+  if (q.includes("هتل") || q.includes("hotel")) return { key: "tourism", value: "hotel" };
+  if (q.includes("مهمان‌پذیر") || q.includes("guest house")) return { key: "tourism", value: "guest_house" };
+  if (q.includes("مسافرخانه") || q.includes("hostel")) return { key: "tourism", value: "hostel" };
+  if (q.includes("آژانس مسافرتی") || q.includes("travel agency")) return { key: "shop", value: "travel_agency" };
+  if (q.includes("بوم‌گردی") || q.includes("eco-lodge")) return { key: "tourism", value: "chalet" };
+
+  // === Office & Professional ===
+  if (q.includes("شرکت") || q.includes("company")) return { key: "office", value: "company" };
+  if (q.includes("دفتر فنی") || q.includes("technical office")) return { key: "office", value: "engineer" };
+  if (q.includes("استخدام") || q.includes("employment")) return { key: "office", value: "employment_agency" };
+  if (q.includes("انتشارات") || q.includes("publisher")) return { key: "office", value: "publisher" };
+
+  // === Manufacturing ===
+  if (q.includes("کارگاه چوب") || q.includes("carpenter")) return { key: "craft", value: "carpenter" };
+  if (q.includes("کارگاه فلز") || q.includes("metal")) return { key: "craft", value: "metal_construction" };
+  if (q.includes("کارگاه سفال") || q.includes("pottery")) return { key: "craft", value: "pottery" };
+  if (q.includes("کارگاه شیشه") || q.includes("glass")) return { key: "craft", value: "glaziery" };
+  if (q.includes("کارگاه برق") || q.includes("electrician")) return { key: "craft", value: "electrician" };
+  if (q.includes("کارگاه لوله") || q.includes("plumber")) return { key: "craft", value: "plumber" };
+  if (q.includes("کارگاه جوش") || q.includes("welding")) return { key: "craft", value: "metal_construction" };
+  if (q.includes("قالی‌بافی") || q.includes("carpet weav")) return { key: "craft", value: "carpet_weaver" };
+
   return null;
 }
 
+// --- نگاشت تگ OSM به دسته‌ی نمایشی ---
 function mapOsmCategoryToApp(tags, fallbackCategory) {
   const shop = String(tags.shop || "").toLowerCase();
   const amenity = String(tags.amenity || "").toLowerCase();
-  if (shop === "hairdresser") return "Barbershop";
-  if (shop === "car_repair") return "Auto Repair";
-  if (amenity === "cafe") return "Café";
-  if (amenity === "restaurant") return "Restaurant";
-  if (amenity === "pharmacy") return "Pharmacy";
-  if (shop === "bakery") return "Bakery";
+  const leisure = String(tags.leisure || "").toLowerCase();
+  const tourism = String(tags.tourism || "").toLowerCase();
+  const office = String(tags.office || "").toLowerCase();
+  const craft = String(tags.craft || "").toLowerCase();
+
+  // Food & Drink
+  if (shop === "rice") return "Rice Store";
+  if (shop === "grocery") return "Grocery Store";
   if (shop === "supermarket") return "Supermarket";
-  if (amenity === "fuel") return "Gas Station";
+  if (shop === "greengrocer") return "Fruits & Vegetables";
+  if (shop === "butcher") return "Butcher";
+  if (shop === "seafood") return "Poultry & Fish";
+  if (shop === "dairy") return "Dairy Shop";
+  if (shop === "herbalist") return "Herbal Shop";
+  if (shop === "spices") return "Spice Shop";
+  if (shop === "nuts") return "Nuts & Dried Fruits";
+  if (shop === "beverages") return "Beverage Store";
+  if (shop === "confectionery") return "Pastry Shop";
+  if (shop === "bakery") return "Bakery";
+  if (amenity === "restaurant") return "Restaurant";
+  if (amenity === "fast_food") return "Fast Food";
+  if (amenity === "cafe") return "Café";
+  if (amenity === "ice_cream") return "Juice & Ice Cream";
+
+  // Shopping & Fashion
+  if (shop === "clothes") return "Clothing";
+  if (shop === "shoes") return "Shoe Store";
+  if (shop === "bags") return "Bag Store";
+  if (shop === "sports") return "Sportswear";
+  if (shop === "bridal") return "Bridal Shop";
+  if (shop === "fabric") return "Fabric Store";
+  if (shop === "tailor") return "Tailor";
+  if (shop === "jewelry") return "Jewelry";
+  if (shop === "watches") return "Watch Shop";
+  if (shop === "optician") return "Optical Store";
+  if (shop === "cosmetics") return "Cosmetics";
+  if (shop === "perfumery") return "Perfume Shop";
+  if (shop === "appliance") return "Home Appliances";
+  if (shop === "kitchen") return "Kitchenware";
+  if (shop === "furniture") return "Furniture";
+  if (shop === "carpet") return "Carpet Store";
+  if (shop === "curtain") return "Curtains";
+  if (shop === "electronics") return "Electronics";
+  if (shop === "mobile_phone") return "Mobile Shop";
+  if (shop === "computer") return "Computer Store";
+  if (shop === "books") return "Bookstore";
+  if (shop === "stationery") return "Stationery";
+  if (shop === "toys") return "Toy Store";
+  if (shop === "florist") return "Flower Shop";
+  if (shop === "gift") return "Gift Shop";
+  if (shop === "bicycle") return "Bicycle Shop";
+
+  // Services
+  if (shop === "hairdresser") return "Barbershop";
+  if (shop === "beauty") return "Beauty Salon";
+  if (shop === "tattoo") return "Tattoo Studio";
+  if (shop === "massage") return "Massage";
+  if (shop === "dry_cleaning") return "Dry Cleaner";
+  if (shop === "laundry") return "Laundry";
+  if (shop === "car_repair") return "Auto Repair";
+  if (shop === "car_parts") return "Auto Parts";
+  if (shop === "tyres") return "Tire Shop";
+  if (shop === "locksmith") return "Locksmith";
+  if (shop === "shoe_repair") return "Shoe Repair";
+  if (shop === "photo") return "Photography";
+  if (shop === "copyshop") return "Printing";
+  if (shop === "cleaning") return "Home Cleaning";
+
+  // Health & Medical
+  if (amenity === "pharmacy") return "Pharmacy";
+  if (amenity === "doctors") return "Doctor";
+  if (amenity === "dentist") return "Dentist";
+  if (amenity === "physiotherapist") return "Physiotherapy";
+  if (amenity === "laboratory") return "Laboratory";
+  if (amenity === "radiology") return "Radiology";
+  if (amenity === "clinic") return "Clinic";
+  if (amenity === "hospital") return "Hospital";
+  if (amenity === "veterinary") return "Veterinary";
+
+  // Education
+  if (amenity === "kindergarten") return "Kindergarten";
+  if (amenity === "school") return "School";
+  if (amenity === "language_school") return "Language School";
+  if (amenity === "driving_school") return "Driving School";
+  if (amenity === "music_school") return "Music School";
+  if (amenity === "art_school") return "Art School";
+  if (amenity === "computer_school") return "Computer School";
+
+  // Sports & Recreation
+  if (leisure === "fitness_centre") return "Gym";
+  if (leisure === "swimming_pool") return "Swimming Pool";
+  if (leisure === "sports_centre") return "Sports Club";
+  if (leisure === "pitch") return "Football Field";
+  if (leisure === "amusement_arcade") return "Amusement Park";
+  if (leisure === "playground") return "Playground";
+  if (leisure === "spa") return "Bathhouse / Spa";
+  if (amenity === "cinema") return "Cinema";
+  if (amenity === "theatre") return "Theater";
+  if (tourism === "museum") return "Museum";
+  if (tourism === "gallery") return "Art Gallery";
+
+  // Automotive
+  if (shop === "car") return "Car Dealership";
+  if (amenity === "car_wash") return "Car Wash";
+  if (amenity === "parking") return "Parking";
+  if (amenity === "taxi") return "Taxi Service";
+  if (amenity === "car_rental") return "Car Rental";
+  if (shop === "motorcycle") return "Motorcycle Shop";
+
+  // Accommodation
+  if (tourism === "hotel") return "Hotel";
+  if (tourism === "apartment") return "Hotel Apartment";
+  if (tourism === "guest_house") return "Guest House";
+  if (tourism === "hostel") return "Inn";
+  if (tourism === "chalet") return "Eco-lodge";
+  if (shop === "travel_agency") return "Travel Agency";
+
+  // Office
+  if (office === "company") return "Company Office";
+  if (office === "engineer") return "Technical Office";
+  if (office === "architect") return "Architecture Office";
+  if (office === "accountant") return "Accounting Office";
+  if (office === "lawyer") return "Law Office";
+  if (office === "insurance") return "Insurance Office";
+  if (office === "estate_agent") return "Real Estate";
+  if (office === "employment_agency") return "Employment Agency";
+  if (office === "publisher") return "Publisher";
+  if (office === "translator") return "Typing & Translation";
+  if (office === "financial") return "Exchange";
+  if (office === "educational_institution") return "Private Tutor";
+  if (amenity === "bank") return "Banking";
+  if (amenity === "post_office") return "Postal";
+
+  // Manufacturing
+  if (craft === "carpenter") return "Wood Workshop";
+  if (craft === "metal_construction") return "Metal Workshop";
+  if (craft === "shoemaker") return "Shoe Workshop";
+  if (craft === "jeweller") return "Gold Workshop";
+  if (craft === "pottery") return "Pottery Workshop";
+  if (craft === "glaziery") return "Glass Workshop";
+  if (craft === "electrician") return "Electrical Workshop";
+  if (craft === "plumber") return "Plumbing Workshop";
+  if (craft === "printer") return "Printing Workshop";
+  if (craft === "carpet_weaver") return "Carpet Weaving";
+  if (craft === "electronics_repair") return "Appliance Repair";
+
   return fallbackCategory || "Local business";
 }
 
@@ -408,23 +688,9 @@ async function fetchOsmPlaces(input) {
       }
       const result = await response.json();
       const elements = Array.isArray(result.elements) ? result.elements : [];
-      const fallbackCategory = mapped && mapped.key === "shop" && mapped.value === "hairdresser"
-        ? "Barbershop"
-        : mapped && mapped.key === "shop" && mapped.value === "car_repair"
-          ? "Auto Repair"
-          : mapped && mapped.key === "amenity" && mapped.value === "cafe"
-            ? "Café"
-            : mapped && mapped.key === "amenity" && mapped.value === "restaurant"
-              ? "Restaurant"
-              : mapped && mapped.key === "amenity" && mapped.value === "pharmacy"
-                ? "Pharmacy"
-                : mapped && mapped.key === "shop" && mapped.value === "bakery"
-                  ? "Bakery"
-                  : mapped && mapped.key === "shop" && mapped.value === "supermarket"
-                    ? "Supermarket"
-                    : mapped && mapped.key === "amenity" && mapped.value === "fuel"
-                      ? "Gas Station"
-                      : "Local business";
+      const fallbackCategory = mapped
+        ? mapOsmCategoryToApp({ [mapped.key]: mapped.value }, "Local business")
+        : "Local business";
       const businesses = elements.slice(0, 20).map((el) => normalizeOsmPlace(el, input.city, fallbackCategory));
       return jsonResponse({ ok: true, businesses, mirror });
     } catch (error) {
