@@ -36,12 +36,12 @@ function corsHeaders(request, env) {
   };
 }
 
-function text(value, maximum = 500) {
-  return typeof value === "string" && value.trim().length > 0 && value.trim().length <= maximum;
+function text(value) {
+  return typeof value === "string" && value.trim().length > 0;
 }
 
 function validTags(tags) {
-  return tags === undefined || (Array.isArray(tags) && tags.length <= 30 && tags.every((tag) => text(tag, 80)));
+  return tags === undefined || (Array.isArray(tags) && tags.every((tag) => typeof tag === "string"));
 }
 
 function deterministicRating(seed) {
@@ -59,33 +59,32 @@ function normalizeBusiness(input) {
   for (const language of ["fa", "en"]) {
     const content = input[language];
     if (!content || typeof content !== "object" || Array.isArray(content) ||
-        !text(content.name, 160) || !text(content.category, 100) || !text(content.address, 500) ||
+        !text(content.name) || !text(content.category) || !text(content.address) ||
         (content.description !== undefined && typeof content.description !== "string") ||
         !validTags(content.tags)) {
       throw new Error("Each language must include a name, category, and address.");
     }
-    if ((content.description || "").length > 2000) throw new Error("Descriptions must be 2000 characters or fewer.");
   }
   let city;
-  if (typeof input.city === "string" && text(input.city, 100)) {
+  if (typeof input.city === "string" && input.city.trim()) {
     city = { fa: input.city.trim(), en: input.city.trim() };
   } else if (input.city && typeof input.city === "object" &&
-      text(input.city.fa, 100) && text(input.city.en, 100)) {
-    city = { fa: input.city.fa.trim(), en: input.city.en.trim() };
+      input.city.fa && input.city.en) {
+    city = { fa: String(input.city.fa).trim(), en: String(input.city.en).trim() };
   } else {
     throw new Error("City must be a name or include Persian and English names.");
   }
   const tags = input.tags === undefined ? undefined : input.tags;
-  if (!validTags(tags)) throw new Error("Tags must be an array of up to 30 short strings.");
-  if (input.phone !== undefined && (typeof input.phone !== "string" || input.phone.length > 60)) {
-    throw new Error("Phone must be a string of 60 characters or fewer.");
+  if (!validTags(tags)) throw new Error("Tags must be an array of short strings.");
+  if (input.phone !== undefined && typeof input.phone !== "string") {
+    throw new Error("Phone must be a string.");
   }
   if (input.rating !== undefined &&
       (typeof input.rating !== "number" || !Number.isFinite(input.rating) || input.rating < 0 || input.rating > 5)) {
     throw new Error("Rating must be a number between 0 and 5.");
   }
   const id = input.id === undefined ? crypto.randomUUID() : input.id;
-  if (!text(id, 120) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
+  if (!id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
     throw new Error("ID must contain lowercase letters, numbers, and hyphens.");
   }
   const normalized = {
@@ -96,9 +95,9 @@ function normalizeBusiness(input) {
   };
   for (const language of ["fa", "en"]) {
     normalized[language] = {
-      name: input[language].name.trim(),
-      category: input[language].category.trim(),
-      address: input[language].address.trim(),
+      name: String(input[language].name).trim(),
+      category: String(input[language].category).trim(),
+      address: String(input[language].address).trim(),
       description: (input[language].description || "").trim(),
       tags: input[language].tags || tags || []
     };
@@ -179,6 +178,41 @@ async function addBusiness(request, env) {
     return jsonResponse({ error: "The directory changed while saving. Please retry." }, 409);
   }
   if (!response.ok) return jsonResponse({ error: "GitHub could not save the business listing." }, 502);
+  return jsonResponse({ ok: true, id: business.id }, 201);
+}
+
+async function submitBusiness(request, env) {
+  if (!env.GITHUB_TOKEN) return jsonResponse({ error: "Business submissions are not configured." }, 503);
+  const input = await readJson(request);
+  let business;
+  try {
+    business = normalizeBusiness(input);
+  } catch (error) {
+    return jsonResponse({ error: error.message }, 400);
+  }
+  business.id = `user-${crypto.randomUUID()}`;
+  business.rating = business.rating || 0;
+  business.submittedAt = new Date().toISOString();
+
+  const current = await readGitHubBusinesses(env);
+  const updated = [...current.businesses, business];
+  const response = await fetch(
+    `https://api.github.com/repos/${current.repo}/contents/${DATA_PATH}`,
+    {
+      method: "PUT",
+      headers: githubHeaders(env, true),
+      body: JSON.stringify({
+        message: `New user submission: ${business.fa.name}`,
+        content: encodeBase64(`${JSON.stringify(updated, null, 2)}\n`),
+        sha: current.sha,
+        branch: current.branch
+      })
+    }
+  );
+  if (response.status === 409 || response.status === 422) {
+    return jsonResponse({ error: "The directory changed while saving. Please retry." }, 409);
+  }
+  if (!response.ok) return jsonResponse({ error: "GitHub could not save the business." }, 502);
   return jsonResponse({ ok: true, id: business.id }, 201);
 }
 
@@ -402,7 +436,7 @@ async function fetchOsmPlaces(input) {
 
 async function fetchPlaces(input, env) {
   if (input.source === "manual") return jsonResponse({ ok: true, businesses: [] });
-  if (!text(input.query, 200) || !text(input.city, 100)) {
+  if (!text(input.query) || !text(input.city)) {
     return jsonResponse({ error: "Query and city are required." }, 400);
   }
   if (input.source === "osm") {
@@ -449,9 +483,9 @@ async function generateContent(request, env) {
   const input = await readJson(request);
   const business = input.business;
   if (!business || typeof business !== "object" ||
-      !text(business.en?.name, 160) || !text(business.fa?.name, 160) ||
-      !text(business.en?.category, 100) || !text(business.fa?.category, 100) ||
-      !text(business.city?.en || business.city, 100) || !text(business.city?.fa || business.city, 100)) {
+      !text(business.en?.name) || !text(business.fa?.name) ||
+      !text(business.en?.category) || !text(business.fa?.category) ||
+      !text(business.city?.en || business.city) || !text(business.city?.fa || business.city)) {
     return jsonResponse({ error: "Business names, categories, and city are required." }, 400);
   }
   let endpoint;
@@ -481,8 +515,7 @@ async function generateContent(request, env) {
   try {
     result = await upstream.json();
     const content = JSON.parse(result.choices?.[0]?.message?.content || "");
-    if (typeof content.fa?.description !== "string" || typeof content.en?.description !== "string" ||
-        content.fa.description.length > 2000 || content.en.description.length > 2000) throw new Error();
+    if (typeof content.fa?.description !== "string" || typeof content.en?.description !== "string") throw new Error();
     return jsonResponse({
       ok: true,
       fa: { description: content.fa.description },
@@ -509,6 +542,11 @@ export default {
         const denied = adminAuthResponse(request, env);
         if (denied) return new Response(await denied.text(), { status: denied.status, headers: { ...Object.fromEntries(denied.headers), ...cors } });
         const response = await addBusiness(request, env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      if (url.pathname === "/api/businesses/submit" && request.method === "POST") {
+        const response = await submitBusiness(request, env);
         const body = await response.text();
         return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
       }
