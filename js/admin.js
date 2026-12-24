@@ -144,10 +144,11 @@
     setStatus("adminFetching");
     try {
       const data = new FormData(fetchForm);
+      const source = String(data.get("source") || "osm").trim();
       const result = await api("/api/businesses/fetch", {
         query: String(data.get("query") || "").trim(),
         city: String(data.get("city") || "").trim(),
-        source: "google_places"
+        source: source
       });
 
       if (!result.businesses || !result.businesses.length) {
