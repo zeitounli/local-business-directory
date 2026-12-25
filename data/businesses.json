@@ -5610,5 +5610,1155 @@
       "description": "Local pharmacy with general medicines.",
       "tags": []
     }
+  },
+  {
+    "id": "import-place-node-2096617148",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "ایران",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "ایران",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2100504214",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه دکتر تیموری",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه دکتر تیموری",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2100507549",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه دکتر صابری",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه دکتر صابری",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2100535156",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه دکتر برنامنش",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه دکتر برنامنش",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2100535157",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه دکتر قدسی",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه دکتر قدسی",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2100541207",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پویا",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پویا",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2099455210",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "صبا",
+      "category": "نانوایی",
+      "address": "Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "صبا",
+      "category": "Bakery",
+      "address": "Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3544458023",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "نانوایی سنگک",
+      "category": "نانوایی",
+      "address": "Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نانوایی سنگک",
+      "category": "Bakery",
+      "address": "Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-bakeri-node-3550399464",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "bakeri",
+      "category": "نانوایی",
+      "address": "Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "bakeri",
+      "category": "Bakery",
+      "address": "Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3652938134",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "نان حجیم گلها",
+      "category": "نانوایی",
+      "address": "mosala, Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نان حجیم گلها",
+      "category": "Bakery",
+      "address": "mosala, Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4145244593",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "نانوایی حسین آقا",
+      "category": "نانوایی",
+      "address": "Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نانوایی حسین آقا",
+      "category": "Bakery",
+      "address": "Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4202424776",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "نانوایی لواش",
+      "category": "نانوایی",
+      "address": "Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نانوایی لواش",
+      "category": "Bakery",
+      "address": "Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4234758489",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "شهر نان",
+      "category": "نانوایی",
+      "address": "Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "شهر نان",
+      "category": "Bakery",
+      "address": "Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4369857491",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "خشکه پزی",
+      "category": "نانوایی",
+      "address": "Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "خشکه پزی",
+      "category": "Bakery",
+      "address": "Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4404467790",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "نانوایی آقارضا",
+      "category": "نانوایی",
+      "address": "Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "نانوایی آقارضا",
+      "category": "Bakery",
+      "address": "Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4472161289",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "مسجد جامع جولرستان",
+      "category": "نانوایی",
+      "address": "شهید مطهری, Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "مسجد جامع جولرستان",
+      "category": "Bakery",
+      "address": "شهید مطهری, Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4582809890",
+    "phone": "+98 31 32208669",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کافه نان شایسته",
+      "category": "نانوایی",
+      "address": "Isfahan",
+      "description": "نانوایی محلی با نان تازه روزانه.",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه نان شایسته",
+      "category": "Bakery",
+      "address": "Isfahan",
+      "description": "Local bakery with fresh daily bread.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-904267047",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "گلها",
+      "category": "سوپرمارکت",
+      "address": "Isfahan",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "گلها",
+      "category": "Supermarket",
+      "address": "Isfahan",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1388637123",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "دلفین",
+      "category": "سوپرمارکت",
+      "address": "Isfahan",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "دلفین",
+      "category": "Supermarket",
+      "address": "Isfahan",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2080871020",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "راتا",
+      "category": "سوپرمارکت",
+      "address": "Isfahan",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "راتا",
+      "category": "Supermarket",
+      "address": "Isfahan",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2085867709",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "آرارات",
+      "category": "سوپرمارکت",
+      "address": "Isfahan",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرارات",
+      "category": "Supermarket",
+      "address": "Isfahan",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2091986626",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "۱۱۸",
+      "category": "سوپرمارکت",
+      "address": "Isfahan",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "۱۱۸",
+      "category": "Supermarket",
+      "address": "Isfahan",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2101157331",
+    "phone": "+98 913 126 5342",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "سوپر مکاس-کرمی",
+      "category": "سوپرمارکت",
+      "address": "مصلی, Isfahan",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "سوپر مکاس-کرمی",
+      "category": "Supermarket",
+      "address": "مصلی, Isfahan",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3144060908",
+    "phone": "+98 31 3459 7039",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "سوپر ۲۳- استکی",
+      "category": "سوپرمارکت",
+      "address": "مجتمع نقش جهان, Isfahan",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "سوپر ۲۳- استکی",
+      "category": "Supermarket",
+      "address": "مجتمع نقش جهان, Isfahan",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3232005865",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "هفت نگین",
+      "category": "سوپرمارکت",
+      "address": "Isfahan",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "هفت نگین",
+      "category": "Supermarket",
+      "address": "Isfahan",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3452098262",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کوثر ۵",
+      "category": "سوپرمارکت",
+      "address": "Isfahan",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "کوثر ۵",
+      "category": "Supermarket",
+      "address": "Isfahan",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3544676444",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "هایپراستار",
+      "category": "سوپرمارکت",
+      "address": "Isfahan",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "هایپراستار",
+      "category": "Supermarket",
+      "address": "Isfahan",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-411334874",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پمپ بنزین شهروکار",
+      "category": "پمپ بنزین",
+      "address": "خیابان طیب, Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین شهروکار",
+      "category": "Gas Station",
+      "address": "خیابان طیب, Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1561129506",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پمپ بنزین چمران",
+      "category": "پمپ بنزین",
+      "address": "Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین چمران",
+      "category": "Gas Station",
+      "address": "Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2086276670",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پمپ بنزین حکیم نظامی",
+      "category": "پمپ بنزین",
+      "address": "حکیم نظامی, Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین حکیم نظامی",
+      "category": "Gas Station",
+      "address": "حکیم نظامی, Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3232010766",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پمپ گاز سپاهان شهر",
+      "category": "پمپ بنزین",
+      "address": "Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ گاز سپاهان شهر",
+      "category": "Gas Station",
+      "address": "Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3234205817",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پمپ بنزین سپاهان شهر",
+      "category": "پمپ بنزین",
+      "address": "Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین سپاهان شهر",
+      "category": "Gas Station",
+      "address": "Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3718895707",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پمپ گاز",
+      "category": "پمپ بنزین",
+      "address": "Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ گاز",
+      "category": "Gas Station",
+      "address": "Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3718895714",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پمپ گاز کمربندی شرق ضلع شرقی",
+      "category": "پمپ بنزین",
+      "address": "Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ گاز کمربندی شرق ضلع شرقی",
+      "category": "Gas Station",
+      "address": "Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-cng-node-4041231217",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "جایگاه CNG",
+      "category": "پمپ بنزین",
+      "address": "Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "جایگاه CNG",
+      "category": "Gas Station",
+      "address": "Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4120857189",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "جایگاه سوخت پترو آیریک",
+      "category": "پمپ بنزین",
+      "address": "Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "جایگاه سوخت پترو آیریک",
+      "category": "Gas Station",
+      "address": "Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4330664057",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پمپ بنزین وحید",
+      "category": "پمپ بنزین",
+      "address": "Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ بنزین وحید",
+      "category": "Gas Station",
+      "address": "Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-cng-node-4378783392",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "جایگاه CNG رشادی",
+      "category": "پمپ بنزین",
+      "address": "Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "جایگاه CNG رشادی",
+      "category": "Gas Station",
+      "address": "Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-lpg-node-4397071495",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "پمپ قدیمی گاز LPG",
+      "category": "پمپ بنزین",
+      "address": "Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "پمپ قدیمی گاز LPG",
+      "category": "Gas Station",
+      "address": "Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4485186040",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "جایگاه سوخت مهدی",
+      "category": "پمپ بنزین",
+      "address": "نواب صفوی, Isfahan",
+      "description": "پمپ بنزین محلی.",
+      "tags": []
+    },
+    "en": {
+      "name": "جایگاه سوخت مهدی",
+      "category": "Gas Station",
+      "address": "نواب صفوی, Isfahan",
+      "description": "Local fuel station.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4295462290",
+    "phone": "",
+    "rating": 4.8,
+    "city": {
+      "fa": "شیراز",
+      "en": "Shiraz"
+    },
+    "fa": {
+      "name": "آرایشگاه مردانه مبین",
+      "category": "آرایشگاه",
+      "address": "Shiraz",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مردانه مبین",
+      "category": "Barbershop",
+      "address": "Shiraz",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4295487989",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "شیراز",
+      "en": "Shiraz"
+    },
+    "fa": {
+      "name": "آرایشگاه زنانه الهه شرقی",
+      "category": "آرایشگاه",
+      "address": "Shiraz",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه زنانه الهه شرقی",
+      "category": "Barbershop",
+      "address": "Shiraz",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4412651905",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "شیراز",
+      "en": "Shiraz"
+    },
+    "fa": {
+      "name": "آرایشگاه کیوان",
+      "category": "آرایشگاه",
+      "address": "Shiraz",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه کیوان",
+      "category": "Barbershop",
+      "address": "Shiraz",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4513643815",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "شیراز",
+      "en": "Shiraz"
+    },
+    "fa": {
+      "name": "آرایشگاه مردانه اسکان",
+      "category": "آرایشگاه",
+      "address": "فدک, Shiraz",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مردانه اسکان",
+      "category": "Barbershop",
+      "address": "فدک, Shiraz",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4527831078",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "شیراز",
+      "en": "Shiraz"
+    },
+    "fa": {
+      "name": "آرایشگاه مردانه جلوه",
+      "category": "آرایشگاه",
+      "address": "علامه امینی, Shiraz",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مردانه جلوه",
+      "category": "Barbershop",
+      "address": "علامه امینی, Shiraz",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4575899010",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "شیراز",
+      "en": "Shiraz"
+    },
+    "fa": {
+      "name": "آرایشگاه کوروش",
+      "category": "آرایشگاه",
+      "address": "بلواردولت غربی, Shiraz",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه کوروش",
+      "category": "Barbershop",
+      "address": "بلواردولت غربی, Shiraz",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4585061145",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "شیراز",
+      "en": "Shiraz"
+    },
+    "fa": {
+      "name": "آرایشگاه مردانه بارکد",
+      "category": "آرایشگاه",
+      "address": "Shiraz",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مردانه بارکد",
+      "category": "Barbershop",
+      "address": "Shiraz",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4605337590",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "شیراز",
+      "en": "Shiraz"
+    },
+    "fa": {
+      "name": "پیرایش پارسه",
+      "category": "آرایشگاه",
+      "address": "Shiraz",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "پیرایش پارسه",
+      "category": "Barbershop",
+      "address": "Shiraz",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5055689979",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "شیراز",
+      "en": "Shiraz"
+    },
+    "fa": {
+      "name": "آرایشگاه مهدی",
+      "category": "آرایشگاه",
+      "address": "شهیدان تجلی, Shiraz",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مهدی",
+      "category": "Barbershop",
+      "address": "شهیدان تجلی, Shiraz",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-5090060822",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "شیراز",
+      "en": "Shiraz"
+    },
+    "fa": {
+      "name": "آرایشگاه مردانه جوان",
+      "category": "آرایشگاه",
+      "address": "Shiraz",
+      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
+      "tags": []
+    },
+    "en": {
+      "name": "آرایشگاه مردانه جوان",
+      "category": "Barbershop",
+      "address": "Shiraz",
+      "description": "Local barbershop offering haircuts and grooming.",
+      "tags": []
+    }
   }
 ]
