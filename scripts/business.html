@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11675d">
+  <title>جزئیات کسب‌وکار | ویترین محلی</title>
+  <meta name="description" content="جزئیات کسب‌وکار محلی در ویترین محلی">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local Directory">
+  <meta property="og:title" content="جزئیات کسب‌وکار | ویترین محلی">
+  <meta property="og:description" content="جزئیات کسب‌وکار محلی در ویترین محلی">
+  <meta property="og:url" content="https://zeitounli.github.io/local-business-directory/business.html">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="جزئیات کسب‌وکار | ویترین محلی">
+  <meta name="twitter:description" content="جزئیات کسب‌وکار محلی در ویترین محلی">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/business.html">
+
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/seo.js"></script>
+
+  <style>
+    .biz-page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .biz-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #11675d;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding: 8px 14px;
+      background: rgba(17, 103, 93, 0.08);
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .biz-back:hover {
+      background: rgba(17, 103, 93, 0.15);
+      transform: translateX(2px);
+    }
+
+    .biz-header {
+      background: linear-gradient(135deg, rgba(17, 103, 93, 0.08), rgba(56, 189, 248, 0.05));
+      border: 1px solid rgba(17, 103, 93, 0.15);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .biz-header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #11675d, #0d9488, #38bdf8);
+    }
+    .biz-header .category-badge {
+      display: inline-block;
+      background: rgba(17, 103, 93, 0.12);
+      color: #11675d;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .biz-header h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+    .biz-header .name-en {
+      font-size: 15px;
+      color: #64748b;
+      margin: 0 0 16px;
+      font-weight: 500;
+    }
+    .biz-header .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .biz-header .rating-big {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.1);
+      color: #d97706;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .biz-header .rating-count {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .biz-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .biz-actions a,
+    .biz-actions button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .biz-actions .btn-call {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff;
+    }
+    .biz-actions .btn-call:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+    }
+    .biz-actions .btn-map {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+    }
+    .biz-actions .btn-map:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+    .biz-actions .btn-share {
+      background: rgba(100, 116, 139, 0.15);
+      color: #475569;
+    }
+    .biz-actions .btn-share:hover {
+      background: rgba(100, 116, 139, 0.25);
+    }
+
+    .biz-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .biz-grid { grid-template-columns: 1fr; }
+    }
+
+    .biz-card-section {
+      background: #fff;
+      border: 1px solid rgba(17, 103, 93, 0.12);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .biz-card-section h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #11675d;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .biz-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(17, 103, 93, 0.06);
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.7;
+    }
+    .biz-info-row:last-child { border-bottom: none; }
+    .biz-info-row .icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      opacity: 0.8;
+      margin-top: 1px;
+    }
+    .biz-info-row a {
+      color: #11675d;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .biz-info-row a:hover { text-decoration: underline; }
+
+    .biz-description {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.9;
+    }
+
+    .biz-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .biz-tag {
+      background: rgba(17, 103, 93, 0.08);
+      color: #11675d;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    #biz-map {
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      border: 1px solid rgba(17, 103, 93, 0.12);
+      overflow: hidden;
+    }
+
+    .loading-box {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(17, 103, 93, 0.2);
+      border-top-color: #11675d;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-box p { color: #64748b; font-size: 14px; }
+
+    .not-found {
+      text-align: center;
+      padding: 80px 20px;
+      background: rgba(17, 103, 93, 0.03);
+      border: 2px dashed rgba(17, 103, 93, 0.2);
+      border-radius: 20px;
+    }
+    .not-found .icon { font-size: 64px; margin-bottom: 16px; opacity: 0.5; }
+    .not-found h2 { font-size: 20px; color: #0f172a; margin: 0 0 8px; }
+    .not-found p { color: #64748b; font-size: 14px; margin: 0 0 20px; }
+    .not-found a {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #11675d, #0d9488);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .not-found a:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(17, 103, 93, 0.35);
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+    }
+    .toast {
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: auto;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { background: #16a34a; }
+    .toast.error { background: #dc2626; }
+    .toast.info { background: #2563eb; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوا</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Tehran Local home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span data-i18n="brand">Tehran Local</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="businesses.html" data-i18n="navDirectory">Directory</a>
+        <a href="advertise.html" data-i18n="navAdvertise">Advertise</a>
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="contact.html" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="language-switch" aria-label="Language">
+        <button type="button" data-lang-switch="fa" aria-label="فارسی">FA</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-lang-switch="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="biz-page">
+
+    <!-- Loading -->
+    <div class="loading-box" id="loading-box">
+      <div class="spinner"></div>
+      <p>در حال بارگذاری اطلاعات کسب‌وکار...</p>
+    </div>
+
+    <!-- Not Found -->
+    <div class="not-found" id="not-found" hidden>
+      <div class="icon">🔍</div>
+      <h2>کسب‌وکار یافت نشد</h2>
+      <p>این کسب‌وکار وجود ندارد یا حذف شده است</p>
+      <a href="index.html">بازگشت به فهرست</a>
+    </div>
+
+    <!-- Content -->
+    <div id="biz-content" style="display:none;">
+
+      <a class="biz-back" href="index.html">
+        <span aria-hidden="true">→</span>
+        <span>بازگشت به فهرست</span>
+      </a>
+
+      <!-- Header -->
+      <div class="biz-header">
+        <span class="category-badge" id="biz-category">—</span>
+        <h1 id="biz-name-fa">—</h1>
+        <p class="name-en" id="biz-name-en"></p>
+        <div class="rating-row">
+          <div class="rating-big">
+            ⭐ <span id="biz-rating">—</span>
+          </div>
+          <span class="rating-count" id="biz-rating-count"></span>
+        </div>
+
+        <div class="biz-actions">
+          <a class="btn-call" id="biz-call-btn" href="#" hidden>
+            📞 تماس
+          </a>
+          <a class="btn-map" id="biz-map-btn" href="#" target="_blank" rel="noopener" hidden>
+            🗺️ نمایش روی نقشه
+          </a>
+          <button class="btn-share" id="biz-share-btn" type="button">
+            🔗 اشتراک‌گذاری
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="biz-grid">
+
+        <!-- Main column -->
+        <div>
+
+          <div class="biz-card-section">
+            <h2>📝 توضیحات</h2>
+            <div class="biz-description" id="biz-description">
+              توضیحاتی برای این کسب‌وکار ثبت نشده است.
+            </div>
+          </div>
+
+          <div class="biz-card-section">
+            <h2>📍 اطلاعات تماس</h2>
+            <div id="biz-contact-info">
+              <div class="biz-info-row">
+                <span class="icon">📍</span>
+                <span id="biz-address">—</span>
+              </div>
+              <div class="biz-info-row" id="biz-phone-row" hidden>
+                <span class="icon">📞</span>
+                <a id="biz-phone-link" href="#">—</a>
+              </div>
+              <div class="biz-info-row" id="biz-city-row" hidden>
+                <span class="icon">🏙️</span>
+                <span id="biz-city">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="biz-card-section" id="biz-tags-section" hidden>
+            <h2>🏷️ برچسب‌ها</h2>
+            <div class="biz-tags" id="biz-tags"></div>
+          </div>
+
+        </div>
+
+        <!-- Side column -->
+        <div>
+
+          <div class="biz-card-section" id="biz-map-section" hidden>
+            <h2>🗺️ موقعیت روی نقشه</h2>
+            <div id="biz-map"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span data-i18n="brand">Tehran Local</span>
+      </a>
+      <p data-i18n="footerNote">A better way to find your neighborhood favorites.</p>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="contact.html" data-i18n="navContact">Contact</a>
+        <a href="advertise.html" data-i18n="navAdvertise">Advertise</a>
+        <a href="admin.html">Admin</a>
+      </div>
+      <small>© <span id="current-year"></span> <span data-i18n="brand">Tehran Local</span></small>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    (function () {
+      "use strict";
+      const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
+
+      const CATEGORY_FA = {
+        "Restaurant": "رستوران", "Fast Food": "فست‌فود", "Café": "کافه",
+        "Coffee Shop": "قهوه‌فروشی", "Tea House": "چای‌خانه",
+        "Juice & Ice Cream": "آبمیوه و بستنی", "Pastry Shop": "قنادی",
+        "Bakery": "نانوایی", "Kebab House": "کبابی", "Pizza Shop": "پیتزا فروشی",
+        "Sandwich Shop": "ساندویچ فروشی", "Rice Store": "برنج‌فروشی",
+        "Grocery Store": "خواربار فروشی", "Supermarket": "سوپرمارکت",
+        "Fruits & Vegetables": "میوه و سبزی‌فروشی", "Butcher": "قصابی",
+        "Poultry & Fish": "مرغ و ماهی فروشی", "Dairy Shop": "لبنیات فروشی",
+        "Herbal Shop": "عطاری", "Spice Shop": "ادویه‌فروشی",
+        "Nuts & Dried Fruits": "خشکبار فروشی", "Beverage Store": "نوشیدنی فروشی",
+        "Clothing": "پوشاک", "Shoe Store": "کفش فروشی", "Bag Store": "کیف فروشی",
+        "Sportswear": "پوشاک ورزشی", "Bridal Shop": "لباس عروس",
+        "Fabric Store": "پارچه فروشی", "Tailor": "خیاطی",
+        "Jewelry": "طلا و جواهر", "Watch Shop": "ساعت فروشی",
+        "Optical Store": "عینک فروشی", "Cosmetics": "لوازم آرایشی و بهداشتی",
+        "Perfume Shop": "عطر و ادکلن", "Home Appliances": "لوازم خانگی",
+        "Kitchenware": "لوازم آشپزخانه", "Furniture": "مبلمان و دکوراسیون",
+        "Carpet Store": "فرش و موکت", "Curtains": "پرده و پارچه",
+        "Electronics": "لوازم برقی", "Mobile Shop": "موبایل فروشی",
+        "Computer Store": "کامپیوتر و لپ‌تاپ", "Bookstore": "کتاب فروشی",
+        "Stationery": "لوازم‌التحریر", "Toy Store": "اسباب‌بازی",
+        "Flower Shop": "گل فروشی", "Gift Shop": "هدیه فروشی",
+        "Sports Equipment": "لوازم ورزشی", "Bicycle Shop": "دوچرخه فروشی",
+        "Barbershop": "آرایشگاه مردانه", "Beauty Salon": "سالن زیبایی",
+        "Tattoo Studio": "خالکوبی", "Massage": "ماساژ",
+        "Bathhouse / Spa": "حمام و سونا", "Dry Cleaner": "خشکشویی",
+        "Laundry": "لباسشویی", "Auto Repair": "تعمیرگاه خودرو",
+        "Motorcycle Repair": "تعمیرگاه موتورسیکلت", "Auto Parts": "لوازم یدکی خودرو",
+        "Tire Shop": "لاستیک فروشی", "Appliance Repair": "تعمیر لوازم خانگی",
+        "Phone Repair": "تعمیر موبایل", "Computer Repair": "تعمیر کامپیوتر",
+        "Watch Repair": "تعمیر ساعت", "Locksmith": "کلید سازی",
+        "Shoe Repair": "تعمیر کفش", "Photography": "عکاسی",
+        "Printing": "چاپ و تبلیغات", "Typing & Translation": "تایپ و ترجمه",
+        "Accounting": "حسابداری", "Lawyer": "وکالت",
+        "Engineering": "مهندسی و معماری", "Real Estate": "مشاور املاک",
+        "Insurance": "بیمه", "Exchange": "صرافی",
+        "Banking": "خدمات بانکی", "Postal": "خدمات پستی",
+        "Home Cleaning": "نظافت منزل",
+        "Pharmacy": "داروخانه", "Doctor": "پزشک عمومی",
+        "Dentist": "دندانپزشکی", "Cardiologist": "متخصص قلب",
+        "Pediatrician": "متخصص اطفال", "Dermatologist": "متخصص پوست",
+        "Gynecologist": "متخصص زنان", "Ophthalmologist": "متخصص چشم",
+        "Physiotherapy": "فیزیوتراپی", "Laboratory": "آزمایشگاه",
+        "Radiology": "رادیولوژی", "Sonography": "سونوگرافی",
+        "Clinic": "کلینیک", "Hospital": "بیمارستان",
+        "Veterinary": "دامپزشکی", "Psychology": "روانشناسی",
+        "Family Counseling": "مشاوره خانواده", "Traditional Medicine": "طب سنتی",
+        "Midwifery": "مامایی",
+        "Kindergarten": "مهدکودک", "School": "دبستان / دبیرستان",
+        "Language School": "آموزشگاه زبان", "Driving School": "آموزشگاه رانندگی",
+        "Music School": "آموزشگاه موسیقی", "Art School": "آموزشگاه هنر",
+        "Computer School": "آموزشگاه کامپیوتر", "Test Prep": "آموزشگاه کنکور",
+        "Vocational School": "آموزشگاه فنی‌وحرفه‌ای", "Private Tutor": "مربی خصوصی",
+        "Educational Consulting": "مشاوره تحصیلی",
+        "Gym": "باشگاه بدنسازی", "Swimming Pool": "استخر",
+        "Sports Club": "باشگاه ورزشی", "Football Field": "زمین فوتبال",
+        "Sports Hall": "سالن ورزشی", "Martial Arts": "باشگاه رزمی",
+        "Yoga Studio": "باشگاه یوگا", "Pilates Studio": "باشگاه پیلاتس",
+        "Amusement Park": "شهربازی", "Playground": "پارک بازی",
+        "Cinema": "سینما", "Theater": "تئاتر", "Museum": "موزه",
+        "Art Gallery": "گالری هنری",
+        "Car Dealership": "نمایشگاه خودرو", "Car Wash": "کارواش",
+        "Parking": "پارکینگ", "Taxi Service": "تاکسی سرویس",
+        "Car Rental": "اجاره خودرو", "Motorcycle Shop": "موتورسیکلت فروشی",
+        "Moving Company": "باربری",
+        "Hotel": "هتل", "Hotel Apartment": "هتل آپارتمان",
+        "Guest House": "مهمان‌پذیر", "Inn": "مسافرخانه",
+        "Eco-lodge": "اقامتگاه بوم‌گردی", "Travel Agency": "آژانس مسافرتی",
+        "Tour Operator": "تور گردشگری",
+        "Company Office": "دفتر شرکت", "Technical Office": "دفتر فنی",
+        "Architecture Office": "دفتر معماری", "Engineering Office": "دفتر مهندسی",
+        "Accounting Office": "دفتر حسابداری", "Law Office": "دفتر وکالت",
+        "Insurance Office": "دفتر بیمه", "Employment Agency": "دفتر استخدام",
+        "Printing House": "چاپخانه", "Publisher": "انتشارات",
+        "News Agency": "خبرگزاری",
+        "Workshop": "کارگاه تولیدی", "Wood Workshop": "کارگاه چوب",
+        "Metal Workshop": "کارگاه فلز", "Sewing Workshop": "کارگاه خیاطی",
+        "Shoe Workshop": "کارگاه کفش", "Gold Workshop": "کارگاه طلا",
+        "Pottery Workshop": "کارگاه سفال", "Glass Workshop": "کارگاه شیشه",
+        "Electrical Workshop": "کارگاه برق", "Plumbing Workshop": "کارگاه لوله‌کشی",
+        "Welding Workshop": "کارگاه جوشکاری", "Printing Workshop": "کارگاه چاپ",
+        "Carpet Weaving": "کارگاه قالی‌بافی",
+        "Gas Station": "پمپ بنزین"
+      };
+
+      const el = {
+        loading: document.getElementById("loading-box"),
+        notFound: document.getElementById("not-found"),
+        content: document.getElementById("biz-content"),
+        category: document.getElementById("biz-category"),
+        nameFa: document.getElementById("biz-name-fa"),
+        nameEn: document.getElementById("biz-name-en"),
+        rating: document.getElementById("biz-rating"),
+        ratingCount: document.getElementById("biz-rating-count"),
+        callBtn: document.getElementById("biz-call-btn"),
+        mapBtn: document.getElementById("biz-map-btn"),
+        shareBtn: document.getElementById("biz-share-btn"),
+        description: document.getElementById("biz-description"),
+        address: document.getElementById("biz-address"),
+        phoneRow: document.getElementById("biz-phone-row"),
+        phoneLink: document.getElementById("biz-phone-link"),
+        cityRow: document.getElementById("biz-city-row"),
+        city: document.getElementById("biz-city"),
+        tagsSection: document.getElementById("biz-tags-section"),
+        tags: document.getElementById("biz-tags"),
+        mapSection: document.getElementById("biz-map-section"),
+        map: document.getElementById("biz-map"),
+      };
+
+      function escapeHtml(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function showToast(msg, type = "info") {
+        const c = document.getElementById("toast-container");
+        const t = document.createElement("div");
+        t.className = `toast ${type}`;
+        t.textContent = msg;
+        c.appendChild(t);
+        setTimeout(() => t.classList.add("show"), 10);
+        setTimeout(() => {
+          t.classList.remove("show");
+          setTimeout(() => t.remove(), 300);
+        }, 2800);
+      }
+
+      function getId() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("id") || "";
+      }
+
+      function updateSEOMeta(b) {
+        if (!b) return;
+        const fa = b.fa || {};
+        const en = b.en || {};
+        const name = fa.name || en.name || "کسب‌وکار";
+        const desc = fa.description || en.description || "جزئیات کسب‌وکار در ویترین محلی";
+        const city = b.city?.fa || b.city || "";
+        document.title = `${name} | ویترین محلی`;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", desc);
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute("content", `${name} | ویترین محلی`);
+        const ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) ogDesc.setAttribute("content", desc);
+      }
+
+      function renderBusiness(b) {
+        const fa = b.fa || {};
+        const en = b.en || {};
+        const nameFa = fa.name || en.name || "—";
+        const nameEn = en.name && en.name !== nameFa ? en.name : "";
+        const cat = fa.category || en.category || "";
+        const catFa = CATEGORY_FA[cat] || cat;
+        const address = fa.address || en.address || "";
+        const description = fa.description || en.description || "";
+        const phone = b.phone || "";
+        const rating = b.rating || 0;
+        const cityFa = b.city?.fa || b.city?.en || b.city || "";
+        const tags = [...(fa.tags || []), ...(en.tags || [])];
+
+        updateSEOMeta(b);
+
+        el.category.textContent = catFa || "—";
+        el.nameFa.textContent = nameFa;
+        el.nameEn.textContent = nameEn;
+        el.nameEn.hidden = !nameEn;
+        el.rating.textContent = rating > 0 ? rating.toFixed(1) : "—";
+        el.ratingCount.textContent = rating > 0 ? "امتیاز کاربران" : "";
+
+        // Description
+        el.description.textContent = description || "توضیحاتی برای این کسب‌وکار ثبت نشده است.";
+
+        // Address
+        el.address.textContent = address || "—";
+
+        // Phone
+        if (phone) {
+          el.phoneRow.hidden = false;
+          el.phoneLink.textContent = phone;
+          el.phoneLink.href = "tel:" + phone.replace(/[^\d+]/g, "");
+          el.callBtn.hidden = false;
+          el.callBtn.href = "tel:" + phone.replace(/[^\d+]/g, "");
+        } else {
+          el.phoneRow.hidden = true;
+          el.callBtn.hidden = true;
+        }
+
+        // City
+        if (cityFa) {
+          el.cityRow.hidden = false;
+          el.city.textContent = cityFa;
+        }
+
+        // Tags
+        const uniqueTags = [...new Set(tags.filter(Boolean))];
+        if (uniqueTags.length > 0) {
+          el.tagsSection.hidden = false;
+          el.tags.innerHTML = uniqueTags.map(t => `<span class="biz-tag">${escapeHtml(t)}</span>`).join("");
+        } else {
+          el.tagsSection.hidden = true;
+        }
+
+        // Map
+        const lat = b.lat;
+        const lng = b.lng;
+        if (lat && lng) {
+          el.mapSection.hidden = false;
+          el.mapBtn.hidden = false;
+          el.mapBtn.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`;
+          initMap(lat, lng, nameFa);
+        } else {
+          el.mapSection.hidden = true;
+          el.mapBtn.hidden = true;
+        }
+
+        // Share
+        el.shareBtn.addEventListener("click", async () => {
+          const url = window.location.href;
+          const title = nameFa + " | ویترین محلی";
+          if (navigator.share) {
+            try {
+              await navigator.share({ title, url });
+              return;
+            } catch {}
+          }
+          try {
+            await navigator.clipboard.writeText(url);
+            showToast("✅ لینک کپی شد", "success");
+          } catch {
+            showToast("❌ کپی ناموفق", "error");
+          }
+        });
+      }
+
+      let mapInstance = null;
+      function initMap(lat, lng, title) {
+        if (typeof L === "undefined") return;
+        if (mapInstance) {
+          mapInstance.remove();
+        }
+        mapInstance = L.map("biz-map").setView([lat, lng], 16);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "© OpenStreetMap contributors",
+          maxZoom: 19
+        }).addTo(mapInstance);
+        L.marker([lat, lng]).addTo(mapInstance).bindPopup(escapeHtml(title));
+      }
+
+      async function load() {
+        const id = getId();
+        if (!id) {
+          el.loading.style.display = "none";
+          el.notFound.hidden = false;
+          return;
+        }
+
+        try {
+          const res = await fetch(`${WORKER_URL}/api/businesses/list`, { mode: "cors" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : [];
+          const found = list.find(b => b.id === id);
+
+          if (!found) {
+            el.loading.style.display = "none";
+            el.notFound.hidden = false;
+            return;
+          }
+
+          el.loading.style.display = "none";
+          el.content.style.display = "block";
+          renderBusiness(found);
+        } catch (err) {
+          console.error(err);
+          el.loading.style.display = "none";
+          el.notFound.hidden = false;
+          showToast("خطا در بارگذاری: " + err.message, "error");
+        }
+      }
+
+      // Init
+      function boot() {
+        const yearEl = document.getElementById("current-year");
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+        load();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
