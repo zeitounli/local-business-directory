@@ -22,13 +22,8 @@
   <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/advertise.html">
 
   <link rel="stylesheet" href="css/style.css">
-
-  <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-
-  <!-- Tom Select CSS (جستجو در select) -->
   <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.default.min.css" rel="stylesheet">
-
   <script defer src="js/i18n.js"></script>
 </head>
 <body>
@@ -48,16 +43,10 @@
     <p data-i18n="advertiseCopy">اطلاعات کسب‌وکار خود را وارد کنید تا در سایت نمایش داده شود.</p>
 
     <form id="advertise-form" class="form-card">
-      <label for="name_fa">نام کسب‌وکار (فارسی) *</label>
-      <input id="name_fa" name="name_fa" maxlength="160" required>
-
-      <label for="name_en">نام کسب‌وکار (English) *</label>
-      <input id="name_en" name="name_en" maxlength="160" required>
-
+      <!-- === دسته‌بندی (اجباری) === -->
       <label for="category">دسته‌بندی *</label>
       <select id="category" name="category" required placeholder="جستجو یا انتخاب دسته...">
         <option value="">جستجو یا انتخاب دسته...</option>
-
         <optgroup label="🍽️ خوراک و نوشیدنی">
           <option value="Restaurant">رستوران</option>
           <option value="Fast Food">فست‌فود</option>
@@ -82,7 +71,6 @@
           <option value="Nuts & Dried Fruits">خشکبار فروشی</option>
           <option value="Beverage Store">نوشیدنی فروشی</option>
         </optgroup>
-
         <optgroup label="🛍️ خرید و پوشاک">
           <option value="Clothing">پوشاک</option>
           <option value="Shoe Store">کفش فروشی</option>
@@ -112,7 +100,6 @@
           <option value="Sports Equipment">لوازم ورزشی</option>
           <option value="Bicycle Shop">دوچرخه فروشی</option>
         </optgroup>
-
         <optgroup label="🔧 خدمات">
           <option value="Barbershop">آرایشگاه مردانه</option>
           <option value="Beauty Salon">سالن زیبایی</option>
@@ -144,7 +131,6 @@
           <option value="Postal">خدمات پستی</option>
           <option value="Home Cleaning">نظافت منزل</option>
         </optgroup>
-
         <optgroup label="🏥 سلامت و درمان">
           <option value="Pharmacy">داروخانه</option>
           <option value="Doctor">پزشک عمومی</option>
@@ -166,7 +152,6 @@
           <option value="Traditional Medicine">طب سنتی</option>
           <option value="Midwifery">مامایی</option>
         </optgroup>
-
         <optgroup label="🎓 آموزش">
           <option value="Kindergarten">مهدکودک</option>
           <option value="School">دبستان / دبیرستان</option>
@@ -180,7 +165,6 @@
           <option value="Private Tutor">مربی خصوصی</option>
           <option value="Educational Consulting">مشاوره تحصیلی</option>
         </optgroup>
-
         <optgroup label="🏋️ ورزش و تفریح">
           <option value="Gym">باشگاه بدنسازی</option>
           <option value="Swimming Pool">استخر</option>
@@ -197,7 +181,6 @@
           <option value="Museum">موزه</option>
           <option value="Art Gallery">گالری هنری</option>
         </optgroup>
-
         <optgroup label="🚗 خودرو و حمل و نقل">
           <option value="Car Dealership">نمایشگاه خودرو</option>
           <option value="Car Wash">کارواش</option>
@@ -207,7 +190,6 @@
           <option value="Motorcycle Shop">موتورسیکلت فروشی</option>
           <option value="Moving Company">باربری</option>
         </optgroup>
-
         <optgroup label="🏨 اقامت و گردشگری">
           <option value="Hotel">هتل</option>
           <option value="Hotel Apartment">هتل آپارتمان</option>
@@ -217,7 +199,6 @@
           <option value="Travel Agency">آژانس مسافرتی</option>
           <option value="Tour Operator">تور گردشگری</option>
         </optgroup>
-
         <optgroup label="💼 اداری و حرفه‌ای">
           <option value="Company Office">دفتر شرکت</option>
           <option value="Technical Office">دفتر فنی</option>
@@ -231,7 +212,6 @@
           <option value="Publisher">انتشارات</option>
           <option value="News Agency">خبرگزاری</option>
         </optgroup>
-
         <optgroup label="🏭 تولید و صنعت">
           <option value="Workshop">کارگاه تولیدی</option>
           <option value="Wood Workshop">کارگاه چوب</option>
@@ -249,7 +229,14 @@
         </optgroup>
       </select>
 
-      <!-- === استان (جدید) === -->
+      <!-- === نام کسب‌وکار (اختیاری — از دسته‌بندی پر می‌شود) === -->
+      <label for="name_fa">نام کسب‌وکار (فارسی) — اختیاری</label>
+      <input id="name_fa" name="name_fa" maxlength="160" placeholder="اگر خالی باشد، از دسته‌بندی پر می‌شود">
+
+      <label for="name_en">نام کسب‌وکار (English) — اختیاری</label>
+      <input id="name_en" name="name_en" maxlength="160" placeholder="If empty, will be filled from category">
+
+      <!-- === استان (اجباری) === -->
       <label for="province">استان *</label>
       <select id="province" name="province" required>
         <option value="">انتخاب کنید</option>
@@ -286,26 +273,30 @@
         <option value="آذربایجان غربی">آذربایجان غربی</option>
       </select>
 
+      <!-- === شهر (وابسته به استان — اجباری) === -->
       <label for="city_fa">شهر (فارسی) *</label>
-      <input id="city_fa" name="city_fa" maxlength="100" required>
+      <select id="city_fa" name="city_fa" required>
+        <option value="">ابتدا استان را انتخاب کنید</option>
+      </select>
 
       <label for="city_en">شهر (English) *</label>
       <input id="city_en" name="city_en" maxlength="100" required>
 
-      <label for="address_fa">آدرس (فارسی) *</label>
-      <textarea id="address_fa" name="address_fa" maxlength="500" required></textarea>
+      <!-- === آدرس (اختیاری — از نقشه پر می‌شود) === -->
+      <label for="address_fa">آدرس (فارسی) — اختیاری</label>
+      <textarea id="address_fa" name="address_fa" maxlength="500" placeholder="با کلیک روی نقشه، خودکار پر می‌شود"></textarea>
 
-      <label for="address_en">آدرس (English) *</label>
-      <textarea id="address_en" name="address_en" maxlength="500" required></textarea>
+      <label for="address_en">آدرس (English) — اختیاری</label>
+      <textarea id="address_en" name="address_en" maxlength="500" placeholder="Auto-filled from map click"></textarea>
 
-      <!-- === نقشه و مختصات === -->
+      <!-- === نقشه و GPS === -->
       <label>موقعیت روی نقشه</label>
       <p class="hint" style="font-size:12px;color:#666;margin:4px 0 8px;">
-        روی نقشه کلیک کنید تا موقعیت کسب‌وکار مشخص شود، یا دکمه‌ی «پیدا کردن از روی آدرس» را بزنید.
+        روی نقشه کلیک کنید یا دکمه‌ی «📍 موقعیت فعلی من» را بزنید. آدرس خودکار پر می‌شود.
       </p>
       <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-        <button type="button" id="geocode-btn" style="padding:8px 12px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit;">
-          📍 پیدا کردن از روی آدرس
+        <button type="button" id="gps-btn" style="padding:8px 12px;background:#16a34a;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit;">
+          📍 موقعیت فعلی من
         </button>
         <button type="button" id="clear-location-btn" style="padding:8px 12px;background:#475569;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit;">
           🗑️ پاک کردن موقعیت
@@ -316,16 +307,16 @@
       <input id="lng" name="lng" type="hidden" readonly>
       <p id="location-status" class="hint" style="font-size:12px;color:#666;"></p>
 
-      <label for="description_fa">توضیحات (فارسی)</label>
+      <label for="description_fa">توضیحات (فارسی) — اختیاری</label>
       <textarea id="description_fa" name="description_fa" maxlength="2000"></textarea>
 
-      <label for="description_en">توضیحات (English)</label>
+      <label for="description_en">توضیحات (English) — اختیاری</label>
       <textarea id="description_en" name="description_en" maxlength="2000"></textarea>
 
-      <label for="phone">شماره تماس</label>
+      <label for="phone">شماره تماس — اختیاری</label>
       <input id="phone" name="phone" type="tel" maxlength="60">
 
-      <label for="tags">تگ‌ها (با کاما جدا کنید)</label>
+      <label for="tags">تگ‌ها (با کاما جدا کنید) — اختیاری</label>
       <input id="tags" name="tags">
 
       <button class="button button-primary" type="submit">ارسال درخواست</button>
@@ -334,10 +325,7 @@
     <p id="form-status" class="form-status" role="status" hidden></p>
   </main>
 
-  <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-
-  <!-- Tom Select JS (جستجو در select) -->
   <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
 
   <script>
@@ -346,176 +334,63 @@
       const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
 
       const CATEGORY_FA = {
-        // Food & Drink
-        "Restaurant": "رستوران",
-        "Fast Food": "فست‌فود",
-        "Café": "کافه",
-        "Coffee Shop": "قهوه‌فروشی",
-        "Tea House": "چای‌خانه",
-        "Juice & Ice Cream": "آبمیوه و بستنی",
-        "Pastry Shop": "قنادی",
-        "Bakery": "نانوایی",
-        "Kebab House": "کبابی",
-        "Pizza Shop": "پیتزا فروشی",
-        "Sandwich Shop": "ساندویچ فروشی",
-        "Rice Store": "برنج‌فروشی",
-        "Grocery Store": "خواربار فروشی",
-        "Supermarket": "سوپرمارکت",
-        "Fruits & Vegetables": "میوه و سبزی‌فروشی",
-        "Butcher": "قصابی",
-        "Poultry & Fish": "مرغ و ماهی فروشی",
-        "Dairy Shop": "لبنیات فروشی",
-        "Herbal Shop": "عطاری",
-        "Spice Shop": "ادویه‌فروشی",
-        "Nuts & Dried Fruits": "خشکبار فروشی",
-        "Beverage Store": "نوشیدنی فروشی",
-        // Shopping & Fashion
-        "Clothing": "پوشاک",
-        "Shoe Store": "کفش فروشی",
-        "Bag Store": "کیف فروشی",
-        "Sportswear": "پوشاک ورزشی",
-        "Bridal Shop": "لباس عروس",
-        "Fabric Store": "پارچه فروشی",
-        "Tailor": "خیاطی",
-        "Jewelry": "طلا و جواهر",
-        "Watch Shop": "ساعت فروشی",
-        "Optical Store": "عینک فروشی",
-        "Cosmetics": "لوازم آرایشی و بهداشتی",
-        "Perfume Shop": "عطر و ادکلن",
-        "Home Appliances": "لوازم خانگی",
-        "Kitchenware": "لوازم آشپزخانه",
-        "Furniture": "مبلمان و دکوراسیون",
-        "Carpet Store": "فرش و موکت",
-        "Curtains": "پرده و پارچه",
-        "Electronics": "لوازم برقی",
-        "Mobile Shop": "موبایل فروشی",
-        "Computer Store": "کامپیوتر و لپ‌تاپ",
-        "Bookstore": "کتاب فروشی",
-        "Stationery": "لوازم‌التحریر",
-        "Toy Store": "اسباب‌بازی",
-        "Flower Shop": "گل فروشی",
-        "Gift Shop": "هدیه فروشی",
-        "Sports Equipment": "لوازم ورزشی",
-        "Bicycle Shop": "دوچرخه فروشی",
-        // Services
-        "Barbershop": "آرایشگاه مردانه",
-        "Beauty Salon": "سالن زیبایی",
-        "Tattoo Studio": "خالکوبی",
-        "Massage": "ماساژ",
-        "Bathhouse / Spa": "حمام و سونا",
-        "Dry Cleaner": "خشکشویی",
-        "Laundry": "لباسشویی",
-        "Auto Repair": "تعمیرگاه خودرو",
-        "Motorcycle Repair": "تعمیرگاه موتورسیکلت",
-        "Auto Parts": "لوازم یدکی خودرو",
-        "Tire Shop": "لاستیک فروشی",
-        "Appliance Repair": "تعمیر لوازم خانگی",
-        "Phone Repair": "تعمیر موبایل",
-        "Computer Repair": "تعمیر کامپیوتر",
-        "Watch Repair": "تعمیر ساعت",
-        "Locksmith": "کلید سازی",
-        "Shoe Repair": "تعمیر کفش",
-        "Photography": "عکاسی",
-        "Printing": "چاپ و تبلیغات",
-        "Typing & Translation": "تایپ و ترجمه",
-        "Accounting": "حسابداری",
-        "Lawyer": "وکالت",
-        "Engineering": "مهندسی و معماری",
-        "Real Estate": "مشاور املاک",
-        "Insurance": "بیمه",
-        "Exchange": "صرافی",
-        "Banking": "خدمات بانکی",
-        "Postal": "خدمات پستی",
-        "Home Cleaning": "نظافت منزل",
-        // Health & Medical
-        "Pharmacy": "داروخانه",
-        "Doctor": "پزشک عمومی",
-        "Dentist": "دندانپزشکی",
-        "Cardiologist": "متخصص قلب",
-        "Pediatrician": "متخصص اطفال",
-        "Dermatologist": "متخصص پوست",
-        "Gynecologist": "متخصص زنان",
-        "Ophthalmologist": "متخصص چشم",
-        "Physiotherapy": "فیزیوتراپی",
-        "Laboratory": "آزمایشگاه",
-        "Radiology": "رادیولوژی",
-        "Sonography": "سونوگرافی",
-        "Clinic": "کلینیک",
-        "Hospital": "بیمارستان",
-        "Veterinary": "دامپزشکی",
-        "Psychology": "روانشناسی",
-        "Family Counseling": "مشاوره خانواده",
-        "Traditional Medicine": "طب سنتی",
-        "Midwifery": "مامایی",
-        // Education
-        "Kindergarten": "مهدکودک",
-        "School": "دبستان / دبیرستان",
-        "Language School": "آموزشگاه زبان",
-        "Driving School": "آموزشگاه رانندگی",
-        "Music School": "آموزشگاه موسیقی",
-        "Art School": "آموزشگاه هنر",
-        "Computer School": "آموزشگاه کامپیوتر",
-        "Test Prep": "آموزشگاه کنکور",
-        "Vocational School": "آموزشگاه فنی‌وحرفه‌ای",
-        "Private Tutor": "مربی خصوصی",
-        "Educational Consulting": "مشاوره تحصیلی",
-        // Sports & Recreation
-        "Gym": "باشگاه بدنسازی",
-        "Swimming Pool": "استخر",
-        "Sports Club": "باشگاه ورزشی",
-        "Football Field": "زمین فوتبال",
-        "Sports Hall": "سالن ورزشی",
-        "Martial Arts": "باشگاه رزمی",
-        "Yoga Studio": "باشگاه یوگا",
-        "Pilates Studio": "باشگاه پیلاتس",
-        "Amusement Park": "شهربازی",
-        "Playground": "پارک بازی",
-        "Cinema": "سینما",
-        "Theater": "تئاتر",
-        "Museum": "موزه",
-        "Art Gallery": "گالری هنری",
-        // Automotive
-        "Car Dealership": "نمایشگاه خودرو",
-        "Car Wash": "کارواش",
-        "Parking": "پارکینگ",
-        "Taxi Service": "تاکسی سرویس",
-        "Car Rental": "اجاره خودرو",
-        "Motorcycle Shop": "موتورسیکلت فروشی",
-        "Moving Company": "باربری",
-        // Accommodation
-        "Hotel": "هتل",
-        "Hotel Apartment": "هتل آپارتمان",
-        "Guest House": "مهمان‌پذیر",
-        "Inn": "مسافرخانه",
-        "Eco-lodge": "اقامتگاه بوم‌گردی",
-        "Travel Agency": "آژانس مسافرتی",
-        "Tour Operator": "تور گردشگری",
-        // Office
-        "Company Office": "دفتر شرکت",
-        "Technical Office": "دفتر فنی",
-        "Architecture Office": "دفتر معماری",
-        "Engineering Office": "دفتر مهندسی",
-        "Accounting Office": "دفتر حسابداری",
-        "Law Office": "دفتر وکالت",
-        "Insurance Office": "دفتر بیمه",
-        "Employment Agency": "دفتر استخدام",
-        "Printing House": "چاپخانه",
-        "Publisher": "انتشارات",
-        "News Agency": "خبرگزاری",
-        // Manufacturing
-        "Workshop": "کارگاه تولیدی",
-        "Wood Workshop": "کارگاه چوب",
-        "Metal Workshop": "کارگاه فلز",
-        "Sewing Workshop": "کارگاه خیاطی",
-        "Shoe Workshop": "کارگاه کفش",
-        "Gold Workshop": "کارگاه طلا",
-        "Pottery Workshop": "کارگاه سفال",
-        "Glass Workshop": "کارگاه شیشه",
-        "Electrical Workshop": "کارگاه برق",
-        "Plumbing Workshop": "کارگاه لوله‌کشی",
-        "Welding Workshop": "کارگاه جوشکاری",
-        "Printing Workshop": "کارگاه چاپ",
-        "Carpet Weaving": "کارگاه قالی‌بافی"
+        "Restaurant": "رستوران", "Fast Food": "فست‌فود", "Café": "کافه", "Coffee Shop": "قهوه‌فروشی", "Tea House": "چای‌خانه", "Juice & Ice Cream": "آبمیوه و بستنی", "Pastry Shop": "قنادی", "Bakery": "نانوایی", "Kebab House": "کبابی", "Pizza Shop": "پیتزا فروشی", "Sandwich Shop": "ساندویچ فروشی", "Rice Store": "برنج‌فروشی", "Grocery Store": "خواربار فروشی", "Supermarket": "سوپرمارکت", "Fruits & Vegetables": "میوه و سبزی‌فروشی", "Butcher": "قصابی", "Poultry & Fish": "مرغ و ماهی فروشی", "Dairy Shop": "لبنیات فروشی", "Herbal Shop": "عطاری", "Spice Shop": "ادویه‌فروشی", "Nuts & Dried Fruits": "خشکبار فروشی", "Beverage Store": "نوشیدنی فروشی",
+        "Clothing": "پوشاک", "Shoe Store": "کفش فروشی", "Bag Store": "کیف فروشی", "Sportswear": "پوشاک ورزشی", "Bridal Shop": "لباس عروس", "Fabric Store": "پارچه فروشی", "Tailor": "خیاطی", "Jewelry": "طلا و جواهر", "Watch Shop": "ساعت فروشی", "Optical Store": "عینک فروشی", "Cosmetics": "لوازم آرایشی و بهداشتی", "Perfume Shop": "عطر و ادکلن", "Home Appliances": "لوازم خانگی", "Kitchenware": "لوازم آشپزخانه", "Furniture": "مبلمان و دکوراسیون", "Carpet Store": "فرش و موکت", "Curtains": "پرده و پارچه", "Electronics": "لوازم برقی", "Mobile Shop": "موبایل فروشی", "Computer Store": "کامپیوتر و لپ‌تاپ", "Bookstore": "کتاب فروشی", "Stationery": "لوازم‌التحریر", "Toy Store": "اسباب‌بازی", "Flower Shop": "گل فروشی", "Gift Shop": "هدیه فروشی", "Sports Equipment": "لوازم ورزشی", "Bicycle Shop": "دوچرخه فروشی",
+        "Barbershop": "آرایشگاه مردانه", "Beauty Salon": "سالن زیبایی", "Tattoo Studio": "خالکوبی", "Massage": "ماساژ", "Bathhouse / Spa": "حمام و سونا", "Dry Cleaner": "خشکشویی", "Laundry": "لباسشویی", "Auto Repair": "تعمیرگاه خودرو", "Motorcycle Repair": "تعمیرگاه موتورسیکلت", "Auto Parts": "لوازم یدکی خودرو", "Tire Shop": "لاستیک فروشی", "Appliance Repair": "تعمیر لوازم خانگی", "Phone Repair": "تعمیر موبایل", "Computer Repair": "تعمیر کامپیوتر", "Watch Repair": "تعمیر ساعت", "Locksmith": "کلید سازی", "Shoe Repair": "تعمیر کفش", "Photography": "عکاسی", "Printing": "چاپ و تبلیغات", "Typing & Translation": "تایپ و ترجمه", "Accounting": "حسابداری", "Lawyer": "وکالت", "Engineering": "مهندسی و معماری", "Real Estate": "مشاور املاک", "Insurance": "بیمه", "Exchange": "صرافی", "Banking": "خدمات بانکی", "Postal": "خدمات پستی", "Home Cleaning": "نظافت منزل",
+        "Pharmacy": "داروخانه", "Doctor": "پزشک عمومی", "Dentist": "دندانپزشکی", "Cardiologist": "متخصص قلب", "Pediatrician": "متخصص اطفال", "Dermatologist": "متخصص پوست", "Gynecologist": "متخصص زنان", "Ophthalmologist": "متخصص چشم", "Physiotherapy": "فیزیوتراپی", "Laboratory": "آزمایشگاه", "Radiology": "رادیولوژی", "Sonography": "سونوگرافی", "Clinic": "کلینیک", "Hospital": "بیمارستان", "Veterinary": "دامپزشکی", "Psychology": "روانشناسی", "Family Counseling": "مشاوره خانواده", "Traditional Medicine": "طب سنتی", "Midwifery": "مامایی",
+        "Kindergarten": "مهدکودک", "School": "دبستان / دبیرستان", "Language School": "آموزشگاه زبان", "Driving School": "آموزشگاه رانندگی", "Music School": "آموزشگاه موسیقی", "Art School": "آموزشگاه هنر", "Computer School": "آموزشگاه کامپیوتر", "Test Prep": "آموزشگاه کنکور", "Vocational School": "آموزشگاه فنی‌وحرفه‌ای", "Private Tutor": "مربی خصوصی", "Educational Consulting": "مشاوره تحصیلی",
+        "Gym": "باشگاه بدنسازی", "Swimming Pool": "استخر", "Sports Club": "باشگاه ورزشی", "Football Field": "زمین فوتبال", "Sports Hall": "سالن ورزشی", "Martial Arts": "باشگاه رزمی", "Yoga Studio": "باشگاه یوگا", "Pilates Studio": "باشگاه پیلاتس", "Amusement Park": "شهربازی", "Playground": "پارک بازی", "Cinema": "سینما", "Theater": "تئاتر", "Museum": "موزه", "Art Gallery": "گالری هنری",
+        "Car Dealership": "نمایشگاه خودرو", "Car Wash": "کارواش", "Parking": "پارکینگ", "Taxi Service": "تاکسی سرویس", "Car Rental": "اجاره خودرو", "Motorcycle Shop": "موتورسیکلت فروشی", "Moving Company": "باربری",
+        "Hotel": "هتل", "Hotel Apartment": "هتل آپارتمان", "Guest House": "مهمان‌پذیر", "Inn": "مسافرخانه", "Eco-lodge": "اقامتگاه بوم‌گردی", "Travel Agency": "آژانس مسافرتی", "Tour Operator": "تور گردشگری",
+        "Company Office": "دفتر شرکت", "Technical Office": "دفتر فنی", "Architecture Office": "دفتر معماری", "Engineering Office": "دفتر مهندسی", "Accounting Office": "دفتر حسابداری", "Law Office": "دفتر وکالت", "Insurance Office": "دفتر بیمه", "Employment Agency": "دفتر استخدام", "Printing House": "چاپخانه", "Publisher": "انتشارات", "News Agency": "خبرگزاری",
+        "Workshop": "کارگاه تولیدی", "Wood Workshop": "کارگاه چوب", "Metal Workshop": "کارگاه فلز", "Sewing Workshop": "کارگاه خیاطی", "Shoe Workshop": "کارگاه کفش", "Gold Workshop": "کارگاه طلا", "Pottery Workshop": "کارگاه سفال", "Glass Workshop": "کارگاه شیشه", "Electrical Workshop": "کارگاه برق", "Plumbing Workshop": "کارگاه لوله‌کشی", "Welding Workshop": "کارگاه جوشکاری", "Printing Workshop": "کارگاه چاپ", "Carpet Weaving": "کارگاه قالی‌بافی"
+      };
+
+      // === نگاشت استان → شهرها ===
+      const PROVINCE_CITIES = {
+        "تهران": ["تهران", "اسلامشهر", "شهریار", "ورامین", "ری", "پاکدشت", "دماوند", "فیروزکوه", "رباط‌کریم", "پیشوا"],
+        "اصفهان": ["اصفهان", "کاشان", "نجف‌آباد", "خمینی‌شهر", "شهرضا", "شاهین‌شهر", "فولادشهر", "زرین‌شهر"],
+        "فارس": ["شیراز", "مرودشت", "کازرون", "فسا", "جهرم", "لار", "آباده", "داراب"],
+        "خراسان رضوی": ["مشهد", "نیشابور", "سبزوار", "تربت حیدریه", "قوچان", "کاشمر", "گناباد"],
+        "آذربایجان شرقی": ["تبریز", "مراغه", "مرند", "میانه", "اهر", "بناب", "سراب"],
+        "البرز": ["کرج", "فردیس", "هشتگرد", "نظرآباد", "محمدشهر"],
+        "خوزستان": ["اهواز", "آبادان", "خرمشهر", "دزفول", "اندیمشک", "ماهشهر", "بهبهان"],
+        "قم": ["قم"],
+        "گیلان": ["رشت", "بندر انزلی", "لاهیجان", "لنگرود", "آستارا", "تالش"],
+        "یزد": ["یزد", "میبد", "اردکان", "بافق", "مهریز"],
+        "گلستان": ["گرگان", "گنبد کاووس", "آق قلا", "بندر ترکمن", "علی‌آباد", "کردکوی", "آزادشهر"],
+        "مازندران": ["ساری", "بابل", "آمل", "قائم‌شهر", "نوشهر", "چالوس", "رامسر", "تنکابن"],
+        "کرمان": ["کرمان", "رفسنجان", "سیرجان", "بم", "جیرفت", "زرند"],
+        "کرمانشاه": ["کرمانشاه", "اسلام‌آباد غرب", "هرسین", "سنقر", "کنگاور"],
+        "سیستان و بلوچستان": ["زاهدان", "زابل", "ایرانشهر", "چابهار", "سراوان"],
+        "همدان": ["همدان", "ملایر", "نهاوند", "تویسرکان", "اسدآباد"],
+        "مرکزی": ["اراک", "ساوه", "خمین", "محلات", "دلیجان"],
+        "قزوین": ["قزوین", "الوند", "تاکستان", "آبیک", "بوئین‌زهرا"],
+        "سمنان": ["سمنان", "شاهرود", "دامغان", "گرمسار", "مهدی‌شهر"],
+        "بوشهر": ["بوشهر", "برازجان", "بندر گناوه", "خورموج", "دیر"],
+        "هرمزگان": ["بندرعباس", "قشم", "کیش", "میناب", "بندر لنگه"],
+        "اردبیل": ["اردبیل", "پارس‌آباد", "مشگین‌شهر", "خلخال", "گرمی"],
+        "زنجان": ["زنجان", "ابهر", "خرمدره", "قیدار"],
+        "کردستان": ["سنندج", "سقز", "بانه", "مریوان", "بیجار"],
+        "لرستان": ["خرم‌آباد", "بروجرد", "دورود", "الیگودرز", "کوهدشت"],
+        "چهارمحال و بختیاری": ["شهرکرد", "بروجن", "فارسان", "لردگان"],
+        "کهگیلویه و بویراحمد": ["یاسوج", "دوگنبدان", "دهدشت"],
+        "ایلام": ["ایلام", "مهران", "دهلران", "آبدانان"],
+        "خراسان شمالی": ["بجنورد", "شیروان", "اسفراین", "آشخانه"],
+        "خراسان جنوبی": ["بیرجند", "قائن", "فردوس", "نهبندان"],
+        "آذربایجان غربی": ["ارومیه", "خوی", "بوکان", "مهاباد", "میاندوآب", "سلماس"]
+      };
+
+      const CITY_EN = {
+        "تهران": "Tehran", "اصفهان": "Isfahan", "شیراز": "Shiraz", "مشهد": "Mashhad",
+        "تبریز": "Tabriz", "کرج": "Karaj", "اهواز": "Ahvaz", "قم": "Qom",
+        "رشت": "Rasht", "یزد": "Yazd", "گرگان": "Gorgan", "ساری": "Sari",
+        "کرمان": "Kerman", "کرمانشاه": "Kermanshah", "زاهدان": "Zahedan", "همدان": "Hamedan",
+        "اراک": "Arak", "قزوین": "Qazvin", "سمنان": "Semnan", "بوشهر": "Bushehr",
+        "بندرعباس": "Bandar Abbas", "اردبیل": "Ardabil", "زنجان": "Zanjan", "سنندج": "Sanandaj",
+        "خرم‌آباد": "Khorramabad", "شهرکرد": "Shahrekord", "یاسوج": "Yasuj", "ایلام": "Ilam",
+        "بجنورد": "Bojnord", "بیرجند": "Birjand", "ارومیه": "Urmia", "گنبد کاووس": "Gonbad-e Kavus",
+        "آق قلا": "Aq Qala", "بندر ترکمن": "Bandar Torkaman"
       };
 
       const form = document.getElementById("advertise-form");
@@ -523,16 +398,21 @@
       const latInput = document.getElementById("lat");
       const lngInput = document.getElementById("lng");
       const locationStatus = document.getElementById("location-status");
+      const provinceSelect = document.getElementById("province");
+      const cityFaSelect = document.getElementById("city_fa");
+      const cityEnInput = document.getElementById("city_en");
+      const addressFaInput = document.getElementById("address_fa");
+      const addressEnInput = document.getElementById("address_en");
+      const nameFaInput = document.getElementById("name_fa");
+      const nameEnInput = document.getElementById("name_en");
+      const categorySelect = document.getElementById("category");
 
-      // === Tom Select: جستجو در خود select دسته‌بندی ===
+      // === Tom Select ===
       let tomSelectInstance = null;
       if (typeof TomSelect !== "undefined") {
         tomSelectInstance = new TomSelect("#category", {
           create: false,
-          sortField: {
-            field: "text",
-            direction: "asc"
-          },
+          sortField: { field: "text", direction: "asc" },
           placeholder: "جستجو یا انتخاب دسته...",
           maxOptions: null,
           searchField: ["text"],
@@ -540,13 +420,51 @@
         });
       }
 
-      // === نقشه و Geocoding ===
+      // === استان → شهر ===
+      function updateCities() {
+        const province = provinceSelect.value;
+        cityFaSelect.innerHTML = '<option value="">انتخاب کنید</option>';
+        if (!province || !PROVINCE_CITIES[province]) {
+          cityFaSelect.innerHTML = '<option value="">ابتدا استان را انتخاب کنید</option>';
+          return;
+        }
+        PROVINCE_CITIES[province].forEach(city => {
+          const opt = document.createElement("option");
+          opt.value = city;
+          opt.textContent = city;
+          cityFaSelect.appendChild(opt);
+        });
+      }
+
+      provinceSelect.addEventListener("change", updateCities);
+
+      // === شهر فارسی → شهر انگلیسی ===
+      cityFaSelect.addEventListener("change", () => {
+        const cityFa = cityFaSelect.value;
+        if (cityFa && CITY_EN[cityFa]) {
+          cityEnInput.value = CITY_EN[cityFa];
+        }
+      });
+
+      // === نام خودکار از دسته‌بندی ===
+      categorySelect.addEventListener("change", () => {
+        const catEn = categorySelect.value;
+        const catFa = CATEGORY_FA[catEn] || catEn;
+        if (!nameFaInput.value.trim() && catFa) {
+          nameFaInput.value = catFa;
+        }
+        if (!nameEnInput.value.trim() && catEn) {
+          nameEnInput.value = catEn;
+        }
+      });
+
+      // === نقشه ===
       let map = null;
       let marker = null;
 
       function initMap() {
         if (typeof L === "undefined") return;
-        map = L.map("map").setView([35.6892, 51.3890], 11); // تهران
+        map = L.map("map").setView([35.6892, 51.3890], 11);
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution: "© OpenStreetMap contributors",
           maxZoom: 19
@@ -554,8 +472,7 @@
 
         map.on("click", (e) => {
           setMarker(e.latlng.lat, e.latlng.lng);
-          locationStatus.textContent = `📍 موقعیت انتخاب شد: ${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
-          locationStatus.style.color = "#22c55e";
+          reverseGeocode(e.latlng.lat, e.latlng.lng);
         });
       }
 
@@ -564,54 +481,57 @@
         marker = L.marker([lat, lng]).addTo(map);
         latInput.value = lat.toFixed(6);
         lngInput.value = lng.toFixed(6);
+        locationStatus.textContent = `📍 موقعیت: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        locationStatus.style.color = "#22c55e";
       }
 
-      async function geocodeAddress() {
-        const cityEn = document.getElementById("city_en").value.trim();
-        const addressEn = document.getElementById("address_en").value.trim();
-        const cityFa = document.getElementById("city_fa").value.trim();
-        const addressFa = document.getElementById("address_fa").value.trim();
-        const province = document.getElementById("province").value.trim();
+      // === Reverse Geocoding (مختصات → آدرس) ===
+      async function reverseGeocode(lat, lng) {
+        try {
+          const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=fa,en`;
+          const res = await fetch(url);
+          const data = await res.json();
+          if (data && data.display_name) {
+            addressFaInput.value = data.display_name;
+            // تلاش برای آدرس انگلیسی
+            const urlEn = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=en`;
+            const resEn = await fetch(urlEn);
+            const dataEn = await resEn.json();
+            if (dataEn && dataEn.display_name) {
+              addressEnInput.value = dataEn.display_name;
+            }
+          }
+        } catch (e) {
+          console.warn("Reverse geocode failed:", e);
+        }
+      }
 
-        const query = [addressEn, cityEn, province].filter(Boolean).join(", ")
-          || [addressFa, cityFa, province].filter(Boolean).join(", ");
-
-        if (!query) {
-          locationStatus.textContent = "❌ لطفاً ابتدا آدرس، شهر یا استان را وارد کنید";
+      // === GPS ===
+      document.getElementById("gps-btn").addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          locationStatus.textContent = "❌ مرورگر از GPS پشتیبانی نمی‌کند";
           locationStatus.style.color = "#ef4444";
           return;
         }
-
-        locationStatus.textContent = "⏳ در حال جستجوی آدرس...";
+        locationStatus.textContent = "⏳ در حال دریافت موقعیت...";
         locationStatus.style.color = "#94a3b8";
 
-        try {
-          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`;
-          const res = await fetch(url, {
-            headers: { "Accept-Language": "fa,en" }
-          });
-          const data = await res.json();
-
-          if (!data || data.length === 0) {
-            locationStatus.textContent = "❌ آدرس پیدا نشد. لطفاً روی نقشه کلیک کنید.";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            setMarker(lat, lng);
+            if (map) map.setView([lat, lng], 16);
+            reverseGeocode(lat, lng);
+          },
+          (err) => {
+            locationStatus.textContent = "❌ خطا در GPS: " + err.message;
             locationStatus.style.color = "#ef4444";
-            return;
-          }
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      });
 
-          const { lat, lon, display_name } = data[0];
-          const latNum = parseFloat(lat);
-          const lngNum = parseFloat(lon);
-          setMarker(latNum, lngNum);
-          map.setView([latNum, lngNum], 15);
-          locationStatus.textContent = `✅ موقعیت پیدا شد: ${display_name.substring(0, 80)}`;
-          locationStatus.style.color = "#22c55e";
-        } catch (err) {
-          locationStatus.textContent = "❌ خطا در جستجو: " + err.message;
-          locationStatus.style.color = "#ef4444";
-        }
-      }
-
-      document.getElementById("geocode-btn").addEventListener("click", geocodeAddress);
       document.getElementById("clear-location-btn").addEventListener("click", () => {
         if (marker) { map.removeLayer(marker); marker = null; }
         latInput.value = "";
@@ -620,7 +540,6 @@
         locationStatus.style.color = "#94a3b8";
       });
 
-      // === راه‌اندازی نقشه ===
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initMap);
       } else {
@@ -637,6 +556,9 @@
         const categoryEn = String(fd.get("category") || "");
         const categoryFa = CATEGORY_FA[categoryEn] || categoryEn;
 
+        const nameFa = String(fd.get("name_fa") || "").trim() || categoryFa;
+        const nameEn = String(fd.get("name_en") || "").trim() || categoryEn;
+
         const payload = {
           city: {
             fa: String(fd.get("city_fa") || "").trim(),
@@ -649,16 +571,16 @@
           lat: latInput.value ? parseFloat(latInput.value) : null,
           lng: lngInput.value ? parseFloat(lngInput.value) : null,
           fa: {
-            name: String(fd.get("name_fa") || "").trim(),
+            name: nameFa,
             category: categoryFa,
-            address: String(fd.get("address_fa") || "").trim(),
+            address: String(fd.get("address_fa") || "").trim() || "—",
             description: String(fd.get("description_fa") || "").trim(),
             tags
           },
           en: {
-            name: String(fd.get("name_en") || "").trim(),
+            name: nameEn,
             category: categoryEn,
-            address: String(fd.get("address_en") || "").trim(),
+            address: String(fd.get("address_en") || "").trim() || "—",
             description: String(fd.get("description_en") || "").trim(),
             tags
           }
@@ -679,6 +601,7 @@
           if (tomSelectInstance) tomSelectInstance.clear();
           if (marker) { map.removeLayer(marker); marker = null; }
           locationStatus.textContent = "";
+          updateCities();
         } catch (err) {
           status.textContent = "خطا: " + err.message;
           status.style.color = "red";
