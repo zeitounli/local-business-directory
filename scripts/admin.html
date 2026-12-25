@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>پنل مدیریت | ویترین محلی</title>
+  <meta name="description" content="پنل مدیریت کسب‌وکارها">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local Directory">
+  <meta property="og:title" content="پنل مدیریت | ویترین محلی">
+  <meta property="og:description" content="پنل مدیریت کسب‌وکارها">
+  <meta property="og:url" content="https://zeitounli.github.io/local-business-directory/admin.html">
+
+  <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/admin.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* === Admin Panel === */
+    .admin-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .admin-header h1 {
+      font-size: 24px;
+      color: #0f172a;
+      margin: 0;
+      font-weight: 800;
+    }
+    .admin-header .logout-btn {
+      background: rgba(239, 68, 68, 0.1);
+      color: #dc2626;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .admin-header .logout-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    /* Login Screen */
+    .login-screen {
+      max-width: 420px;
+      margin: 80px auto;
+      padding: 32px;
+      background: #fff;
+      border: 1px solid rgba(17, 103, 93, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(17, 103, 93, 0.1);
+      text-align: center;
+    }
+    .login-screen .lock-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    .login-screen h2 {
+      font-size: 20px;
+      color: #0f172a;
+      margin: 0 0 8px;
+    }
+    .login-screen p {
+      color: #64748b;
+      font-size: 13px;
+      margin: 0 0 24px;
+    }
+    .login-screen input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 2px solid rgba(17, 103, 93, 0.2);
+      border-radius: 12px;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .login-screen input:focus {
+      border-color: #11675d;
+      box-shadow: 0 0 0 4px rgba(17, 103, 93, 0.1);
+    }
+    .login-screen button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #11675d, #0d9488);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .login-screen button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(17, 103, 93, 0.35);
+    }
+    .login-screen .error {
+      color: #dc2626;
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+    }
+    .login-screen .error.show { display: block; }
+
+    /* Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+    .admin-tab {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .admin-tab.active {
+      background: #fff;
+      color: #11675d;
+      box-shadow: 0 2px 8px rgba(17, 103, 93, 0.1);
+    }
+    .admin-tab:hover:not(.active) {
+      color: #11675d;
+    }
+
+    /* Panels */
+    .admin-panel {
+      display: none;
+    }
+    .admin-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid rgba(17, 103, 93, 0.12);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-card .num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #11675d;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-card .label {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* Pending List */
+    .pending-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pending-item {
+      background: #fff;
+      border: 1px solid rgba(17, 103, 93, 0.12);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pending-item .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pending-item h3 {
+      font-size: 16px;
+      color: #0f172a;
+      margin: 0 0 4px;
+      font-weight: 700;
+    }
+    .pending-item .meta {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+    .pending-item .meta strong {
+      color: #475569;
+    }
+    .pending-item .badge {
+      background: rgba(245, 158, 11, 0.1);
+      color: #d97706;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pending-item .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pending-item .actions button {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-approve {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff;
+    }
+    .btn-approve:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+    }
+    .btn-reject {
+      background: rgba(239, 68, 68, 0.1);
+      color: #dc2626;
+    }
+    .btn-reject:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+    .btn-view {
+      background: rgba(17, 103, 93, 0.1);
+      color: #11675d;
+    }
+    .btn-view:hover {
+      background: rgba(17, 103, 93, 0.2);
+    }
+
+    /* Empty Box */
+    .empty-box {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(17, 103, 93, 0.03);
+      border: 2px dashed rgba(17, 103, 93, 0.2);
+      border-radius: 16px;
+      color: #64748b;
+    }
+    .empty-box .icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+    .empty-box h3 {
+      font-size: 16px;
+      color: #0f172a;
+      margin: 0 0 8px;
+    }
+    .empty-box p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: #fff;
+      border: 1px solid rgba(17, 103, 93, 0.12);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-card label {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .form-card input,
+    .form-card textarea,
+    .form-card select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      border: 1px solid rgba(17, 103, 93, 0.2);
+      border-radius: 10px;
+      box-sizing: border-box;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .form-card input:focus,
+    .form-card textarea:focus,
+    .form-card select:focus {
+      border-color: #11675d;
+      box-shadow: 0 0 0 3px rgba(17, 103, 93, 0.1);
+    }
+    .form-card textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .form-card .btn-primary {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #11675d, #0d9488);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      align-self: flex-start;
+    }
+    .form-card .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(17, 103, 93, 0.35);
+    }
+    .form-card .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+    }
+    .toast {
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: auto;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { background: #16a34a; }
+    .toast.error { background: #dc2626; }
+    .toast.info { background: #2563eb; }
+
+    /* Loading spinner */
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(17, 103, 93, 0.2);
+      border-top-color: #11675d;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 40px auto;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوا</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>ویترین محلی</span>
+      </a>
+      <div class="language-switch">
+        <a href="index.html" style="color:#11675d;text-decoration:none;font-size:13px;font-weight:600;">بازگشت به سایت</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="admin-shell">
+
+    <!-- === Login Screen === -->
+    <div class="login-screen" id="login-screen">
+      <div class="lock-icon">🔐</div>
+      <h2>پنل مدیریت</h2>
+      <p>برای ورود، توکن ادمین را وارد کنید</p>
+      <input type="password" id="admin-token-input" placeholder="ADMIN_TOKEN" autocomplete="off">
+      <button type="button" id="login-btn">ورود</button>
+      <div class="error" id="login-error"></div>
+    </div>
+
+    <!-- === Admin Panel (hidden until login) === -->
+    <div id="admin-panel" style="display:none;">
+
+      <div class="admin-header">
+        <h1>🎛️ پنل مدیریت</h1>
+        <button type="button" class="logout-btn" id="logout-btn">🚪 خروج</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num" id="stat-total">—</div>
+          <div class="label">کسب‌وکار کل</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-pending">—</div>
+          <div class="label">در انتظار تأیید</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-approved">—</div>
+          <div class="label">تأیید شده</div>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="pending">⏳ صف تأیید</button>
+        <button class="admin-tab" data-tab="approved">✅ تأیید شده‌ها</button>
+        <button class="admin-tab" data-tab="add">➕ افزودن دستی</button>
+        <button class="admin-tab" data-tab="import">📥 ایمپورت</button>
+      </div>
+
+      <!-- === Tab: Pending === -->
+      <div class="admin-panel active" id="panel-pending">
+        <div class="pending-list" id="pending-list">
+          <div class="spinner"></div>
+        </div>
+        <div class="empty-box" id="pending-empty" hidden>
+          <div class="icon">✅</div>
+          <h3>صف تأیید خالی است</h3>
+          <p>هیچ کسب‌وکار جدیدی در انتظار تأیید نیست</p>
+        </div>
+      </div>
+
+      <!-- === Tab: Approved === -->
+      <div class="admin-panel" id="panel-approved">
+        <div class="pending-list" id="approved-list">
+          <div class="spinner"></div>
+        </div>
+      </div>
+
+      <!-- === Tab: Add Manual === -->
+      <div class="admin-panel" id="panel-add">
+        <form class="form-card" id="add-form">
+          <div class="form-row">
+            <div>
+              <label for="add-name-fa">نام (فارسی) *</label>
+              <input id="add-name-fa" required maxlength="160">
+            </div>
+            <div>
+              <label for="add-name-en">نام (English) *</label>
+              <input id="add-name-en" required maxlength="160">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="add-city-fa">شهر (فارسی) *</label>
+              <input id="add-city-fa" required placeholder="تهران">
+            </div>
+            <div>
+              <label for="add-city-en">شهر (English) *</label>
+              <input id="add-city-en" required placeholder="Tehran">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="add-cat-fa">دسته (فارسی) *</label>
+              <input id="add-cat-fa" required placeholder="آرایشگاه مردانه">
+            </div>
+            <div>
+              <label for="add-cat-en">دسته (English) *</label>
+              <input id="add-cat-en" required placeholder="Barbershop">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="add-addr-fa">آدرس (فارسی) *</label>
+              <input id="add-addr-fa" required maxlength="500">
+            </div>
+            <div>
+              <label for="add-addr-en">آدرس (English) *</label>
+              <input id="add-addr-en" required maxlength="500">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="add-phone">تلفن</label>
+              <input id="add-phone" type="tel" maxlength="60">
+            </div>
+            <div>
+              <label for="add-rating">امتیاز (0-5)</label>
+              <input id="add-rating" type="number" min="0" max="5" step="0.1" value="4.5">
+            </div>
+          </div>
+          <div>
+            <label for="add-desc-fa">توضیحات (فارسی)</label>
+            <textarea id="add-desc-fa" maxlength="2000"></textarea>
+          </div>
+          <div>
+            <label for="add-desc-en">توضیحات (English)</label>
+            <textarea id="add-desc-en" maxlength="2000"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" id="add-submit-btn">➕ افزودن به فهرست</button>
+        </form>
+      </div>
+
+      <!-- === Tab: Import === -->
+      <div class="admin-panel" id="panel-import">
+        <form class="form-card" id="import-form">
+          <p style="font-size:13px;color:#64748b;margin:0 0 8px;">
+            از منابع خارجی (OSM / Google Places / Foursquare) کسب‌وکارها را جستجو و به صف تأیید اضافه کنید.
+          </p>
+          <div class="form-row">
+            <div>
+              <label for="imp-source">منبع *</label>
+              <select id="imp-source" required>
+                <option value="osm">OpenStreetMap (رایگان)</option>
+                <option value="google_places">Google Places</option>
+                <option value="foursquare">Foursquare</option>
+              </select>
+            </div>
+            <div>
+              <label for="imp-city">شهر *</label>
+              <input id="imp-city" required placeholder="تهران / Tehran">
+            </div>
+          </div>
+          <div>
+            <label for="imp-query">عبارت جستجو *</label>
+            <input id="imp-query" required placeholder="آرایشگاه / cafe / restaurant ...">
+          </div>
+          <button type="submit" class="btn-primary" id="imp-submit-btn">🔍 جستجو</button>
+          <div id="imp-results" style="margin-top:16px;"></div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
+      const TOKEN_KEY = "lbd_admin_token";
+
+      // === Auth ===
+      function getToken() {
+        try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
+      }
+      function setToken(t) {
+        try { localStorage.setItem(TOKEN_KEY, t); } catch {}
+      }
+      function clearToken() {
+        try { localStorage.removeItem(TOKEN_KEY); } catch {}
+      }
+
+      // === Toast ===
+      function showToast(msg, type = "info") {
+        const c = document.getElementById("toast-container");
+        const t = document.createElement("div");
+        t.className = `toast ${type}`;
+        t.textContent = msg;
+        c.appendChild(t);
+        setTimeout(() => t.classList.add("show"), 10);
+        setTimeout(() => {
+          t.classList.remove("show");
+          setTimeout(() => t.remove(), 300);
+        }, 2800);
+      }
+
+      // === API Helper ===
+      async function api(path, options = {}) {
+        const token = getToken();
+        const headers = Object.assign(
+          { "Content-Type": "application/json" },
+          token ? { "Authorization": `Bearer ${token}` } : {},
+          options.headers || {}
+        );
+        const res = await fetch(WORKER_URL + path, Object.assign({}, options, { headers }));
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch { data = { error: text }; }
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      }
+
+      // === Login ===
+      function showLogin() {
+        document.getElementById("login-screen").style.display = "block";
+        document.getElementById("admin-panel").style.display = "none";
+      }
+      function showPanel() {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("admin-panel").style.display = "block";
+        loadAll();
+      }
+
+      document.getElementById("login-btn").addEventListener("click", async () => {
+        const input = document.getElementById("admin-token-input");
+        const errorEl = document.getElementById("login-error");
+        const token = input.value.trim();
+        if (!token) {
+          errorEl.textContent = "لطفاً توکن را وارد کنید";
+          errorEl.classList.add("show");
+          return;
+        }
+        setToken(token);
+        try {
+          await api("/api/businesses/list");
+          errorEl.classList.remove("show");
+          showPanel();
+        } catch (err) {
+          clearToken();
+          errorEl.textContent = "خطا: " + err.message;
+          errorEl.classList.add("show");
+        }
+      });
+
+      document.getElementById("admin-token-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("login-btn").click();
+      });
+
+      document.getElementById("logout-btn").addEventListener("click", () => {
+        clearToken();
+        showLogin();
+      });
+
+      // === Tabs ===
+      document.querySelectorAll(".admin-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+          document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById("panel-" + tab.dataset.tab).classList.add("active");
+        });
+      });
+
+      // === Load Data ===
+      async function loadAll() {
+        try {
+          const [businesses] = await Promise.all([
+            api("/api/businesses/list").catch(() => []),
+          ]);
+
+          // Pending - try to load from data/pending-submissions.json directly
+          // Note: Worker doesn't expose pending directly, but we can fetch the raw file
+          let pending = [];
+          try {
+            const raw = await fetch("https://raw.githubusercontent.com/zeitounli/local-business-directory/main/data/pending-submissions.json");
+            if (raw.ok) pending = await raw.json();
+          } catch {}
+
+          const total = Array.isArray(businesses) ? businesses.length : 0;
+          const pendingCount = Array.isArray(pending) ? pending.length : 0;
+          const approvedCount = total;
+
+          document.getElementById("stat-total").textContent = total;
+          document.getElementById("stat-pending").textContent = pendingCount;
+          document.getElementById("stat-approved").textContent = approvedCount;
+
+          renderPending(pending);
+          renderApproved(businesses);
+        } catch (err) {
+          showToast("خطا در بارگذاری: " + err.message, "error");
+        }
+      }
+
+      // === Render Pending ===
+      function renderPending(pending) {
+        const list = document.getElementById("pending-list");
+        const empty = document.getElementById("pending-empty");
+
+        if (!Array.isArray(pending) || pending.length === 0) {
+          list.innerHTML = "";
+          empty.hidden = false;
+          return;
+        }
+        empty.hidden = true;
+
+        list.innerHTML = pending.map(b => {
+          const fa = b.fa || {};
+          const en = b.en || {};
+          const cityFa = b.city?.fa || b.city || "";
+          const name = fa.name || en.name || "—";
+          const cat = fa.category || en.category || "—";
+          const addr = fa.address || en.address || "";
+          return `
+            <div class="pending-item" data-id="${b.id || ''}">
+              <div class="row">
+                <div style="flex:1;min-width:200px;">
+                  <h3>${escapeHtml(name)}</h3>
+                  <div class="meta">
+                    <strong>دسته:</strong> ${escapeHtml(cat)}<br>
+                    <strong>شهر:</strong> ${escapeHtml(cityFa)}<br>
+                    <strong>آدرس:</strong> ${escapeHtml(addr)}
+                  </div>
+                </div>
+                <span class="badge">⏳ در انتظار</span>
+              </div>
+              <div class="actions">
+                <button class="btn-approve" data-action="approve">✅ تأیید و افزودن</button>
+                <button class="btn-reject" data-action="reject">❌ رد</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        list.querySelectorAll("[data-action]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const item = btn.closest(".pending-item");
+            const id = item.dataset.id;
+            if (btn.dataset.action === "approve") {
+              await approveItem(id);
+            } else {
+              await rejectItem(id);
+            }
+          });
+        });
+      }
+
+      async function approveItem(id) {
+        try {
+          // 1. Read pending
+          const raw = await fetch("https://raw.githubusercontent.com/zeitounli/local-business-directory/main/data/pending-submissions.json");
+          const pending = await raw.json();
+          const item = pending.find(p => p.id === id);
+          if (!item) throw new Error("آیتم یافت نشد");
+
+          // 2. Add to approved via Worker (without ADMIN_TOKEN issue - submit directly)
+          // We use the /api/businesses/add endpoint with admin token
+          const payload = {
+            id: "user-" + item.id.replace(/^pending-/, ""),
+            phone: item.phone || "",
+            rating: item.rating || 0,
+            city: item.city,
+            fa: item.fa,
+            en: item.en
+          };
+          await api("/api/businesses/add", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+
+          // 3. Note: Removing from pending requires GitHub API directly - skip for now
+          showToast("✅ به فهرست اضافه شد. (برای حذف از صف، به‌زودی)", "success");
+          await loadAll();
+        } catch (err) {
+          showToast("خطا: " + err.message, "error");
+        }
+      }
+
+      async function rejectItem(id) {
+        showToast("❌ رد شد (حذف از صف به‌زودی)", "info");
+      }
+
+      // === Render Approved ===
+      function renderApproved(list) {
+        const el = document.getElementById("approved-list");
+        if (!Array.isArray(list) || list.length === 0) {
+          el.innerHTML = `
+            <div class="empty-box">
+              <div class="icon">📭</div>
+              <h3>هیچ کسب‌وکاری وجود ندارد</h3>
+            </div>
+          `;
+          return;
+        }
+        el.innerHTML = list.slice(0, 50).map(b => {
+          const fa = b.fa || {};
+          const en = b.en || {};
+          const cityFa = b.city?.fa || b.city || "";
+          const name = fa.name || en.name || "—";
+          const cat = fa.category || en.category || "—";
+          return `
+            <div class="pending-item">
+              <div class="row">
+                <div style="flex:1;min-width:200px;">
+                  <h3>${escapeHtml(name)}</h3>
+                  <div class="meta">
+                    <strong>دسته:</strong> ${escapeHtml(cat)}<br>
+                    <strong>شهر:</strong> ${escapeHtml(cityFa)}
+                  </div>
+                </div>
+                <span class="badge" style="background:rgba(16,185,129,0.1);color:#16a34a;">✅ فعال</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+        if (list.length > 50) {
+          el.innerHTML += `<p style="text-align:center;color:#94a3b8;font-size:13px;margin-top:12px;">و ${list.length - 50} مورد دیگر...</p>`;
+        }
+      }
+
+      // === Add Manual Form ===
+      document.getElementById("add-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("add-submit-btn");
+        btn.disabled = true;
+        btn.textContent = "⏳ در حال ارسال...";
+
+        try {
+          const payload = {
+            phone: document.getElementById("add-phone").value.trim(),
+            rating: parseFloat(document.getElementById("add-rating").value) || 4.5,
+            city: {
+              fa: document.getElementById("add-city-fa").value.trim(),
+              en: document.getElementById("add-city-en").value.trim()
+            },
+            fa: {
+              name: document.getElementById("add-name-fa").value.trim(),
+              category: document.getElementById("add-cat-fa").value.trim(),
+              address: document.getElementById("add-addr-fa").value.trim(),
+              description: document.getElementById("add-desc-fa").value.trim(),
+              tags: []
+            },
+            en: {
+              name: document.getElementById("add-name-en").value.trim(),
+              category: document.getElementById("add-cat-en").value.trim(),
+              address: document.getElementById("add-addr-en").value.trim(),
+              description: document.getElementById("add-desc-en").value.trim(),
+              tags: []
+            }
+          };
+          await api("/api/businesses/add", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          showToast("✅ کسب‌وکار اضافه شد", "success");
+          document.getElementById("add-form").reset();
+          await loadAll();
+        } catch (err) {
+          showToast("خطا: " + err.message, "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "➕ افزودن به فهرست";
+        }
+      });
+
+      // === Import Form ===
+      document.getElementById("import-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("imp-submit-btn");
+        btn.disabled = true;
+        btn.textContent = "⏳ در حال جستجو...";
+        document.getElementById("imp-results").innerHTML = '<div class="spinner"></div>';
+
+        try {
+          const payload = {
+            source: document.getElementById("imp-source").value,
+            city: document.getElementById("imp-city").value.trim(),
+            query: document.getElementById("imp-query").value.trim()
+          };
+          const data = await api("/api/businesses/fetch", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+
+          const results = data.businesses || [];
+          const el = document.getElementById("imp-results");
+          if (results.length === 0) {
+            el.innerHTML = '<p style="color:#64748b;text-align:center;">هیچ نتیجه‌ای یافت نشد</p>';
+          } else {
+            el.innerHTML = `
+              <p style="color:#16a34a;font-weight:600;margin-bottom:8px;">✅ ${results.length} نتیجه یافت شد</p>
+              <div class="pending-list">
+                ${results.map(b => {
+                  const fa = b.fa || {};
+                  const en = b.en || {};
+                  return `
+                    <div class="pending-item">
+                      <div class="row">
+                        <div style="flex:1;">
+                          <h3>${escapeHtml(fa.name || en.name || "—")}</h3>
+                          <div class="meta">
+                            <strong>دسته:</strong> ${escapeHtml(fa.category || en.category || "—")}<br>
+                            <strong>آدرس:</strong> ${escapeHtml(fa.address || en.address || "")}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `;
+          }
+        } catch (err) {
+          document.getElementById("imp-results").innerHTML = `<p style="color:#dc2626;">خطا: ${escapeHtml(err.message)}</p>`;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "🔍 جستجو";
+        }
+      });
+
+      // === Escape HTML ===
+      function escapeHtml(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      // === Init ===
+      if (getToken()) {
+        api("/api/businesses/list").then(() => showPanel()).catch(() => { clearToken(); showLogin(); });
+      } else {
+        showLogin();
+      }
+    })();
+  </script>
+</body>
+</html>
