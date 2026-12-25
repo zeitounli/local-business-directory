@@ -65,6 +65,8 @@ function normalizeBusiness(input) {
       throw new Error("Each language must include a name, category, and address.");
     }
   }
+
+  // === شهر ===
   let city;
   if (typeof input.city === "string" && input.city.trim()) {
     city = { fa: input.city.trim(), en: input.city.trim() };
@@ -74,6 +76,32 @@ function normalizeBusiness(input) {
   } else {
     throw new Error("City must be a name or include Persian and English names.");
   }
+
+  // === استان (جدید) ===
+  let province = null;
+  if (typeof input.province === "string" && input.province.trim()) {
+    province = { fa: input.province.trim(), en: input.province.trim() };
+  } else if (input.province && typeof input.province === "object" &&
+      input.province.fa && input.province.en) {
+    province = { fa: String(input.province.fa).trim(), en: String(input.province.en).trim() };
+  }
+
+  // === مختصات (جدید) ===
+  let lat = null;
+  let lng = null;
+  if (input.lat !== undefined && input.lat !== null && input.lat !== "") {
+    const latNum = Number(input.lat);
+    if (Number.isFinite(latNum) && latNum >= -90 && latNum <= 90) {
+      lat = latNum;
+    }
+  }
+  if (input.lng !== undefined && input.lng !== null && input.lng !== "") {
+    const lngNum = Number(input.lng);
+    if (Number.isFinite(lngNum) && lngNum >= -180 && lngNum <= 180) {
+      lng = lngNum;
+    }
+  }
+
   const tags = input.tags === undefined ? undefined : input.tags;
   if (!validTags(tags)) throw new Error("Tags must be an array of short strings.");
   if (input.phone !== undefined && typeof input.phone !== "string") {
@@ -91,7 +119,10 @@ function normalizeBusiness(input) {
     id,
     phone: typeof input.phone === "string" ? input.phone.trim() : "",
     rating: input.rating === undefined ? 0 : input.rating,
-    city
+    city,
+    province,
+    lat,
+    lng
   };
   for (const language of ["fa", "en"]) {
     normalized[language] = {
@@ -254,11 +285,18 @@ function normalizeExternalPlace(place, city, category) {
   const rating = Number.isFinite(place.rating)
     ? Math.max(0, Math.min(5, place.rating > 5 ? place.rating / 2 : place.rating))
     : 0;
+  const lat = Number.isFinite(place.location?.latitude) ? place.location.latitude
+    : Number.isFinite(place.geocodes?.main?.location?.latitude) ? place.geocodes.main.location.latitude : null;
+  const lng = Number.isFinite(place.location?.longitude) ? place.location.longitude
+    : Number.isFinite(place.geocodes?.main?.location?.longitude) ? place.geocodes.main.location.longitude : null;
   return {
     id: `import-${slug(name)}-${slug(place.fsq_id || place.id || crypto.randomUUID()).slice(0, 20)}`,
     phone,
     rating,
     city: { fa: city, en: city },
+    province: null,
+    lat,
+    lng,
     fa: { name, category: businessCategory, address, description: "", tags: [] },
     en: { name, category: businessCategory, address, description: "", tags: [] }
   };
@@ -603,11 +641,18 @@ function normalizeOsmPlace(element, city, fallbackCategory) {
   const category = mapOsmCategoryToApp(tags, fallbackCategory);
   const phone = String(tags.phone || tags["contact:phone"] || "").slice(0, 60);
   const osmId = element.type && element.id ? `${element.type}/${element.id}` : crypto.randomUUID();
+  const lat = Number.isFinite(element.lat) ? element.lat
+    : Number.isFinite(element.center?.lat) ? element.center.lat : null;
+  const lng = Number.isFinite(element.lon) ? element.lon
+    : Number.isFinite(element.center?.lon) ? element.center.lon : null;
   return {
     id: `import-${slug(name)}-${slug(osmId).slice(0, 24)}`,
     phone,
     rating: deterministicRating(osmId),
     city: { fa: city, en: city },
+    province: null,
+    lat,
+    lng,
     fa: { name, category, address, description: "", tags: [] },
     en: { name, category, address, description: "", tags: [] }
   };
