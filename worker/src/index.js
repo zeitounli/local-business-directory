@@ -1,198 +1,265 @@
 /* ============================================================================
- *  Local Business Directory — Cloudflare Worker (Ultimate Edition)
- *  ---------------------------------------------------------------------------
- *  ✦ CRUD کامل (لیست، افزودن، ویرایش، حذف)
- *  ✦ جستجوی هوشمند + صفحه‌بندی + فیلتر
- *  ✦ واردات از OSM / Google Places / Foursquare
- *  ✦ تولید محتوا با LLM
- *  ✦ دسته‌بندی خودکار فارسی/انگلیسی
- *  ✦ کش، ریتری، و مدیریت خطای حرفه‌ای
+ *  Local Business Directory — Cloudflare Worker (Ultimate Functional Edition)
+ *  ▸ CRUD + Geo Bank (Iran, fa/en) + OSM/Google/Foursquare + LLM
+ *  ▸ Functional architecture: pure functions, pipe, curry, data-driven
  * ========================================================================== */
 
-const ALLOWED_ORIGIN = "https://zeitounli.github.io";
-const DATA_PATH      = "data/businesses.json";
-const MAX_BODY_BYTES = 65536;
-const DEFAULT_PAGE   = 20;
-const MAX_PAGE       = 100;
+/* ──────────────────────── 1. CONSTANTS ─────────────────────────────────── */
+const CONFIG = Object.freeze({
+  allowedOrigin: "https://zeitounli.github.io",
+  dataPath: "data/businesses.json",
+  maxBodyBytes: 65536,
+  defaultPage: 20,
+  maxPage: 100,
+  githubRepo: "zeitounli/local-business-directory",
+  githubBranch: "main",
+});
 
-/* ────────────────────────────── خطاها ──────────────────────────────────── */
+/* ──────────────────────── 2. FUNCTIONAL CORE ───────────────────────────── */
+const pipe = (...fns) => (x) => fns.reduce((v, f) => f(v), x);
+const compose = (...fns) => (x) => fns.reduceRight((v, f) => f(v), x);
+const curry = (fn) => function curried(...args) {
+  return args.length >= fn.length
+    ? fn.apply(this, args)
+    : (...more) => curried.apply(this, [...args, ...more]);
+};
+const safe = async (fn) => {
+  try { return { ok: true, value: await fn() }; }
+  catch (error) { return { ok: false, error }; }
+};
+
+/* ──────────────────────── 3. ERRORS ────────────────────────────────────── */
 class RequestError extends Error {
   constructor(message, status = 400, code = "BAD_REQUEST") {
     super(message);
     this.status = status;
-    this.code   = code;
+    this.code = code;
   }
 }
+const fail = (message, status, code) => { throw new RequestError(message, status, code); };
 
-/* ────────────────────────── ابزارهای پاسخ ──────────────────────────────── */
-function jsonResponse(body, status = 200, headers = {}) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      ...headers,
-    },
-  });
-}
+/* ──────────────────────── 4. PREDICATES (pure) ─────────────────────────── */
+const isText = (v) => typeof v === "string" && v.trim().length > 0;
+const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const isArray = Array.isArray;
+const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+const inRange = (min, max) => (v) => isNum(v) && v >= min && v <= max;
+const validTags = (t) => t === undefined || (isArray(t) && t.every((x) => typeof x === "string"));
+const validId = (id) => isText(id) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
 
-function withCors(response, cors) {
-  if (!cors || !response) return response;
-  const headers = new Headers(response.headers);
-  for (const [k, v] of Object.entries(cors)) headers.set(k, v);
-  return new Response(response.body, { status: response.status, headers });
-}
+/* ──────────────────────── 5. DATA TRANSFORMERS ─────────────────────────── */
+const trim = (s) => String(s ?? "").trim();
+const lower = (s) => String(s ?? "").toLowerCase();
+const truncate = (n) => (s) => String(s ?? "").slice(0, n);
+const normalize = (s) => lower(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+const slugify = (value) =>
+  pipe(
+    normalize,
+    (s) => s.replace(/[^a-z0-9]+/g, "-"),
+    (s) => s.replace(/^-|-$/g, ""),
+    truncate(80),
+    (s) => s || "place"
+  )(value);
 
-function corsHeaders(request, env) {
-  const origin = request.headers.get("Origin");
-  if (env.ALLOW_ALL === "1") {
-    return {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization",
-      "Access-Control-Max-Age": "86400",
-    };
-  }
-  if (origin !== ALLOWED_ORIGIN) return null;
-  return {
-    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
-    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization",
-    "Access-Control-Max-Age": "86400",
-    Vary: "Origin",
-  };
-}
-
-/* ─────────────────────────── اعتبارسنجی ────────────────────────────────── */
-const isText  = (v) => typeof v === "string" && v.trim().length > 0;
-const isObj   = (v) => v && typeof v === "object" && !Array.isArray(v);
-const validTags = (t) => t === undefined || (Array.isArray(t) && t.every((x) => typeof x === "string"));
-
-function hasBilingualContent(content) {
-  return (
-    isObj(content) &&
-    isText(content.name) &&
-    isText(content.category) &&
-    isText(content.address) &&
-    (content.description === undefined || typeof content.description === "string") &&
-    validTags(content.tags)
+const deterministicRating = (seed) => {
+  const hash = [...String(seed || "seed")].reduce(
+    (acc, ch) => ((acc << 5) - acc + ch.charCodeAt(0)) | 0, 0
   );
-}
+  return Math.round((3.8 + (Math.abs(hash % 1000) / 1000) * 1.0) * 10) / 10;
+};
 
-function parseBilingual(input, field, { required = false, label = field } = {}) {
+/* ──────────────────────── 6. BILINGUAL PARSERS ─────────────────────────── */
+const makeBilingual = (v) => ({ fa: trim(v), en: trim(v) });
+
+const parseBilingual = curry((field, opts, input) => {
   const raw = input[field];
-  if (typeof raw === "string" && raw.trim()) {
-    return { fa: raw.trim(), en: raw.trim() };
-  }
+  const { required = false, label = field } = opts || {};
+  if (typeof raw === "string" && raw.trim()) return makeBilingual(raw);
   if (isObj(raw) && isText(raw.fa) && isText(raw.en)) {
-    return { fa: String(raw.fa).trim(), en: String(raw.en).trim() };
+    return { fa: trim(raw.fa), en: trim(raw.en) };
   }
-  if (required) throw new Error(`${label} must be a name or include Persian and English names.`);
+  if (required) fail(`${label} must be a name or include Persian and English names.`, 400, "INVALID_FIELD");
   return null;
-}
+});
 
-function parseCoordinate(input, field, min, max) {
+const parseCoordinate = curry((field, min, max, input) => {
   const raw = input[field];
   if (raw === undefined || raw === null || raw === "") return null;
   const num = Number(raw);
-  if (!Number.isFinite(num) || num < min || num > max) return null;
-  return num;
-}
+  return inRange(min, max)(num) ? num : null;
+});
 
-function normalizeBusiness(input) {
-  if (!isObj(input)) throw new Error("Invalid business data.");
-  for (const lang of ["fa", "en"]) {
-    if (!hasBilingualContent(input[lang])) {
-      throw new Error("Each language must include a name, category, and address.");
-    }
+const parseContent = (lang, input) => {
+  const c = input[lang];
+  if (!isObj(c) || !isText(c.name) || !isText(c.category) || !isText(c.address)) {
+    fail("Each language must include a name, category, and address.", 400, "INVALID_CONTENT");
   }
-  const city     = parseBilingual(input, "city",     { required: true, label: "City" });
-  const province = parseBilingual(input, "province", { label: "Province" });
-  const lat      = parseCoordinate(input, "lat", -90, 90);
-  const lng      = parseCoordinate(input, "lng", -180, 180);
+  if (c.description !== undefined && typeof c.description !== "string") {
+    fail("Description must be a string.", 400, "INVALID_CONTENT");
+  }
+  if (!validTags(c.tags)) fail("Tags must be an array of short strings.", 400, "INVALID_TAGS");
+  return {
+    name: trim(c.name),
+    category: trim(c.category),
+    address: trim(c.address),
+    description: trim(c.description),
+    tags: c.tags || input.tags || [],
+  };
+};
 
-  const tags = input.tags;
-  if (!validTags(tags)) throw new Error("Tags must be an array of short strings.");
+/* ──────────────────────── 7. BUSINESS NORMALIZER ────────────────────────── */
+const normalizeBusiness = (input) => {
+  if (!isObj(input)) fail("Invalid business data.", 400, "INVALID_DATA");
+
+  const city = parseBilingual("city", { required: true })(input);
+  const province = parseBilingual("province", {})(input);
+  const lat = parseCoordinate("lat", -90, 90)(input);
+  const lng = parseCoordinate("lng", -180, 180)(input);
+
   if (input.phone !== undefined && typeof input.phone !== "string") {
-    throw new Error("Phone must be a string.");
+    fail("Phone must be a string.", 400, "INVALID_PHONE");
   }
-  if (input.rating !== undefined &&
-      (typeof input.rating !== "number" || !Number.isFinite(input.rating) || input.rating < 0 || input.rating > 5)) {
-    throw new Error("Rating must be a number between 0 and 5.");
+  if (input.rating !== undefined && !inRange(0, 5)(input.rating)) {
+    fail("Rating must be a number between 0 and 5.", 400, "INVALID_RATING");
   }
 
   const id = input.id === undefined ? crypto.randomUUID() : String(input.id);
-  if (!id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
-    throw new Error("ID must contain lowercase letters, numbers, and hyphens.");
-  }
+  if (!validId(id)) fail("ID must contain lowercase letters, numbers, and hyphens.", 400, "INVALID_ID");
 
-  const normalized = {
+  return {
     id,
-    phone: typeof input.phone === "string" ? input.phone.trim() : "",
-    rating: input.rating === undefined ? 0 : input.rating,
-    city,
-    province,
-    lat,
-    lng,
+    phone: typeof input.phone === "string" ? trim(input.phone) : "",
+    rating: input.rating ?? 0,
+    city, province, lat, lng,
+    fa: parseContent("fa", input),
+    en: parseContent("en", input),
   };
-  for (const lang of ["fa", "en"]) {
-    normalized[lang] = {
-      name:        String(input[lang].name).trim(),
-      category:    String(input[lang].category).trim(),
-      address:     String(input[lang].address).trim(),
-      description: (input[lang].description || "").trim(),
-      tags:        input[lang].tags || tags || [],
-    };
-  }
-  return normalized;
-}
+};
 
-/* ──────────────────────── GitHub API helpers ────────────────────────────── */
-function githubConfig(env) {
-  const repo = env.GITHUB_REPO || "zeitounli/local-business-directory";
-  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error("Invalid GitHub repository configuration.");
-  return { repo, branch: env.GITHUB_BRANCH || "main" };
-}
+/* ──────────────────────── 8. HTTP RESPONSE BUILDERS ────────────────────── */
+const jsonHeaders = (extra = {}) => ({
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store",
+  ...extra,
+});
+const jsonResponse = (body, status = 200, headers = {}) =>
+  new Response(JSON.stringify(body), { status, headers: jsonHeaders(headers) });
 
-function githubHeaders(env, json = false) {
-  const headers = {
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "local-business-directory-worker",
-  };
-  if (env.GITHUB_TOKEN) headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
-  if (json) headers["Content-Type"] = "application/json";
-  return headers;
-}
+const withCors = (response, cors) => {
+  if (!cors || !response) return response;
+  const headers = new Headers(response.headers);
+  Object.entries(cors).forEach(([k, v]) => headers.set(k, v));
+  return new Response(response.body, { status: response.status, headers });
+};
 
-function encodeBase64(value) {
+/* ──────────────────────── 9. CORS ──────────────────────────────────────── */
+const ALLOW_METHODS = "GET, POST, PUT, DELETE, OPTIONS";
+const ALLOW_HEADERS = "Content-Type, Authorization";
+
+const corsForAll = () => ({
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": ALLOW_METHODS,
+  "Access-Control-Allow-Headers": ALLOW_HEADERS,
+  "Access-Control-Max-Age": "86400",
+});
+
+const corsForOrigin = (origin) => ({
+  "Access-Control-Allow-Origin": origin,
+  "Access-Control-Allow-Methods": ALLOW_METHODS,
+  "Access-Control-Allow-Headers": ALLOW_HEADERS,
+  "Access-Control-Max-Age": "86400",
+  Vary: "Origin",
+});
+
+const corsHeaders = (request, env) => {
+  if (env.ALLOW_ALL === "1") return corsForAll();
+  const origin = request.headers.get("Origin");
+  return origin === CONFIG.allowedOrigin ? corsForOrigin(origin) : null;
+};
+
+/* ──────────────────────── 10. BODY PARSER ─────────────────────────────── */
+const byteLength = (str) => new TextEncoder().encode(str).byteLength;
+
+const readJson = async (request) => {
+  const declared = Number(request.headers.get("Content-Length") || 0);
+  if (declared > CONFIG.maxBodyBytes) fail("Request body is too large.", 413, "PAYLOAD_TOO_LARGE");
+
+  const raw = await request.text();
+  if (byteLength(raw) > CONFIG.maxBodyBytes) fail("Request body is too large.", 413, "PAYLOAD_TOO_LARGE");
+
+  const parsed = await safe(() => JSON.parse(raw));
+  if (!parsed.ok || !isObj(parsed.value)) fail("Request body must be a JSON object.", 400, "INVALID_JSON");
+  return parsed.value;
+};
+
+/* ──────────────────────── 11. ADMIN AUTH ──────────────────────────────── */
+const constantTimeEqual = (a, b) => {
+  const enc = new TextEncoder();
+  const x = enc.encode(a), y = enc.encode(b);
+  const len = Math.max(x.length, y.length);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < len; i++) diff |= (x[i] || 0) ^ (y[i] || 0);
+  return diff === 0;
+};
+
+const adminAuthResponse = (request, env) => {
+  if (!env.ADMIN_TOKEN) return jsonResponse({ error: "Admin access is not configured." }, 503);
+  const provided = request.headers.get("Authorization") || "";
+  const expected = `Bearer ${env.ADMIN_TOKEN}`;
+  return constantTimeEqual(provided, expected)
+    ? null
+    : jsonResponse({ error: "Admin authorization required." }, 401);
+};
+
+/* ──────────────────────── 12. GITHUB REPOSITORY ──────────────────────── */
+const githubConfig = (env) => {
+  const repo = env.GITHUB_REPO || CONFIG.githubRepo;
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) fail("Invalid GitHub repository configuration.", 500, "BAD_CONFIG");
+  return { repo, branch: env.GITHUB_BRANCH || CONFIG.githubBranch };
+};
+
+const githubHeaders = (env, json = false) => ({
+  Accept: "application/vnd.github+json",
+  "X-GitHub-Api-Version": "2022-11-28",
+  "User-Agent": "local-business-directory-worker",
+  ...(env.GITHUB_TOKEN && { Authorization: `Bearer ${env.GITHUB_TOKEN}` }),
+  ...(json && { "Content-Type": "application/json" }),
+});
+
+const encodeBase64 = (value) => {
   const bytes = new TextEncoder().encode(value);
   let binary = "";
-  for (let off = 0; off < bytes.length; off += 8192) {
-    binary += String.fromCharCode(...bytes.subarray(off, off + 8192));
+  for (let i = 0; i < bytes.length; i += 8192) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
   }
   return btoa(binary);
-}
+};
 
-async function readGitHubBusinesses(env) {
+const decodeBase64 = (b64) => {
+  const binary = atob(b64.replace(/\s/g, ""));
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+};
+
+const readGitHubBusinesses = async (env) => {
   const { repo, branch } = githubConfig(env);
-  const url = `https://api.github.com/repos/${repo}/contents/${DATA_PATH}?ref=${encodeURIComponent(branch)}`;
-  const response = await fetch(url, { headers: githubHeaders(env) });
-  if (!response.ok) throw new Error("Unable to read the business directory from GitHub.");
-  const file = await response.json();
+  const url = `https://api.github.com/repos/${repo}/contents/${CONFIG.dataPath}?ref=${encodeURIComponent(branch)}`;
+  const res = await fetch(url, { headers: githubHeaders(env) });
+  if (!res.ok) fail("Unable to read the business directory from GitHub.", 502, "GITHUB_READ_FAILED");
+  const file = await res.json();
   if (file.encoding !== "base64" || typeof file.content !== "string") {
-    throw new Error("GitHub returned an unsupported business file format.");
+    fail("GitHub returned an unsupported business file format.", 502, "GITHUB_FORMAT");
   }
-  const binary = atob(file.content.replace(/\s/g, ""));
-  const bytes  = Uint8Array.from(binary, (c) => c.charCodeAt(0));
-  const businesses = JSON.parse(new TextDecoder().decode(bytes));
-  if (!Array.isArray(businesses)) throw new Error("The business directory must be a JSON array.");
-  return { businesses, sha: file.sha, repo, branch };
-}
+  const parsed = await safe(() => JSON.parse(decodeBase64(file.content)));
+  if (!parsed.ok || !isArray(parsed.value)) {
+    fail("The business directory must be a JSON array.", 502, "GITHUB_FORMAT");
+  }
+  return { businesses: parsed.value, sha: file.sha, repo, branch };
+};
 
-async function writeGitHubBusinesses(current, businesses, message, env) {
-  const response = await fetch(
-    `https://api.github.com/repos/${current.repo}/contents/${DATA_PATH}`,
+const writeGitHubBusinesses = async (current, businesses, message, env) => {
+  const res = await fetch(
+    `https://api.github.com/repos/${current.repo}/contents/${CONFIG.dataPath}`,
     {
       method: "PUT",
       headers: githubHeaders(env, true),
@@ -204,513 +271,694 @@ async function writeGitHubBusinesses(current, businesses, message, env) {
       }),
     }
   );
-  if (response.status === 409 || response.status === 422) {
-    throw new RequestError("The directory changed while saving. Please retry.", 409, "CONFLICT");
-  }
-  if (!response.ok) {
-    throw new RequestError("GitHub could not save the business directory.", 502, "GITHUB_WRITE_FAILED");
-  }
-}
+  if ([409, 422].includes(res.status)) fail("The directory changed while saving. Please retry.", 409, "CONFLICT");
+  if (!res.ok) fail("GitHub could not save the business directory.", 502, "GITHUB_WRITE_FAILED");
+};
 
-/* ──────────────────────── CRUD operations ──────────────────────────────── */
-async function listBusinesses(request, env) {
+/* ──────────────────────── 13. LIST / FILTER / PAGINATE ─────────────────── */
+const matchesText = (query) => (b) =>
+  [b.id, b.fa?.name, b.en?.name, b.fa?.category, b.en?.category,
+   b.phone, b.fa?.description, b.en?.description]
+    .some((v) => lower(v).includes(query));
+
+const matchesCity = (city) => (b) =>
+  lower(b.city?.fa).includes(city) || lower(b.city?.en).includes(city);
+
+const matchesProvince = (province) => (b) =>
+  lower(b.province?.fa).includes(province) || lower(b.province?.en).includes(province);
+
+const filterBusinesses = ({ q, city, province }) => (list) =>
+  pipe(
+    (arr) => (q ? arr.filter(matchesText(q)) : arr),
+    (arr) => (city ? arr.filter(matchesCity(city)) : arr),
+    (arr) => (province ? arr.filter(matchesProvince(province)) : arr)
+  )(list);
+
+const paginate = curry((page, size, list) => {
+  const total = list.length;
+  const pages = Math.max(1, Math.ceil(total / size));
+  const start = (page - 1) * size;
+  return { total, page, size, pages, businesses: list.slice(start, start + size) };
+});
+
+const parsePageParams = (url) => {
+  const int = (v, def) => { const n = parseInt(v || "", 10); return Number.isFinite(n) ? n : def; };
+  const page = Math.max(1, int(url.searchParams.get("page"), 1));
+  const size = Math.min(CONFIG.maxPage, Math.max(1, int(url.searchParams.get("size"), CONFIG.defaultPage)));
+  return {
+    q: lower(url.searchParams.get("q") || "").trim(),
+    city: lower(url.searchParams.get("city") || "").trim(),
+    province: lower(url.searchParams.get("province") || "").trim(),
+    page, size,
+  };
+};
+
+/* ──────────────────────── 14. CRUD HANDLERS ───────────────────────────── */
+const listBusinesses = async (request, env) => {
   const { businesses } = await readGitHubBusinesses(env);
-  const url = new URL(request.url);
-  const q    = (url.searchParams.get("q") || "").toLowerCase().trim();
-  const city = (url.searchParams.get("city") || "").toLowerCase().trim();
-  const page = Math.max(1, parseInt(url.searchParams.get("page") || "1", 10) || 1);
-  const size = Math.min(MAX_PAGE, Math.max(1, parseInt(url.searchParams.get("size") || String(DEFAULT_PAGE), 10) || DEFAULT_PAGE));
+  const params = parsePageParams(new URL(request.url));
+  const result = pipe(filterBusinesses(params), paginate(params.page, params.size))(businesses);
+  return jsonResponse({ ok: true, ...result });
+};
 
-  let filtered = businesses;
-  if (q) {
-    filtered = filtered.filter((b) =>
-      [b.id, b.fa?.name, b.en?.name, b.fa?.category, b.en?.category, b.phone,
-       b.fa?.description, b.en?.description]
-        .some((v) => String(v || "").toLowerCase().includes(q))
-    );
-  }
-  if (city) {
-    filtered = filtered.filter((b) =>
-      String(b.city?.fa || "").toLowerCase().includes(city) ||
-      String(b.city?.en || "").toLowerCase().includes(city)
-    );
-  }
-
-  const total  = filtered.length;
-  const start  = (page - 1) * size;
-  const items  = filtered.slice(start, start + size);
-  return jsonResponse({
-    ok: true,
-    total,
-    page,
-    size,
-    pages: Math.max(1, Math.ceil(total / size)),
-    businesses: items,
-  });
-}
-
-async function addBusiness(request, env) {
-  if (!env.GITHUB_TOKEN) throw new RequestError("Business submissions are not configured.", 503, "NOT_CONFIGURED");
-  const input    = await readJson(request);
-  const business = normalizeBusiness(input);
-  const current  = await readGitHubBusinesses(env);
-  if (current.businesses.some((e) => e.id === business.id)) {
-    throw new RequestError("A business with this ID already exists.", 409, "DUPLICATE_ID");
-  }
+const addBusiness = async (request, env) => {
+  if (!env.GITHUB_TOKEN) fail("Business submissions are not configured.", 503, "NOT_CONFIGURED");
+  const business = normalizeBusiness(await readJson(request));
+  const current = await readGitHubBusinesses(env);
+  const exists = current.businesses.some((e) => e.id === business.id);
+  if (exists) fail("A business with this ID already exists.", 409, "DUPLICATE_ID");
   await writeGitHubBusinesses(current, [...current.businesses, business], `Add business listing ${business.id}`, env);
   return jsonResponse({ ok: true, id: business.id }, 201);
-}
+};
 
-async function submitBusiness(request, env) {
-  if (!env.GITHUB_TOKEN) throw new RequestError("Business submissions are not configured.", 503, "NOT_CONFIGURED");
-  const input    = await readJson(request);
-  const business = normalizeBusiness(input);
-  business.id           = `user-${crypto.randomUUID()}`;
-  business.rating       = business.rating || 0;
-  business.submittedAt  = new Date().toISOString();
+const submitBusiness = async (request, env) => {
+  if (!env.GITHUB_TOKEN) fail("Business submissions are not configured.", 503, "NOT_CONFIGURED");
+  const base = normalizeBusiness(await readJson(request));
+  const business = {
+    ...base,
+    id: `user-${crypto.randomUUID()}`,
+    rating: base.rating || 0,
+    submittedAt: new Date().toISOString(),
+  };
   const current = await readGitHubBusinesses(env);
   await writeGitHubBusinesses(current, [...current.businesses, business], `New user submission: ${business.fa.name}`, env);
   return jsonResponse({ ok: true, id: business.id }, 201);
-}
+};
 
-async function updateBusiness(request, env, id) {
-  if (!env.GITHUB_TOKEN) throw new RequestError("Business submissions are not configured.", 503, "NOT_CONFIGURED");
-  const input    = await readJson(request);
-  input.id       = id;
-  const business = normalizeBusiness(input);
-  const current  = await readGitHubBusinesses(env);
-  const index    = current.businesses.findIndex((e) => e.id === id);
-  if (index === -1) throw new RequestError("Business not found.", 404, "NOT_FOUND");
-  const updated = [...current.businesses];
-  updated[index] = { ...updated[index], ...business };
+const updateBusiness = async (request, env, id) => {
+  if (!env.GITHUB_TOKEN) fail("Business submissions are not configured.", 503, "NOT_CONFIGURED");
+  const business = normalizeBusiness({ ...(await readJson(request)), id });
+  const current = await readGitHubBusinesses(env);
+  const idx = current.businesses.findIndex((e) => e.id === id);
+  if (idx === -1) fail("Business not found.", 404, "NOT_FOUND");
+  const updated = current.businesses.map((e, i) => (i === idx ? { ...e, ...business } : e));
   await writeGitHubBusinesses(current, updated, `Update business listing ${id}`, env);
   return jsonResponse({ ok: true, id });
-}
+};
 
-async function deleteBusiness(env, id) {
-  if (!env.GITHUB_TOKEN) throw new RequestError("Business submissions are not configured.", 503, "NOT_CONFIGURED");
+const deleteBusiness = async (env, id) => {
+  if (!env.GITHUB_TOKEN) fail("Business submissions are not configured.", 503, "NOT_CONFIGURED");
   const current = await readGitHubBusinesses(env);
-  const index   = current.businesses.findIndex((e) => e.id === id);
-  if (index === -1) throw new RequestError("Business not found.", 404, "NOT_FOUND");
+  if (!current.businesses.some((e) => e.id === id)) fail("Business not found.", 404, "NOT_FOUND");
   const updated = current.businesses.filter((e) => e.id !== id);
   await writeGitHubBusinesses(current, updated, `Delete business listing ${id}`, env);
   return jsonResponse({ ok: true, id });
-}
+};
 
-/* ─────────────────────── بدنه‌ی درخواست ────────────────────────────────── */
-async function readJson(request) {
-  const length = Number(request.headers.get("Content-Length") || 0);
-  if (length > MAX_BODY_BYTES) throw new RequestError("Request body is too large.", 413, "PAYLOAD_TOO_LARGE");
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
-    throw new RequestError("Request body is too large.", 413, "PAYLOAD_TOO_LARGE");
-  }
-  let value;
-  try {
-    value = JSON.parse(raw);
-  } catch {
-    throw new RequestError("Request body must be a JSON object.", 400, "INVALID_JSON");
-  }
-  if (!isObj(value)) throw new RequestError("Request body must be a JSON object.", 400, "INVALID_JSON");
-  return value;
-}
+/* ──────────────────────── 15. IRAN GEO BANK (fa/en) ────────────────────── */
+const IRAN_GEO = Object.freeze([
+  { code: "THR", fa: "تهران", en: "Tehran", cities: [
+    { fa: "تهران", en: "Tehran" }, { fa: "شهریار", en: "Shahriar" },
+    { fa: "اسلامشهر", en: "Eslamshahr" }, { fa: "ورامین", en: "Varamin" },
+    { fa: "پاکدشت", en: "Pakdasht" }, { fa: "ری", en: "Ray" },
+    { fa: "رباط‌کریم", en: "Robat Karim" }, { fa: "قرچک", en: "Qarchak" },
+    { fa: "پیشوا", en: "Pishva" }, { fa: "دماوند", en: "Damavand" },
+    { fa: "فیروزکوه", en: "Firuzkuh" }, { fa: "لواسان", en: "Lavasan" },
+  ]},
+  { code: "ESF", fa: "اصفهان", en: "Isfahan", cities: [
+    { fa: "اصفهان", en: "Isfahan" }, { fa: "کاشان", en: "Kashan" },
+    { fa: "خمینی‌شهر", en: "Khomeyni Shahr" }, { fa: "نجف‌آباد", en: "Najafabad" },
+    { fa: "شاهین‌شهر", en: "Shahin Shahr" }, { fa: "شهرضا", en: "Shahreza" },
+    { fa: "فولادشهر", en: "Fuladshahr" }, { fa: "زرین‌شهر", en: "Zarrin Shahr" },
+    { fa: "گلپایگان", en: "Golpayegan" }, { fa: "اردستان", en: "Ardestan" },
+    { fa: "نطنز", en: "Natanz" }, { fa: "سمیرم", en: "Semirom" },
+  ]},
+  { code: "FRS", fa: "فارس", en: "Fars", cities: [
+    { fa: "شیراز", en: "Shiraz" }, { fa: "مرودشت", en: "Marvdasht" },
+    { fa: "جهرم", en: "Jahrom" }, { fa: "فسا", en: "Fasa" },
+    { fa: "کازرون", en: "Kazerun" }, { fa: "داراب", en: "Darab" },
+    { fa: "لار", en: "Lar" }, { fa: "آباده", en: "Abadeh" },
+    { fa: "اقلید", en: "Eqlid" }, { fa: "سپیدان", en: "Sepidan" },
+    { fa: "نی‌ریز", en: "Neyriz" }, { fa: "استهبان", en: "Estahban" },
+  ]},
+  { code: "RKH", fa: "خراسان رضوی", en: "Razavi Khorasan", cities: [
+    { fa: "مشهد", en: "Mashhad" }, { fa: "نیشابور", en: "Neyshabur" },
+    { fa: "سبزوار", en: "Sabzevar" }, { fa: "تربت حیدریه", en: "Torbat-e Heydarieh" },
+    { fa: "تربت جام", en: "Torbat-e Jam" }, { fa: "قوچان", en: "Quchan" },
+    { fa: "کاشمر", en: "Kashmar" }, { fa: "گناباد", en: "Gonabad" },
+    { fa: "چناران", en: "Chenaran" }, { fa: "درگز", en: "Dargaz" },
+    { fa: "خواف", en: "Khaf" }, { fa: "سرخس", en: "Sarakhs" },
+  ]},
+  { code: "EAZ", fa: "آذربایجان شرقی", en: "East Azerbaijan", cities: [
+    { fa: "تبریز", en: "Tabriz" }, { fa: "مراغه", en: "Maragheh" },
+    { fa: "مرند", en: "Marand" }, { fa: "میانه", en: "Mianeh" },
+    { fa: "اهر", en: "Ahar" }, { fa: "بناب", en: "Bonab" },
+    { fa: "سراب", en: "Sarab" }, { fa: "شبستر", en: "Shabestar" },
+    { fa: "آذرشهر", en: "Azarshahr" }, { fa: "جلفا", en: "Jolfa" },
+    { fa: "هریس", en: "Heris" }, { fa: "بستان‌آباد", en: "Bostanabad" },
+  ]},
+  { code: "WAZ", fa: "آذربایجان غربی", en: "West Azerbaijan", cities: [
+    { fa: "ارومیه", en: "Urmia" }, { fa: "خوی", en: "Khoy" },
+    { fa: "میاندوآب", en: "Miandoab" }, { fa: "مهاباد", en: "Mahabad" },
+    { fa: "بوکان", en: "Bukan" }, { fa: "سلماس", en: "Salmas" },
+    { fa: "پیرانشهر", en: "Piranshahr" }, { fa: "نقده", en: "Naghadeh" },
+    { fa: "تکاب", en: "Takab" }, { fa: "اشنویه", en: "Oshnavieh" },
+    { fa: "شاهین‌دژ", en: "Shahin Dezh" }, { fa: "چالدران", en: "Chaldoran" },
+  ]},
+  { code: "ARD", fa: "اردبیل", en: "Ardabil", cities: [
+    { fa: "اردبیل", en: "Ardabil" }, { fa: "پارس‌آباد", en: "Parsabad" },
+    { fa: "مشگین‌شهر", en: "Meshginshahr" }, { fa: "خلخال", en: "Khalkhal" },
+    { fa: "سرعین", en: "Sareyn" }, { fa: "گرمی", en: "Germi" },
+    { fa: "بیله‌سوار", en: "Bileh Savar" }, { fa: "نمین", en: "Namin" },
+  ]},
+  { code: "KRD", fa: "کردستان", en: "Kurdistan", cities: [
+    { fa: "سنندج", en: "Sanandaj" }, { fa: "سقز", en: "Saqqez" },
+    { fa: "مریوان", en: "Marivan" }, { fa: "بانه", en: "Baneh" },
+    { fa: "قروه", en: "Qorveh" }, { fa: "بیجار", en: "Bijar" },
+    { fa: "کامیاران", en: "Kamyaran" }, { fa: "دیواندره", en: "Divandarreh" },
+  ]},
+  { code: "KRH", fa: "کرمانشاه", en: "Kermanshah", cities: [
+    { fa: "کرمانشاه", en: "Kermanshah" }, { fa: "اسلام‌آباد غرب", en: "Eslamabad-e Gharb" },
+    { fa: "هرسین", en: "Harsin" }, { fa: "سنقر", en: "Sonqor" },
+    { fa: "پاوه", en: "Paveh" }, { fa: "کنگاور", en: "Kangavar" },
+    { fa: "قصر شیرین", en: "Qasr-e Shirin" }, { fa: "جوانرود", en: "Javanrud" },
+  ]},
+  { code: "KHU", fa: "خوزستان", en: "Khuzestan", cities: [
+    { fa: "اهواز", en: "Ahvaz" }, { fa: "دزفول", en: "Dezful" },
+    { fa: "آبادان", en: "Abadan" }, { fa: "خرمشهر", en: "Khorramshahr" },
+    { fa: "ماهشهر", en: "Mahshahr" }, { fa: "اندیمشک", en: "Andimeshk" },
+    { fa: "شوش", en: "Shush" }, { fa: "شوشتر", en: "Shushtar" },
+    { fa: "بهبهان", en: "Behbahan" }, { fa: "ایذه", en: "Izeh" },
+    { fa: "مسجدسلیمان", en: "Masjed Soleyman" }, { fa: "امیدیه", en: "Omidiyeh" },
+  ]},
+  { code: "GIL", fa: "گیلان", en: "Gilan", cities: [
+    { fa: "رشت", en: "Rasht" }, { fa: "بندر انزلی", en: "Bandar Anzali" },
+    { fa: "لاهیجان", en: "Lahijan" }, { fa: "لنگرود", en: "Langerud" },
+    { fa: "آستارا", en: "Astara" }, { fa: "تالش", en: "Talesh" },
+    { fa: "رودسر", en: "Rudsar" }, { fa: "فومن", en: "Fuman" },
+    { fa: "صومعه‌سرا", en: "Sowme'eh Sara" }, { fa: "ماسال", en: "Masal" },
+    { fa: "آستانه اشرفیه", en: "Astaneh-ye Ashrafiyeh" },
+  ]},
+  { code: "MAZ", fa: "مازندران", en: "Mazandaran", cities: [
+    { fa: "ساری", en: "Sari" }, { fa: "بابل", en: "Babol" },
+    { fa: "آمل", en: "Amol" }, { fa: "قائم‌شهر", en: "Qaem Shahr" },
+    { fa: "نوشهر", en: "Nowshahr" }, { fa: "چالوس", en: "Chalus" },
+    { fa: "رامسر", en: "Ramsar" }, { fa: "تنکابن", en: "Tonekabon" },
+    { fa: "بهشهر", en: "Behshahr" }, { fa: "نکا", en: "Neka" },
+    { fa: "سوادکوه", en: "Savadkuh" }, { fa: "محمودآباد", en: "Mahmudabad" },
+  ]},
+  { code: "GOL", fa: "گلستان", en: "Golestan", cities: [
+    { fa: "گرگان", en: "Gorgan" }, { fa: "گنبد کاووس", en: "Gonbad-e Kavus" },
+    { fa: "علی‌آباد", en: "Aliabad" }, { fa: "آق‌قلا", en: "Aqqala" },
+    { fa: "بندر ترکمن", en: "Bandar Torkaman" }, { fa: "کردکوی", en: "Kordkuy" },
+    { fa: "مینودشت", en: "Minudasht" }, { fa: "رامیان", en: "Ramian" },
+  ]},
+  { code: "ZAN", fa: "زنجان", en: "Zanjan", cities: [
+    { fa: "زنجان", en: "Zanjan" }, { fa: "ابهر", en: "Abhar" },
+    { fa: "خرمدره", en: "Khorramdarreh" }, { fa: "قیدار", en: "Qidar" },
+    { fa: "ماه‌نشان", en: "Mahneshan" }, { fa: "طارم", en: "Tarom" },
+  ]},
+  { code: "QAZ", fa: "قزوین", en: "Qazvin", cities: [
+    { fa: "قزوین", en: "Qazvin" }, { fa: "الوند", en: "Alvand" },
+    { fa: "تاکستان", en: "Takestan" }, { fa: "آبیک", en: "Abyek" },
+    { fa: "بوئین‌زهرا", en: "Buin Zahra" }, { fa: "محمدیه", en: "Mohammadiyeh" },
+  ]},
+  { code: "ALB", fa: "البرز", en: "Alborz", cities: [
+    { fa: "کرج", en: "Karaj" }, { fa: "فردیس", en: "Fardis" },
+    { fa: "کمال‌شهر", en: "Kamalshahr" }, { fa: "نظرآباد", en: "Nazarabad" },
+    { fa: "هشتگرد", en: "Hashtgerd" }, { fa: "محمدشهر", en: "Mohammadshahr" },
+  ]},
+  { code: "QOM", fa: "قم", en: "Qom", cities: [
+    { fa: "قم", en: "Qom" }, { fa: "قنوات", en: "Qanavat" },
+    { fa: "جعفریه", en: "Jafariyeh" }, { fa: "دستجرد", en: "Dastjerd" },
+  ]},
+  { code: "SEM", fa: "سمنان", en: "Semnan", cities: [
+    { fa: "سمنان", en: "Semnan" }, { fa: "شاهرود", en: "Shahroud" },
+    { fa: "دامغان", en: "Damghan" }, { fa: "گرمسار", en: "Garmsar" },
+    { fa: "مهدی‌شهر", en: "Mehdishahr" }, { fa: "بسطام", en: "Bastam" },
+  ]},
+  { code: "YZD", fa: "یزد", en: "Yazd", cities: [
+    { fa: "یزد", en: "Yazd" }, { fa: "میبد", en: "Meybod" },
+    { fa: "اردکان", en: "Ardakan" }, { fa: "بافق", en: "Bafq" },
+    { fa: "مهریز", en: "Mehriz" }, { fa: "ابرکوه", en: "Abarkuh" },
+    { fa: "تفت", en: "Taft" },
+  ]},
+  { code: "KER", fa: "کرمان", en: "Kerman", cities: [
+    { fa: "کرمان", en: "Kerman" }, { fa: "سیرجان", en: "Sirjan" },
+    { fa: "رفسنجان", en: "Rafsanjan" }, { fa: "جیرفت", en: "Jiroft" },
+    { fa: "بم", en: "Bam" }, { fa: "زرند", en: "Zarand" },
+    { fa: "کهنوج", en: "Kahnuj" }, { fa: "بافت", en: "Baft" },
+    { fa: "بردسیر", en: "Bardsir" },
+  ]},
+  { code: "HRM", fa: "هرمزگان", en: "Hormozgan", cities: [
+    { fa: "بندرعباس", en: "Bandar Abbas" }, { fa: "قشم", en: "Qeshm" },
+    { fa: "میناب", en: "Minab" }, { fa: "بندرلنگه", en: "Bandar Lengeh" },
+    { fa: "کیش", en: "Kish" }, { fa: "حاجی‌آباد", en: "Hajiabad" },
+    { fa: "رودان", en: "Rudan" }, { fa: "بستک", en: "Bastak" },
+  ]},
+  { code: "SBN", fa: "سیستان و بلوچستان", en: "Sistan and Baluchestan", cities: [
+    { fa: "زاهدان", en: "Zahedan" }, { fa: "چابهار", en: "Chabahar" },
+    { fa: "زابل", en: "Zabol" }, { fa: "ایرانشهر", en: "Iranshahr" },
+    { fa: "سراوان", en: "Saravan" }, { fa: "خاش", en: "Khash" },
+    { fa: "نیک‌شهر", en: "Nikshahr" }, { fa: "کنارک", en: "Konarak" },
+  ]},
+  { code: "BSH", fa: "بوشهر", en: "Bushehr", cities: [
+    { fa: "بوشهر", en: "Bushehr" }, { fa: "برازجان", en: "Borazjan" },
+    { fa: "بندر گناوه", en: "Bandar Genaveh" }, { fa: "خورموج", en: "Khormuj" },
+    { fa: "کنگان", en: "Kangan" }, { fa: "جم", en: "Jam" },
+    { fa: "دیر", en: "Deyr" },
+  ]},
+  { code: "CHB", fa: "چهارمحال و بختیاری", en: "Chaharmahal and Bakhtiari", cities: [
+    { fa: "شهرکرد", en: "Shahrekord" }, { fa: "بروجن", en: "Borujen" },
+    { fa: "فارسان", en: "Farsan" }, { fa: "لردگان", en: "Lordegan" },
+    { fa: "اردل", en: "Ardal" }, { fa: "سامان", en: "Saman" },
+  ]},
+  { code: "KBD", fa: "کهگیلویه و بویراحمد", en: "Kohgiluyeh and Boyer-Ahmad", cities: [
+    { fa: "یاسوج", en: "Yasuj" }, { fa: "دوگنبدان", en: "Dogonbadan" },
+    { fa: "دهدشت", en: "Dehdasht" }, { fa: "لیکک", en: "Likak" },
+    { fa: "سی‌سخت", en: "Sisakht" },
+  ]},
+  { code: "LRS", fa: "لرستان", en: "Lorestan", cities: [
+    { fa: "خرم‌آباد", en: "Khorramabad" }, { fa: "بروجرد", en: "Borujerd" },
+    { fa: "دورود", en: "Dorud" }, { fa: "الیگودرز", en: "Aligudarz" },
+    { fa: "کوهدشت", en: "Kuhdasht" }, { fa: "پلدختر", en: "Pol-e Dokhtar" },
+    { fa: "نورآباد", en: "Nurabad" },
+  ]},
+  { code: "ILM", fa: "ایلام", en: "Ilam", cities: [
+    { fa: "ایلام", en: "Ilam" }, { fa: "دهلران", en: "Dehloran" },
+    { fa: "مهران", en: "Mehran" }, { fa: "آبدانان", en: "Abdanan" },
+    { fa: "دره‌شهر", en: "Darreh Shahr" }, { fa: "ایوان", en: "Eyvan" },
+  ]},
+  { code: "HDN", fa: "همدان", en: "Hamedan", cities: [
+    { fa: "همدان", en: "Hamedan" }, { fa: "ملایر", en: "Malayer" },
+    { fa: "نهاوند", en: "Nahavand" }, { fa: "تویسرکان", en: "Tuyserkan" },
+    { fa: "اسدآباد", en: "Asadabad" }, { fa: "بهار", en: "Bahar" },
+    { fa: "کبودرآهنگ", en: "Kabudarahang" },
+  ]},
+  { code: "MRK", fa: "مرکزی", en: "Markazi", cities: [
+    { fa: "اراک", en: "Arak" }, { fa: "ساوه", en: "Saveh" },
+    { fa: "خمین", en: "Khomein" }, { fa: "محلات", en: "Mahallat" },
+    { fa: "دلیجان", en: "Delijan" }, { fa: "شازند", en: "Shazand" },
+    { fa: "تفرش", en: "Tafresh" },
+  ]},
+  { code: "NKH", fa: "خراسان شمالی", en: "North Khorasan", cities: [
+    { fa: "بجنورد", en: "Bojnord" }, { fa: "شیروان", en: "Shirvan" },
+    { fa: "اسفراین", en: "Esfarayen" }, { fa: "آشخانه", en: "Ashkhaneh" },
+    { fa: "گرمه", en: "Garmeh" }, { fa: "جاجرم", en: "Jajarm" },
+  ]},
+  { code: "SKH", fa: "خراسان جنوبی", en: "South Khorasan", cities: [
+    { fa: "بیرجند", en: "Birjand" }, { fa: "قائن", en: "Qaen" },
+    { fa: "فردوس", en: "Ferdows" }, { fa: "نهبندان", en: "Nehbandan" },
+    { fa: "سربیشه", en: "Sarbisheh" }, { fa: "طبس", en: "Tabas" },
+  ]},
+]);
 
-/* ─────────────────────── احراز هویت ادمین ─────────────────────────────── */
-function adminAuthResponse(request, env) {
-  if (!env.ADMIN_TOKEN) return jsonResponse({ error: "Admin access is not configured." }, 503);
-  const provided = new TextEncoder().encode(request.headers.get("Authorization") || "");
-  const expected = new TextEncoder().encode(`Bearer ${env.ADMIN_TOKEN}`);
-  let diff = provided.length ^ expected.length;
-  const max = Math.max(provided.length, expected.length);
-  for (let i = 0; i < max; i++) {
-    diff |= (provided[i] || 0) ^ (expected[i] || 0);
-  }
-  return diff === 0 ? null : jsonResponse({ error: "Admin authorization required." }, 401);
-}
+/* ──────────────────────── 16. GEO HELPERS (pure) ──────────────────────── */
+const listProvinces = (lang = "fa") =>
+  IRAN_GEO.map((p) => ({ code: p.code, label: p[lang], fa: p.fa, en: p.en }));
 
-/* ───────────────────────── slug & rating ───────────────────────────────── */
-function slug(value) {
-  return (
-    String(value || "place")
-      .toLowerCase()
-      .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .slice(0, 80) || "place"
+const findProvince = (key) => {
+  if (!isText(key)) return null;
+  const k = lower(key).trim();
+  return IRAN_GEO.find(
+    (p) => lower(p.code) === k || lower(p.fa) === k || lower(p.en) === k
+  ) || null;
+};
+
+const listCities = (provinceKey, lang = "fa") => {
+  const province = findProvince(provinceKey);
+  return province
+    ? province.cities.map((c) => ({ label: c[lang], fa: c.fa, en: c.en }))
+    : [];
+};
+
+const searchCities = (query) => {
+  const q = lower(query).trim();
+  if (!q) return [];
+  return IRAN_GEO.flatMap((p) =>
+    p.cities
+      .filter((c) => lower(c.fa).includes(q) || lower(c.en).includes(q))
+      .map((c) => ({ province: { code: p.code, fa: p.fa, en: p.en }, city: c }))
   );
-}
+};
 
-function deterministicRating(seed) {
-  const str = String(seed || "seed");
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0;
+const translateCity = (cityName) => {
+  const c = lower(cityName).trim();
+  for (const p of IRAN_GEO) {
+    for (const city of p.cities) {
+      if (lower(city.fa) === c || lower(city.en) === c) return city;
+    }
   }
-  const normalized = Math.abs(hash % 1000) / 1000;
-  return Math.round((3.8 + normalized * 1.0) * 10) / 10;
-}
-
-/* ─────────────────── نگاشت query → تگ OSM (۱۸۶ دسته) ─────────────────── */
-function mapQueryToOsmTags(query) {
-  const q = String(query || "").toLowerCase();
-  const has = (...words) => words.some((w) => q.includes(w));
-
-  // Food & Drink
-  if (has("رستوران", "restaurant"))                 return { key: "amenity", value: "restaurant" };
-  if (has("فست", "fast"))                           return { key: "amenity", value: "fast_food" };
-  if (has("کافه", "cafe", "café", "قهوه", "coffee", "چای", "tea")) return { key: "amenity", value: "cafe" };
-  if (has("بستنی", "ice cream"))                    return { key: "amenity", value: "ice_cream" };
-  if (has("قنادی", "شیرینی", "pastry", "confectionery")) return { key: "shop", value: "confectionery" };
-  if (has("نانوایی", "bakery"))                     return { key: "shop", value: "bakery" };
-  if (has("کباب", "kebab", "پیتزا", "pizza"))       return { key: "amenity", value: "restaurant" };
-  if (has("ساندویچ", "sandwich"))                   return { key: "amenity", value: "fast_food" };
-  if (has("برنج", "rice"))                          return { key: "shop", value: "rice" };
-  if (has("خواربار", "grocery"))                    return { key: "shop", value: "grocery" };
-  if (has("سوپرمارکت", "supermarket"))              return { key: "shop", value: "supermarket" };
-  if (has("میوه", "سبزی", "greengrocer"))           return { key: "shop", value: "greengrocer" };
-  if (has("قصابی", "butcher"))                      return { key: "shop", value: "butcher" };
-  if (has("مرغ", "ماهی", "seafood"))                return { key: "shop", value: "seafood" };
-  if (has("لبنیات", "dairy"))                       return { key: "shop", value: "dairy" };
-  if (has("عطاری", "herbal"))                       return { key: "shop", value: "herbalist" };
-  if (has("ادویه", "spice"))                        return { key: "shop", value: "spices" };
-  if (has("خشکبار", "آجیل", "nuts"))                 return { key: "shop", value: "nuts" };
-  if (has("نوشیدنی", "beverage"))                   return { key: "shop", value: "beverages" };
-
-  // Shopping & Fashion
-  if (has("پوشاک", "لباس", "clothes", "clothing"))   return { key: "shop", value: "clothes" };
-  if (has("کفش", "shoe"))                           return { key: "shop", value: "shoes" };
-  if (has("کیف", "bag"))                            return { key: "shop", value: "bags" };
-  if (has("ورزشی", "sport"))                        return { key: "shop", value: "sports" };
-  if (has("عروس", "bridal"))                        return { key: "shop", value: "bridal" };
-  if (has("پارچه", "fabric"))                       return { key: "shop", value: "fabric" };
-  if (has("خیاط", "tailor"))                        return { key: "shop", value: "tailor" };
-  if (has("طلا", "جواهر", "jewelry", "نقره", "silver")) return { key: "shop", value: "jewelry" };
-  if (has("ساعت", "watch"))                         return { key: "shop", value: "watches" };
-  if (has("عینک", "optician"))                      return { key: "shop", value: "optician" };
-  if (has("آرایشی", "بهداشتی", "cosmetic"))         return { key: "shop", value: "cosmetics" };
-  if (has("عطر", "ادکلن", "perfume"))               return { key: "shop", value: "perfumery" };
-  if (has("لوازم خانگی", "appliance"))              return { key: "shop", value: "appliance" };
-  if (has("آشپزخانه", "kitchen"))                   return { key: "shop", value: "kitchen" };
-  if (has("مبلمان", "دکوراسیون", "furniture"))      return { key: "shop", value: "furniture" };
-  if (has("فرش", "موکت", "carpet"))                 return { key: "shop", value: "carpet" };
-  if (has("پرده", "curtain"))                       return { key: "shop", value: "curtain" };
-  if (has("لوازم برقی", "الکترونیک", "electronic"))  return { key: "shop", value: "electronics" };
-  if (has("موبایل", "mobile"))                      return { key: "shop", value: "mobile_phone" };
-  if (has("کامپیوتر", "لپ‌تاپ", "computer"))        return { key: "shop", value: "computer" };
-  if (has("کتاب", "book"))                          return { key: "shop", value: "books" };
-  if (has("التحریر", "stationery"))                 return { key: "shop", value: "stationery" };
-  if (has("اسباب‌بازی", "toy"))                      return { key: "shop", value: "toys" };
-  if (has("گل", "flower", "florist"))               return { key: "shop", value: "florist" };
-  if (has("هدیه", "gift"))                          return { key: "shop", value: "gift" };
-  if (has("دوچرخه", "bicycle"))                     return { key: "shop", value: "bicycle" };
-
-  // Services
-  if (has("آرایشگاه", "پیرایش", "barber", "hairdresser")) return { key: "shop", value: "hairdresser" };
-  if (has("سالن زیبایی", "beauty", "salon", "ناخن", "nail")) return { key: "shop", value: "beauty" };
-  if (has("خالکوبی", "tattoo"))                     return { key: "shop", value: "tattoo" };
-  if (has("ماساژ", "massage"))                      return { key: "shop", value: "massage" };
-  if (has("سونا", "spa", "حمام"))                   return { key: "leisure", value: "spa" };
-  if (has("خشکشویی", "dry clean", "قالیشویی", "carpet clean")) return { key: "shop", value: "dry_cleaning" };
-  if (has("لباسشویی", "laundry"))                   return { key: "shop", value: "laundry" };
-  if (has("تعمیرگاه", "مکانیک", "mechanic", "صافکاری", "نقاشی", "body shop")) return { key: "shop", value: "car_repair" };
-  if (has("یدکی", "auto part"))                     return { key: "shop", value: "car_parts" };
-  if (has("لاستیک", "tire"))                        return { key: "shop", value: "tyres" };
-  if (has("تعمیر لوازم", "appliance repair"))       return { key: "craft", value: "electronics_repair" };
-  if (has("تعمیر موبایل", "phone repair"))          return { key: "shop", value: "mobile_phone" };
-  if (has("تعمیر کامپیوتر", "computer repair"))     return { key: "shop", value: "computer" };
-  if (has("تعمیر ساعت", "watch repair"))            return { key: "shop", value: "watches" };
-  if (has("کلید", "قفل", "locksmith"))              return { key: "shop", value: "locksmith" };
-  if (has("تعمیر کفش", "shoe repair"))              return { key: "shop", value: "shoe_repair" };
-  if (has("عکاسی", "عکس", "photo"))                 return { key: "shop", value: "photo" };
-  if (has("چاپ", "پرینت", "print", "کپی", "copy"))   return { key: "shop", value: "copyshop" };
-  if (has("ترجمه", "translation"))                  return { key: "office", value: "translator" };
-  if (has("حسابداری", "accounting"))                return { key: "office", value: "accountant" };
-  if (has("وکالت", "وکیل", "lawyer"))               return { key: "office", value: "lawyer" };
-  if (has("مهندس", "معماری", "architect"))          return { key: "office", value: "architect" };
-  if (has("املاک", "real estate"))                  return { key: "office", value: "estate_agent" };
-  if (has("بیمه", "insurance"))                     return { key: "office", value: "insurance" };
-  if (has("صرافی", "exchange"))                     return { key: "office", value: "financial" };
-  if (has("بانک", "bank"))                          return { key: "amenity", value: "bank" };
-  if (has("پست", "post"))                           return { key: "amenity", value: "post_office" };
-  if (has("نظافت", "cleaning"))                     return { key: "shop", value: "cleaning" };
-
-  // Health
-  if (has("داروخانه", "pharmacy"))                  return { key: "amenity", value: "pharmacy" };
-  if (has("پزشک", "doctor", "قلب", "cardio", "اطفال", "pediatric", "پوست", "dermatolog", "زنان", "gynecolog", "چشم", "ophthalmolog", "روان", "psycholog", "مامایی", "midwif", "سونوگرافی", "sonograph")) return { key: "amenity", value: "doctors" };
-  if (has("دندان", "dentist"))                      return { key: "amenity", value: "dentist" };
-  if (has("فیزیوتراپی", "physio"))                  return { key: "amenity", value: "physiotherapist" };
-  if (has("آزمایشگاه", "laboratory"))               return { key: "amenity", value: "laboratory" };
-  if (has("رادیولوژی", "radiology"))                return { key: "amenity", value: "radiology" };
-  if (has("کلینیک", "clinic"))                      return { key: "amenity", value: "clinic" };
-  if (has("بیمارستان", "hospital"))                 return { key: "amenity", value: "hospital" };
-  if (has("دامپزشکی", "veterinary", "vet"))         return { key: "amenity", value: "veterinary" };
-
-  // Education
-  if (has("مهد", "kindergarten"))                   return { key: "amenity", value: "kindergarten" };
-  if (has("دبستان", "دبیرستان", "مدرسه", "school", "کنکور", "test prep", "فنی", "حرفه", "vocational")) return { key: "amenity", value: "school" };
-  if (has("زبان", "language"))                      return { key: "amenity", value: "language_school" };
-  if (has("رانندگی", "driving"))                    return { key: "amenity", value: "driving_school" };
-  if (has("موسیقی", "music"))                       return { key: "amenity", value: "music_school" };
-  if (has("هنر", "art"))                            return { key: "amenity", value: "art_school" };
-  if (has("کامپیوتر", "آموزش"))                     return { key: "amenity", value: "computer_school" };
-  if (has("مربی", "tutor"))                         return { key: "office", value: "educational_institution" };
-
-  // Sports & Recreation
-  if (has("بدنسازی", "gym", "fitness", "یوگا", "yoga", "پیلاتس", "pilates")) return { key: "leisure", value: "fitness_centre" };
-  if (has("استخر", "swim"))                         return { key: "leisure", value: "swimming_pool" };
-  if (has("باشگاه", "sport", "رزمی", "martial"))    return { key: "leisure", value: "sports_centre" };
-  if (has("فوتبال", "football", "soccer"))          return { key: "leisure", value: "pitch" };
-  if (has("شهربازی", "amusement"))                  return { key: "leisure", value: "amusement_arcade" };
-  if (has("پارک", "playground"))                    return { key: "leisure", value: "playground" };
-  if (has("سینما", "cinema"))                       return { key: "amenity", value: "cinema" };
-  if (has("تئاتر", "theater", "theatre"))           return { key: "amenity", value: "theatre" };
-  if (has("موزه", "museum"))                        return { key: "tourism", value: "museum" };
-  if (has("گالری", "gallery"))                      return { key: "tourism", value: "gallery" };
-
-  // Automotive
-  if (has("نمایشگاه", "car deal"))                  return { key: "shop", value: "car" };
-  if (has("کارواش", "car wash"))                    return { key: "amenity", value: "car_wash" };
-  if (has("پارکینگ", "parking"))                    return { key: "amenity", value: "parking" };
-  if (has("تاکسی", "taxi"))                         return { key: "amenity", value: "taxi" };
-  if (has("اجاره خودرو", "car rental"))             return { key: "amenity", value: "car_rental" };
-  if (has("موتور", "motorcycle"))                   return { key: "shop", value: "motorcycle" };
-
-  // Accommodation
-  if (has("هتل", "hotel"))                          return { key: "tourism", value: "hotel" };
-  if (has("مهمان‌پذیر", "guest house"))             return { key: "tourism", value: "guest_house" };
-  if (has("مسافرخانه", "hostel"))                   return { key: "tourism", value: "hostel" };
-  if (has("آژانس مسافرتی", "travel agency"))        return { key: "shop", value: "travel_agency" };
-  if (has("بوم‌گردی", "eco-lodge"))                 return { key: "tourism", value: "chalet" };
-
-  // Office
-  if (has("شرکت", "company"))                       return { key: "office", value: "company" };
-  if (has("دفتر فنی", "technical office"))          return { key: "office", value: "engineer" };
-  if (has("استخدام", "employment"))                 return { key: "office", value: "employment_agency" };
-  if (has("انتشارات", "publisher"))                 return { key: "office", value: "publisher" };
-
-  // Manufacturing
-  if (has("کارگاه چوب", "carpenter"))               return { key: "craft", value: "carpenter" };
-  if (has("کارگاه فلز", "metal", "جوش", "welding"))  return { key: "craft", value: "metal_construction" };
-  if (has("کارگاه سفال", "pottery"))                return { key: "craft", value: "pottery" };
-  if (has("کارگاه شیشه", "glass"))                  return { key: "craft", value: "glaziery" };
-  if (has("کارگاه برق", "electrician"))             return { key: "craft", value: "electrician" };
-  if (has("کارگاه لوله", "plumber"))                return { key: "craft", value: "plumber" };
-  if (has("قالی‌بافی", "carpet weav"))               return { key: "craft", value: "carpet_weaver" };
-
   return null;
-}
+};
 
-/* ─────────────────── نگاشت تگ OSM → دسته‌ی نمایشی ─────────────────────── */
-function mapOsmCategoryToApp(tags, fallbackCategory) {
-  const shop    = String(tags.shop || "").toLowerCase();
-  const amenity = String(tags.amenity || "").toLowerCase();
-  const leisure = String(tags.leisure || "").toLowerCase();
-  const tourism = String(tags.tourism || "").toLowerCase();
-  const office  = String(tags.office || "").toLowerCase();
-  const craft   = String(tags.craft || "").toLowerCase();
+const translateProvince = (provinceName) => {
+  const p = findProvince(provinceName);
+  return p ? { fa: p.fa, en: p.en, code: p.code } : null;
+};
 
-  const dict = {
-    // Food
-    "shop:rice": "Rice Store", "shop:grocery": "Grocery Store", "shop:supermarket": "Supermarket",
-    "shop:greengrocer": "Fruits & Vegetables", "shop:butcher": "Butcher", "shop:seafood": "Poultry & Fish",
-    "shop:dairy": "Dairy Shop", "shop:herbalist": "Herbal Shop", "shop:spices": "Spice Shop",
-    "shop:nuts": "Nuts & Dried Fruits", "shop:beverages": "Beverage Store",
-    "shop:confectionery": "Pastry Shop", "shop:bakery": "Bakery",
-    "amenity:restaurant": "Restaurant", "amenity:fast_food": "Fast Food",
-    "amenity:cafe": "Café", "amenity:ice_cream": "Juice & Ice Cream",
-    // Fashion
-    "shop:clothes": "Clothing", "shop:shoes": "Shoe Store", "shop:bags": "Bag Store",
-    "shop:sports": "Sportswear", "shop:bridal": "Bridal Shop", "shop:fabric": "Fabric Store",
-    "shop:tailor": "Tailor", "shop:jewelry": "Jewelry", "shop:watches": "Watch Shop",
-    "shop:optician": "Optical Store", "shop:cosmetics": "Cosmetics", "shop:perfumery": "Perfume Shop",
-    "shop:appliance": "Home Appliances", "shop:kitchen": "Kitchenware", "shop:furniture": "Furniture",
-    "shop:carpet": "Carpet Store", "shop:curtain": "Curtains", "shop:electronics": "Electronics",
-    "shop:mobile_phone": "Mobile Shop", "shop:computer": "Computer Store", "shop:books": "Bookstore",
-    "shop:stationery": "Stationery", "shop:toys": "Toy Store", "shop:florist": "Flower Shop",
-    "shop:gift": "Gift Shop", "shop:bicycle": "Bicycle Shop",
-    // Services
-    "shop:hairdresser": "Barbershop", "shop:beauty": "Beauty Salon", "shop:tattoo": "Tattoo Studio",
-    "shop:massage": "Massage", "shop:dry_cleaning": "Dry Cleaner", "shop:laundry": "Laundry",
-    "shop:car_repair": "Auto Repair", "shop:car_parts": "Auto Parts", "shop:tyres": "Tire Shop",
-    "shop:locksmith": "Locksmith", "shop:shoe_repair": "Shoe Repair", "shop:photo": "Photography",
-    "shop:copyshop": "Printing", "shop:cleaning": "Home Cleaning",
-    // Health
-    "amenity:pharmacy": "Pharmacy", "amenity:doctors": "Doctor", "amenity:dentist": "Dentist",
-    "amenity:physiotherapist": "Physiotherapy", "amenity:laboratory": "Laboratory",
-    "amenity:radiology": "Radiology", "amenity:clinic": "Clinic", "amenity:hospital": "Hospital",
-    "amenity:veterinary": "Veterinary",
-    // Education
-    "amenity:kindergarten": "Kindergarten", "amenity:school": "School",
-    "amenity:language_school": "Language School", "amenity:driving_school": "Driving School",
-    "amenity:music_school": "Music School", "amenity:art_school": "Art School",
-    "amenity:computer_school": "Computer School",
-    // Sports
-    "leisure:fitness_centre": "Gym", "leisure:swimming_pool": "Swimming Pool",
-    "leisure:sports_centre": "Sports Club", "leisure:pitch": "Football Field",
-    "leisure:amusement_arcade": "Amusement Park", "leisure:playground": "Playground",
-    "leisure:spa": "Bathhouse / Spa", "amenity:cinema": "Cinema", "amenity:theatre": "Theater",
-    "tourism:museum": "Museum", "tourism:gallery": "Art Gallery",
-    // Automotive
-    "shop:car": "Car Dealership", "amenity:car_wash": "Car Wash", "amenity:parking": "Parking",
-    "amenity:taxi": "Taxi Service", "amenity:car_rental": "Car Rental", "shop:motorcycle": "Motorcycle Shop",
-    // Accommodation
-    "tourism:hotel": "Hotel", "tourism:apartment": "Hotel Apartment",
-    "tourism:guest_house": "Guest House", "tourism:hostel": "Inn",
-    "tourism:chalet": "Eco-lodge", "shop:travel_agency": "Travel Agency",
-    // Office
-    "office:company": "Company Office", "office:engineer": "Technical Office",
-    "office:architect": "Architecture Office", "office:accountant": "Accounting Office",
-    "office:lawyer": "Law Office", "office:insurance": "Insurance Office",
-    "office:estate_agent": "Real Estate", "office:employment_agency": "Employment Agency",
-    "office:publisher": "Publisher", "office:translator": "Typing & Translation",
-    "office:financial": "Exchange", "office:educational_institution": "Private Tutor",
-    "amenity:bank": "Banking", "amenity:post_office": "Postal",
-    // Craft
-    "craft:carpenter": "Wood Workshop", "craft:metal_construction": "Metal Workshop",
-    "craft:shoemaker": "Shoe Workshop", "craft:jeweller": "Gold Workshop",
-    "craft:pottery": "Pottery Workshop", "craft:glaziery": "Glass Workshop",
-    "craft:electrician": "Electrical Workshop", "craft:plumber": "Plumbing Workshop",
-    "craft:printer": "Printing Workshop", "craft:carpet_weaver": "Carpet Weaving",
-    "craft:electronics_repair": "Appliance Repair",
-  };
+/* ──────────────────────── 17. GEO ENDPOINTS ───────────────────────────── */
+const getProvinces = (request) => {
+  const lang = new URL(request.url).searchParams.get("lang") || "fa";
+  return jsonResponse({ ok: true, lang, provinces: listProvinces(lang) });
+};
 
-  return dict[`${shop ? "shop" : amenity ? "amenity" : leisure ? "leisure" : tourism ? "tourism" : office ? "office" : craft ? "craft" : ""}:${shop || amenity || leisure || tourism || office || craft}`]
-    || fallbackCategory || "Local business";
-}
+const getCities = (request) => {
+  const url = new URL(request.url);
+  const province = url.searchParams.get("province") || "";
+  const lang = url.searchParams.get("lang") || "fa";
+  if (!isText(province)) {
+    fail("province is required (code, fa, or en name).", 400, "MISSING_PROVINCE");
+  }
+  const found = findProvince(province);
+  if (!found) fail("Province not found.", 404, "PROVINCE_NOT_FOUND");
+  return jsonResponse({
+    ok: true,
+    lang,
+    province: { code: found.code, fa: found.fa, en: found.en },
+    cities: listCities(province, lang),
+  });
+};
 
-/* ─────────────────── Overpass mirrors & city bbox ──────────────────────── */
-const OSM_MIRRORS = [
+const searchCitiesEndpoint = (request) => {
+  const q = new URL(request.url).searchParams.get("q") || "";
+  return jsonResponse({ ok: true, results: searchCities(q) });
+};
+
+/* ──────────────────────── 18. OSM TAG MAPPING ─────────────────────────── */
+const OSM_KEYWORDS = [
+  ["amenity", "restaurant", ["رستوران", "restaurant", "کباب", "kebab", "پیتزا", "pizza"]],
+  ["amenity", "fast_food", ["فست", "fast", "ساندویچ", "sandwich"]],
+  ["amenity", "cafe", ["کافه", "cafe", "café", "قهوه", "coffee", "چای", "tea"]],
+  ["amenity", "ice_cream", ["بستنی", "ice cream"]],
+  ["shop", "confectionery", ["قنادی", "شیرینی", "pastry", "confectionery"]],
+  ["shop", "bakery", ["نانوایی", "bakery"]],
+  ["shop", "rice", ["برنج", "rice"]],
+  ["shop", "grocery", ["خواربار", "grocery"]],
+  ["shop", "supermarket", ["سوپرمارکت", "supermarket"]],
+  ["shop", "greengrocer", ["میوه", "سبزی", "greengrocer"]],
+  ["shop", "butcher", ["قصابی", "butcher"]],
+  ["shop", "seafood", ["مرغ", "ماهی", "seafood"]],
+  ["shop", "dairy", ["لبنیات", "dairy"]],
+  ["shop", "herbalist", ["عطاری", "herbal"]],
+  ["shop", "spices", ["ادویه", "spice"]],
+  ["shop", "nuts", ["خشکبار", "آجیل", "nuts"]],
+  ["shop", "beverages", ["نوشیدنی", "beverage"]],
+  ["shop", "clothes", ["پوشاک", "لباس", "clothes", "clothing"]],
+  ["shop", "shoes", ["کفش", "shoe"]],
+  ["shop", "bags", ["کیف", "bag"]],
+  ["shop", "sports", ["ورزشی", "sport"]],
+  ["shop", "bridal", ["عروس", "bridal"]],
+  ["shop", "fabric", ["پارچه", "fabric"]],
+  ["shop", "tailor", ["خیاط", "tailor"]],
+  ["shop", "jewelry", ["طلا", "جواهر", "jewelry", "نقره", "silver"]],
+  ["shop", "watches", ["ساعت", "watch"]],
+  ["shop", "optician", ["عینک", "optician"]],
+  ["shop", "cosmetics", ["آرایشی", "بهداشتی", "cosmetic"]],
+  ["shop", "perfumery", ["عطر", "ادکلن", "perfume"]],
+  ["shop", "appliance", ["لوازم خانگی", "appliance"]],
+  ["shop", "kitchen", ["آشپزخانه", "kitchen"]],
+  ["shop", "furniture", ["مبلمان", "دکوراسیون", "furniture"]],
+  ["shop", "carpet", ["فرش", "موکت", "carpet"]],
+  ["shop", "curtain", ["پرده", "curtain"]],
+  ["shop", "electronics", ["لوازم برقی", "الکترونیک", "electronic"]],
+  ["shop", "mobile_phone", ["موبایل", "mobile"]],
+  ["shop", "computer", ["کامپیوتر", "لپ‌تاپ", "computer"]],
+  ["shop", "books", ["کتاب", "book"]],
+  ["shop", "stationery", ["التحریر", "stationery"]],
+  ["shop", "toys", ["اسباب‌بازی", "toy"]],
+  ["shop", "florist", ["گل", "flower", "florist"]],
+  ["shop", "gift", ["هدیه", "gift"]],
+  ["shop", "bicycle", ["دوچرخه", "bicycle"]],
+  ["shop", "hairdresser", ["آرایشگاه", "پیرایش", "barber", "hairdresser"]],
+  ["shop", "beauty", ["سالن زیبایی", "beauty", "salon", "ناخن", "nail"]],
+  ["shop", "tattoo", ["خالکوبی", "tattoo"]],
+  ["shop", "massage", ["ماساژ", "massage"]],
+  ["leisure", "spa", ["سونا", "spa", "حمام"]],
+  ["shop", "dry_cleaning", ["خشکشویی", "dry clean", "قالیشویی", "carpet clean"]],
+  ["shop", "laundry", ["لباسشویی", "laundry"]],
+  ["shop", "car_repair", ["تعمیرگاه", "مکانیک", "mechanic", "صافکاری", "نقاشی", "body shop"]],
+  ["shop", "car_parts", ["یدکی", "auto part"]],
+  ["shop", "tyres", ["لاستیک", "tire"]],
+  ["craft", "electronics_repair", ["تعمیر لوازم", "appliance repair"]],
+  ["shop", "mobile_phone", ["تعمیر موبایل", "phone repair"]],
+  ["shop", "computer", ["تعمیر کامپیوتر", "computer repair"]],
+  ["shop", "watches", ["تعمیر ساعت", "watch repair"]],
+  ["shop", "locksmith", ["کلید", "قفل", "locksmith"]],
+  ["shop", "shoe_repair", ["تعمیر کفش", "shoe repair"]],
+  ["shop", "photo", ["عکاسی", "عکس", "photo"]],
+  ["shop", "copyshop", ["چاپ", "پرینت", "print", "کپی", "copy"]],
+  ["office", "translator", ["ترجمه", "translation"]],
+  ["office", "accountant", ["حسابداری", "accounting"]],
+  ["office", "lawyer", ["وکالت", "وکیل", "lawyer"]],
+  ["office", "architect", ["مهندس", "معماری", "architect"]],
+  ["office", "estate_agent", ["املاک", "real estate"]],
+  ["office", "insurance", ["بیمه", "insurance"]],
+  ["office", "financial", ["صرافی", "exchange"]],
+  ["amenity", "bank", ["بانک", "bank"]],
+  ["amenity", "post_office", ["پست", "post"]],
+  ["shop", "cleaning", ["نظافت", "cleaning"]],
+  ["amenity", "pharmacy", ["داروخانه", "pharmacy"]],
+  ["amenity", "doctors", ["پزشک", "doctor", "قلب", "cardio", "اطفال", "pediatric",
+    "پوست", "dermatolog", "زنان", "gynecolog", "چشم", "ophthalmolog",
+    "روان", "psycholog", "مامایی", "midwif", "سونوگرافی", "sonograph"]],
+  ["amenity", "dentist", ["دندان", "dentist"]],
+  ["amenity", "physiotherapist", ["فیزیوتراپی", "physio"]],
+  ["amenity", "laboratory", ["آزمایشگاه", "laboratory"]],
+  ["amenity", "radiology", ["رادیولوژی", "radiology"]],
+  ["amenity", "clinic", ["کلینیک", "clinic"]],
+  ["amenity", "hospital", ["بیمارستان", "hospital"]],
+  ["amenity", "veterinary", ["دامپزشکی", "veterinary", "vet"]],
+  ["amenity", "kindergarten", ["مهد", "kindergarten"]],
+  ["amenity", "school", ["دبستان", "دبیرستان", "مدرسه", "school", "کنکور", "test prep", "فنی", "حرفه", "vocational"]],
+  ["amenity", "language_school", ["زبان", "language"]],
+  ["amenity", "driving_school", ["رانندگی", "driving"]],
+  ["amenity", "music_school", ["موسیقی", "music"]],
+  ["amenity", "art_school", ["هنر", "art"]],
+  ["amenity", "computer_school", ["کامپیوتر", "آموزش"]],
+  ["office", "educational_institution", ["مربی", "tutor"]],
+  ["leisure", "fitness_centre", ["بدنسازی", "gym", "fitness", "یوگا", "yoga", "پیلاتس", "pilates"]],
+  ["leisure", "swimming_pool", ["استخر", "swim"]],
+  ["leisure", "sports_centre", ["باشگاه", "sport", "رزمی", "martial"]],
+  ["leisure", "pitch", ["فوتبال", "football", "soccer"]],
+  ["leisure", "amusement_arcade", ["شهربازی", "amusement"]],
+  ["leisure", "playground", ["پارک", "playground"]],
+  ["amenity", "cinema", ["سینما", "cinema"]],
+  ["amenity", "theatre", ["تئاتر", "theater", "theatre"]],
+  ["tourism", "museum", ["موزه", "museum"]],
+  ["tourism", "gallery", ["گالری", "gallery"]],
+  ["shop", "car", ["نمایشگاه", "car deal"]],
+  ["amenity", "car_wash", ["کارواش", "car wash"]],
+  ["amenity", "parking", ["پارکینگ", "parking"]],
+  ["amenity", "taxi", ["تاکسی", "taxi"]],
+  ["amenity", "car_rental", ["اجاره خودرو", "car rental"]],
+  ["shop", "motorcycle", ["موتور", "motorcycle"]],
+  ["tourism", "hotel", ["هتل", "hotel"]],
+  ["tourism", "guest_house", ["مهمان‌پذیر", "guest house"]],
+  ["tourism", "hostel", ["مسافرخانه", "hostel"]],
+  ["shop", "travel_agency", ["آژانس مسافرتی", "travel agency"]],
+  ["tourism", "chalet", ["بوم‌گردی", "eco-lodge"]],
+  ["office", "company", ["شرکت", "company"]],
+  ["office", "engineer", ["دفتر فنی", "technical office"]],
+  ["office", "employment_agency", ["استخدام", "employment"]],
+  ["office", "publisher", ["انتشارات", "publisher"]],
+  ["craft", "carpenter", ["کارگاه چوب", "carpenter"]],
+  ["craft", "metal_construction", ["کارگاه فلز", "metal", "جوش", "welding"]],
+  ["craft", "pottery", ["کارگاه سفال", "pottery"]],
+  ["craft", "glaziery", ["کارگاه شیشه", "glass"]],
+  ["craft", "electrician", ["کارگاه برق", "electrician"]],
+  ["craft", "plumber", ["کارگاه لوله", "plumber"]],
+  ["craft", "carpet_weaver", ["قالی‌بافی", "carpet weav"]],
+];
+
+const mapQueryToOsmTags = (query) => {
+  const q = lower(query);
+  const hit = OSM_KEYWORDS.find(([, , words]) => words.some((w) => q.includes(w)));
+  return hit ? { key: hit[0], value: hit[1] } : null;
+};
+
+/* ──────────────────────── 19. OSM → APP CATEGORY ──────────────────────── */
+const OSM_TO_APP = Object.freeze({
+  "shop:rice": "Rice Store", "shop:grocery": "Grocery Store", "shop:supermarket": "Supermarket",
+  "shop:greengrocer": "Fruits & Vegetables", "shop:butcher": "Butcher", "shop:seafood": "Poultry & Fish",
+  "shop:dairy": "Dairy Shop", "shop:herbalist": "Herbal Shop", "shop:spices": "Spice Shop",
+  "shop:nuts": "Nuts & Dried Fruits", "shop:beverages": "Beverage Store",
+  "shop:confectionery": "Pastry Shop", "shop:bakery": "Bakery",
+  "amenity:restaurant": "Restaurant", "amenity:fast_food": "Fast Food",
+  "amenity:cafe": "Café", "amenity:ice_cream": "Juice & Ice Cream",
+  "shop:clothes": "Clothing", "shop:shoes": "Shoe Store", "shop:bags": "Bag Store",
+  "shop:sports": "Sportswear", "shop:bridal": "Bridal Shop", "shop:fabric": "Fabric Store",
+  "shop:tailor": "Tailor", "shop:jewelry": "Jewelry", "shop:watches": "Watch Shop",
+  "shop:optician": "Optical Store", "shop:cosmetics": "Cosmetics", "shop:perfumery": "Perfume Shop",
+  "shop:appliance": "Home Appliances", "shop:kitchen": "Kitchenware", "shop:furniture": "Furniture",
+  "shop:carpet": "Carpet Store", "shop:curtain": "Curtains", "shop:electronics": "Electronics",
+  "shop:mobile_phone": "Mobile Shop", "shop:computer": "Computer Store", "shop:books": "Bookstore",
+  "shop:stationery": "Stationery", "shop:toys": "Toy Store", "shop:florist": "Flower Shop",
+  "shop:gift": "Gift Shop", "shop:bicycle": "Bicycle Shop",
+  "shop:hairdresser": "Barbershop", "shop:beauty": "Beauty Salon", "shop:tattoo": "Tattoo Studio",
+  "shop:massage": "Massage", "shop:dry_cleaning": "Dry Cleaner", "shop:laundry": "Laundry",
+  "shop:car_repair": "Auto Repair", "shop:car_parts": "Auto Parts", "shop:tyres": "Tire Shop",
+  "shop:locksmith": "Locksmith", "shop:shoe_repair": "Shoe Repair", "shop:photo": "Photography",
+  "shop:copyshop": "Printing", "shop:cleaning": "Home Cleaning",
+  "amenity:pharmacy": "Pharmacy", "amenity:doctors": "Doctor", "amenity:dentist": "Dentist",
+  "amenity:physiotherapist": "Physiotherapy", "amenity:laboratory": "Laboratory",
+  "amenity:radiology": "Radiology", "amenity:clinic": "Clinic", "amenity:hospital": "Hospital",
+  "amenity:veterinary": "Veterinary", "amenity:kindergarten": "Kindergarten",
+  "amenity:school": "School", "amenity:language_school": "Language School",
+  "amenity:driving_school": "Driving School", "amenity:music_school": "Music School",
+  "amenity:art_school": "Art School", "amenity:computer_school": "Computer School",
+  "leisure:fitness_centre": "Gym", "leisure:swimming_pool": "Swimming Pool",
+  "leisure:sports_centre": "Sports Club", "leisure:pitch": "Football Field",
+  "leisure:amusement_arcade": "Amusement Park", "leisure:playground": "Playground",
+  "leisure:spa": "Bathhouse / Spa", "amenity:cinema": "Cinema", "amenity:theatre": "Theater",
+  "tourism:museum": "Museum", "tourism:gallery": "Art Gallery",
+  "shop:car": "Car Dealership", "amenity:car_wash": "Car Wash", "amenity:parking": "Parking",
+  "amenity:taxi": "Taxi Service", "amenity:car_rental": "Car Rental", "shop:motorcycle": "Motorcycle Shop",
+  "tourism:hotel": "Hotel", "tourism:apartment": "Hotel Apartment",
+  "tourism:guest_house": "Guest House", "tourism:hostel": "Inn",
+  "tourism:chalet": "Eco-lodge", "shop:travel_agency": "Travel Agency",
+  "office:company": "Company Office", "office:engineer": "Technical Office",
+  "office:architect": "Architecture Office", "office:accountant": "Accounting Office",
+  "office:lawyer": "Law Office", "office:insurance": "Insurance Office",
+  "office:estate_agent": "Real Estate", "office:employment_agency": "Employment Agency",
+  "office:publisher": "Publisher", "office:translator": "Typing & Translation",
+  "office:financial": "Exchange", "office:educational_institution": "Private Tutor",
+  "amenity:bank": "Banking", "amenity:post_office": "Postal",
+  "craft:carpenter": "Wood Workshop", "craft:metal_construction": "Metal Workshop",
+  "craft:shoemaker": "Shoe Workshop", "craft:jeweller": "Gold Workshop",
+  "craft:pottery": "Pottery Workshop", "craft:glaziery": "Glass Workshop",
+  "craft:electrician": "Electrical Workshop", "craft:plumber": "Plumbing Workshop",
+  "craft:printer": "Printing Workshop", "craft:carpet_weaver": "Carpet Weaving",
+  "craft:electronics_repair": "Appliance Repair",
+});
+
+const OSM_KEYS = ["shop", "amenity", "leisure", "tourism", "office", "craft"];
+
+const mapOsmCategoryToApp = (tags, fallback = "Local business") => {
+  for (const key of OSM_KEYS) {
+    const val = lower(tags[key]);
+    if (val && OSM_TO_APP[`${key}:${val}`]) return OSM_TO_APP[`${key}:${val}`];
+  }
+  return fallback;
+};
+
+/* ──────────────────────── 20. OSM FETCH ───────────────────────────────── */
+const OSM_MIRRORS = Object.freeze([
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
   "https://overpass.openstreetmap.ru/api/interpreter",
   "https://overpass-api.de/api/interpreter",
   "https://overpass.osm.ch/api/interpreter",
-];
+]);
 
-const CITY_BBOX = {
-  "tehran": [35.55, 51.15, 35.85, 51.65],
-  "تهران":  [35.55, 51.15, 35.85, 51.65],
-  "isfahan": [32.50, 51.45, 32.85, 51.85],
-  "اصفهان":  [32.50, 51.45, 32.85, 51.85],
-  "shiraz": [29.45, 52.35, 29.80, 52.75],
-  "شیراز":  [29.45, 52.35, 29.80, 52.75],
-  "mashhad": [36.15, 59.35, 36.50, 59.85],
-  "مشهد":   [36.15, 59.35, 36.50, 59.85],
-  "tabriz": [37.95, 46.10, 38.25, 46.55],
-  "تبریز":  [37.95, 46.10, 38.25, 46.55],
-  "karaj": [35.75, 50.85, 35.95, 51.10],
-  "کرج":   [35.75, 50.85, 35.95, 51.10],
-  "ahvaz": [31.25, 48.60, 31.40, 48.80],
-  "اهواز":  [31.25, 48.60, 31.40, 48.80],
-  "qom": [34.55, 50.80, 34.75, 51.05],
-  "قم":   [34.55, 50.80, 34.75, 51.05],
-  "rasht": [37.20, 49.50, 37.35, 49.70],
-  "رشت":   [37.20, 49.50, 37.35, 49.70],
-  "yazd": [31.80, 54.30, 31.95, 54.45],
-  "یزد":   [31.80, 54.30, 31.95, 54.45],
-};
+const CITY_BBOX = Object.freeze({
+  "tehran": [35.55, 51.15, 35.85, 51.65], "تهران": [35.55, 51.15, 35.85, 51.65],
+  "isfahan": [32.50, 51.45, 32.85, 51.85], "اصفهان": [32.50, 51.45, 32.85, 51.85],
+  "shiraz": [29.45, 52.35, 29.80, 52.75], "شیراز": [29.45, 52.35, 29.80, 52.75],
+  "mashhad": [36.15, 59.35, 36.50, 59.85], "مشهد": [36.15, 59.35, 36.50, 59.85],
+  "tabriz": [37.95, 46.10, 38.25, 46.55], "تبریز": [37.95, 46.10, 38.25, 46.55],
+  "karaj": [35.75, 50.85, 35.95, 51.10], "کرج": [35.75, 50.85, 35.95, 51.10],
+  "ahvaz": [31.25, 48.60, 31.40, 48.80], "اهواز": [31.25, 48.60, 31.40, 48.80],
+  "qom": [34.55, 50.80, 34.75, 51.05], "قم": [34.55, 50.80, 34.75, 51.05],
+  "rasht": [37.20, 49.50, 37.35, 49.70], "رشت": [37.20, 49.50, 37.35, 49.70],
+  "yazd": [31.80, 54.30, 31.95, 54.45], "یزد": [31.80, 54.30, 31.95, 54.45],
+});
 
-/* ────────────────────── ساخت query Overpass ────────────────────────────── */
-function buildOverpassQuery(input, mapped) {
-  const cityKey = String(input.city || "").trim().toLowerCase();
-  const bbox    = CITY_BBOX[cityKey];
-  const escapedCity  = input.city.replace(/"/g, '\\"');
-  const escapedQuery = input.query.replace(/"/g, '\\"');
+const escapeOsm = (s) => String(s).replace(/"/g, '\\"');
+
+const buildOverpassQuery = ({ city, query }, mapped) => {
+  const bbox = CITY_BBOX[lower(city).trim()];
   const selector = mapped
     ? `nwr["${mapped.key}"="${mapped.value}"]`
-    : `nwr["name"~"${escapedQuery}",i]`;
-
+    : `nwr["name"~"${escapeOsm(query)}",i]`;
   if (bbox) {
     const [s, w, n, e] = bbox;
     return `[out:json][timeout:25];(${selector}(${s},${w},${n},${e}););out center 20;`;
   }
-  return `[out:json][timeout:25];(area["name:en"="${escapedCity}"];area["name"="${escapedCity}"];)->.a;(${selector}(area.a););out center 20;`;
-}
+  const c = escapeOsm(city);
+  return `[out:json][timeout:25];(area["name:en"="${c}"];area["name"="${c}"];)->.a;(${selector}(area.a););out center 20;`;
+};
 
-/* ─────────────────── نرمال‌سازی منابع خارجی ───────────────────────────── */
-function normalizeExternalPlace(place, city, category) {
-  const name = String(place.name || place.displayName?.text || "Unnamed place").slice(0, 160);
-  const address = String(place.location?.formatted_address || place.formattedAddress || "").slice(0, 500);
-  const businessCategory = String(category || place.categories?.[0]?.name || place.types?.[0] || "Local business").slice(0, 100);
-  const phone = String(place.tel || place.nationalPhoneNumber || "").slice(0, 60);
-  const rating = Number.isFinite(place.rating)
-    ? Math.max(0, Math.min(5, place.rating > 5 ? place.rating / 2 : place.rating))
-    : 0;
-  const lat = Number.isFinite(place.location?.latitude) ? place.location.latitude
-    : Number.isFinite(place.geocodes?.main?.location?.latitude) ? place.geocodes.main.location.latitude : null;
-  const lng = Number.isFinite(place.location?.longitude) ? place.location.longitude
-    : Number.isFinite(place.geocodes?.main?.location?.longitude) ? place.geocodes.main.location.longitude : null;
+const osmAddress = (tags, city) =>
+  [tags["addr:street"], tags["addr:housenumber"], city].filter(Boolean).join(", ").slice(0, 500);
+
+const firstFinite = (...vals) => vals.find((v) => isNum(v)) ?? null;
+
+const normalizeOsmPlace = (el, city, fallbackCategory) => {
+  const tags = el.tags || {};
+  const name = truncate(160)(tags.name || tags["name:en"] || tags["name:fa"] || "Unnamed place");
+  const osmId = el.type && el.id ? `${el.type}/${el.id}` : crypto.randomUUID();
+  const translated = translateCity(city);
+  const cityObj = translated
+    ? { fa: translated.fa, en: translated.en }
+    : makeBilingual(city);
   return {
-    id: `import-${slug(name)}-${slug(place.fsq_id || place.id || crypto.randomUUID()).slice(0, 20)}`,
-    phone, rating, city: { fa: city, en: city }, province: null, lat, lng,
-    fa: { name, category: businessCategory, address, description: "", tags: [] },
-    en: { name, category: businessCategory, address, description: "", tags: [] },
+    id: `import-${slugify(name)}-${truncate(24)(slugify(osmId))}`,
+    phone: truncate(60)(tags.phone || tags["contact:phone"] || ""),
+    rating: deterministicRating(osmId),
+    city: cityObj,
+    province: null,
+    lat: firstFinite(el.lat, el.center?.lat),
+    lng: firstFinite(el.lon, el.center?.lon),
+    fa: {
+      name,
+      category: mapOsmCategoryToApp(tags, fallbackCategory),
+      address: osmAddress(tags, city),
+      description: "",
+      tags: [],
+    },
+    en: {
+      name,
+      category: mapOsmCategoryToApp(tags, fallbackCategory),
+      address: osmAddress(tags, city),
+      description: "",
+      tags: [],
+    },
   };
-}
+};
 
-function osmAddress(tags, city) {
-  const parts = [];
-  if (tags["addr:street"])     parts.push(tags["addr:street"]);
-  if (tags["addr:housenumber"]) parts.push(tags["addr:housenumber"]);
-  parts.push(city);
-  return parts.join(", ").slice(0, 500);
-}
+const tryMirror = (query) => async (mirror) => {
+  const res = await fetch(`${mirror}?data=${encodeURIComponent(query)}`, {
+    headers: { Accept: "application/json", "User-Agent": "local-business-directory-worker" },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return { mirror, data: await res.json() };
+};
 
-function normalizeOsmPlace(element, city, fallbackCategory) {
-  const tags   = element.tags || {};
-  const name   = String(tags.name || tags["name:en"] || tags["name:fa"] || "Unnamed place").slice(0, 160);
-  const address = osmAddress(tags, city);
-  const category = mapOsmCategoryToApp(tags, fallbackCategory);
-  const phone  = String(tags.phone || tags["contact:phone"] || "").slice(0, 60);
-  const osmId  = element.type && element.id ? `${element.type}/${element.id}` : crypto.randomUUID();
-  const lat    = Number.isFinite(element.lat) ? element.lat
-    : Number.isFinite(element.center?.lat) ? element.center.lat : null;
-  const lng    = Number.isFinite(element.lon) ? element.lon
-    : Number.isFinite(element.center?.lon) ? element.center.lon : null;
+const fetchFromOsm = async (input) => {
+  const mapped = mapQueryToOsmTags(input.query);
+  const query = buildOverpassQuery(input, mapped);
+  const attempts = OSM_MIRRORS.map(tryMirror(query));
+  const results = await Promise.allSettled(attempts);
+  const success = results.find((r) => r.status === "fulfilled");
+  if (!success) fail("همه آینه‌های Overpass ناموفق بودند.", 502, "OVERPASS_FAILED");
+
+  const { mirror, data } = success.value;
+  const elements = isArray(data.elements) ? data.elements : [];
+  const fallback = mapped
+    ? mapOsmCategoryToApp({ [mapped.key]: mapped.value }, "Local business")
+    : "Local business";
+  const businesses = elements.slice(0, 20).map((el) => normalizeOsmPlace(el, input.city, fallback));
+  return jsonResponse({ ok: true, businesses, mirror });
+};
+
+/* ──────────────────────── 21. EXTERNAL SOURCES ────────────────────────── */
+const normalizeExternalPlace = (place, city, category) => {
+  const name = truncate(160)(place.name || place.displayName?.text || "Unnamed place");
+  const address = truncate(500)(place.location?.formatted_address || place.formattedAddress || "");
+  const cat = truncate(100)(category || place.categories?.[0]?.name || place.types?.[0] || "Local business");
+  const rawRating = isNum(place.rating) ? (place.rating > 5 ? place.rating / 2 : place.rating) : 0;
+  const rating = Math.max(0, Math.min(5, rawRating));
+  const lat = firstFinite(place.location?.latitude, place.geocodes?.main?.location?.latitude);
+  const lng = firstFinite(place.location?.longitude, place.geocodes?.main?.location?.longitude);
+  const translated = translateCity(city);
+  const cityObj = translated ? { fa: translated.fa, en: translated.en } : makeBilingual(city);
   return {
-    id: `import-${slug(name)}-${slug(osmId).slice(0, 24)}`,
-    phone, rating: deterministicRating(osmId),
-    city: { fa: city, en: city }, province: null, lat, lng,
-    fa: { name, category, address, description: "", tags: [] },
-    en: { name, category, address, description: "", tags: [] },
+    id: `import-${slugify(name)}-${truncate(20)(slugify(place.fsq_id || place.id || crypto.randomUUID()))}`,
+    phone: truncate(60)(place.tel || place.nationalPhoneNumber || ""),
+    rating,
+    city: cityObj,
+    province: null,
+    lat, lng,
+    fa: { name, category: cat, address, description: "", tags: [] },
+    en: { name, category: cat, address, description: "", tags: [] },
   };
-}
+};
 
-/* ───────────────────── fetchPlaces (چند منبع) ─────────────────────────── */
-async function fetchFromOsm(input) {
-  const mapped  = mapQueryToOsmTags(input.query);
-  const query   = buildOverpassQuery(input, mapped);
-  const errors  = [];
-
-  for (const mirror of OSM_MIRRORS) {
-    try {
-      const response = await fetch(`${mirror}?data=${encodeURIComponent(query)}`, {
-        method: "GET",
-        headers: { Accept: "application/json", "User-Agent": "local-business-directory-worker" },
-      });
-      if (!response.ok) {
-        errors.push(`${mirror}: HTTP ${response.status}`);
-        continue;
-      }
-      const result = await response.json();
-      const elements = Array.isArray(result.elements) ? result.elements : [];
-      const fallbackCategory = mapped
-        ? mapOsmCategoryToApp({ [mapped.key]: mapped.value }, "Local business")
-        : "Local business";
-      const businesses = elements.slice(0, 20).map((el) => normalizeOsmPlace(el, input.city, fallbackCategory));
-      return jsonResponse({ ok: true, businesses, mirror });
-    } catch (error) {
-      errors.push(`${mirror}: ${error.message}`);
-    }
-  }
-  throw new RequestError("همه آینه‌های Overpass ناموفق بودند.", 502, "OVERPASS_FAILED");
-}
-
-async function fetchFromGoogle(input, env) {
-  if (!env.GOOGLE_PLACES_KEY) throw new RequestError("Google Places is not configured.", 503, "NOT_CONFIGURED");
-  const response = await fetch("https://places.googleapis.com/v1/places:searchText", {
+const fetchFromGoogle = async (input, env) => {
+  if (!env.GOOGLE_PLACES_KEY) fail("Google Places is not configured.", 503, "NOT_CONFIGURED");
+  const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -719,153 +967,159 @@ async function fetchFromGoogle(input, env) {
     },
     body: JSON.stringify({ textQuery: `${input.query} in ${input.city}`, pageSize: 10 }),
   });
-  if (!response.ok) throw new RequestError("Google Places could not complete the search.", 502, "GOOGLE_FAILED");
-  const result = await response.json();
-  const businesses = (result.places || []).map((p) => normalizeExternalPlace(p, input.city, p.types?.[0]));
+  if (!res.ok) fail("Google Places could not complete the search.", 502, "GOOGLE_FAILED");
+  const data = await res.json();
+  const businesses = (data.places || []).map((p) => normalizeExternalPlace(p, input.city, p.types?.[0]));
   return jsonResponse({ ok: true, businesses });
-}
+};
 
-async function fetchFromFoursquare(input, env) {
-  if (!env.FOURSQUARE_KEY) throw new RequestError("Foursquare is not configured.", 503, "NOT_CONFIGURED");
+const fetchFromFoursquare = async (input, env) => {
+  if (!env.FOURSQUARE_KEY) fail("Foursquare is not configured.", 503, "NOT_CONFIGURED");
   const url = new URL("https://api.foursquare.com/v3/places/search");
   url.searchParams.set("query", input.query);
   url.searchParams.set("near", input.city);
   url.searchParams.set("limit", "10");
-  const response = await fetch(url, {
+  const res = await fetch(url, {
     headers: { Accept: "application/json", Authorization: env.FOURSQUARE_KEY },
   });
-  if (!response.ok) throw new RequestError("Foursquare could not complete the search.", 502, "FOURSQUARE_FAILED");
-  const result = await response.json();
-  const businesses = (result.results || []).map((p) =>
+  if (!res.ok) fail("Foursquare could not complete the search.", 502, "FOURSQUARE_FAILED");
+  const data = await res.json();
+  const businesses = (data.results || []).map((p) =>
     normalizeExternalPlace(p, input.city, p.categories?.[0]?.name));
   return jsonResponse({ ok: true, businesses });
-}
+};
 
-async function fetchPlaces(input, env) {
-  if (input.source === "manual") return jsonResponse({ ok: true, businesses: [] });
-  if (!isText(input.query) || !isText(input.city)) {
-    throw new RequestError("Query and city are required.", 400, "MISSING_FIELDS");
-  }
-  switch (input.source) {
-    case "osm":           return await fetchFromOsm(input);
-    case "google_places": return await fetchFromGoogle(input, env);
-    case "foursquare":    return await fetchFromFoursquare(input, env);
-    default:
-      throw new RequestError("Source must be manual, google_places, osm, or foursquare.", 400, "INVALID_SOURCE");
-  }
-}
+const SOURCE_HANDLERS = {
+  manual: async () => jsonResponse({ ok: true, businesses: [] }),
+  osm: async (input) => fetchFromOsm(input),
+  google_places: async (input, env) => fetchFromGoogle(input, env),
+  foursquare: async (input, env) => fetchFromFoursquare(input, env),
+};
 
-/* ─────────────────────── تولید محتوا با LLM ────────────────────────────── */
-async function generateContent(request, env) {
-  if (!env.LLM_API_KEY || !env.LLM_URL) {
-    throw new RequestError("Content generation is not configured.", 503, "NOT_CONFIGURED");
+const fetchPlaces = async (input, env) => {
+  if (input.source !== "manual") {
+    if (!isText(input.query) || !isText(input.city)) {
+      fail("Query and city are required.", 400, "MISSING_FIELDS");
+    }
   }
-  const input    = await readJson(request);
-  const business = input.business;
-  if (
-    !isObj(business) ||
-    !isText(business.en?.name) || !isText(business.fa?.name) ||
-    !isText(business.en?.category) || !isText(business.fa?.category) ||
-    !isText(business.city?.en || business.city) || !isText(business.city?.fa || business.city)
-  ) {
-    throw new RequestError("Business names, categories, and city are required.", 400, "MISSING_FIELDS");
-  }
+  const handler = SOURCE_HANDLERS[input.source];
+  if (!handler) fail("Source must be manual, google_places, osm, or foursquare.", 400, "INVALID_SOURCE");
+  return handler(input, env);
+};
 
-  let endpoint;
-  try {
-    endpoint = new URL(env.LLM_URL);
-    if (endpoint.protocol !== "https:") throw new Error();
-  } catch {
-    throw new RequestError("LLM_URL must be a valid HTTPS endpoint.", 500, "BAD_CONFIG");
-  }
+/* ──────────────────────── 22. LLM CONTENT ─────────────────────────────── */
+const hasRequiredBusinessFields = (b) =>
+  isObj(b) &&
+  isText(b.en?.name) && isText(b.fa?.name) &&
+  isText(b.en?.category) && isText(b.fa?.category) &&
+  isText(b.city?.en || b.city) && isText(b.city?.fa || b.city);
 
-  const upstream = await fetch(endpoint, {
+const parseHttpsUrl = (raw) => {
+  const u = (() => { try { return new URL(raw); } catch { return null; } })();
+  if (!u || u.protocol !== "https:") fail("LLM_URL must be a valid HTTPS endpoint.", 500, "BAD_CONFIG");
+  return u;
+};
+
+const LLM_SYSTEM_PROMPT =
+  "Write concise, factual, non-promotional local-business descriptions in Persian and English. " +
+  "Do not invent facts. Return only JSON with string properties fa.description and en.description.";
+
+const generateContent = async (request, env) => {
+  if (!env.LLM_API_KEY || !env.LLM_URL) fail("Content generation is not configured.", 503, "NOT_CONFIGURED");
+  const { business } = await readJson(request);
+  if (!hasRequiredBusinessFields(business)) {
+    fail("Business names, categories, and city are required.", 400, "MISSING_FIELDS");
+  }
+  const endpoint = parseHttpsUrl(env.LLM_URL);
+
+  const res = await fetch(endpoint, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.LLM_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       model: env.LLM_MODEL || "llama-3.3-70b-versatile",
       response_format: { type: "json_object" },
       messages: [
-        {
-          role: "system",
-          content:
-            "Write concise, factual, non-promotional local-business descriptions in Persian and English. " +
-            "Do not invent facts. Return only JSON with string properties fa.description and en.description.",
-        },
+        { role: "system", content: LLM_SYSTEM_PROMPT },
         { role: "user", content: JSON.stringify(business) },
       ],
     }),
   });
-  if (!upstream.ok) throw new RequestError("The content provider could not generate descriptions.", 502, "LLM_FAILED");
+  if (!res.ok) fail("The content provider could not generate descriptions.", 502, "LLM_FAILED");
 
-  let result;
-  try {
-    result = await upstream.json();
-    const content = JSON.parse(result.choices?.[0]?.message?.content || "");
-    if (typeof content.fa?.description !== "string" || typeof content.en?.description !== "string") throw new Error();
-    return jsonResponse({
-      ok: true,
-      fa: { description: content.fa.description },
-      en: { description: content.en.description },
-    });
-  } catch {
-    throw new RequestError("The content provider returned an invalid response.", 502, "LLM_INVALID");
+  const parsed = await safe(async () => {
+    const data = await res.json();
+    const content = JSON.parse(data.choices?.[0]?.message?.content || "");
+    if (typeof content.fa?.description !== "string" || typeof content.en?.description !== "string") {
+      throw new Error("bad shape");
+    }
+    return content;
+  });
+  if (!parsed.ok) fail("The content provider returned an invalid response.", 502, "LLM_INVALID");
+
+  return jsonResponse({
+    ok: true,
+    fa: { description: parsed.value.fa.description },
+    en: { description: parsed.value.en.description },
+  });
+};
+
+/* ──────────────────────── 23. ROUTER (declarative) ────────────────────── */
+const route = ({ method, pattern, admin = false, handler }) => ({ method, pattern, admin, handler });
+
+const ROUTES = Object.freeze([
+  // CRUD
+  route({ method: "GET", pattern: /^\/api\/businesses\/list$/, handler: listBusinesses }),
+  route({ method: "POST", pattern: /^\/api\/businesses\/add$/, admin: true, handler: addBusiness }),
+  route({ method: "POST", pattern: /^\/api\/businesses\/submit$/, handler: submitBusiness }),
+  route({ method: "POST", pattern: /^\/api\/businesses\/fetch$/, admin: true,
+    handler: async (req, env) => fetchPlaces(await readJson(req), env) }),
+  route({ method: "POST", pattern: /^\/api\/businesses\/generate-content$/, admin: true, handler: generateContent }),
+  route({ method: "PUT", pattern: /^\/api\/businesses\/([a-z0-9-]+)$/, admin: true,
+    handler: (req, env, [, id]) => updateBusiness(req, env, id) }),
+  route({ method: "DELETE", pattern: /^\/api\/businesses\/([a-z0-9-]+)$/, admin: true,
+    handler: (_req, env, [, id]) => deleteBusiness(env, id) }),
+  // Geo
+  route({ method: "GET", pattern: /^\/api\/geo\/provinces$/, handler: getProvinces }),
+  route({ method: "GET", pattern: /^\/api\/geo\/cities$/, handler: getCities }),
+  route({ method: "GET", pattern: /^\/api\/geo\/search$/, handler: searchCitiesEndpoint }),
+]);
+
+const matchRoute = (method, pathname) =>
+  ROUTES.map((r) => ({ r, m: r.method === method ? r.pattern.exec(pathname) : null }))
+    .find(({ m }) => m) || null;
+
+/* ──────────────────────── 24. ERROR HANDLER ───────────────────────────── */
+const errorResponse = (error) => {
+  if (error instanceof RequestError) {
+    return jsonResponse({ error: error.message, code: error.code }, error.status);
   }
-}
+  return jsonResponse({ error: "The request could not be completed." }, 500);
+};
 
-/* ───────────────────────── مسیریاب اصلی ────────────────────────────────── */
-const ROUTES = [
-  { method: "GET",    pattern: /^\/api\/businesses\/list$/,              handler: (req, env) => listBusinesses(req, env) },
-  { method: "POST",   pattern: /^\/api\/businesses\/add$/,               handler: (req, env) => { adminAuthResponse(req, env) || (() => { throw new Error("unreachable"); })(); }, admin: true,   run: (req, env) => addBusiness(req, env) },
-  { method: "POST",   pattern: /^\/api\/businesses\/submit$/,            handler: (req, env) => submitBusiness(req, env) },
-  { method: "POST",   pattern: /^\/api\/businesses\/fetch$/,             handler: (req, env) => fetchPlaces(readJson(req), env), admin: true, needsBody: true },
-  { method: "POST",   pattern: /^\/api\/businesses\/generate-content$/,  handler: (req, env) => generateContent(req, env), admin: true },
-  { method: "PUT",    pattern: /^\/api\/businesses\/([a-z0-9-]+)$/,      handler: (req, env, m) => updateBusiness(req, env, m[1]), admin: true },
-  { method: "DELETE", pattern: /^\/api\/businesses\/([a-z0-9-]+)$/,      handler: (_req, env, m) => deleteBusiness(env, m[1]), admin: true },
-];
+/* ──────────────────────── 25. ENTRY POINT ─────────────────────────────── */
+const preflight = (cors) => new Response(null, { status: 204, headers: cors });
 
-/* ─────────────────────────── Entry point ───────────────────────────────── */
+const handleRequest = async (request, env) => {
+  const url = new URL(request.url);
+  const matched = matchRoute(request.method, url.pathname);
+  if (!matched) return jsonResponse({ error: "Not found." }, 404);
+
+  const { r, m } = matched;
+  if (r.admin) {
+    const denied = adminAuthResponse(request, env);
+    if (denied) return denied;
+  }
+  return await r.handler(request, env, m);
+};
+
 export default {
   async fetch(request, env) {
     const cors = corsHeaders(request, env);
     if (!cors) return jsonResponse({ error: "Origin is not allowed." }, 403);
+    if (request.method === "OPTIONS") return preflight(cors);
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: cors });
-    }
-
-    const url = new URL(request.url);
-
-    try {
-      for (const route of ROUTES) {
-        if (request.method !== route.method) continue;
-        const match = route.pattern.exec(url.pathname);
-        if (!match) continue;
-
-        if (route.admin) {
-          const denied = adminAuthResponse(request, env);
-          if (denied) return withCors(denied, cors);
-        }
-
-        // حالت ویژه برای /api/businesses/add که قبلاً admin رو چک کرده‌ایم
-        if (route.pattern.source.includes("add") && route.method === "POST") {
-          const response = await addBusiness(request, env);
-          return withCors(response, cors);
-        }
-
-        const response = await route.handler(request, env, match);
-        return withCors(response, cors);
-      }
-
-      return withCors(jsonResponse({ error: "Not found." }, 404), cors);
-    } catch (error) {
-      if (error instanceof RequestError) {
-        return withCors(
-          jsonResponse({ error: error.message, code: error.code }, error.status),
-          cors
-        );
-      }
-      return withCors(jsonResponse({ error: "The request could not be completed." }, 500), cors);
-    }
+    const response = await safe(() => handleRequest(request, env));
+    const finalResponse = response.ok ? response.value : errorResponse(response.error);
+    return withCors(finalResponse, cors);
   },
 };
