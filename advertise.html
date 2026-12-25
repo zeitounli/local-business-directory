@@ -22,6 +22,13 @@
   <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/advertise.html">
 
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <!-- Tom Select CSS (جستجو در select) -->
+  <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.default.min.css" rel="stylesheet">
+
   <script defer src="js/i18n.js"></script>
 </head>
 <body>
@@ -47,13 +54,9 @@
       <label for="name_en">نام کسب‌وکار (English) *</label>
       <input id="name_en" name="name_en" maxlength="160" required>
 
-      <label for="category_search">جستجوی دسته‌بندی</label>
-      <input id="category_search" type="text" placeholder="مثلاً: برنج، آرایشگاه، کافه..." autocomplete="off">
-      <p id="category_search_hint" class="hint" style="font-size:12px;color:#666;margin:4px 0 8px;"></p>
-
       <label for="category">دسته‌بندی *</label>
-      <select id="category" name="category" required>
-        <option value="">انتخاب کنید</option>
+      <select id="category" name="category" required placeholder="جستجو یا انتخاب دسته...">
+        <option value="">جستجو یا انتخاب دسته...</option>
 
         <optgroup label="🍽️ خوراک و نوشیدنی">
           <option value="Restaurant">رستوران</option>
@@ -246,6 +249,43 @@
         </optgroup>
       </select>
 
+      <!-- === استان (جدید) === -->
+      <label for="province">استان *</label>
+      <select id="province" name="province" required>
+        <option value="">انتخاب کنید</option>
+        <option value="تهران">تهران</option>
+        <option value="اصفهان">اصفهان</option>
+        <option value="فارس">فارس</option>
+        <option value="خراسان رضوی">خراسان رضوی</option>
+        <option value="آذربایجان شرقی">آذربایجان شرقی</option>
+        <option value="البرز">البرز</option>
+        <option value="خوزستان">خوزستان</option>
+        <option value="قم">قم</option>
+        <option value="گیلان">گیلان</option>
+        <option value="یزد">یزد</option>
+        <option value="گلستان">گلستان</option>
+        <option value="مازندران">مازندران</option>
+        <option value="کرمان">کرمان</option>
+        <option value="کرمانشاه">کرمانشاه</option>
+        <option value="سیستان و بلوچستان">سیستان و بلوچستان</option>
+        <option value="همدان">همدان</option>
+        <option value="مرکزی">مرکزی</option>
+        <option value="قزوین">قزوین</option>
+        <option value="سمنان">سمنان</option>
+        <option value="بوشهر">بوشهر</option>
+        <option value="هرمزگان">هرمزگان</option>
+        <option value="اردبیل">اردبیل</option>
+        <option value="زنجان">زنجان</option>
+        <option value="کردستان">کردستان</option>
+        <option value="لرستان">لرستان</option>
+        <option value="چهارمحال و بختیاری">چهارمحال و بختیاری</option>
+        <option value="کهگیلویه و بویراحمد">کهگیلویه و بویراحمد</option>
+        <option value="ایلام">ایلام</option>
+        <option value="خراسان شمالی">خراسان شمالی</option>
+        <option value="خراسان جنوبی">خراسان جنوبی</option>
+        <option value="آذربایجان غربی">آذربایجان غربی</option>
+      </select>
+
       <label for="city_fa">شهر (فارسی) *</label>
       <input id="city_fa" name="city_fa" maxlength="100" required>
 
@@ -257,6 +297,24 @@
 
       <label for="address_en">آدرس (English) *</label>
       <textarea id="address_en" name="address_en" maxlength="500" required></textarea>
+
+      <!-- === نقشه و مختصات === -->
+      <label>موقعیت روی نقشه</label>
+      <p class="hint" style="font-size:12px;color:#666;margin:4px 0 8px;">
+        روی نقشه کلیک کنید تا موقعیت کسب‌وکار مشخص شود، یا دکمه‌ی «پیدا کردن از روی آدرس» را بزنید.
+      </p>
+      <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <button type="button" id="geocode-btn" style="padding:8px 12px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit;">
+          📍 پیدا کردن از روی آدرس
+        </button>
+        <button type="button" id="clear-location-btn" style="padding:8px 12px;background:#475569;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit;">
+          🗑️ پاک کردن موقعیت
+        </button>
+      </div>
+      <div id="map" style="width:100%;height:300px;border-radius:8px;margin-bottom:8px;border:1px solid #ccc;"></div>
+      <input id="lat" name="lat" type="hidden" readonly>
+      <input id="lng" name="lng" type="hidden" readonly>
+      <p id="location-status" class="hint" style="font-size:12px;color:#666;"></p>
 
       <label for="description_fa">توضیحات (فارسی)</label>
       <textarea id="description_fa" name="description_fa" maxlength="2000"></textarea>
@@ -275,6 +333,13 @@
 
     <p id="form-status" class="form-status" role="status" hidden></p>
   </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Tom Select JS (جستجو در select) -->
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
   <script>
     (function () {
       "use strict";
@@ -455,64 +520,118 @@
 
       const form = document.getElementById("advertise-form");
       const status = document.getElementById("form-status");
-      const categorySearch = document.getElementById("category_search");
-      const categorySearchHint = document.getElementById("category_search_hint");
-      const categorySelect = document.getElementById("category");
+      const latInput = document.getElementById("lat");
+      const lngInput = document.getElementById("lng");
+      const locationStatus = document.getElementById("location-status");
 
-      // === جستجوی هوشمند در دسته‌بندی ===
-      function searchCategory(query) {
-        const q = String(query || "").trim().toLowerCase();
-        if (!q) {
-          categorySearchHint.textContent = "";
-          return;
-        }
-
-        // جستجو در CATEGORY_FA (نام فارسی)
-        const matches = Object.entries(CATEGORY_FA).filter(([en, fa]) => {
-          return en.toLowerCase().includes(q) || fa.toLowerCase().includes(q);
-        });
-
-        if (matches.length === 0) {
-          categorySearchHint.textContent = "❌ دسته‌ای با این نام پیدا نشد";
-          categorySearchHint.style.color = "#ef4444";
-          return;
-        }
-
-        if (matches.length === 1) {
-          // فقط یک نتیجه — خودکار انتخاب کن
-          const [en, fa] = matches[0];
-          categorySelect.value = en;
-          categorySearchHint.textContent = `✅ انتخاب شد: ${fa}`;
-          categorySearchHint.style.color = "#22c55e";
-          return;
-        }
-
-        // چند نتیجه — نمایش لیست
-        const topMatches = matches.slice(0, 5);
-        categorySearchHint.innerHTML = "🔍 نتایج: " + topMatches.map(([en, fa]) =>
-          `<a href="#" data-cat="${en}" style="color:#38bdf8;text-decoration:underline;margin-left:8px;">${fa}</a>`
-        ).join("");
-        categorySearchHint.style.color = "#94a3b8";
-
-        // کلیک روی هر نتیجه — انتخاب خودکار
-        categorySearchHint.querySelectorAll("a[data-cat]").forEach(link => {
-          link.addEventListener("click", (e) => {
-            e.preventDefault();
-            const en = link.getAttribute("data-cat");
-            categorySelect.value = en;
-            categorySearchHint.textContent = `✅ انتخاب شد: ${CATEGORY_FA[en]}`;
-            categorySearchHint.style.color = "#22c55e";
-          });
+      // === Tom Select: جستجو در خود select دسته‌بندی ===
+      let tomSelectInstance = null;
+      if (typeof TomSelect !== "undefined") {
+        tomSelectInstance = new TomSelect("#category", {
+          create: false,
+          sortField: {
+            field: "text",
+            direction: "asc"
+          },
+          placeholder: "جستجو یا انتخاب دسته...",
+          maxOptions: null,
+          searchField: ["text"],
+          dropdownParent: "body"
         });
       }
 
-      categorySearch.addEventListener("input", (e) => {
-        searchCategory(e.target.value);
+      // === نقشه و Geocoding ===
+      let map = null;
+      let marker = null;
+
+      function initMap() {
+        if (typeof L === "undefined") return;
+        map = L.map("map").setView([35.6892, 51.3890], 11); // تهران
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "© OpenStreetMap contributors",
+          maxZoom: 19
+        }).addTo(map);
+
+        map.on("click", (e) => {
+          setMarker(e.latlng.lat, e.latlng.lng);
+          locationStatus.textContent = `📍 موقعیت انتخاب شد: ${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
+          locationStatus.style.color = "#22c55e";
+        });
+      }
+
+      function setMarker(lat, lng) {
+        if (marker) map.removeLayer(marker);
+        marker = L.marker([lat, lng]).addTo(map);
+        latInput.value = lat.toFixed(6);
+        lngInput.value = lng.toFixed(6);
+      }
+
+      async function geocodeAddress() {
+        const cityEn = document.getElementById("city_en").value.trim();
+        const addressEn = document.getElementById("address_en").value.trim();
+        const cityFa = document.getElementById("city_fa").value.trim();
+        const addressFa = document.getElementById("address_fa").value.trim();
+        const province = document.getElementById("province").value.trim();
+
+        const query = [addressEn, cityEn, province].filter(Boolean).join(", ")
+          || [addressFa, cityFa, province].filter(Boolean).join(", ");
+
+        if (!query) {
+          locationStatus.textContent = "❌ لطفاً ابتدا آدرس، شهر یا استان را وارد کنید";
+          locationStatus.style.color = "#ef4444";
+          return;
+        }
+
+        locationStatus.textContent = "⏳ در حال جستجوی آدرس...";
+        locationStatus.style.color = "#94a3b8";
+
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`;
+          const res = await fetch(url, {
+            headers: { "Accept-Language": "fa,en" }
+          });
+          const data = await res.json();
+
+          if (!data || data.length === 0) {
+            locationStatus.textContent = "❌ آدرس پیدا نشد. لطفاً روی نقشه کلیک کنید.";
+            locationStatus.style.color = "#ef4444";
+            return;
+          }
+
+          const { lat, lon, display_name } = data[0];
+          const latNum = parseFloat(lat);
+          const lngNum = parseFloat(lon);
+          setMarker(latNum, lngNum);
+          map.setView([latNum, lngNum], 15);
+          locationStatus.textContent = `✅ موقعیت پیدا شد: ${display_name.substring(0, 80)}`;
+          locationStatus.style.color = "#22c55e";
+        } catch (err) {
+          locationStatus.textContent = "❌ خطا در جستجو: " + err.message;
+          locationStatus.style.color = "#ef4444";
+        }
+      }
+
+      document.getElementById("geocode-btn").addEventListener("click", geocodeAddress);
+      document.getElementById("clear-location-btn").addEventListener("click", () => {
+        if (marker) { map.removeLayer(marker); marker = null; }
+        latInput.value = "";
+        lngInput.value = "";
+        locationStatus.textContent = "موقعیت پاک شد";
+        locationStatus.style.color = "#94a3b8";
       });
 
+      // === راه‌اندازی نقشه ===
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initMap);
+      } else {
+        initMap();
+      }
+
+      // === ارسال فرم ===
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         status.hidden = true;
+
         const fd = new FormData(form);
         const tags = String(fd.get("tags") || "").split(",").map(t => t.trim()).filter(Boolean);
         const categoryEn = String(fd.get("category") || "");
@@ -523,9 +642,12 @@
             fa: String(fd.get("city_fa") || "").trim(),
             en: String(fd.get("city_en") || "").trim()
           },
+          province: String(fd.get("province") || "").trim(),
           phone: String(fd.get("phone") || "").trim(),
           rating: 0,
           tags,
+          lat: latInput.value ? parseFloat(latInput.value) : null,
+          lng: lngInput.value ? parseFloat(lngInput.value) : null,
           fa: {
             name: String(fd.get("name_fa") || "").trim(),
             category: categoryFa,
@@ -554,7 +676,9 @@
           status.style.color = "green";
           status.hidden = false;
           form.reset();
-          categorySearchHint.textContent = "";
+          if (tomSelectInstance) tomSelectInstance.clear();
+          if (marker) { map.removeLayer(marker); marker = null; }
+          locationStatus.textContent = "";
         } catch (err) {
           status.textContent = "خطا: " + err.message;
           status.style.color = "red";
