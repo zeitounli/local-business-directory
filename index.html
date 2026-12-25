@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="fa" dir="rtl">
 <head>
 <meta name="google-site-verification" content="hWV8JF8yEZXLZpvYRJQul9S4bBq17yUUpafIftjl1SE" />
 
@@ -20,12 +20,9 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Tom Select CSS -->
   <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.default.min.css" rel="stylesheet">
 
-  <!-- استایل‌های حرفه‌ای جستجو -->
   <style>
-    /* Search Panel */
     .search-panel {
       background: linear-gradient(135deg, rgba(17, 103, 93, 0.08), rgba(56, 189, 248, 0.05));
       border: 1px solid rgba(17, 103, 93, 0.15);
@@ -34,438 +31,157 @@
       margin-bottom: 24px;
       backdrop-filter: blur(10px);
     }
-    .search-panel h3 {
-      font-size: 16px;
-      color: #11675d;
-      margin-bottom: 16px;
-      font-weight: 700;
-    }
+    .search-panel h3 { font-size: 16px; color: #11675d; margin-bottom: 16px; font-weight: 700; }
 
-    .search-input-wrapper {
-      position: relative;
-      margin-bottom: 16px;
-    }
+    .search-input-wrapper { position: relative; margin-bottom: 16px; }
     .search-input-wrapper input {
-      width: 100%;
-      padding: 16px 48px 16px 20px;
-      font-size: 15px;
-      font-family: inherit;
-      border: 2px solid rgba(17, 103, 93, 0.2);
-      border-radius: 12px;
-      background: #fff;
-      color: #0f172a;
-      outline: none;
-      transition: all 0.3s ease;
+      width: 100%; padding: 16px 48px 16px 20px; font-size: 15px; font-family: inherit;
+      border: 2px solid rgba(17, 103, 93, 0.2); border-radius: 12px;
+      background: #fff; color: #0f172a; outline: none; transition: all 0.3s ease; box-sizing: border-box;
     }
-    .search-input-wrapper input:focus {
-      border-color: #11675d;
-      box-shadow: 0 0 0 4px rgba(17, 103, 93, 0.1);
-    }
+    .search-input-wrapper input:focus { border-color: #11675d; box-shadow: 0 0 0 4px rgba(17, 103, 93, 0.1); }
     .search-input-wrapper::before {
-      content: "🔍";
-      position: absolute;
-      right: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 18px;
-      pointer-events: none;
+      content: "🔍"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      font-size: 18px; pointer-events: none;
     }
-    [dir="rtl"] .search-input-wrapper input {
-      padding: 16px 20px 16px 48px;
-    }
-    [dir="rtl"] .search-input-wrapper::before {
-      right: auto;
-      left: 16px;
-    }
+    [dir="rtl"] .search-input-wrapper::before { right: auto; left: 16px; }
 
     .filters-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin-bottom: 16px;
     }
-    .filter-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .filter-group label {
-      font-size: 12px;
-      color: #64748b;
-      font-weight: 600;
-    }
+    .filter-group { display: flex; flex-direction: column; gap: 6px; }
+    .filter-group label { font-size: 12px; color: #64748b; font-weight: 600; }
 
-    .filter-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .filter-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-actions button {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 10px 18px; border: none; border-radius: 10px;
+      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
     }
-    .btn-apply {
-      background: linear-gradient(135deg, #11675d, #0d9488);
-      color: #fff;
-    }
-    .btn-apply:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(17, 103, 93, 0.3);
-    }
-    .btn-clear {
-      background: rgba(100, 116, 139, 0.15);
-      color: #475569;
-    }
-    .btn-clear:hover {
-      background: rgba(100, 116, 139, 0.25);
-    }
+    .btn-apply { background: linear-gradient(135deg, #11675d, #0d9488); color: #fff; }
+    .btn-apply:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(17, 103, 93, 0.3); }
+    .btn-clear { background: rgba(100, 116, 139, 0.15); color: #475569; }
+    .btn-clear:hover { background: rgba(100, 116, 139, 0.25); }
 
-    /* Results info */
-    .results-info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .results-count {
-      font-size: 14px;
-      color: #64748b;
-    }
-    .results-count strong {
-      color: #11675d;
-      font-size: 16px;
-    }
-    .active-filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .results-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .results-count { font-size: 14px; color: #64748b; }
+    .results-count strong { color: #11675d; font-size: 16px; }
+    .active-filters { display: flex; gap: 6px; flex-wrap: wrap; }
     .filter-chip {
-      background: rgba(17, 103, 93, 0.1);
-      color: #11675d;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: rgba(17, 103, 93, 0.1); color: #11675d;
+      padding: 4px 12px; border-radius: 20px; font-size: 12px;
+      display: inline-flex; align-items: center; gap: 6px;
     }
     .filter-chip button {
-      background: none;
-      border: none;
-      color: #11675d;
-      cursor: pointer;
-      font-size: 14px;
-      padding: 0;
-      line-height: 1;
+      background: none; border: none; color: #11675d; cursor: pointer;
+      font-size: 14px; padding: 0; line-height: 1;
     }
 
-    /* Business Card */
-    .business-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
-    }
+    .business-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
 
     .biz-card {
-      background: #fff;
-      border: 1px solid rgba(17, 103, 93, 0.12);
-      border-radius: 16px;
-      padding: 20px;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
+      background: #fff; border: 1px solid rgba(17, 103, 93, 0.12);
+      border-radius: 16px; padding: 20px; transition: all 0.3s ease;
+      position: relative; overflow: hidden;
     }
     .biz-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
       background: linear-gradient(90deg, #11675d, #0d9488, #38bdf8);
-      opacity: 0;
-      transition: opacity 0.3s ease;
+      opacity: 0; transition: opacity 0.3s ease;
     }
-    .biz-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(17, 103, 93, 0.15);
-      border-color: rgba(17, 103, 93, 0.3);
-    }
-    .biz-card:hover::before {
-      opacity: 1;
-    }
+    .biz-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(17, 103, 93, 0.15); border-color: rgba(17, 103, 93, 0.3); }
+    .biz-card:hover::before { opacity: 1; }
 
-    .biz-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 12px;
-      gap: 12px;
-    }
-    .biz-card-title {
-      flex: 1;
-    }
-    .biz-card-name {
-      font-size: 17px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-      line-height: 1.4;
-    }
-    .biz-card-name-en {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 0;
-    }
+    .biz-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 12px; }
+    .biz-card-title { flex: 1; }
+    .biz-card-name { font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 4px; line-height: 1.4; }
+    .biz-card-name-en { font-size: 12px; color: #94a3b8; margin: 0; }
     .biz-card-category {
-      display: inline-block;
-      background: rgba(17, 103, 93, 0.1);
-      color: #11675d;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
+      display: inline-block; background: rgba(17, 103, 93, 0.1); color: #11675d;
+      padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; white-space: nowrap;
     }
 
-    .biz-card-body {
-      font-size: 13px;
-      color: #475569;
-      line-height: 1.7;
-    }
-    .biz-card-body .row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .biz-card-body .row .icon {
-      font-size: 14px;
-      flex-shrink: 0;
-      opacity: 0.7;
-    }
-    .biz-card-body .row .text {
-      flex: 1;
-    }
-    .biz-card-body .row a {
-      color: #11675d;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .biz-card-body .row a:hover {
-      text-decoration: underline;
-    }
+    .biz-card-body { font-size: 13px; color: #475569; line-height: 1.7; }
+    .biz-card-body .row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .biz-card-body .row .icon { font-size: 14px; flex-shrink: 0; opacity: 0.7; }
+    .biz-card-body .row .text { flex: 1; }
+    .biz-card-body .row a { color: #11675d; text-decoration: none; font-weight: 500; }
+    .biz-card-body .row a:hover { text-decoration: underline; }
 
-    .biz-card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 10px;
-    }
-    .biz-tag {
-      background: rgba(148, 163, 184, 0.15);
-      color: #64748b;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-    }
+    .biz-card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+    .biz-tag { background: rgba(148, 163, 184, 0.15); color: #64748b; padding: 2px 8px; border-radius: 6px; font-size: 11px; }
 
     .biz-card-footer {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(17, 103, 93, 0.08);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(17, 103, 93, 0.08);
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .biz-rating {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 13px;
-      color: #f59e0b;
-      font-weight: 600;
-    }
-    .biz-rating .count {
-      color: #94a3b8;
-      font-size: 11px;
-      font-weight: 400;
-    }
+    .biz-rating { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #f59e0b; font-weight: 600; }
     .biz-view-btn {
-      background: rgba(17, 103, 93, 0.1);
-      color: #11675d;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background: rgba(17, 103, 93, 0.1); color: #11675d; border: none;
+      padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease;
     }
-    .biz-view-btn:hover {
-      background: #11675d;
-      color: #fff;
-    }
+    .biz-view-btn:hover { background: #11675d; color: #fff; }
 
-    /* Skeleton Loader */
     .skeleton-card {
-      background: #fff;
-      border: 1px solid rgba(17, 103, 93, 0.1);
-      border-radius: 16px;
-      padding: 20px;
-      min-height: 200px;
+      background: #fff; border: 1px solid rgba(17, 103, 93, 0.1);
+      border-radius: 16px; padding: 20px; min-height: 200px;
     }
     .skeleton-line {
-      height: 12px;
-      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.5s infinite;
-      border-radius: 6px;
-      margin-bottom: 10px;
+      height: 12px; background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 6px; margin-bottom: 10px;
     }
-    .skeleton-line.w-60 { width: 60%; }
-    .skeleton-line.w-40 { width: 40%; }
-    .skeleton-line.w-80 { width: 80%; }
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
+    .skeleton-line.w-60 { width: 60%; } .skeleton-line.w-40 { width: 40%; } .skeleton-line.w-80 { width: 80%; }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 
-    /* Pagination */
-    .pagination {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin-top: 32px;
-      flex-wrap: wrap;
-    }
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 32px; flex-wrap: wrap; }
     .pagination button {
-      min-width: 40px;
-      height: 40px;
-      border: 1px solid rgba(17, 103, 93, 0.2);
-      background: #fff;
-      color: #11675d;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      min-width: 40px; height: 40px; border: 1px solid rgba(17, 103, 93, 0.2);
+      background: #fff; color: #11675d; border-radius: 10px;
+      font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
     }
-    .pagination button:hover:not(:disabled) {
-      background: #11675d;
-      color: #fff;
-      border-color: #11675d;
-    }
-    .pagination button.active {
-      background: #11675d;
-      color: #fff;
-      border-color: #11675d;
-    }
-    .pagination button:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .pagination button:hover:not(:disabled) { background: #11675d; color: #fff; border-color: #11675d; }
+    .pagination button.active { background: #11675d; color: #fff; border-color: #11675d; }
+    .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Empty state */
     .empty-state-box {
-      text-align: center;
-      padding: 60px 20px;
-      background: rgba(17, 103, 93, 0.03);
-      border: 2px dashed rgba(17, 103, 93, 0.2);
-      border-radius: 16px;
+      text-align: center; padding: 60px 20px;
+      background: rgba(17, 103, 93, 0.03); border: 2px dashed rgba(17, 103, 93, 0.2); border-radius: 16px;
     }
-    .empty-state-box .icon {
-      font-size: 64px;
-      margin-bottom: 16px;
-      opacity: 0.5;
-    }
-    .empty-state-box h3 {
-      font-size: 18px;
-      color: #0f172a;
-      margin-bottom: 8px;
-    }
-    .empty-state-box p {
-      color: #64748b;
-      font-size: 14px;
-    }
+    .empty-state-box .icon { font-size: 64px; margin-bottom: 16px; opacity: 0.5; }
+    .empty-state-box h3 { font-size: 18px; color: #0f172a; margin-bottom: 8px; }
+    .empty-state-box p { color: #64748b; font-size: 14px; }
 
-    /* Toast */
     #toast-container {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: center;
-      pointer-events: none;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 9999; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none;
     }
     .toast {
-      background: #1e293b;
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.3s ease;
-      pointer-events: auto;
+      background: #1e293b; color: #fff; padding: 12px 20px; border-radius: 8px;
+      font-family: inherit; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      opacity: 0; transform: translateY(20px); transition: all 0.3s ease; pointer-events: auto;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
     .toast.success { background: #16a34a; }
     .toast.error { background: #dc2626; }
 
-    /* Tom Select custom */
     .ts-wrapper .ts-control {
-      border-radius: 10px !important;
-      border-color: rgba(17, 103, 93, 0.2) !important;
-      font-family: inherit !important;
-      font-size: 13px !important;
-      padding: 8px 12px !important;
-      min-height: 42px !important;
+      border-radius: 10px !important; border-color: rgba(17, 103, 93, 0.2) !important;
+      font-family: inherit !important; font-size: 13px !important;
+      padding: 8px 12px !important; min-height: 42px !important;
     }
-    .ts-wrapper.focus .ts-control {
-      border-color: #11675d !important;
-      box-shadow: 0 0 0 3px rgba(17, 103, 93, 0.1) !important;
-    }
-    .ts-dropdown {
-      border-radius: 10px !important;
-      border-color: rgba(17, 103, 93, 0.2) !important;
-      font-family: inherit !important;
-    }
+    .ts-wrapper.focus .ts-control { border-color: #11675d !important; box-shadow: 0 0 0 3px rgba(17, 103, 93, 0.1) !important; }
+    .ts-dropdown { border-radius: 10px !important; border-color: rgba(17, 103, 93, 0.2) !important; font-family: inherit !important; z-index: 10000 !important; }
 
     @media (max-width: 768px) {
-      .business-grid {
-        grid-template-columns: 1fr;
-      }
-      .search-panel {
-        padding: 18px;
-      }
-      .search-input-wrapper input {
-        font-size: 16px; /* جلوگیری از zoom در iOS */
-      }
+      .business-grid { grid-template-columns: 1fr; }
+      .search-panel { padding: 18px; }
+      .search-input-wrapper input { font-size: 16px; }
     }
   </style>
 
   <script defer src="js/i18n.js"></script>
   <script defer src="js/seo.js"></script>
-  <!-- ❌ js/main.js حذف شد -->
-  <meta name="google-site-verification" content="hWV8JF8yEZXLZpvYRJQul9S4bBq17yUUpafIftjl1SE" />
   <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/">
   <meta name="msvalidate.01" content="54921B4F5A85573E92C0FE6771DC85D0" />
 </head>
@@ -498,7 +214,6 @@
       <div class="hero-orb hero-orb-one" aria-hidden="true"></div><div class="hero-orb hero-orb-two" aria-hidden="true"></div>
     </section>
 
-    <!-- === بخش جستجوی حرفه‌ای === -->
     <section class="section container" id="search-section">
       <div class="section-heading">
         <div>
@@ -507,23 +222,17 @@
         </div>
       </div>
 
-      <!-- پنل جستجو -->
       <div class="search-panel">
-        <h3>🔍 <span data-i18n="searchPanelTitle">جستجو و فیلتر پیشرفته</span></h3>
+        <h3>🔍 جستجو و فیلتر پیشرفته</h3>
 
         <div class="search-input-wrapper">
-          <input
-            id="search-query"
-            type="search"
-            placeholder="جستجو در نام، آدرس، توضیحات..."
-            autocomplete="off"
-          >
+          <input id="search-query" type="search" placeholder="جستجو در نام، آدرس، توضیحات..." autocomplete="off">
         </div>
 
         <div class="filters-grid">
           <div class="filter-group">
             <label for="filter-province">استان</label>
-            <select id="filter-province" placeholder="همه‌ی استان‌ها">
+            <select id="filter-province">
               <option value="">همه‌ی استان‌ها</option>
               <option value="تهران">تهران</option>
               <option value="اصفهان">اصفهان</option>
@@ -561,195 +270,15 @@
 
           <div class="filter-group">
             <label for="filter-city">شهر</label>
-            <select id="filter-city" placeholder="همه‌ی شهرها">
+            <select id="filter-city">
               <option value="">همه‌ی شهرها</option>
             </select>
           </div>
 
           <div class="filter-group">
             <label for="filter-category">دسته‌بندی</label>
-            <select id="filter-category" placeholder="همه‌ی دسته‌ها">
+            <select id="filter-category">
               <option value="">همه‌ی دسته‌ها</option>
-              <optgroup label="🍽️ خوراک و نوشیدنی">
-                <option value="Restaurant">رستوران</option>
-                <option value="Fast Food">فست‌فود</option>
-                <option value="Café">کافه</option>
-                <option value="Coffee Shop">قهوه‌فروشی</option>
-                <option value="Tea House">چای‌خانه</option>
-                <option value="Juice & Ice Cream">آبمیوه و بستنی</option>
-                <option value="Pastry Shop">قنادی</option>
-                <option value="Bakery">نانوایی</option>
-                <option value="Kebab House">کبابی</option>
-                <option value="Pizza Shop">پیتزا فروشی</option>
-                <option value="Sandwich Shop">ساندویچ فروشی</option>
-                <option value="Rice Store">برنج‌فروشی</option>
-                <option value="Grocery Store">خواربار فروشی</option>
-                <option value="Supermarket">سوپرمارکت</option>
-                <option value="Fruits & Vegetables">میوه و سبزی‌فروشی</option>
-                <option value="Butcher">قصابی</option>
-                <option value="Poultry & Fish">مرغ و ماهی فروشی</option>
-                <option value="Dairy Shop">لبنیات فروشی</option>
-                <option value="Herbal Shop">عطاری</option>
-                <option value="Spice Shop">ادویه‌فروشی</option>
-                <option value="Nuts & Dried Fruits">خشکبار فروشی</option>
-                <option value="Beverage Store">نوشیدنی فروشی</option>
-              </optgroup>
-              <optgroup label="🛍️ خرید و پوشاک">
-                <option value="Clothing">پوشاک</option>
-                <option value="Shoe Store">کفش فروشی</option>
-                <option value="Bag Store">کیف فروشی</option>
-                <option value="Sportswear">پوشاک ورزشی</option>
-                <option value="Bridal Shop">لباس عروس</option>
-                <option value="Fabric Store">پارچه فروشی</option>
-                <option value="Tailor">خیاطی</option>
-                <option value="Jewelry">طلا و جواهر</option>
-                <option value="Watch Shop">ساعت فروشی</option>
-                <option value="Optical Store">عینک فروشی</option>
-                <option value="Cosmetics">لوازم آرایشی و بهداشتی</option>
-                <option value="Perfume Shop">عطر و ادکلن</option>
-                <option value="Home Appliances">لوازم خانگی</option>
-                <option value="Kitchenware">لوازم آشپزخانه</option>
-                <option value="Furniture">مبلمان و دکوراسیون</option>
-                <option value="Carpet Store">فرش و موکت</option>
-                <option value="Curtains">پرده و پارچه</option>
-                <option value="Electronics">لوازم برقی</option>
-                <option value="Mobile Shop">موبایل فروشی</option>
-                <option value="Computer Store">کامپیوتر و لپ‌تاپ</option>
-                <option value="Bookstore">کتاب فروشی</option>
-                <option value="Stationery">لوازم‌التحریر</option>
-                <option value="Toy Store">اسباب‌بازی</option>
-                <option value="Flower Shop">گل فروشی</option>
-                <option value="Gift Shop">هدیه فروشی</option>
-                <option value="Sports Equipment">لوازم ورزشی</option>
-                <option value="Bicycle Shop">دوچرخه فروشی</option>
-              </optgroup>
-              <optgroup label="🔧 خدمات">
-                <option value="Barbershop">آرایشگاه مردانه</option>
-                <option value="Beauty Salon">سالن زیبایی</option>
-                <option value="Tattoo Studio">خالکوبی</option>
-                <option value="Massage">ماساژ</option>
-                <option value="Bathhouse / Spa">حمام و سونا</option>
-                <option value="Dry Cleaner">خشکشویی</option>
-                <option value="Laundry">لباسشویی</option>
-                <option value="Auto Repair">تعمیرگاه خودرو</option>
-                <option value="Motorcycle Repair">تعمیرگاه موتورسیکلت</option>
-                <option value="Auto Parts">لوازم یدکی خودرو</option>
-                <option value="Tire Shop">لاستیک فروشی</option>
-                <option value="Appliance Repair">تعمیر لوازم خانگی</option>
-                <option value="Phone Repair">تعمیر موبایل</option>
-                <option value="Computer Repair">تعمیر کامپیوتر</option>
-                <option value="Watch Repair">تعمیر ساعت</option>
-                <option value="Locksmith">کلید سازی</option>
-                <option value="Shoe Repair">تعمیر کفش</option>
-                <option value="Photography">عکاسی</option>
-                <option value="Printing">چاپ و تبلیغات</option>
-                <option value="Typing & Translation">تایپ و ترجمه</option>
-                <option value="Accounting">حسابداری</option>
-                <option value="Lawyer">وکالت</option>
-                <option value="Engineering">مهندسی و معماری</option>
-                <option value="Real Estate">مشاور املاک</option>
-                <option value="Insurance">بیمه</option>
-                <option value="Exchange">صرافی</option>
-                <option value="Banking">خدمات بانکی</option>
-                <option value="Postal">خدمات پستی</option>
-                <option value="Home Cleaning">نظافت منزل</option>
-              </optgroup>
-              <optgroup label="🏥 سلامت و درمان">
-                <option value="Pharmacy">داروخانه</option>
-                <option value="Doctor">پزشک عمومی</option>
-                <option value="Dentist">دندانپزشکی</option>
-                <option value="Cardiologist">متخصص قلب</option>
-                <option value="Pediatrician">متخصص اطفال</option>
-                <option value="Dermatologist">متخصص پوست</option>
-                <option value="Gynecologist">متخصص زنان</option>
-                <option value="Ophthalmologist">متخصص چشم</option>
-                <option value="Physiotherapy">فیزیوتراپی</option>
-                <option value="Laboratory">آزمایشگاه</option>
-                <option value="Radiology">رادیولوژی</option>
-                <option value="Sonography">سونوگرافی</option>
-                <option value="Clinic">کلینیک</option>
-                <option value="Hospital">بیمارستان</option>
-                <option value="Veterinary">دامپزشکی</option>
-                <option value="Psychology">روانشناسی</option>
-                <option value="Family Counseling">مشاوره خانواده</option>
-                <option value="Traditional Medicine">طب سنتی</option>
-                <option value="Midwifery">مامایی</option>
-              </optgroup>
-              <optgroup label="🎓 آموزش">
-                <option value="Kindergarten">مهدکودک</option>
-                <option value="School">دبستان / دبیرستان</option>
-                <option value="Language School">آموزشگاه زبان</option>
-                <option value="Driving School">آموزشگاه رانندگی</option>
-                <option value="Music School">آموزشگاه موسیقی</option>
-                <option value="Art School">آموزشگاه هنر</option>
-                <option value="Computer School">آموزشگاه کامپیوتر</option>
-                <option value="Test Prep">آموزشگاه کنکور</option>
-                <option value="Vocational School">آموزشگاه فنی‌وحرفه‌ای</option>
-                <option value="Private Tutor">مربی خصوصی</option>
-                <option value="Educational Consulting">مشاوره تحصیلی</option>
-              </optgroup>
-              <optgroup label="🏋️ ورزش و تفریح">
-                <option value="Gym">باشگاه بدنسازی</option>
-                <option value="Swimming Pool">استخر</option>
-                <option value="Sports Club">باشگاه ورزشی</option>
-                <option value="Football Field">زمین فوتبال</option>
-                <option value="Sports Hall">سالن ورزشی</option>
-                <option value="Martial Arts">باشگاه رزمی</option>
-                <option value="Yoga Studio">باشگاه یوگا</option>
-                <option value="Pilates Studio">باشگاه پیلاتس</option>
-                <option value="Amusement Park">شهربازی</option>
-                <option value="Playground">پارک بازی</option>
-                <option value="Cinema">سینما</option>
-                <option value="Theater">تئاتر</option>
-                <option value="Museum">موزه</option>
-                <option value="Art Gallery">گالری هنری</option>
-              </optgroup>
-              <optgroup label="🚗 خودرو و حمل و نقل">
-                <option value="Car Dealership">نمایشگاه خودرو</option>
-                <option value="Car Wash">کارواش</option>
-                <option value="Parking">پارکینگ</option>
-                <option value="Taxi Service">تاکسی سرویس</option>
-                <option value="Car Rental">اجاره خودرو</option>
-                <option value="Motorcycle Shop">موتورسیکلت فروشی</option>
-                <option value="Moving Company">باربری</option>
-              </optgroup>
-              <optgroup label="🏨 اقامت و گردشگری">
-                <option value="Hotel">هتل</option>
-                <option value="Hotel Apartment">هتل آپارتمان</option>
-                <option value="Guest House">مهمان‌پذیر</option>
-                <option value="Inn">مسافرخانه</option>
-                <option value="Eco-lodge">اقامتگاه بوم‌گردی</option>
-                <option value="Travel Agency">آژانس مسافرتی</option>
-                <option value="Tour Operator">تور گردشگری</option>
-              </optgroup>
-              <optgroup label="💼 اداری و حرفه‌ای">
-                <option value="Company Office">دفتر شرکت</option>
-                <option value="Technical Office">دفتر فنی</option>
-                <option value="Architecture Office">دفتر معماری</option>
-                <option value="Engineering Office">دفتر مهندسی</option>
-                <option value="Accounting Office">دفتر حسابداری</option>
-                <option value="Law Office">دفتر وکالت</option>
-                <option value="Insurance Office">دفتر بیمه</option>
-                <option value="Employment Agency">دفتر استخدام</option>
-                <option value="Printing House">چاپخانه</option>
-                <option value="Publisher">انتشارات</option>
-                <option value="News Agency">خبرگزاری</option>
-              </optgroup>
-              <optgroup label="🏭 تولید و صنعت">
-                <option value="Workshop">کارگاه تولیدی</option>
-                <option value="Wood Workshop">کارگاه چوب</option>
-                <option value="Metal Workshop">کارگاه فلز</option>
-                <option value="Sewing Workshop">کارگاه خیاطی</option>
-                <option value="Shoe Workshop">کارگاه کفش</option>
-                <option value="Gold Workshop">کارگاه طلا</option>
-                <option value="Pottery Workshop">کارگاه سفال</option>
-                <option value="Glass Workshop">کارگاه شیشه</option>
-                <option value="Electrical Workshop">کارگاه برق</option>
-                <option value="Plumbing Workshop">کارگاه لوله‌کشی</option>
-                <option value="Welding Workshop">کارگاه جوشکاری</option>
-                <option value="Printing Workshop">کارگاه چاپ</option>
-                <option value="Carpet Weaving">کارگاه قالی‌بافی</option>
-              </optgroup>
             </select>
           </div>
         </div>
@@ -760,48 +289,21 @@
         </div>
       </div>
 
-      <!-- نتایج -->
       <div class="results-info">
-        <div class="results-count" id="results-count">
-          در حال بارگذاری...
-        </div>
+        <div class="results-count" id="results-count">در حال بارگذاری...</div>
         <div class="active-filters" id="active-filters"></div>
       </div>
 
-      <!-- گرید کسب‌وکارها -->
       <div class="business-grid" id="featured-businesses" aria-live="polite"></div>
 
-      <!-- حالت خالی -->
       <div class="empty-state-box" id="empty-state" hidden>
         <div class="icon">🔍</div>
-        <h3 data-i18n="noBusinesses">کسب‌وکاری یافت نشد</h3>
+        <h3>کسب‌وکاری یافت نشد</h3>
         <p>فیلترها را تغییر دهید یا جستجو را پاک کنید</p>
       </div>
 
-      <!-- Pagination -->
       <div class="pagination" id="pagination"></div>
     </section>
-
-    <!-- لینک‌های SEO -->
-    <!-- SEO_BROWSE_LINKS_START -->
-    <section class="section container seo-browse" aria-label="Browse by city and category">
-      <h2><span data-locale="en">Browse by city and category</span><span data-locale="fa" hidden>جست‌وجو بر اساس شهر و دسته‌بندی</span></h2>
-      <div class="footer-links">
-        <a href="tehran-barbershops.html"><span data-locale="en">Tehran Barbershops</span><span data-locale="fa" hidden>تهران آرایشگاه‌ها</span></a>
-        <a href="tehran-auto-repair.html"><span data-locale="en">Tehran Auto Repair Shops</span><span data-locale="fa" hidden>تهران تعمیرگاه‌های خودرو</span></a>
-        <a href="tehran-cafes.html"><span data-locale="en">Tehran Cafés</span><span data-locale="fa" hidden>تهران کافه‌ها</span></a>
-        <a href="tehran-restaurants.html"><span data-locale="en">Tehran Restaurants</span><span data-locale="fa" hidden>تهران رستوران‌ها</span></a>
-        <a href="isfahan-barbershops.html"><span data-locale="en">Isfahan Barbershops</span><span data-locale="fa" hidden>اصفهان آرایشگاه‌ها</span></a>
-        <a href="isfahan-auto-repair.html"><span data-locale="en">Isfahan Auto Repair Shops</span><span data-locale="fa" hidden>اصفهان تعمیرگاه‌های خودرو</span></a>
-        <a href="isfahan-cafes.html"><span data-locale="en">Isfahan Cafés</span><span data-locale="fa" hidden>اصفهان کافه‌ها</span></a>
-        <a href="isfahan-restaurants.html"><span data-locale="en">Isfahan Restaurants</span><span data-locale="fa" hidden>اصفهان رستوران‌ها</span></a>
-        <a href="shiraz-barbershops.html"><span data-locale="en">Shiraz Barbershops</span><span data-locale="fa" hidden>شیراز آرایشگاه‌ها</span></a>
-        <a href="shiraz-auto-repair.html"><span data-locale="en">Shiraz Auto Repair Shops</span><span data-locale="fa" hidden>شیراز تعمیرگاه‌های خودرو</span></a>
-        <a href="shiraz-cafes.html"><span data-locale="en">Shiraz Cafés</span><span data-locale="fa" hidden>شیراز کافه‌ها</span></a>
-        <a href="shiraz-restaurants.html"><span data-locale="en">Shiraz Restaurants</span><span data-locale="fa" hidden>شیراز رستوران‌ها</span></a>
-      </div>
-    </section>
-    <!-- SEO_BROWSE_LINKS_END -->
 
     <section class="cta-band">
       <div class="container cta-inner">
@@ -831,10 +333,8 @@
     </div>
   </footer>
 
-  <!-- Toast -->
   <div id="toast-container"></div>
 
-  <!-- Tom Select JS -->
   <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
 
   <script>
@@ -877,45 +377,91 @@
         "آذربایجان غربی": ["ارومیه", "خوی", "بوکان", "مهاباد", "میاندوآب", "سلماس"]
       };
 
-      const CATEGORY_FA = {
-        "Restaurant": "رستوران", "Fast Food": "فست‌فود", "Café": "کافه", "Coffee Shop": "قهوه‌فروشی", "Tea House": "چای‌خانه", "Juice & Ice Cream": "آبمیوه و بستنی", "Pastry Shop": "قنادی", "Bakery": "نانوایی", "Kebab House": "کبابی", "Pizza Shop": "پیتزا فروشی", "Sandwich Shop": "ساندویچ فروشی", "Rice Store": "برنج‌فروشی", "Grocery Store": "خواربار فروشی", "Supermarket": "سوپرمارکت", "Fruits & Vegetables": "میوه و سبزی‌فروشی", "Butcher": "قصابی", "Poultry & Fish": "مرغ و ماهی فروشی", "Dairy Shop": "لبنیات فروشی", "Herbal Shop": "عطاری", "Spice Shop": "ادویه‌فروشی", "Nuts & Dried Fruits": "خشکبار فروشی", "Beverage Store": "نوشیدنی فروشی",
-        "Clothing": "پوشاک", "Shoe Store": "کفش فروشی", "Bag Store": "کیف فروشی", "Sportswear": "پوشاک ورزشی", "Bridal Shop": "لباس عروس", "Fabric Store": "پارچه فروشی", "Tailor": "خیاطی", "Jewelry": "طلا و جواهر", "Watch Shop": "ساعت فروشی", "Optical Store": "عینک فروشی", "Cosmetics": "لوازم آرایشی و بهداشتی", "Perfume Shop": "عطر و ادکلن", "Home Appliances": "لوازم خانگی", "Kitchenware": "لوازم آشپزخانه", "Furniture": "مبلمان و دکوراسیون", "Carpet Store": "فرش و موکت", "Curtains": "پرده و پارچه", "Electronics": "لوازم برقی", "Mobile Shop": "موبایل فروشی", "Computer Store": "کامپیوتر و لپ‌تاپ", "Bookstore": "کتاب فروشی", "Stationery": "لوازم‌التحریر", "Toy Store": "اسباب‌بازی", "Flower Shop": "گل فروشی", "Gift Shop": "هدیه فروشی", "Sports Equipment": "لوازم ورزشی", "Bicycle Shop": "دوچرخه فروشی",
-        "Barbershop": "آرایشگاه مردانه", "Beauty Salon": "سالن زیبایی", "Tattoo Studio": "خالکوبی", "Massage": "ماساژ", "Bathhouse / Spa": "حمام و سونا", "Dry Cleaner": "خشکشویی", "Laundry": "لباسشویی", "Auto Repair": "تعمیرگاه خودرو", "Motorcycle Repair": "تعمیرگاه موتورسیکلت", "Auto Parts": "لوازم یدکی خودرو", "Tire Shop": "لاستیک فروشی", "Appliance Repair": "تعمیر لوازم خانگی", "Phone Repair": "تعمیر موبایل", "Computer Repair": "تعمیر کامپیوتر", "Watch Repair": "تعمیر ساعت", "Locksmith": "کلید سازی", "Shoe Repair": "تعمیر کفش", "Photography": "عکاسی", "Printing": "چاپ و تبلیغات", "Typing & Translation": "تایپ و ترجمه", "Accounting": "حسابداری", "Lawyer": "وکالت", "Engineering": "مهندسی و معماری", "Real Estate": "مشاور املاک", "Insurance": "بیمه", "Exchange": "صرافی", "Banking": "خدمات بانکی", "Postal": "خدمات پستی", "Home Cleaning": "نظافت منزل",
-        "Pharmacy": "داروخانه", "Doctor": "پزشک عمومی", "Dentist": "دندانپزشکی", "Cardiologist": "متخصص قلب", "Pediatrician": "متخصص اطفال", "Dermatologist": "متخصص پوست", "Gynecologist": "متخصص زنان", "Ophthalmologist": "متخصص چشم", "Physiotherapy": "فیزیوتراپی", "Laboratory": "آزمایشگاه", "Radiology": "رادیولوژی", "Sonography": "سونوگرافی", "Clinic": "کلینیک", "Hospital": "بیمارستان", "Veterinary": "دامپزشکی", "Psychology": "روانشناسی", "Family Counseling": "مشاوره خانواده", "Traditional Medicine": "طب سنتی", "Midwifery": "مامایی",
-        "Kindergarten": "مهدکودک", "School": "دبستان / دبیرستان", "Language School": "آموزشگاه زبان", "Driving School": "آموزشگاه رانندگی", "Music School": "آموزشگاه موسیقی", "Art School": "آموزشگاه هنر", "Computer School": "آموزشگاه کامپیوتر", "Test Prep": "آموزشگاه کنکور", "Vocational School": "آموزشگاه فنی‌وحرفه‌ای", "Private Tutor": "مربی خصوصی", "Educational Consulting": "مشاوره تحصیلی",
-        "Gym": "باشگاه بدنسازی", "Swimming Pool": "استخر", "Sports Club": "باشگاه ورزشی", "Football Field": "زمین فوتبال", "Sports Hall": "سالن ورزشی", "Martial Arts": "باشگاه رزمی", "Yoga Studio": "باشگاه یوگا", "Pilates Studio": "باشگاه پیلاتس", "Amusement Park": "شهربازی", "Playground": "پارک بازی", "Cinema": "سینما", "Theater": "تئاتر", "Museum": "موزه", "Art Gallery": "گالری هنری",
-        "Car Dealership": "نمایشگاه خودرو", "Car Wash": "کارواش", "Parking": "پارکینگ", "Taxi Service": "تاکسی سرویس", "Car Rental": "اجاره خودرو", "Motorcycle Shop": "موتورسیکلت فروشی", "Moving Company": "باربری",
-        "Hotel": "هتل", "Hotel Apartment": "هتل آپارتمان", "Guest House": "مهمان‌پذیر", "Inn": "مسافرخانه", "Eco-lodge": "اقامتگاه بوم‌گردی", "Travel Agency": "آژانس مسافرتی", "Tour Operator": "تور گردشگری",
-        "Company Office": "دفتر شرکت", "Technical Office": "دفتر فنی", "Architecture Office": "دفتر معماری", "Engineering Office": "دفتر مهندسی", "Accounting Office": "دفتر حسابداری", "Law Office": "دفتر وکالت", "Insurance Office": "دفتر بیمه", "Employment Agency": "دفتر استخدام", "Printing House": "چاپخانه", "Publisher": "انتشارات", "News Agency": "خبرگزاری",
-        "Workshop": "کارگاه تولیدی", "Wood Workshop": "کارگاه چوب", "Metal Workshop": "کارگاه فلز", "Sewing Workshop": "کارگاه خیاطی", "Shoe Workshop": "کارگاه کفش", "Gold Workshop": "کارگاه طلا", "Pottery Workshop": "کارگاه سفال", "Glass Workshop": "کارگاه شیشه", "Electrical Workshop": "کارگاه برق", "Plumbing Workshop": "کارگاه لوله‌کشی", "Welding Workshop": "کارگاه جوشکاری", "Printing Workshop": "کارگاه چاپ", "Carpet Weaving": "کارگاه قالی‌بافی"
-      };
+      const CATEGORIES = [
+        ["🍽️ خوراک و نوشیدنی", [
+          ["Restaurant","رستوران"],["Fast Food","فست‌فود"],["Café","کافه"],["Coffee Shop","قهوه‌فروشی"],
+          ["Tea House","چای‌خانه"],["Juice & Ice Cream","آبمیوه و بستنی"],["Pastry Shop","قنادی"],["Bakery","نانوایی"],
+          ["Kebab House","کبابی"],["Pizza Shop","پیتزا فروشی"],["Sandwich Shop","ساندویچ فروشی"],["Rice Store","برنج‌فروشی"],
+          ["Grocery Store","خواربار فروشی"],["Supermarket","سوپرمارکت"],["Fruits & Vegetables","میوه و سبزی‌فروشی"],
+          ["Butcher","قصابی"],["Poultry & Fish","مرغ و ماهی فروشی"],["Dairy Shop","لبنیات فروشی"],
+          ["Herbal Shop","عطاری"],["Spice Shop","ادویه‌فروشی"],["Nuts & Dried Fruits","خشکبار فروشی"],["Beverage Store","نوشیدنی فروشی"]
+        ]],
+        ["🛍️ خرید و پوشاک", [
+          ["Clothing","پوشاک"],["Shoe Store","کفش فروشی"],["Bag Store","کیف فروشی"],["Sportswear","پوشاک ورزشی"],
+          ["Bridal Shop","لباس عروس"],["Fabric Store","پارچه فروشی"],["Tailor","خیاطی"],["Jewelry","طلا و جواهر"],
+          ["Watch Shop","ساعت فروشی"],["Optical Store","عینک فروشی"],["Cosmetics","لوازم آرایشی و بهداشتی"],
+          ["Perfume Shop","عطر و ادکلن"],["Home Appliances","لوازم خانگی"],["Kitchenware","لوازم آشپزخانه"],
+          ["Furniture","مبلمان و دکوراسیون"],["Carpet Store","فرش و موکت"],["Curtains","پرده و پارچه"],
+          ["Electronics","لوازم برقی"],["Mobile Shop","موبایل فروشی"],["Computer Store","کامپیوتر و لپ‌تاپ"],
+          ["Bookstore","کتاب فروشی"],["Stationery","لوازم‌التحریر"],["Toy Store","اسباب‌بازی"],["Flower Shop","گل فروشی"],
+          ["Gift Shop","هدیه فروشی"],["Sports Equipment","لوازم ورزشی"],["Bicycle Shop","دوچرخه فروشی"]
+        ]],
+        ["🔧 خدمات", [
+          ["Barbershop","آرایشگاه مردانه"],["Beauty Salon","سالن زیبایی"],["Tattoo Studio","خالکوبی"],["Massage","ماساژ"],
+          ["Bathhouse / Spa","حمام و سونا"],["Dry Cleaner","خشکشویی"],["Laundry","لباسشویی"],["Auto Repair","تعمیرگاه خودرو"],
+          ["Motorcycle Repair","تعمیرگاه موتورسیکلت"],["Auto Parts","لوازم یدکی خودرو"],["Tire Shop","لاستیک فروشی"],
+          ["Appliance Repair","تعمیر لوازم خانگی"],["Phone Repair","تعمیر موبایل"],["Computer Repair","تعمیر کامپیوتر"],
+          ["Watch Repair","تعمیر ساعت"],["Locksmith","کلید سازی"],["Shoe Repair","تعمیر کفش"],["Photography","عکاسی"],
+          ["Printing","چاپ و تبلیغات"],["Typing & Translation","تایپ و ترجمه"],["Accounting","حسابداری"],["Lawyer","وکالت"],
+          ["Engineering","مهندسی و معماری"],["Real Estate","مشاور املاک"],["Insurance","بیمه"],["Exchange","صرافی"],
+          ["Banking","خدمات بانکی"],["Postal","خدمات پستی"],["Home Cleaning","نظافت منزل"]
+        ]],
+        ["🏥 سلامت و درمان", [
+          ["Pharmacy","داروخانه"],["Doctor","پزشک عمومی"],["Dentist","دندانپزشکی"],["Cardiologist","متخصص قلب"],
+          ["Pediatrician","متخصص اطفال"],["Dermatologist","متخصص پوست"],["Gynecologist","متخصص زنان"],
+          ["Ophthalmologist","متخصص چشم"],["Physiotherapy","فیزیوتراپی"],["Laboratory","آزمایشگاه"],
+          ["Radiology","رادیولوژی"],["Sonography","سونوگرافی"],["Clinic","کلینیک"],["Hospital","بیمارستان"],
+          ["Veterinary","دامپزشکی"],["Psychology","روانشناسی"],["Family Counseling","مشاوره خانواده"],
+          ["Traditional Medicine","طب سنتی"],["Midwifery","مامایی"]
+        ]],
+        ["🎓 آموزش", [
+          ["Kindergarten","مهدکودک"],["School","دبستان / دبیرستان"],["Language School","آموزشگاه زبان"],
+          ["Driving School","آموزشگاه رانندگی"],["Music School","آموزشگاه موسیقی"],["Art School","آموزشگاه هنر"],
+          ["Computer School","آموزشگاه کامپیوتر"],["Test Prep","آموزشگاه کنکور"],["Vocational School","آموزشگاه فنی‌وحرفه‌ای"],
+          ["Private Tutor","مربی خصوصی"],["Educational Consulting","مشاوره تحصیلی"]
+        ]],
+        ["🏋️ ورزش و تفریح", [
+          ["Gym","باشگاه بدنسازی"],["Swimming Pool","استخر"],["Sports Club","باشگاه ورزشی"],["Football Field","زمین فوتبال"],
+          ["Sports Hall","سالن ورزشی"],["Martial Arts","باشگاه رزمی"],["Yoga Studio","باشگاه یوگا"],
+          ["Pilates Studio","باشگاه پیلاتس"],["Amusement Park","شهربازی"],["Playground","پارک بازی"],
+          ["Cinema","سینما"],["Theater","تئاتر"],["Museum","موزه"],["Art Gallery","گالری هنری"]
+        ]],
+        ["🚗 خودرو و حمل و نقل", [
+          ["Car Dealership","نمایشگاه خودرو"],["Car Wash","کارواش"],["Parking","پارکینگ"],["Taxi Service","تاکسی سرویس"],
+          ["Car Rental","اجاره خودرو"],["Motorcycle Shop","موتورسیکلت فروشی"],["Moving Company","باربری"]
+        ]],
+        ["🏨 اقامت و گردشگری", [
+          ["Hotel","هتل"],["Hotel Apartment","هتل آپارتمان"],["Guest House","مهمان‌پذیر"],["Inn","مسافرخانه"],
+          ["Eco-lodge","اقامتگاه بوم‌گردی"],["Travel Agency","آژانس مسافرتی"],["Tour Operator","تور گردشگری"]
+        ]],
+        ["💼 اداری و حرفه‌ای", [
+          ["Company Office","دفتر شرکت"],["Technical Office","دفتر فنی"],["Architecture Office","دفتر معماری"],
+          ["Engineering Office","دفتر مهندسی"],["Accounting Office","دفتر حسابداری"],["Law Office","دفتر وکالت"],
+          ["Insurance Office","دفتر بیمه"],["Employment Agency","دفتر استخدام"],["Printing House","چاپخانه"],
+          ["Publisher","انتشارات"],["News Agency","خبرگزاری"]
+        ]],
+        ["🏭 تولید و صنعت", [
+          ["Workshop","کارگاه تولیدی"],["Wood Workshop","کارگاه چوب"],["Metal Workshop","کارگاه فلز"],
+          ["Sewing Workshop","کارگاه خیاطی"],["Shoe Workshop","کارگاه کفش"],["Gold Workshop","کارگاه طلا"],
+          ["Pottery Workshop","کارگاه سفال"],["Glass Workshop","کارگاه شیشه"],["Electrical Workshop","کارگاه برق"],
+          ["Plumbing Workshop","کارگاه لوله‌کشی"],["Welding Workshop","کارگاه جوشکاری"],
+          ["Printing Workshop","کارگاه چاپ"],["Carpet Weaving","کارگاه قالی‌بافی"]
+        ]]
+      ];
 
-      const state = {
-        all: [],
-        filtered: [],
-        page: 1,
-        query: "",
-        province: "",
-        city: "",
-        category: ""
-      };
+      const CATEGORY_FA = {};
+      CATEGORIES.forEach(([, items]) => items.forEach(([en, fa]) => CATEGORY_FA[en] = fa));
+
+      const state = { all: [], filtered: [], page: 1, query: "", province: "", city: "", category: "" };
 
       const $ = (sel) => document.querySelector(sel);
       const el = {
-        query: $("#search-query"),
-        province: $("#filter-province"),
-        city: $("#filter-city"),
-        category: $("#filter-category"),
-        apply: $("#apply-filters"),
-        clear: $("#clear-filters"),
-        grid: $("#featured-businesses"),
-        empty: $("#empty-state"),
-        count: $("#results-count"),
-        activeChips: $("#active-filters"),
-        pagination: $("#pagination")
+        query: $("#search-query"), province: $("#filter-province"), city: $("#filter-city"),
+        category: $("#filter-category"), apply: $("#apply-filters"), clear: $("#clear-filters"),
+        grid: $("#featured-businesses"), empty: $("#empty-state"), count: $("#results-count"),
+        activeChips: $("#active-filters"), pagination: $("#pagination")
       };
 
-      // === Toast ===
       function showToast(msg, type = "info") {
         const c = $("#toast-container");
         const t = document.createElement("div");
@@ -923,26 +469,45 @@
         t.textContent = msg;
         c.appendChild(t);
         setTimeout(() => t.classList.add("show"), 10);
-        setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 300); }, 2500);
+        setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 300); }, 2800);
       }
 
-      // === Tom Select ===
+      function populateCategories() {
+        const sel = el.category;
+        sel.innerHTML = '<option value="">همه‌ی دسته‌ها</option>';
+        CATEGORIES.forEach(([groupLabel, items]) => {
+          const emoji = groupLabel.split(" ")[0];
+          items.forEach(([en, fa]) => {
+            const opt = document.createElement("option");
+            opt.value = en;
+            opt.textContent = `${emoji} ${fa}`;
+            sel.appendChild(opt);
+          });
+        });
+      }
+
       let tsCategory = null, tsProvince = null, tsCity = null;
-      if (typeof TomSelect !== "undefined") {
-        tsCategory = new TomSelect("#filter-category", {
-          create: false,
-          sortField: { field: "text", direction: "asc" },
-          placeholder: "همه‌ی دسته‌ها",
-          maxOptions: null,
-          searchField: ["text"],
-          onChange: (v) => { state.category = v || ""; state.page = 1; applyFilters(); }
-        });
-        tsProvince = new TomSelect("#filter-province", {
-          create: false,
-          sortField: { field: "text", direction: "asc" },
-          placeholder: "همه‌ی استان‌ها",
-          onChange: (v) => { state.province = v || ""; updateCities(); state.page = 1; applyFilters(); }
-        });
+
+      function initTomSelect() {
+        if (typeof TomSelect === "undefined") {
+          console.warn("TomSelect بارگذاری نشد — از select ساده استفاده می‌شود.");
+          return;
+        }
+        try {
+          tsCategory = new TomSelect("#filter-category", {
+            create: false, maxOptions: null, searchField: ["text"],
+            placeholder: "همه‌ی دسته‌ها",
+            onChange: () => { applyFilters(); }
+          });
+          tsProvince = new TomSelect("#filter-province", {
+            create: false, maxOptions: null, searchField: ["text"],
+            placeholder: "همه‌ی استان‌ها",
+            onChange: (v) => { state.province = v || ""; updateCities(); applyFilters(); }
+          });
+          updateCities();
+        } catch (e) {
+          console.error("TomSelect init failed:", e);
+        }
       }
 
       function updateCities() {
@@ -950,19 +515,17 @@
         const curCity = state.city;
         if (tsCity) { tsCity.destroy(); tsCity = null; }
         el.city.innerHTML = '<option value="">همه‌ی شهرها</option>';
-        if (!prov || !PROVINCE_CITIES[prov]) return;
+        if (!prov || !PROVINCE_CITIES[prov]) { state.city = ""; return; }
         PROVINCE_CITIES[prov].forEach(c => {
           const o = document.createElement("option");
-          o.value = c;
-          o.textContent = c;
+          o.value = c; o.textContent = c;
           el.city.appendChild(o);
         });
         if (typeof TomSelect !== "undefined") {
           tsCity = new TomSelect("#filter-city", {
-            create: false,
-            sortField: { field: "text", direction: "asc" },
+            create: false, maxOptions: null, searchField: ["text"],
             placeholder: "همه‌ی شهرها",
-            onChange: (v) => { state.city = v || ""; state.page = 1; applyFilters(); }
+            onChange: (v) => { state.city = v || ""; applyFilters(); }
           });
         }
         if (curCity && PROVINCE_CITIES[prov].includes(curCity)) {
@@ -971,18 +534,21 @@
         }
       }
 
-      // === فیلتر ===
+      function getValue(sel, ts) {
+        if (ts && typeof ts.getValue === "function") return ts.getValue() || "";
+        return (sel && sel.value) || "";
+      }
+
       function applyFilters() {
         state.query = el.query.value.trim().toLowerCase();
-        state.category = el.category.value;
-        state.province = el.province.value;
-        state.city = el.city.value;
+        state.category = getValue(el.category, tsCategory);
+        state.province = getValue(el.province, tsProvince);
+        state.city = getValue(el.city, tsCity);
         state.page = 1;
 
         state.filtered = state.all.filter(b => {
           if (state.province) {
-            const bp = b.province;
-            const bpFa = (bp && bp.fa) ? bp.fa : bp;
+            const bp = b.province; const bpFa = (bp && bp.fa) ? bp.fa : bp;
             if (bpFa !== state.province) return false;
           }
           if (state.city) {
@@ -1011,7 +577,6 @@
         render();
       }
 
-      // === Chips ===
       function renderChips() {
         const chips = [];
         if (state.query) chips.push({ k: "query", label: `جستجو: «${state.query}»` });
@@ -1020,35 +585,31 @@
         if (state.category) chips.push({ k: "category", label: `دسته: ${CATEGORY_FA[state.category] || state.category}` });
 
         el.activeChips.innerHTML = chips.map(c =>
-          `<span class="filter-chip">${c.label}<button data-clear="${c.k}" title="پاک کردن">×</button></span>`
+          `<span class="filter-chip">${c.label}<button data-clear="${c.k}">×</button></span>`
         ).join("");
         el.activeChips.querySelectorAll("[data-clear]").forEach(btn => {
           btn.addEventListener("click", () => {
             const k = btn.getAttribute("data-clear");
             if (k === "query") el.query.value = "";
-            else if (k === "province") { el.province.value = ""; if (tsProvince) tsProvince.clear(); }
-            else if (k === "city") { el.city.value = ""; if (tsCity) tsCity.clear(); }
-            else if (k === "category") { el.category.value = ""; if (tsCategory) tsCategory.clear(); }
+            else if (k === "province") { if (tsProvince) tsProvince.clear(); el.province.value = ""; state.province = ""; updateCities(); }
+            else if (k === "city") { if (tsCity) tsCity.clear(); el.city.value = ""; state.city = ""; }
+            else if (k === "category") { if (tsCategory) tsCategory.clear(); el.category.value = ""; state.category = ""; }
             applyFilters();
           });
         });
       }
 
-      // === رندر ===
       function render() {
         const total = state.filtered.length;
         const totalPages = Math.ceil(total / PAGE_SIZE) || 1;
         if (state.page > totalPages) state.page = totalPages;
-
         const start = (state.page - 1) * PAGE_SIZE;
         const pageItems = state.filtered.slice(start, start + PAGE_SIZE);
 
-        // شمارنده
         el.count.innerHTML = total === 0
           ? "هیچ کسب‌وکاری یافت نشد"
           : `<strong>${total}</strong> کسب‌وکار یافت شد — نمایش ${start + 1} تا ${Math.min(start + PAGE_SIZE, total)}`;
 
-        // Empty state
         if (total === 0) {
           el.grid.innerHTML = "";
           el.empty.hidden = false;
@@ -1056,17 +617,12 @@
           return;
         }
         el.empty.hidden = true;
-
-        // کارت‌ها
         el.grid.innerHTML = pageItems.map(b => renderCard(b)).join("");
-
-        // Pagination
         renderPagination(totalPages);
       }
 
       function renderCard(b) {
-        const fa = b.fa || {};
-        const en = b.en || {};
+        const fa = b.fa || {}; const en = b.en || {};
         const nameFa = fa.name || en.name || "—";
         const nameEn = en.name && en.name !== nameFa ? en.name : "";
         const cat = fa.category || en.category || "—";
@@ -1081,7 +637,7 @@
         const hasLocation = lat && lng;
 
         return `
-          <article class="biz-card" data-id="${b.id || ''}">
+          <article class="biz-card" data-id="${escapeHtml(b.id || '')}">
             <div class="biz-card-header">
               <div class="biz-card-title">
                 <h3 class="biz-card-name">${escapeHtml(nameFa)}</h3>
@@ -1097,11 +653,8 @@
             </div>
             ${tags.length ? `<div class="biz-card-tags">${tags.map(t => `<span class="biz-tag">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
             <div class="biz-card-footer">
-              <div class="biz-rating">
-                ⭐ ${rating > 0 ? rating.toFixed(1) : "—"}
-                ${rating > 0 ? `<span class="count">(${rating > 0 ? "1" : "0"})</span>` : ""}
-              </div>
-              <button class="biz-view-btn" onclick="viewBusiness('${b.id}')">مشاهده</button>
+              <div class="biz-rating">⭐ ${rating > 0 ? rating.toFixed(1) : "—"}</div>
+              <button class="biz-view-btn" onclick="viewBusiness('${escapeHtml(b.id || '')}')">مشاهده</button>
             </div>
           </article>
         `;
@@ -1115,7 +668,7 @@
           if (i === 1 || i === totalPages || Math.abs(i - p) <= 1) {
             html += `<button class="${i === p ? "active" : ""}" onclick="goToPage(${i})">${i}</button>`;
           } else if (i === p - 2 || i === p + 2) {
-            html += `<span style="color:#94a3b8;">…</span>`;
+            html += `<span style="color:#94a3b8;padding:0 4px;">…</span>`;
           }
         }
         html += `<button ${p === totalPages ? "disabled" : ""} onclick="goToPage(${p + 1})">›</button>`;
@@ -1132,19 +685,16 @@
 
       window.viewBusiness = function (id) {
         if (!id) return;
-        // اگر صفحه‌ی جزئیات دارید
         window.location.href = `business.html?id=${encodeURIComponent(id)}`;
       };
 
       function escapeHtml(s) {
-        return String(s).replace(/[&<>"']/g, m => ({
+        return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
         }[m]));
       }
 
-      // === Load از Worker ===
       async function loadAll() {
-        // Skeleton
         el.grid.innerHTML = Array(6).fill(0).map(() => `
           <div class="skeleton-card">
             <div class="skeleton-line w-60"></div>
@@ -1156,28 +706,28 @@
         `).join("");
 
         try {
-          const res = await fetch(`${WORKER_URL}/api/businesses/list`);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          console.log("[loadAll] fetching:", `${WORKER_URL}/api/businesses/list`);
+          const res = await fetch(`${WORKER_URL}/api/businesses/list`, { mode: "cors" });
+          console.log("[loadAll] status:", res.status);
+          if (!res.ok) throw new Error(`HTTP ${res.status} — ${await res.text()}`);
           const data = await res.json();
+          console.log("[loadAll] received:", Array.isArray(data) ? data.length : typeof data, "items");
           state.all = Array.isArray(data) ? data : [];
           applyFilters();
         } catch (e) {
+          console.error("[loadAll] error:", e);
           showToast("خطا در دریافت داده: " + e.message, "error");
           el.grid.innerHTML = "";
           el.empty.hidden = false;
         }
       }
 
-      // === رویدادها ===
       el.apply.addEventListener("click", applyFilters);
       el.clear.addEventListener("click", () => {
         el.query.value = "";
-        if (tsCategory) tsCategory.clear();
-        if (tsProvince) tsProvince.clear();
-        if (tsCity) tsCity.clear();
-        el.category.value = "";
-        el.province.value = "";
-        el.city.value = "";
+        if (tsCategory) tsCategory.clear(); else el.category.value = "";
+        if (tsProvince) tsProvince.clear(); else el.province.value = "";
+        if (tsCity) tsCity.clear(); else el.city.value = "";
         state.query = ""; state.category = ""; state.province = ""; state.city = ""; state.page = 1;
         updateCities();
         applyFilters();
@@ -1189,13 +739,20 @@
         qTimer = setTimeout(applyFilters, 300);
       });
 
-      el.category.addEventListener("change", () => { state.category = el.category.value; state.page = 1; applyFilters(); });
-      el.province.addEventListener("change", () => { state.province = el.province.value; updateCities(); state.page = 1; applyFilters(); });
-      el.city.addEventListener("change", () => { state.city = el.city.value; state.page = 1; applyFilters(); });
+      el.category.addEventListener("change", () => { if (!tsCategory) { state.category = el.category.value; applyFilters(); } });
+      el.province.addEventListener("change", () => { if (!tsProvince) { state.province = el.province.value; updateCities(); applyFilters(); } });
+      el.city.addEventListener("change", () => { if (!tsCity) { state.city = el.city.value; applyFilters(); } });
 
-      // === راه‌اندازی ===
-      document.addEventListener("DOMContentLoaded", loadAll);
-      if (document.readyState !== "loading") loadAll();
+      function boot() {
+        populateCategories();
+        initTomSelect();
+        loadAll();
+        const y = document.getElementById("current-year");
+        if (y) y.textContent = new Date().getFullYear();
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+      else boot();
     })();
   </script>
 </body>
