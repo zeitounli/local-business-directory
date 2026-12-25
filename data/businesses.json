@@ -4460,5 +4460,1155 @@
       ]
     },
     "submittedAt": "2026-12-25T00:33:23.679Z"
+  },
+  {
+    "id": "import-place-node-712612524",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "یاران دریان",
+      "category": "سوپرمارکت",
+      "address": "گلستان ۲, Tehran",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "یاران دریان",
+      "category": "Supermarket",
+      "address": "گلستان ۲, Tehran",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-723987521",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "افق کوروش",
+      "category": "سوپرمارکت",
+      "address": "Tehran",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "افق کوروش",
+      "category": "Supermarket",
+      "address": "Tehran",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1179498440",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "سوپر مارکت وصال",
+      "category": "سوپرمارکت",
+      "address": "Tehran",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "سوپر مارکت وصال",
+      "category": "Supermarket",
+      "address": "Tehran",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1334446930",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "سوپر مارکت فرشید",
+      "category": "سوپرمارکت",
+      "address": "Tehran",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "سوپر مارکت فرشید",
+      "category": "Supermarket",
+      "address": "Tehran",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1334489725",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "هایپر مارکت درخشان دریانی",
+      "category": "سوپرمارکت",
+      "address": "Tehran",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "هایپر مارکت درخشان دریانی",
+      "category": "Supermarket",
+      "address": "Tehran",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1849874187",
+    "phone": "",
+    "rating": 4.4,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "سوپرمارکت قادری",
+      "category": "سوپرمارکت",
+      "address": "Tehran",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "سوپرمارکت قادری",
+      "category": "Supermarket",
+      "address": "Tehran",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2315968587",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "بوفه",
+      "category": "سوپرمارکت",
+      "address": "Tehran",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "بوفه",
+      "category": "Supermarket",
+      "address": "Tehran",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2484981347",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "جانبو",
+      "category": "سوپرمارکت",
+      "address": "Tehran",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "جانبو",
+      "category": "Supermarket",
+      "address": "Tehran",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3029554735",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "بازار میوه و تره بار توحید",
+      "category": "سوپرمارکت",
+      "address": "Tehran",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "بازار میوه و تره بار توحید",
+      "category": "Supermarket",
+      "address": "Tehran",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3663770439",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "تهران",
+      "en": "Tehran"
+    },
+    "fa": {
+      "name": "سوپر گلمنش",
+      "category": "سوپرمارکت",
+      "address": "دوازده متری قیطریه, Tehran",
+      "description": "سوپرمارکت محلی با اقلام روزمره.",
+      "tags": []
+    },
+    "en": {
+      "name": "سوپر گلمنش",
+      "category": "Supermarket",
+      "address": "دوازده متری قیطریه, Tehran",
+      "description": "Local supermarket with everyday items.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2086244109",
+    "phone": "",
+    "rating": 3.8,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "آلما",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "آلما",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2098390205",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کوروش",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "کوروش",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2112949571",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "باران",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "باران",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4056773557",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "فیروز",
+      "category": "کافه",
+      "address": "جلفا, Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "فیروز",
+      "category": "Café",
+      "address": "جلفا, Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4107484089",
+    "phone": "+98 930 913 2434",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "آب انار دونه",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "آب انار دونه",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4223400194",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "سیمون",
+      "category": "کافه",
+      "address": "میدان جلفا, Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "سیمون",
+      "category": "Café",
+      "address": "میدان جلفا, Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4286636991",
+    "phone": "",
+    "rating": 3.8,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کافه آرامیس",
+      "category": "کافه",
+      "address": "سعادت آباد, Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه آرامیس",
+      "category": "Café",
+      "address": "سعادت آباد, Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4368445902",
+    "phone": "+98 913 311 8340",
+    "rating": 4.4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کافه شانت",
+      "category": "کافه",
+      "address": "جلفا, Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه شانت",
+      "category": "Café",
+      "address": "جلفا, Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4370580489",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کافی شاپ",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "کافی شاپ",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-4423407489",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کافه ناروان",
+      "category": "کافه",
+      "address": "Isfahan",
+      "description": "کافه محلی برای نوشیدنی و استراحت.",
+      "tags": []
+    },
+    "en": {
+      "name": "کافه ناروان",
+      "category": "Café",
+      "address": "Isfahan",
+      "description": "Local café for drinks and relaxation.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-27283421",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "بریانی بیشه",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "بریانی بیشه",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-455978658",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "رستوران ۳۳",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران ۳۳",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-455984199",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "رستوران شهریار",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران شهریار",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-455991518",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "بریانی اعظم",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "بریانی اعظم",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-455992230",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "بریانی اعظم شعبه ۱",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "بریانی اعظم شعبه ۱",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-455992469",
+    "phone": "+983132205774",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "بریانی شاد",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "بریانی شاد",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1495235106",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "رستوران شهرزاد",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران شهرزاد",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1799092066",
+    "phone": "+983134470045",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "بریان حاج محمود",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "بریان حاج محمود",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2046014921",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "رستوران پارسه",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران پارسه",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2051100751",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "بام اصفهان",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "بام اصفهان",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2052083439",
+    "phone": "",
+    "rating": 4,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "سیب",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "سیب",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2082543757",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "رستوران شرکت برق",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران شرکت برق",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2086341082",
+    "phone": "",
+    "rating": 4.8,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "فارسی",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "فارسی",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2112949567",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "کله پاچه ساحل",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "کله پاچه ساحل",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2625606366",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "دیزی و کبابی بیشه حبیب",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "دیزی و کبابی بیشه حبیب",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3131074191",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "رستوران سرزمین غذا",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "رستوران سرزمین غذا",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3131079164",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "یکتا",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "یکتا",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3232006389",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "آتایار",
+      "category": "رستوران",
+      "address": "Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "آتایار",
+      "category": "Restaurant",
+      "address": "Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-3426304193",
+    "phone": "+983136248100;+983136248101",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "خانه معلم شماره یک اصفهان",
+      "category": "رستوران",
+      "address": "خیابان ارتش, Isfahan",
+      "description": "رستوران محلی با غذاهای متنوع.",
+      "tags": []
+    },
+    "en": {
+      "name": "خانه معلم شماره یک اصفهان",
+      "category": "Restaurant",
+      "address": "خیابان ارتش, Isfahan",
+      "description": "Local restaurant with varied dishes.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-413530180",
+    "phone": "",
+    "rating": 4.2,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه مرکزی",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه مرکزی",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-413530649",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه امداد",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه امداد",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-455971709",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "دکتر بهرام پرخیده",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "دکتر بهرام پرخیده",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-455994780",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه شبانه روزی پاسارگاد",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه شبانه روزی پاسارگاد",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1388637087",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه عطار",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه عطار",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-1388637122",
+    "phone": "",
+    "rating": 4.1,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه آبان",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه آبان",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2046836963",
+    "phone": "",
+    "rating": 3.9,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه شبانه روزی دکتر کربکندی",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه شبانه روزی دکتر کربکندی",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-military-node-2061153054",
+    "phone": "",
+    "rating": 4.5,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "Military",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "Military",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2082415841",
+    "phone": "",
+    "rating": 4.7,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه بیمارستان شریعتی",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه بیمارستان شریعتی",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2082417844",
+    "phone": "",
+    "rating": 4.3,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه دکتر میرزایی",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه دکتر میرزایی",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
+  },
+  {
+    "id": "import-place-node-2096608815",
+    "phone": "",
+    "rating": 4.6,
+    "city": {
+      "fa": "اصفهان",
+      "en": "Isfahan"
+    },
+    "fa": {
+      "name": "داروخانه پارس",
+      "category": "داروخانه",
+      "address": "Isfahan",
+      "description": "داروخانه محلی با داروهای عمومی.",
+      "tags": []
+    },
+    "en": {
+      "name": "داروخانه پارس",
+      "category": "Pharmacy",
+      "address": "Isfahan",
+      "description": "Local pharmacy with general medicines.",
+      "tags": []
+    }
   }
 ]
