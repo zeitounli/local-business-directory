@@ -3,740 +3,511 @@
     "id": "tehran-ali-barbershop",
     "phone": "+98-21-0000-1001",
     "rating": 4.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه نمونه علی",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "تهران، خیابان ولیعصر، حوالی پارک ساعی",
       "description": "نمونه‌ای از آرایشگاه مردانه محلی با خدمات کوتاهی کلاسیک و مدرن.",
-      "tags": [
-        "کوتاهی مو",
-        "اصلاح ریش"
-      ]
+      "tags": ["کوتاهی مو", "اصلاح ریش"]
     },
     "en": {
       "name": "Ali Sample Barbershop",
       "category": "Barbershop",
       "address": "Valiasr Street near Saei Park, Tehran",
       "description": "An example neighborhood barbershop offering classic and modern cuts.",
-      "tags": [
-        "Haircuts",
-        "Beard trims"
-      ]
+      "tags": ["Haircuts", "Beard trims"]
     }
   },
   {
     "id": "tehran-navid-barbershop",
     "phone": "+98-21-0000-1002",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پیرایش نمونه نوید",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "تهران، تجریش، خیابان سعدآباد",
       "description": "نمونه‌ای از پیرایشگاه محلی با امکان رزرو و خدمات مرتب‌سازی مو.",
-      "tags": [
-        "رزرو نوبت",
-        "استایل مو"
-      ]
+      "tags": ["رزرو نوبت", "استایل مو"]
     },
     "en": {
       "name": "Navid Sample Grooming",
       "category": "Barbershop",
       "address": "Saadabad Street, Tajrish, Tehran",
       "description": "An example local grooming shop with appointments and styling services.",
-      "tags": [
-        "Appointments",
-        "Hair styling"
-      ]
+      "tags": ["Appointments", "Hair styling"]
     }
   },
   {
     "id": "tehran-mehr-auto",
     "phone": "+98-21-0000-1003",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "تعمیرگاه نمونه مهر",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "تهران، خیابان شریعتی، حوالی پل سیدخندان",
       "description": "نمونه‌ای از تعمیرگاه محلی برای عیب‌یابی و سرویس دوره‌ای خودرو.",
-      "tags": [
-        "عیب‌یابی",
-        "سرویس دوره‌ای"
-      ]
+      "tags": ["عیب‌یابی", "سرویس دوره‌ای"]
     },
     "en": {
       "name": "Mehr Sample Auto Service",
       "category": "Auto Repair",
       "address": "Shariati Street near Seyyed Khandan Bridge, Tehran",
       "description": "An example local garage for diagnostics and routine vehicle maintenance.",
-      "tags": [
-        "Diagnostics",
-        "Maintenance"
-      ]
+      "tags": ["Diagnostics", "Maintenance"]
     }
   },
   {
     "id": "tehran-arman-auto",
     "phone": "+98-21-0000-1004",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "خدمات خودروی نمونه آرمان",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "تهران، یوسف‌آباد، خیابان اسدآبادی",
       "description": "نمونه‌ای از مرکز خدمات خودرو با تمرکز بر بازبینی و تعمیرات عمومی.",
-      "tags": [
-        "بازبینی خودرو",
-        "تعمیرات عمومی"
-      ]
+      "tags": ["بازبینی خودرو", "تعمیرات عمومی"]
     },
     "en": {
       "name": "Arman Sample Auto Care",
       "category": "Auto Repair",
       "address": "Asad Abadi Street, Yousef Abad, Tehran",
       "description": "An example auto-care center focused on inspections and general repairs.",
-      "tags": [
-        "Inspections",
-        "General repair"
-      ]
+      "tags": ["Inspections", "General repair"]
     }
   },
   {
     "id": "tehran-roshan-cafe",
     "phone": "+98-21-0000-1005",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کافه نمونه روشن",
-      "category": "کافه",
+      "category": "Café",
       "address": "تهران، خیابان انقلاب، نزدیک دانشگاه تهران",
       "description": "نمونه‌ای از کافه محلی با قهوه، چای ایرانی و فضای مناسب مطالعه.",
-      "tags": [
-        "قهوه",
-        "فضای مطالعه"
-      ]
+      "tags": ["قهوه", "فضای مطالعه"]
     },
     "en": {
       "name": "Roshan Sample Cafe",
       "category": "Café",
       "address": "Enghelab Street near University of Tehran",
       "description": "An example neighborhood cafe with coffee, Persian tea, and study seating.",
-      "tags": [
-        "Coffee",
-        "Study seating"
-      ]
+      "tags": ["Coffee", "Study seating"]
     }
   },
   {
     "id": "tehran-vanak-cafe",
     "phone": "+98-21-0000-1006",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کافه نمونه ونک",
-      "category": "کافه",
+      "category": "Café",
       "address": "تهران، میدان ونک، خیابان ملاصدرا",
       "description": "نمونه‌ای از کافه شهری با نوشیدنی‌های گرم و میان‌وعده‌های سبک.",
-      "tags": [
-        "نوشیدنی گرم",
-        "میان‌وعده"
-      ]
+      "tags": ["نوشیدنی گرم", "میان‌وعده"]
     },
     "en": {
       "name": "Vanak Sample Coffee House",
       "category": "Café",
       "address": "Molla Sadra Street, Vanak Square, Tehran",
       "description": "An example city cafe serving hot drinks and light snacks.",
-      "tags": [
-        "Hot drinks",
-        "Light bites"
-      ]
+      "tags": ["Hot drinks", "Light bites"]
     }
   },
   {
     "id": "tehran-darya-restaurant",
     "phone": "+98-21-0000-1007",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آشپزخانه نمونه دریا",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "تهران، پاسداران، خیابان گلستان پنجم",
       "description": "نمونه‌ای از رستوران محلی با غذاهای ایرانی و چند انتخاب دریایی.",
-      "tags": [
-        "غذای ایرانی",
-        "غذای دریایی"
-      ]
+      "tags": ["غذای ایرانی", "غذای دریایی"]
     },
     "en": {
       "name": "Darya Sample Kitchen",
       "category": "Restaurant",
       "address": "5th Golestan Street, Pasdaran, Tehran",
       "description": "An example neighborhood restaurant serving Persian dishes and seafood options.",
-      "tags": [
-        "Persian food",
-        "Seafood"
-      ]
+      "tags": ["Persian food", "Seafood"]
     }
   },
   {
     "id": "tehran-saffron-restaurant",
     "phone": "+98-21-0000-1008",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "رستوران نمونه زعفران",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "تهران، عباس‌آباد، خیابان بهشتی",
       "description": "نمونه‌ای از رستوران شهری با خوراک‌های روز و گزینه‌های مناسب دورهمی.",
-      "tags": [
-        "غذای روز",
-        "مناسب دورهمی"
-      ]
+      "tags": ["غذای روز", "مناسب دورهمی"]
     },
     "en": {
       "name": "Saffron Sample Restaurant",
       "category": "Restaurant",
       "address": "Beheshti Street, Abbas Abad, Tehran",
       "description": "An example city restaurant with daily dishes and group-friendly seating.",
-      "tags": [
-        "Daily menu",
-        "Group dining"
-      ]
+      "tags": ["Daily menu", "Group dining"]
     }
   },
   {
     "id": "isfahan-jolfa-barbershop",
     "phone": "+98-31-0000-2001",
     "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
     "fa": {
       "name": "پیرایش نمونه جلفا",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "اصفهان، محله جلفا، خیابان حکیم نظامی",
       "description": "نمونه‌ای از آرایشگاه محلی برای کوتاهی و اصلاح با رزرو قبلی.",
-      "tags": [
-        "کوتاهی",
-        "رزرو"
-      ]
+      "tags": ["کوتاهی", "رزرو"]
     },
     "en": {
       "name": "Jolfa Sample Barbershop",
       "category": "Barbershop",
       "address": "Hakim Nezami Street, Jolfa, Isfahan",
       "description": "An example local barbershop for cuts and grooming by appointment.",
-      "tags": [
-        "Haircuts",
-        "Appointments"
-      ]
+      "tags": ["Haircuts", "Appointments"]
     }
   },
   {
     "id": "isfahan-chaharbagh-barbershop",
     "phone": "+98-31-0000-2002",
     "rating": 4.4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
     "fa": {
       "name": "آرایشگاه نمونه چهارباغ",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "اصفهان، چهارباغ بالا، نزدیک سی‌وسه‌پل",
       "description": "نمونه‌ای از پیرایشگاه شهری با خدمات کوتاهی و مرتب‌سازی مو.",
-      "tags": [
-        "استایل مو",
-        "خدمات روزانه"
-      ]
+      "tags": ["استایل مو", "خدمات روزانه"]
     },
     "en": {
       "name": "Chaharbagh Sample Grooming",
       "category": "Barbershop",
       "address": "Chaharbagh-e Bala near Si-o-se-pol, Isfahan",
       "description": "An example city grooming shop for haircuts and styling.",
-      "tags": [
-        "Hair styling",
-        "Daily service"
-      ]
+      "tags": ["Hair styling", "Daily service"]
     }
   },
   {
     "id": "isfahan-naqsh-auto",
     "phone": "+98-31-0000-2003",
     "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
     "fa": {
       "name": "تعمیرگاه نمونه نقش‌جهان",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "اصفهان، خیابان بزرگمهر، حوالی پل بزرگمهر",
       "description": "نمونه‌ای از تعمیرگاه برای بررسی فنی و نگهداری خودروهای سواری.",
-      "tags": [
-        "بررسی فنی",
-        "نگهداری خودرو"
-      ]
+      "tags": ["بررسی فنی", "نگهداری خودرو"]
     },
     "en": {
       "name": "Naqsh Jahan Sample Auto Repair",
       "category": "Auto Repair",
       "address": "Bozorgmehr Street near Bozorgmehr Bridge, Isfahan",
       "description": "An example garage for inspections and passenger-car maintenance.",
-      "tags": [
-        "Inspections",
-        "Car maintenance"
-      ]
+      "tags": ["Inspections", "Car maintenance"]
     }
   },
   {
     "id": "isfahan-zayandeh-auto",
     "phone": "+98-31-0000-2004",
     "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
     "fa": {
       "name": "خدمات نمونه زاینده‌رود",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "اصفهان، مرداویج، خیابان فرایبورگ",
       "description": "نمونه‌ای از مرکز خدمات خودرو برای سرویس‌های متداول و عیب‌یابی.",
-      "tags": [
-        "سرویس خودرو",
-        "عیب‌یابی"
-      ]
+      "tags": ["سرویس خودرو", "عیب‌یابی"]
     },
     "en": {
       "name": "Zayandeh Sample Auto Care",
       "category": "Auto Repair",
       "address": "Freiburg Street, Mardavij, Isfahan",
       "description": "An example auto-care center for routine services and diagnostics.",
-      "tags": [
-        "Auto service",
-        "Diagnostics"
-      ]
+      "tags": ["Auto service", "Diagnostics"]
     }
   },
   {
     "id": "isfahan-jolfa-cafe",
     "phone": "+98-31-0000-2005",
     "rating": 4.8,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
     "fa": {
       "name": "کافه نمونه جلفا",
-      "category": "کافه",
+      "category": "Café",
       "address": "اصفهان، جلفا، کوچه کلیسای وانک",
       "description": "نمونه‌ای از کافه محلی با قهوه، چای و شیرینی در بافت تاریخی جلفا.",
-      "tags": [
-        "قهوه",
-        "شیرینی"
-      ]
+      "tags": ["قهوه", "شیرینی"]
     },
     "en": {
       "name": "Jolfa Sample Cafe",
       "category": "Café",
       "address": "Vank Cathedral Lane, Jolfa, Isfahan",
       "description": "An example neighborhood cafe for coffee, tea, and pastries in historic Jolfa.",
-      "tags": [
-        "Coffee",
-        "Pastries"
-      ]
+      "tags": ["Coffee", "Pastries"]
     }
   },
   {
     "id": "isfahan-khaju-cafe",
     "phone": "+98-31-0000-2006",
     "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
     "fa": {
       "name": "کافه نمونه خواجو",
-      "category": "کافه",
+      "category": "Café",
       "address": "اصفهان، خیابان کمال اسماعیل، نزدیک پل خواجو",
       "description": "نمونه‌ای از کافه جمع‌وجور با نوشیدنی‌های گرم و فضای آرام.",
-      "tags": [
-        "نوشیدنی گرم",
-        "فضای آرام"
-      ]
+      "tags": ["نوشیدنی گرم", "فضای آرام"]
     },
     "en": {
       "name": "Khaju Sample Coffee House",
       "category": "Café",
       "address": "Kamal Esmaeil Street near Khaju Bridge, Isfahan",
       "description": "An example compact cafe with hot drinks and a quiet setting.",
-      "tags": [
-        "Hot drinks",
-        "Quiet setting"
-      ]
+      "tags": ["Hot drinks", "Quiet setting"]
     }
   },
   {
     "id": "isfahan-abbas-restaurant",
     "phone": "+98-31-0000-2007",
     "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
     "fa": {
       "name": "رستوران نمونه عباس‌آباد",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "اصفهان، عباس‌آباد، خیابان نظر شرقی",
       "description": "نمونه‌ای از رستوران با غذاهای ایرانی و فضای مناسب خانواده.",
-      "tags": [
-        "غذای ایرانی",
-        "مناسب خانواده"
-      ]
+      "tags": ["غذای ایرانی", "مناسب خانواده"]
     },
     "en": {
       "name": "Abbas Abad Sample Restaurant",
       "category": "Restaurant",
       "address": "Nazar-e Sharqi Street, Abbas Abad, Isfahan",
       "description": "An example restaurant serving Persian food in a family-friendly setting.",
-      "tags": [
-        "Persian food",
-        "Family dining"
-      ]
+      "tags": ["Persian food", "Family dining"]
     }
   },
   {
     "id": "isfahan-chaharbagh-restaurant",
     "phone": "+98-31-0000-2008",
     "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
+    "city": { "fa": "اصفهان", "en": "Isfahan" },
     "fa": {
       "name": "آشپزخانه نمونه چهارباغ",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "اصفهان، چهارباغ عباسی، نزدیک میدان انقلاب",
       "description": "نمونه‌ای از آشپزخانه شهری با غذاهای محلی و وعده‌های روزانه.",
-      "tags": [
-        "غذای محلی",
-        "وعده روزانه"
-      ]
+      "tags": ["غذای محلی", "وعده روزانه"]
     },
     "en": {
       "name": "Chaharbagh Sample Kitchen",
       "category": "Restaurant",
       "address": "Chaharbagh-e Abbasi near Enghelab Square, Isfahan",
       "description": "An example city kitchen serving local dishes and daily meals.",
-      "tags": [
-        "Local dishes",
-        "Daily meals"
-      ]
+      "tags": ["Local dishes", "Daily meals"]
     }
   },
   {
     "id": "shiraz-zand-barbershop",
     "phone": "+98-71-0000-3001",
     "rating": 4.6,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
+    "city": { "fa": "شیراز", "en": "Shiraz" },
     "fa": {
       "name": "آرایشگاه نمونه زند",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "شیراز، خیابان زند، حوالی خیابان انوری",
       "description": "نمونه‌ای از آرایشگاه محلی با خدمات کوتاهی و اصلاح روزانه.",
-      "tags": [
-        "کوتاهی مو",
-        "اصلاح"
-      ]
+      "tags": ["کوتاهی مو", "اصلاح"]
     },
     "en": {
       "name": "Zand Sample Barbershop",
       "category": "Barbershop",
       "address": "Anvari Street near Zand Boulevard, Shiraz",
       "description": "An example neighborhood barbershop for regular cuts and grooming.",
-      "tags": [
-        "Haircuts",
-        "Grooming"
-      ]
+      "tags": ["Haircuts", "Grooming"]
     }
   },
   {
     "id": "shiraz-eram-barbershop",
     "phone": "+98-71-0000-3002",
     "rating": 4.4,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
+    "city": { "fa": "شیراز", "en": "Shiraz" },
     "fa": {
       "name": "پیرایش نمونه ارم",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "شیراز، بلوار ارم، خیابان دانش‌آموز",
       "description": "نمونه‌ای از پیرایشگاه محلی با امکان هماهنگی نوبت و استایل مو.",
-      "tags": [
-        "رزرو نوبت",
-        "استایل مو"
-      ]
+      "tags": ["رزرو نوبت", "استایل مو"]
     },
     "en": {
       "name": "Eram Sample Grooming",
       "category": "Barbershop",
       "address": "Danesh-Amouz Street, Eram Boulevard, Shiraz",
       "description": "An example neighborhood grooming shop with appointments and styling.",
-      "tags": [
-        "Appointments",
-        "Styling"
-      ]
+      "tags": ["Appointments", "Styling"]
     }
   },
   {
     "id": "shiraz-zand-auto",
     "phone": "+98-71-0000-3003",
     "rating": 4.5,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
+    "city": { "fa": "شیراز", "en": "Shiraz" },
     "fa": {
       "name": "تعمیرگاه نمونه زند",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "شیراز، خیابان لطفعلی‌خان زند، حوالی سه‌راه نمازی",
       "description": "نمونه‌ای از تعمیرگاه برای بازبینی، عیب‌یابی و سرویس خودرو.",
-      "tags": [
-        "عیب‌یابی",
-        "سرویس"
-      ]
+      "tags": ["عیب‌یابی", "سرویس"]
     },
     "en": {
       "name": "Zand Sample Auto Service",
       "category": "Auto Repair",
       "address": "Lotf Ali Khan Zand Street near Namazi Junction, Shiraz",
       "description": "An example garage for inspections, diagnostics, and vehicle servicing.",
-      "tags": [
-        "Diagnostics",
-        "Servicing"
-      ]
+      "tags": ["Diagnostics", "Servicing"]
     }
   },
   {
     "id": "shiraz-maali-auto",
     "phone": "+98-71-0000-3004",
     "rating": 4.3,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
+    "city": { "fa": "شیراز", "en": "Shiraz" },
     "fa": {
       "name": "خدمات خودروی نمونه معالی‌آباد",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "شیراز، معالی‌آباد، خیابان دوستان",
       "description": "نمونه‌ای از مرکز خدمات خودرو برای تعمیرات عمومی و نگهداری دوره‌ای.",
-      "tags": [
-        "تعمیر عمومی",
-        "نگهداری"
-      ]
+      "tags": ["تعمیر عمومی", "نگهداری"]
     },
     "en": {
       "name": "Maali Abad Sample Auto Care",
       "category": "Auto Repair",
       "address": "Doostan Street, Maali Abad, Shiraz",
       "description": "An example auto-care center for general repairs and routine maintenance.",
-      "tags": [
-        "General repair",
-        "Maintenance"
-      ]
+      "tags": ["General repair", "Maintenance"]
     }
   },
   {
     "id": "shiraz-qasr-cafe",
     "phone": "+98-71-0000-3005",
     "rating": 4.7,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
+    "city": { "fa": "شیراز", "en": "Shiraz" },
     "fa": {
       "name": "کافه نمونه قصرالدشت",
-      "category": "کافه",
+      "category": "Café",
       "address": "شیراز، قصردشت، بلوار شاهد",
       "description": "نمونه‌ای از کافه محلی با قهوه، نوشیدنی‌های خنک و خوراک سبک.",
-      "tags": [
-        "قهوه",
-        "خوراک سبک"
-      ]
+      "tags": ["قهوه", "خوراک سبک"]
     },
     "en": {
       "name": "Qasr-e Dasht Sample Cafe",
       "category": "Café",
       "address": "Shahed Boulevard, Qasr-e Dasht, Shiraz",
       "description": "An example neighborhood cafe serving coffee, cold drinks, and light food.",
-      "tags": [
-        "Coffee",
-        "Light food"
-      ]
+      "tags": ["Coffee", "Light food"]
     }
   },
   {
     "id": "shiraz-erm-cafe",
     "phone": "+98-71-0000-3006",
     "rating": 4.5,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
+    "city": { "fa": "شیراز", "en": "Shiraz" },
     "fa": {
       "name": "کافه نمونه باغ ارم",
-      "category": "کافه",
+      "category": "Café",
       "address": "شیراز، بلوار ارم، نزدیک باغ ارم",
       "description": "نمونه‌ای از کافه شهری برای نوشیدنی و استراحت پس از گشت‌وگذار.",
-      "tags": [
-        "نوشیدنی",
-        "استراحت"
-      ]
+      "tags": ["نوشیدنی", "استراحت"]
     },
     "en": {
       "name": "Eram Garden Sample Coffee House",
       "category": "Café",
       "address": "Eram Boulevard near Eram Garden, Shiraz",
       "description": "An example city cafe for drinks and a break after sightseeing.",
-      "tags": [
-        "Drinks",
-        "Relaxing"
-      ]
+      "tags": ["Drinks", "Relaxing"]
     }
   },
   {
     "id": "shiraz-zand-restaurant",
     "phone": "+98-71-0000-3007",
     "rating": 4.8,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
+    "city": { "fa": "شیراز", "en": "Shiraz" },
     "fa": {
       "name": "رستوران نمونه زند",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "شیراز، خیابان زند، حوالی بازار وکیل",
       "description": "نمونه‌ای از رستوران با غذاهای ایرانی و چند غذای محلی شیراز.",
-      "tags": [
-        "غذای ایرانی",
-        "غذای محلی"
-      ]
+      "tags": ["غذای ایرانی", "غذای محلی"]
     },
     "en": {
       "name": "Zand Sample Restaurant",
       "category": "Restaurant",
       "address": "Zand Street near Vakil Bazaar, Shiraz",
       "description": "An example restaurant serving Persian dishes and Shirazi local food.",
-      "tags": [
-        "Persian food",
-        "Local cuisine"
-      ]
+      "tags": ["Persian food", "Local cuisine"]
     }
   },
   {
     "id": "shiraz-maali-restaurant",
     "phone": "+98-71-0000-3008",
     "rating": 4.6,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
+    "city": { "fa": "شیراز", "en": "Shiraz" },
     "fa": {
       "name": "آشپزخانه نمونه معالی‌آباد",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "شیراز، معالی‌آباد، خیابان پزشکان",
       "description": "نمونه‌ای از رستوران محلی با وعده‌های روزانه و انتخاب‌های خانوادگی.",
-      "tags": [
-        "وعده روزانه",
-        "مناسب خانواده"
-      ]
+      "tags": ["وعده روزانه", "مناسب خانواده"]
     },
     "en": {
       "name": "Maali Abad Sample Kitchen",
       "category": "Restaurant",
       "address": "Pezeshkan Street, Maali Abad, Shiraz",
       "description": "An example neighborhood restaurant with daily meals and family options.",
-      "tags": [
-        "Daily meals",
-        "Family dining"
-      ]
+      "tags": ["Daily meals", "Family dining"]
     }
-  },
+  }
+]
   {
     "id": "63fcbe70-710e-457c-b137-97f408934e9a",
     "phone": "02112345678",
     "rating": 4.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه نمونه تهران",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "خیابان ولیعصر، پلاک ۱۲۳، طبقه همکف",
       "description": "آرایشگاه مردانه با ۱۵ سال سابقه، برش‌های مدرن و کلاسیک، محیط تمیز و پرسنل حرفه‌ای.",
-      "tags": [
-        "مردانه",
-        "برش مدرن",
-        "کلاسیک"
-      ]
+      "tags": ["مردانه", "برش مدرن", "کلاسیک"]
     },
     "en": {
       "name": "Tehran Sample Barbershop",
       "category": "Barbershop",
       "address": "Valiasr St., No. 123, Ground Floor",
       "description": "Men's barbershop with 15 years of experience, modern and classic cuts, clean environment and professional staff.",
-      "tags": [
-        "Men",
-        "Modern cut",
-        "Classic"
-      ]
+      "tags": ["Men", "Modern cut", "Classic"]
     }
   },
   {
     "id": "import-place-node-747885294",
     "phone": "",
     "rating": 4.2,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "مجموعه تعمیرگاهی تخصصی المپیک",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "اسکندری, Tehran",
       "description": "مجموعه تعمیرگاهی تخصصی المپیک در اسکندری، تهران، خدمات تعمیر خودرو ارائه می‌دهد.",
       "tags": []
@@ -753,13 +524,10 @@
     "id": "import-place-node-2150464782",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "تعمیرگاه سایپا",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "Tehran",
       "description": "تعمیرگاه سایپا در تهران خدمات تعمیر خودروهای سایپا را ارائه می‌دهد.",
       "tags": []
@@ -776,13 +544,10 @@
     "id": "import-place-node-2501702743",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "ایران خودرو",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "Tehran",
       "description": "ایران خودرو یک تعمیرگاه خودرو در تهران است که خدمات تعمیر و نگهداری وسایل نقلیه را ارائه می‌دهد.",
       "tags": []
@@ -799,13 +564,10 @@
     "id": "import-place-node-2501702744",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "سایپا",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "Tehran",
       "description": "سایپا یک تعمیرگاه خودرو در تهران است.",
       "tags": []
@@ -822,22 +584,19 @@
     "id": "import-place-node-2843406726",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "تعمیرگاه مرکزی شماره ۱ سایپایدک",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "Tehran",
-      "description": "تعمیرگاه مرکزی شماره ۱ سایپایدک در تهران خدمات تعمیر و نگهداری انواع خودروها را ارائه می‌دهد.",
+      "description": "تعمیرگاه مرکزی شماره ۱ سایپایدک در تهران خدمات تعمیر و نگهداری انواع خودروها را ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "تعمیرگاه مرکزی شماره ۱ سایپایدک",
       "category": "Auto Repair",
       "address": "Tehran",
-      "description": "Central Repair Shop No. 1 Saipaidk in Tehran provides auto repair and maintenance services.",
+      "description": "Central Repair Shop No. 1 Saipaidk in Tehran provides auto repair and maintenance services.",
       "tags": []
     }
   },
@@ -845,13 +604,10 @@
     "id": "import-place-node-3636933362",
     "phone": "",
     "rating": 4.2,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "تعویض روغن و پنچرگیری",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "نادر زربافیان, Tehran",
       "description": "تعویض روغن و پنچرگیری در تهران خدمات تعویض روغن و تعمیر پنچره خودرو را ارائه می‌دهد.",
       "tags": []
@@ -868,13 +624,10 @@
     "id": "import-place-node-3636933363",
     "phone": "",
     "rating": 4.2,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "صافکاری نقاشی",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "نادر زربافیان, Tehran",
       "description": "صافکاری نقاشی یک تعمیرگاه خودرو در تهران است که خدمات صافکاری و نقاشی خودرو را ارائه می‌دهد.",
       "tags": []
@@ -891,13 +644,10 @@
     "id": "import-place-node-3636933364",
     "phone": "",
     "rating": 4.2,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "باطری‌سازی علی",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "ایروانی, Tehran",
       "description": "باطری‌سازی علی در ایروانی، تهران، خدمات تعمیر و تعویض باتری خودرو ارائه می‌دهد.",
       "tags": []
@@ -914,13 +664,10 @@
     "id": "import-place-node-3733493919",
     "phone": "",
     "rating": 3.9,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "گاراژ امیر",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "Tehran",
       "description": "گاراژ امیر یک تعمیرگاه خودرو در تهران است.",
       "tags": []
@@ -937,13 +684,10 @@
     "id": "import-place-node-3860614507",
     "phone": "",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "خدمات برق و باتری خودرو سعید منتظری",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "Tehran",
       "description": "خدمات برق و باتری خودرو سعید منتظری در تهران، تعمیر و تعویض سیستم‌های الکتریکی و باتری خودروها را انجام می‌دهد.",
       "tags": []
@@ -960,13 +704,10 @@
     "id": "import-place-node-3925629304",
     "phone": "",
     "rating": 3.9,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "لوازم یدکی تیبا و پراید",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "Tehran",
       "description": "فروش لوازم یدکی تیبا و پراید در تهران، خدمات تعمیرگاهی برای این خودروها.",
       "tags": []
@@ -983,13 +724,10 @@
     "id": "import-place-node-3925630562",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کلینیک تخصصی رنگ خودرو",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "۴۲, Tehran",
       "description": "کلینیک تخصصی رنگ خودرو در تهران، خدمات تخصصی رنگ‌پوشی خودرو را ارائه می‌دهد.",
       "tags": []
@@ -1006,13 +744,10 @@
     "id": "import-place-node-3939585064",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "تعمیرگاه خودرو",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "Tehran",
       "description": "تعمیرگاه خودرو در تهران خدمات تعمیر و نگهداری انواع خودروها را ارائه می‌دهد.",
       "tags": []
@@ -1029,13 +764,10 @@
     "id": "import-1190-node-4100503997",
     "phone": "",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کلینیک تخصصی هیوندای و کیا عاملیت 1190",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "Tehran",
       "description": "کلینیک تخصصی هیوندای و کیا عاملیت 1190 در تهران، خدمات تعمیر و سرویس خودروهای هیوندای و کیا را ارائه می‌دهد.",
       "tags": []
@@ -1052,13 +784,10 @@
     "id": "import-place-node-4299949347",
     "phone": "",
     "rating": 4.3,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "تعویض روغن",
-      "category": "تعمیرگاه خودرو",
+      "category": "Auto Repair",
       "address": "Tehran",
       "description": "تعویض روغن یک تعمیرگاه خودرو در تهران است که خدمات تعویض روغن خودرو را ارائه می‌دهد.",
       "tags": []
@@ -1075,13 +804,10 @@
     "id": "import-place-node-355604340",
     "phone": "",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کافه گالری",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "کافه گالری یک کافه در تهران است.",
       "tags": []
@@ -1098,13 +824,10 @@
     "id": "import-place-node-746207687",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "رش",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "رش یک کافه در تهران است که در آدرس تهران واقع شده است.",
       "tags": []
@@ -1121,13 +844,10 @@
     "id": "import-place-node-1334364363",
     "phone": "",
     "rating": 4.3,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "سدل روم",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "سدل روم یک کافه در تهران است که فضای آرامی برای نوشیدن قهوه و چای فراهم می‌کند.",
       "tags": []
@@ -1144,13 +864,10 @@
     "id": "import-place-node-1334442660",
     "phone": "",
     "rating": 4.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آمیستریس",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "آمیستریس یک کافه در تهران است که در مرکز شهر قرار دارد.",
       "tags": []
@@ -1167,13 +884,10 @@
     "id": "import-place-node-1727303790",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کافه گاندی",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "کافه گاندی یک کافه در شهر تهران است.",
       "tags": []
@@ -1190,13 +904,10 @@
     "id": "import-place-node-1840233514",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "لمیز",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "لمیز یک کافه در تهران است که در مرکز شهر واقع شده است.",
       "tags": []
@@ -1213,13 +924,10 @@
     "id": "import-place-node-3351727092",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کافه میلان",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "کافه میلان یک کافه در تهران است که فضای آرامی برای نشستن و لذت بردن از قهوه فراهم می‌کند.",
       "tags": []
@@ -1236,13 +944,10 @@
     "id": "import-place-node-3424949604",
     "phone": "",
     "rating": 4.3,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "امیر شکلات",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "امیر شکلات یک کافه در تهران است.",
       "tags": []
@@ -1259,13 +964,10 @@
     "id": "import-place-node-3440411691",
     "phone": "",
     "rating": 3.9,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کافه پاپ",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "کافه پاپ یک کافه در تهران است.",
       "tags": []
@@ -1282,13 +984,10 @@
     "id": "import-place-node-3722734193",
     "phone": "",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کافی شاپ فنجون",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "کافی شاپ فنجون یک کافه در تهران است.",
       "tags": []
@@ -1305,13 +1004,10 @@
     "id": "import-place-node-3722734198",
     "phone": "",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کافی شاپ یاس",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "کافی شاپ یاس در تهران واقع شده و به عنوان یک کافه محلی سرویس می‌دهد.",
       "tags": []
@@ -1328,13 +1024,10 @@
     "id": "import-place-node-3777178307",
     "phone": "",
     "rating": 3.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پشت‌بوم",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "پشت‌بوم یک کافه در شهر تهران است.",
       "tags": []
@@ -1351,13 +1044,10 @@
     "id": "import-place-node-3851341059",
     "phone": "",
     "rating": 3.9,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "بن ایس",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "بن ایس یک کافه در تهران است که در مرکز شهر واقع شده است.",
       "tags": []
@@ -1374,13 +1064,10 @@
     "id": "import-place-node-3854683539",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "سام کافه",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "سام کافه یک کافه در شهر تهران است که به مشتریان فضای آرام برای نوشیدنی و قهوه ارائه می‌دهد.",
       "tags": []
@@ -1397,13 +1084,10 @@
     "id": "import-place-node-3854683566",
     "phone": "",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کافه ویونا",
-      "category": "کافه",
+      "category": "Café",
       "address": "Tehran",
       "description": "کافه ویونا یک کافه در تهران است.",
       "tags": []
@@ -1420,13 +1104,10 @@
     "id": "import-place-node-3858819061",
     "phone": "+982122382050",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "دل پیانو",
-      "category": "کافه",
+      "category": "Café",
       "address": "سوری, ۲۰, Tehran",
       "description": "دل پیانو یک کافه در خیابان سوری، شماره 20، تهران است.",
       "tags": []
@@ -1438,18 +1119,16 @@
       "description": "Del Piano is a café located at 20 Souri Street, Tehran.",
       "tags": []
     }
-  },
+  }
+  ,
   {
     "id": "import-place-node-26815771",
     "phone": "",
     "rating": 4.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "چلوکباب نایب",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "رستوران چلوکباب نایب در تهران، تخصص در چلوکباب و غذاهای سنتی ایرانی.",
       "tags": []
@@ -1466,13 +1145,10 @@
     "id": "import-place-node-27656868",
     "phone": "",
     "rating": 3.9,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "دیزی سرا",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "دیزی سرا یک رستوران سنتی در تهران است که غذاهای ایرانی، به‌ویژه دیزی، را سرو می‌کند.",
       "tags": []
@@ -1489,13 +1165,10 @@
     "id": "import-place-node-29364417",
     "phone": "",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "فرد تهران",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "فرد تهران یک رستوران در شهر تهران است که در آدرس تهران واقع شده است.",
       "tags": []
@@ -1512,13 +1185,10 @@
     "id": "import-place-node-282717618",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "رستوران مروارید",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "رستوران مروارید در تهران واقع شده و غذاهای سنتی ایرانی را ارائه می‌دهد.",
       "tags": []
@@ -1535,13 +1205,10 @@
     "id": "import-place-node-282717621",
     "phone": "+98 21 4423 8400",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "رستوران سنتی ماهان",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "رستوران سنتی ماهان در تهران، یک رستوران با منوی غذاهای سنتی ایرانی است.",
       "tags": []
@@ -1558,13 +1225,10 @@
     "id": "import-place-node-712054719",
     "phone": "",
     "rating": 3.9,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "رستوران بزرگ آ.اس.پ",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "رستوران بزرگ آ.اس.پ یک رستوران در تهران است که در مرکز شهر واقع شده است.",
       "tags": []
@@ -1581,13 +1245,10 @@
     "id": "import-place-node-746195605",
     "phone": "",
     "rating": 3.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "رستوران پینت بال",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "رستوران پینت بال یک رستوران در تهران است که در مرکز شهر واقع شده است.",
       "tags": []
@@ -1604,13 +1265,10 @@
     "id": "import-place-node-768559233",
     "phone": "",
     "rating": 4.2,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "سفره‌خانه شبستان",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "سفره‌خانه شبستان یک رستوران در تهران است.",
       "tags": []
@@ -1627,13 +1285,10 @@
     "id": "import-place-node-830636435",
     "phone": "+98 21 4414 5500",
     "rating": 4.3,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "شنتیا",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "شنتیا یک رستوران در تهران است.",
       "tags": []
@@ -1650,13 +1305,10 @@
     "id": "import-place-node-1277302485",
     "phone": "",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "سلف سرویس اساتید",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "سلف سرویس اساتید یک رستوران سلف سرویس در تهران است.",
       "tags": []
@@ -1673,13 +1325,10 @@
     "id": "import-place-node-1450589530",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "رستوران چنگال",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "رستوران چنگال در تهران واقع شده و غذاهای سنتی ایرانی را ارائه می‌دهد.",
       "tags": []
@@ -1696,13 +1345,10 @@
     "id": "import-place-node-1450590514",
     "phone": "",
     "rating": 4.3,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "ناز خاتون",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "ناز خاتون یک رستوران در تهران است.",
       "tags": []
@@ -1719,13 +1365,10 @@
     "id": "import-place-node-1760770337",
     "phone": "",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "رستوران اس.پی.یو.",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "رستوران اس.پی.یو. یک رستوران در تهران است.",
       "tags": []
@@ -1742,13 +1385,10 @@
     "id": "import-k-node-2187547076",
     "phone": "",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پیتزا K۱",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "پیتزا K۱ یک رستوران پیتزا در تهران است.",
       "tags": []
@@ -1765,13 +1405,10 @@
     "id": "import-place-node-2419542844",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کلاتتر",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "کلاتتر یک رستوران در تهران است.",
       "tags": []
@@ -1788,13 +1425,10 @@
     "id": "import-place-node-2472203207",
     "phone": "",
     "rating": 4.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پیتزا یوسف",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "بلوار شهرداری, خیابان یازدهم, Tehran",
       "description": "پیتزا یوسف یک رستوران پیتزا در تهران است که در بلوار شهرداری، خیابان یازدهم واقع شده است.",
       "tags": []
@@ -1811,13 +1445,10 @@
     "id": "import-place-node-2682621832",
     "phone": "+982144337766",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "تهیه غذای طهورا",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "تهیه غذای طهورا یک رستوران در تهران می‌باشد.",
       "tags": []
@@ -1834,13 +1465,10 @@
     "id": "import-place-node-2866146296",
     "phone": "",
     "rating": 4.3,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "کبابی پارک",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "کبابی پارک یک رستوران در تهران است که تخصص در کباب دارد.",
       "tags": []
@@ -1857,13 +1485,10 @@
     "id": "import-place-node-2888616130",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "رستوران زیتون",
-      "category": "رستوران",
+      "category": "Restaurant",
       "address": "Tehran",
       "description": "رستوران زیتون یک رستوران در تهران است.",
       "tags": []
@@ -1880,13 +1505,10 @@
     "id": "import-place-node-3453317504",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه ویلا",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -1903,13 +1525,10 @@
     "id": "import-place-node-3510526806",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "اکسیژن ۲",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Kaj Bulvard, 55, Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -1917,7 +1536,7 @@
     "en": {
       "name": "اکسیژن ۲",
       "category": "Barbershop",
-      "address": "Kaj Bulvard, 55, Tehran",
+      "address": "Tehran",
       "description": "Local barbershop offering haircuts and grooming.",
       "tags": []
     }
@@ -1926,13 +1545,10 @@
     "id": "import-place-node-3635370860",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آٰرایشگاه مردانه",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -1949,13 +1565,10 @@
     "id": "import-place-node-4281487590",
     "phone": "+98 912 290 5134",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه مردانه فلورانس",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "میدان آرژانتین, Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -1972,13 +1585,10 @@
     "id": "import-place-node-4299948725",
     "phone": "",
     "rating": 4.3,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "حبیب الله غیبی, Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -1995,13 +1605,10 @@
     "id": "import-place-node-4348698693",
     "phone": "",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه مردانه",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2018,13 +1625,10 @@
     "id": "import-place-node-4359639194",
     "phone": "",
     "rating": 4.3,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه مو آرا",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2041,13 +1645,10 @@
     "id": "import-place-node-4417433318",
     "phone": "",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پیرایش سناتور",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2064,13 +1665,10 @@
     "id": "import-place-node-4481986589",
     "phone": "",
     "rating": 4.2,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه رضا",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2087,13 +1685,10 @@
     "id": "import-place-node-4497142007",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "فرشاد",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2110,13 +1705,10 @@
     "id": "import-place-node-4503885873",
     "phone": "+98 21 7789 8772",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "سالن آرایشگاه شونه قیچی",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "فرجام, 460, Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2133,13 +1725,10 @@
     "id": "import-place-node-4504650823",
     "phone": "",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "امیر",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2151,18 +1740,16 @@
       "description": "Local barbershop offering haircuts and grooming.",
       "tags": []
     }
-  },
+  }
+  ,
   {
     "id": "import-place-node-4539993912",
     "phone": "+982188610228",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه مردانه آرش",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "آقا علیخانی, 18, Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2179,13 +1766,10 @@
     "id": "import-place-node-4673476590",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه آرش",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2202,13 +1786,10 @@
     "id": "import-place-node-4707473053",
     "phone": "",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایش مردانه شیوا",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2225,13 +1806,10 @@
     "id": "import-place-node-4854491924",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پیرایش عرشیا",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "سیدعلی جعفری, Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2248,13 +1826,10 @@
     "id": "import-place-node-4979303824",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "آرایشگاه شهروز",
-      "category": "آرایشگاه",
+      "category": "Barbershop",
       "address": "سلمان فارسی, Tehran",
       "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
       "tags": []
@@ -2271,13 +1846,10 @@
     "id": "import-place-node-26016253",
     "phone": "",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه شبانه‌روزی قانون",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2294,13 +1866,10 @@
     "id": "import-place-node-234515647",
     "phone": "",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه مرکزی جمعیت هلال احمر",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Taleghani, Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2317,13 +1886,10 @@
     "id": "import-place-node-643684216",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه شبانه‌روزی دکتر یوسف‌زاده",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2340,13 +1906,10 @@
     "id": "import-place-node-654084340",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه دکتر الله وردی",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2363,13 +1926,10 @@
     "id": "import-place-node-655300924",
     "phone": "",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه دکتر همتیان",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "نواب صفوی, Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2386,13 +1946,10 @@
     "id": "import-place-node-712611938",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه پاسداران",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2409,13 +1966,10 @@
     "id": "import-place-node-723987493",
     "phone": "",
     "rating": 4.3,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه دکتر موسوی",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2432,13 +1986,10 @@
     "id": "import-place-node-743280691",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "دواپیک ( داروخانه دکتر ختمی )",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2455,13 +2006,10 @@
     "id": "import-place-node-743307810",
     "phone": "",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه جلال آل احمد",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2478,13 +2026,10 @@
     "id": "import-place-node-864664863",
     "phone": "",
     "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه دکتر نائینی",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2501,13 +2046,10 @@
     "id": "import-place-node-959393086",
     "phone": "+98 21 8821 2515",
     "rating": 4.2,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه عدالت",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2524,13 +2066,10 @@
     "id": "import-place-node-1701655916",
     "phone": "",
     "rating": 3.9,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه دکتر نسرین بهاور",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2547,13 +2086,10 @@
     "id": "import-place-node-2120629808",
     "phone": "",
     "rating": 3.9,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه فلمینگ",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2565,18 +2101,16 @@
       "description": "Local pharmacy with general medicines.",
       "tags": []
     }
-  },
+  }
+  ,
   {
     "id": "import-place-node-2120643781",
     "phone": "+98 21 2255 5869;+98 21 2288 0297;+98 21 2288 0298;+98 21 2288 0299;+98 21 2286 7155;+98 21 2286 7406;+98 21 2288 1616;+98 21 7140 0975;+98 21 75154",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه شبانه روزی تک پاسداران",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "گیلان غربی, 4, Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2593,13 +2127,10 @@
     "id": "import-place-node-2144409155",
     "phone": "",
     "rating": 3.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه کریستال",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2616,13 +2147,10 @@
     "id": "import-place-node-2145192899",
     "phone": "",
     "rating": 3.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه پیام",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2639,13 +2167,10 @@
     "id": "import-place-node-2150473837",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "داروخانه گرگان",
-      "category": "داروخانه",
+      "category": "Pharmacy",
       "address": "Tehran",
       "description": "داروخانه محلی با داروهای عمومی.",
       "tags": []
@@ -2662,13 +2187,10 @@
     "id": "import-place-node-2148994937",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "نانوایی بربری",
-      "category": "نانوایی",
+      "category": "Bakery",
       "address": "Tehran",
       "description": "نانوایی محلی با نان تازه روزانه.",
       "tags": []
@@ -2685,13 +2207,10 @@
     "id": "import-place-node-2148996994",
     "phone": "",
     "rating": 4.1,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "نانوایی",
-      "category": "نانوایی",
+      "category": "Bakery",
       "address": "Tehran",
       "description": "نانوایی محلی با نان تازه روزانه.",
       "tags": []
@@ -2708,13 +2227,10 @@
     "id": "import-place-node-2155881873",
     "phone": "",
     "rating": 4.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "نانوایی سنگکی",
-      "category": "نانوایی",
+      "category": "Bakery",
       "address": "Tehran",
       "description": "نانوایی محلی با نان تازه روزانه.",
       "tags": []
@@ -2731,13 +2247,10 @@
     "id": "import-place-node-2284369080",
     "phone": "+98 21 44492446",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "نان فانتزی توتک",
-      "category": "نانوایی",
+      "category": "Bakery",
       "address": "جنت آباد جنوبی, Tehran",
       "description": "نانوایی محلی با نان تازه روزانه.",
       "tags": []
@@ -2754,13 +2267,10 @@
     "id": "import-place-node-2296673824",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "نان لواش",
-      "category": "نانوایی",
+      "category": "Bakery",
       "address": "Tehran",
       "description": "نانوایی محلی با نان تازه روزانه.",
       "tags": []
@@ -2777,13 +2287,10 @@
     "id": "import-place-node-2300585348",
     "phone": "",
     "rating": 4.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "نان سنگک",
-      "category": "نانوایی",
+      "category": "Bakery",
       "address": "Tehran",
       "description": "نانوایی محلی با نان تازه روزانه.",
       "tags": []
@@ -2800,13 +2307,10 @@
     "id": "import-place-node-2301024536",
     "phone": "",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "عسگری",
-      "category": "نانوایی",
+      "category": "Bakery",
       "address": "Tehran",
       "description": "نانوایی محلی با نان تازه روزانه.",
       "tags": []
@@ -2823,13 +2327,10 @@
     "id": "import-place-node-2847988493",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "نانوایی بربری ویلاشهر",
-      "category": "نانوایی",
+      "category": "Bakery",
       "address": "Tehran",
       "description": "نانوایی محلی با نان تازه روزانه.",
       "tags": []
@@ -2846,13 +2347,10 @@
     "id": "import-place-node-2847988494",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "نان فانتزی",
-      "category": "نانوایی",
+      "category": "Bakery",
       "address": "Tehran",
       "description": "نانوایی محلی با نان تازه روزانه.",
       "tags": []
@@ -2869,13 +2367,10 @@
     "id": "import-place-node-2874054466",
     "phone": "",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "نانوایی باگت",
-      "category": "نانوایی",
+      "category": "Bakery",
       "address": "Tehran",
       "description": "نانوایی محلی با نان تازه روزانه.",
       "tags": []
@@ -2892,22 +2387,19 @@
     "id": "import-place-node-1498989387",
     "phone": "",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ گازوییل اختصاصی توقفگاه سامانه ۱ شرکت واحد تهران",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
-      "description": "پمپ گازوییل اختصاصی توقفگاه سامانه ۱ شرکت واحد تهران در تهران واقع است و خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
+      "description": "پمپ گازوییل اختصاصی توقفگاه سامانه ۱ شرکت واحد تهران در تهران واقع است و خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
       "tags": []
     },
     "en": {
       "name": "پمپ گازوییل اختصاصی توقفگاه سامانه ۱ شرکت واحد تهران",
       "category": "Gas Station",
       "address": "Tehran",
-      "description": "The Gas Oil Pump at System 1 Stop of Tehran Unit Company is located in Tehran and provides fuel services for vehicles.",
+      "description": "The Gas Oil Pump at System 1 Stop of Tehran Unit Company is located in Tehran and provides fuel services for vehicles.",
       "tags": []
     }
   },
@@ -2915,13 +2407,10 @@
     "id": "import-place-node-1647696936",
     "phone": "",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ بنزین",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
       "description": "پمپ بنزین در تهران، خدمات سوخت‌رسانی به خودروها را ارائه می‌دهد.",
       "tags": []
@@ -2938,13 +2427,10 @@
     "id": "import-place-node-1680729356",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "جایگاه گاز طبیعی بابایی شمالی",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
       "description": "جایگاه گاز طبیعی بابایی شمالی یک ایستگاه گاز طبیعی در تهران است.",
       "tags": []
@@ -2961,13 +2447,10 @@
     "id": "import-place-node-1760744811",
     "phone": "",
     "rating": 4.3,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ‌بنزین",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
       "description": "پمپ‌بنزین یک ایستگاه سرویس بنزین در شهر تهران است که به رانندگان سوخت و خدمات پایه‌ای ارائه می‌دهد.",
       "tags": []
@@ -2984,13 +2467,10 @@
     "id": "import-cng-node-2192616837",
     "phone": "",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "CNG",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
       "description": "CNG یک پمپ بنزین در تهران است که خدمات سوخت‌گیری گاز طبیعی فشرده (CNG) را ارائه می‌دهد.",
       "tags": []
@@ -3007,13 +2487,10 @@
     "id": "import-place-node-2574706217",
     "phone": "",
     "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ بنزین یوسف آباد - جایگاه ۱۴۵",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "سید جمال‌الدین اسدآبادی, Tehran",
       "description": "پمپ بنزین یوسف آباد - جایگاه ۱۴۵ در تهران، واقع در خیابان سید جمال‌الدین اسدآبادی، خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
       "tags": []
@@ -3030,13 +2507,10 @@
     "id": "import-place-node-3133138859",
     "phone": "",
     "rating": 4.2,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ بنزین میدان فردوسی ۱۱۵",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
       "description": "پمپ بنزین میدان فردوسی ۱۱۵ در تهران، واقع در میدان فردوسی، خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
       "tags": []
@@ -3053,13 +2527,10 @@
     "id": "import-place-node-3404885117",
     "phone": "",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ گاز بابایی",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
       "description": "پمپ گاز بابایی یک پمپ بنزین در تهران است. در مرکز شهر تهران واقع شده است.",
       "tags": []
@@ -3076,13 +2547,10 @@
     "id": "import-place-node-3404885118",
     "phone": "",
     "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ گازوئیل",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
       "description": "پمپ گازوئیل در تهران، خدمات پمپ بنزین را ارائه می‌دهد. این مکان در شهر تهران قرار دارد.",
       "tags": []
@@ -3099,13 +2567,10 @@
     "id": "import-cng-node-4015844505",
     "phone": "",
     "rating": 4.2,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "CNG جایگاه",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
       "description": "پمپ بنزین CNG جایگاه در تهران، خدمات سوخت‌گیری گاز طبیعی فشرده (CNG) و بنزین ارائه می‌دهد.",
       "tags": []
@@ -3122,13 +2587,10 @@
     "id": "import-place-node-4064073700",
     "phone": "",
     "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ بنزین میرداماد",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "میرداماد, Tehran",
       "description": "پمپ بنزین میرداماد در میرداماد، تهران واقع شده و خدمات سوخت‌رسانی به خودروها را ارائه می‌دهد.",
       "tags": []
@@ -3145,13 +2607,10 @@
     "id": "import-place-node-4105316989",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ بنزین آپادانا",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "خرمشهر, Tehran",
       "description": "پمپ بنزین آپادانا در خرمشهر، تهران واقع شده و خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
       "tags": []
@@ -3168,13 +2627,10 @@
     "id": "import-168-node-4167356989",
     "phone": "",
     "rating": 4.8,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "جایگاه اختصاصی امام رضا 168",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
       "description": "جایگاه اختصاصی امام رضا 168 یک پمپ بنزین در تهران است که خدمات سوخت‌رسانی به خودروها ارائه می‌دهد.",
       "tags": []
@@ -3191,13 +2647,10 @@
     "id": "import-place-node-4200077516",
     "phone": "",
     "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ گاز مسعودیه",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "ابومسلم خراسانی, Tehran",
       "description": "پمپ گاز مسعودیه در خیابان ابومسلم خراسانی، تهران مستقر است و خدمات سوخت‌رسانی به خودروها را ارائه می‌دهد.",
       "tags": []
@@ -3214,13 +2667,10 @@
     "id": "import-place-node-4222227686",
     "phone": "",
     "rating": 3.9,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
+    "city": { "fa": "تهران", "en": "Tehran" },
     "fa": {
       "name": "پمپ بنزین غیر عمومی شهرک شهید فلاحی",
-      "category": "پمپ بنزین",
+      "category": "Gas Station",
       "address": "Tehran",
       "description": "پمپ بنزین غیر عمومی شهرک شهید فلاحی در تهران، خدمات سوخت‌رسانی به وسایل نقلیه ارائه می‌دهد.",
       "tags": []
@@ -3230,3534 +2680,6 @@
       "category": "Gas Station",
       "address": "Tehran",
       "description": "The non‑public gas station in Shahrak Shahid Fallahi, Tehran, provides fuel services for vehicles.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4516839591",
-    "phone": "+98 913 167 1839",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پیرایش رسول",
-      "category": "آرایشگاه",
-      "address": "Jami Street, Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "پیرایش رسول",
-      "category": "Barbershop",
-      "address": "Jami Street, Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4579721991",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "آرایشگاه مولند",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه مولند",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4587024403",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "آرایشگاه مصطفی",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه مصطفی",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4659346357",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پیرایش ابراهیم",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "پیرایش ابراهیم",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4740342521",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "فلور",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "فلور",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4966708423",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پیرایش ماه",
-      "category": "آرایشگاه",
-      "address": "پنج رمضان, Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "پیرایش ماه",
-      "category": "Barbershop",
-      "address": "پنج رمضان, Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4966708424",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پیرایش شاندیز",
-      "category": "آرایشگاه",
-      "address": "پنج رمضان, Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "پیرایش شاندیز",
-      "category": "Barbershop",
-      "address": "پنج رمضان, Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5001587221",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پیرایش مردانه",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "پیرایش مردانه",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5064716021",
-    "phone": "+989136027803",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "آرایشگاه موهام (پیرایش تخصصی داماد)",
-      "category": "آرایشگاه",
-      "address": "چهارباغ بالا, 467, Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه موهام (پیرایش تخصصی داماد)",
-      "category": "Barbershop",
-      "address": "چهارباغ بالا, 467, Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5117715023",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "میکات",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "میکات",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5122431737",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پیرایش کسا",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "پیرایش کسا",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5122437936",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "سالن زیبایی کمند",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "سالن زیبایی کمند",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5122438039",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "آرایشگاه گل رز",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه گل رز",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5282374328",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "ارایشگاه سیامک",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "ارایشگاه سیامک",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5285616021",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "مدل موهای سالار",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "مدل موهای سالار",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5290319622",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "قیچی طلا",
-      "category": "آرایشگاه",
-      "address": "گلستان چهارم, Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "قیچی طلا",
-      "category": "Barbershop",
-      "address": "گلستان چهارم, Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5290354721",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "آرایشگاه امید",
-      "category": "آرایشگاه",
-      "address": "Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه امید",
-      "category": "Barbershop",
-      "address": "Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5983504985",
-    "phone": "+98 913 014 4963",
-    "rating": 3.8,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پیرایش شهریار",
-      "category": "آرایشگاه",
-      "address": "شهریار, Isfahan",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "پیرایش شهریار",
-      "category": "Barbershop",
-      "address": "شهریار, Isfahan",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4396993292",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "تعمیرگاه",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "تعمیرگاه",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4397036195",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "تعمیرگاه و تعویض روغنی",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "تعمیرگاه و تعویض روغنی",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4412909494",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "صافکاری و نقاشی",
-      "category": "تعمیرگاه خودرو",
-      "address": "جی, Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "صافکاری و نقاشی",
-      "category": "Auto Repair",
-      "address": "جی, Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4431150790",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "مجتمع تعمیرگاهی فجر",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "مجتمع تعمیرگاهی فجر",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4589844002",
-    "phone": "+98 31 3333 5080",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "فروشگاه باطری کوثر",
-      "category": "تعمیرگاه خودرو",
-      "address": "بزرگراه امام خمینی, Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "فروشگاه باطری کوثر",
-      "category": "Auto Repair",
-      "address": "بزرگراه امام خمینی, Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4635448230",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "نمایندگی ایران خودرو",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "نمایندگی ایران خودرو",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4714621433",
-    "phone": "",
-    "rating": 3.8,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "تعمیرگاه ساحل",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "تعمیرگاه ساحل",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5001551625",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "گاراژ تعمیرگاه",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "گاراژ تعمیرگاه",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5001587421",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "باطری سازی",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "باطری سازی",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5091139567",
-    "phone": "",
-    "rating": 3.8,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "تعویض روغنی علی",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "تعویض روغنی علی",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5106703824",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "معاینه فنی خودروهای سبک",
-      "category": "تعمیرگاه خودرو",
-      "address": "تلاش, Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "معاینه فنی خودروهای سبک",
-      "category": "Auto Repair",
-      "address": "تلاش, Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5122423926",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "باطری سازی سعید",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "باطری سازی سعید",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5122423973",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "باتری سازی یزدانی",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "باتری سازی یزدانی",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5122423982",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "نقاشی اتومبیل امینی",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "نقاشی اتومبیل امینی",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5122423996",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "زیرو بند سازی رضایی",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "زیرو بند سازی رضایی",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5122431723",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "جایگاه صافکاری میلاد. محمدرضا اسدی",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "جایگاه صافکاری میلاد. محمدرضا اسدی",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5122431725",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "تعمیرگاه مهدی(باطری سازی تیموری)",
-      "category": "تعمیرگاه خودرو",
-      "address": "Isfahan",
-      "description": "تعمیرگاه خودرو با خدمات عمومی و عیب‌یابی.",
-      "tags": []
-    },
-    "en": {
-      "name": "تعمیرگاه مهدی(باطری سازی تیموری)",
-      "category": "Auto Repair",
-      "address": "Isfahan",
-      "description": "Auto repair shop with general services and diagnostics.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-90-node-455994176",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کافه 90",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "کافه 90",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-455994526",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "سی و سه پل",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "سی و سه پل",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2052084726",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کافه ۲۴",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "کافه ۲۴",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2052404615",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کافه تریا صفه",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "کافه تریا صفه",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2085837404",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "ستاره",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "ستاره",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2085837405",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "آشوب",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "آشوب",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "monirdiamond-rice",
-    "phone": "09370906942",
-    "rating": 5,
-    "city": {
-      "fa": "گنبدکاووس",
-      "en": "Gonbad-e Kavus"
-    },
-    "fa": {
-      "name": "منیر دایموند",
-      "category": "سوپرمارکت",
-      "address": "گلستان، گنبدکاووس، خیابان خیام شمالی، کوچه ۵۴، پلاک ۳۴۳",
-      "description": "تولید مستقیم برنج ایرانی با ۱۵ سال تجربه. برنج ممتاز دم‌سیاه، هاشمی، طارم، فجر، شیرودی، ندا، عنبربو. فروش عمده و خرده و صادرات برنج ایرانی.",
-      "tags": [
-        "برنج ایرانی",
-        "برنج هاشمی",
-        "برنج طارم",
-        "فروش عمده",
-        "صادرات"
-      ]
-    },
-    "en": {
-      "name": "MonirDiamond",
-      "category": "Supermarket",
-      "address": "Golestan, Gonbad-e Kavus, North Khayyam St., Alley 54, No. 343",
-      "description": "Direct producer of Persian rice with 15 years of experience. Premium rice varieties: Dom Siah, Hashemi, Tarom, Fajr, Shiroudi, Neda, Anbarbou. Wholesale, retail, and export.",
-      "tags": [
-        "Iranian rice",
-        "Hashemi rice",
-        "Tarom rice",
-        "wholesale",
-        "export"
-      ]
-    }
-  },
-  {
-    "id": "user-17e0cc8d-ba67-4e2d-8f60-bf90a587bdc1",
-    "phone": "09370906942",
-    "rating": 0,
-    "city": {
-      "fa": "گنبد کاووس",
-      "en": "Gonbadkavoos"
-    },
-    "fa": {
-      "name": "برنج فروشی",
-      "category": "برنج‌فروشی",
-      "address": "گلستان، گنبدکاووس، خیابان خیام شمالی، کوچه ۵۴، پلاک ۱۲۸۷",
-      "description": "💎🌾 MonirDiamond | منیر دایموند 🌾💎\n\n### ✨ THE DIAMOND OF PERSIAN RICE ✨\n\n🌱 از دل شالیزار، با ۱۵ سال تجربه، تا سفره شما 🍚\n\n🌾 تولید مستقیم برنج ایرانی 💎 کیفیت، اصالت و طعم ماندگار 👨‍🌾 ۱۵ سال تجربه در کشت و پرورش برنج 📦 فروش عمده و خرده 🌍 همکاری تجاری و صادرات برنج ایرانی\n\n👑 محصولات ما: 🍚 برنج ممتاز دم‌سیاه 🌾 برنج هاشمی 🌾 برنج طارم 🌾 برنج فجر 🌾 برنج شیرودی 🌾 برنج ندا 🌾 برنج عنبربو ✨ و دیگر ارقام برنج ایرانی\n\n👤 مدیریت: منیرالدین زیتونلی\n\n📞 سفارش و مشاوره: ☎️ 09370906942 ☎️ 09119796762\n\n📧 zeitounli@gmail.com\n\n🌐 وبلاگ رسمی: [https://lordholiverse.blogfa.com/](https://lordholiverse.blogfa.com/?utm_source=chatgpt.com)\n\n📍 گلستان، گنبدکاووس، خیابان خیام شمالی، کوچه ۵۴، پلاک ۳۴۳\n\n📮 کد پستی: 4971758766\n\n### 💎 شعار برند:\n\nMonirDiamond؛ درخشش اصالت، طعم ماندگار!\n\n🌾 از شالیزار خودمان تا سفره شما ❤️\n\n### 🔥 هشتگ‌های اختصاصی و تبلیغاتی\n\n#MonirDiamond #Monir_Diamond #منیر_دایموند #منیرالدین_زیتونلی #برنج_ایرانی #برنج_شمال #برنج_گلستان #برنج_گنبدکاووس #برنج_دمسیاه #برنج_هاشمی #برنج_طارم #برنج_فجر #برنج_شیرودی #برنج_ندا #برنج_عنبربو #برنج_اعلا #برنج_ممتاز #برنج_خالص #برنج_مستقیم #فروش_برنج #خرید_برنج #فروش_عمده_برنج #صادرات_برنج #کشاورزی_ایران #شالیزار #محصول_ایرانی #IranianRice #PremiumRice #PersianRice #RiceExport #RiceProducer #PremiumQuality\n\n💚 MonirDiamond | Persian Heritage. Premium Quality. 💎",
-      "tags": [
-        "MonirDiamond",
-        "Monir Diamond",
-        "MonirDiamond Rice",
-        "Persian Rice",
-        "Iranian Rice",
-        "Premium Persian Rice",
-        "Premium Iranian Rice",
-        "Authentic Iranian Rice",
-        "Northern Iranian Rice",
-        "Golestan Rice",
-        "Gonbad Kavous Rice",
-        "Damsiah Rice",
-        "Black Tailed Rice",
-        "Hashemi Rice",
-        "Tarom Rice",
-        "Fajr Rice",
-        "Shiroodi Rice",
-        "Neda Rice",
-        "Anbarbo Rice",
-        "Amberbo Rice",
-        "High Quality Rice",
-        "Pure Rice",
-        "Natural Rice",
-        "Fresh Rice",
-        "Organic Rice",
-        "Rice Producer",
-        "Rice Supplier",
-        "Rice Manufacturer",
-        "Rice Distributor",
-        "Direct Rice Production",
-        "Direct Rice Sale",
-        "Rice Wholesale",
-        "Rice Retail",
-        "Rice Purchase",
-        "Rice Export",
-        "Iranian Rice Export",
-        "Persian Rice Export",
-        "Rice Business",
-        "Rice Trading",
-        "Agricultural Products",
-        "Iranian Agriculture",
-        "Rice Farming",
-        "Paddy Field",
-        "Rice Cultivation",
-        "Golestan Agriculture",
-        "Gonbad Kavous",
-        "Iranian Food Products",
-        "Premium Quality Rice",
-        "Best Iranian Rice",
-        "Monir Diamond Brand",
-        "Monireddin Zeitounli",
-        "MonirDiamond Official",
-        "Persian Heritage",
-        "Premium Quality",
-        "The Diamond of Persian Rice",
-        "The Shine of Authenticity",
-        "Lasting Taste",
-        "From Paddy Fields to Your Table"
-      ]
-    },
-    "en": {
-      "name": "منیرالدین زیتونلی",
-      "category": "Rice Store",
-      "address": "Golestan, Gonbad-e Kavus, North Khayyam Street, Alley 54, No. 1287",
-      "description": "💎🌾 MonirDiamond |  Monir Diamond 🌾💎\n\n### ✨ THE DIAMOND OF PERSIAN RICE ✨\n\n🌱 From the heart of the rice field, with 15 years of experience, to your table 🍚\n\n🌾 Direct production of Iranian rice 💎 Quality, authenticity and lasting taste 👨‍🌾 15 years of experience in rice cultivation and cultivation 📦 Wholesale and retail 🌍 Business cooperation and export of Iranian rice\n\n👑 Our products: 🍚 Premium black-tailed rice 🌾 Hashemi rice 🌾 Tarom rice 🌾 Fajr rice 🌾 Shiroodi rice 🌾 Neda rice 🌾 Anbarbo rice ✨ and other Iranian rice varieties\n\n👤 Management: Monireddin Zeitounli\n\n📞 Order and consultation: ☎️ 09370906942 ☎️ 09119796762\n\n📧 zeitounli@gmail.com\n\n🌐 Official blog: [https://lordholiverse.blogfa.com/](https://lordholiverse.blogfa.com/?utm_source=chatgpt.com)\n\n📍 Golestan,  Gonbad Kavous, North Khayyam Street, Alley 54, No. 343\n\n📮 Postal Code: 4971758766\n\n### 💎 Brand Slogan:\n\nMonirDiamond; The Shine of Authenticity, the Lasting Taste!\n\n 🌾 From our paddy fields to your table ❤️\n\n### 🔥 Exclusive and promotional hashtags\n\n#MonirDiamond #Monir_Diamond #Monir_Diamond #Monir_Din_Zaytunli #Iranian_Rice #Northern_Rice #Golestan_Rice #Gonbad_Kavos_Rice #Damsiah_Rice #Hashemi_Rice #Tarom_Rice #Fajr_Rice #Shirodi_Rice #Nada_Rice #Amberbo_Rice #Premium_Rice #Pure_Rice #Direct_Rice #Rice_Sale #Rice_Purchase #Wholesale_Rice #Rice_Export #Agriculture_Iran #Paddy_Field #Iranian_Product #IranianRice #PremiumRice #PersianRice #RiceExport #RiceProducer #PremiumQuality\n\n💚 MonirDiamond | Persian Heritage. Premium Quality. 💎",
-      "tags": [
-        "MonirDiamond",
-        "Monir Diamond",
-        "MonirDiamond Rice",
-        "Persian Rice",
-        "Iranian Rice",
-        "Premium Persian Rice",
-        "Premium Iranian Rice",
-        "Authentic Iranian Rice",
-        "Northern Iranian Rice",
-        "Golestan Rice",
-        "Gonbad Kavous Rice",
-        "Damsiah Rice",
-        "Black Tailed Rice",
-        "Hashemi Rice",
-        "Tarom Rice",
-        "Fajr Rice",
-        "Shiroodi Rice",
-        "Neda Rice",
-        "Anbarbo Rice",
-        "Amberbo Rice",
-        "High Quality Rice",
-        "Pure Rice",
-        "Natural Rice",
-        "Fresh Rice",
-        "Organic Rice",
-        "Rice Producer",
-        "Rice Supplier",
-        "Rice Manufacturer",
-        "Rice Distributor",
-        "Direct Rice Production",
-        "Direct Rice Sale",
-        "Rice Wholesale",
-        "Rice Retail",
-        "Rice Purchase",
-        "Rice Export",
-        "Iranian Rice Export",
-        "Persian Rice Export",
-        "Rice Business",
-        "Rice Trading",
-        "Agricultural Products",
-        "Iranian Agriculture",
-        "Rice Farming",
-        "Paddy Field",
-        "Rice Cultivation",
-        "Golestan Agriculture",
-        "Gonbad Kavous",
-        "Iranian Food Products",
-        "Premium Quality Rice",
-        "Best Iranian Rice",
-        "Monir Diamond Brand",
-        "Monireddin Zeitounli",
-        "MonirDiamond Official",
-        "Persian Heritage",
-        "Premium Quality",
-        "The Diamond of Persian Rice",
-        "The Shine of Authenticity",
-        "Lasting Taste",
-        "From Paddy Fields to Your Table"
-      ]
-    },
-    "submittedAt": "2026-12-24T23:47:22.211Z"
-  },
-  {
-    "id": "user-9d53d776-9ba7-42e9-a32b-b7d7c16adaa5",
-    "phone": "09370906942",
-    "rating": 0,
-    "city": {
-      "fa": "گنبد کاووس",
-      "en": "گنبدکاوس"
-    },
-    "province": {
-      "fa": "گلستان",
-      "en": "گلستان"
-    },
-    "lat": 37.259618,
-    "lng": 55.171414,
-    "fa": {
-      "name": "منیرالدین زیتونلی",
-      "category": "برنج‌فروشی",
-      "address": "۵۴, منطقه ۱, گنبد کاووس, دهستان فجر, بخش مرکزی, شهرستان گنبد کاووس, استان گلستان, 49716-34463, ایران",
-      "description": "💎🌾 MonirDiamond | منیر دایموند 🌾💎\n\n### ✨ THE DIAMOND OF PERSIAN RICE ✨\n\n🌱 از دل شالیزار، با ۱۵ سال تجربه، تا سفره شما 🍚\n\n🌾 تولید مستقیم برنج ایرانی 💎 کیفیت، اصالت و طعم ماندگار 👨‍🌾 ۱۵ سال تجربه در کشت و پرورش برنج 📦 فروش عمده و خرده 🌍 همکاری تجاری و صادرات برنج ایرانی\n\n👑 محصولات ما: 🍚 برنج ممتاز دم‌سیاه 🌾 برنج هاشمی 🌾 برنج طارم 🌾 برنج فجر 🌾 برنج شیرودی 🌾 برنج ندا 🌾 برنج عنبربو ✨ و دیگر ارقام برنج ایرانی\n\n👤 مدیریت: منیرالدین زیتونلی\n\n📞 سفارش و مشاوره: ☎️ 09370906942 ☎️ 09119796762\n\n📧 zeitounli@gmail.com\n\n🌐 وبلاگ رسمی: [https://lordholiverse.blogfa.com/](https://lordholiverse.blogfa.com/?utm_source=chatgpt.com)\n\n📍 گلستان، گنبدکاووس، خیابان خیام شمالی، کوچه ۵۴، پلاک ۳۴۳\n\n📮 کد پستی: 4971758766\n\n### 💎 شعار برند:\n\nMonirDiamond؛ درخشش اصالت، طعم ماندگار!\n\n🌾 از شالیزار خودمان تا سفره شما ❤️\n\n### 🔥 هشتگ‌های اختصاصی و تبلیغاتی\n\n#MonirDiamond #Monir_Diamond #منیر_دایموند #منیرالدین_زیتونلی #برنج_ایرانی #برنج_شمال #برنج_گلستان #برنج_گنبدکاووس #برنج_دمسیاه #برنج_هاشمی #برنج_طارم #برنج_فجر #برنج_شیرودی #برنج_ندا #برنج_عنبربو #برنج_اعلا #برنج_ممتاز #برنج_خالص #برنج_مستقیم #فروش_برنج #خرید_برنج #فروش_عمده_برنج #صادرات_برنج #کشاورزی_ایران #شالیزار #محصول_ایرانی #IranianRice #PremiumRice #PersianRice #RiceExport #RiceProducer #PremiumQuality\n\n💚 MonirDiamond | Persian Heritage. Premium Quality. 💎",
-      "tags": [
-        "برنج ایرانی، برنج شمال، برنج گلستان، برنج گنبد کاووس، برنج ممتاز، برنج اعلا، برنج اصل ایرانی، برنج دم‌سیاه، برنج هاشمی، برنج طارم، برنج فجر، برنج شیرودی، برنج ندا، برنج عنبربو، فروش برنج، خرید برنج، فروش عمده برنج، فروش جزئی برنج، صادرات برنج، تولیدکننده برنج، تولید مستقیم برنج، شالیزار، کشاورزی ایران، محصولات کشاورزی، برنج خوش‌پخت، برنج خوش‌عطر، برنج طبیعی، برنج باکیفیت، تجارت برنج، برند منیردایموند، منیر دایموند، مونیر دایموند، برنج اصیل ایرانیIranian Rice",
-        "Persian Rice",
-        "Premium Rice",
-        "Northern Rice",
-        "Golestan Rice",
-        "Gonbad Kavous Rice",
-        "Damsiah Rice",
-        "Black Tailed Rice",
-        "Hashemi Rice",
-        "Tarom Rice",
-        "Fajr Rice",
-        "Shiroodi Rice",
-        "Neda Rice",
-        "Anbarbo Rice",
-        "Pure Rice",
-        "Natural Rice",
-        "Organic Rice",
-        "High Quality Rice",
-        "Premium Quality Rice",
-        "Rice Producer",
-        "Rice Supplier",
-        "Rice Manufacturer",
-        "Rice Wholesale",
-        "Rice Retail",
-        "Rice Export",
-        "Iranian Rice Export",
-        "Persian Rice Export",
-        "Direct Rice Production",
-        "Rice Farming",
-        "Rice Cultivation",
-        "Paddy Field",
-        "Iranian Agriculture",
-        "Agricultural Products",
-        "Persian Food",
-        "Authentic Iranian Rice",
-        "MonirDiamond",
-        "Monir Diamond",
-        "MonirDiamond Rice"
-      ]
-    },
-    "en": {
-      "name": "منیرالدین زیتونلی",
-      "category": "Rice Store",
-      "address": "۵۴, منطقه ۱, Gonbad-e Qabus, دهستان فجر, بخش مرکزی, Gonbad-e-Kavus County, Golestan Province, 49716-34463, Iran",
-      "description": "💎🌾 MonirDiamond |  Monir Diamond 🌾💎\n\n### ✨ THE DIAMOND OF PERSIAN RICE ✨\n\n🌱 From the heart of the rice field, with 15 years of experience, to your table 🍚\n\n🌾 Direct production of Iranian rice 💎 Quality, authenticity and lasting taste 👨‍🌾 15 years of experience in rice cultivation and cultivation 📦 Wholesale and retail 🌍 Business cooperation and export of Iranian rice\n\n👑 Our products: 🍚 Premium black-tailed rice 🌾 Hashemi rice 🌾 Tarom rice 🌾 Fajr rice 🌾 Shiroodi rice 🌾 Neda rice 🌾 Anbarbo rice ✨ and other Iranian rice varieties\n\n👤 Management: Monireddin Zeitounli\n\n📞 Order and consultation: ☎️ 09370906942 ☎️ 09119796762\n\n📧 zeitounli@gmail.com\n\n🌐 Official blog: [https://lordholiverse.blogfa.com/](https://lordholiverse.blogfa.com/?utm_source=chatgpt.com)\n\n📍 Golestan,  Gonbad Kavous, North Khayyam Street, Alley 54, No. 343\n\n📮 Postal Code: 4971758766\n\n### 💎 Brand Slogan:\n\nMonirDiamond; The Shine of Authenticity, the Lasting Taste!\n\n 🌾 From our paddy fields to your table ❤️\n\n### 🔥 Exclusive and promotional hashtags\n\n#MonirDiamond #Monir_Diamond #Monir_Diamond #Monir_Din_Zaytunli #Iranian_Rice #Northern_Rice #Golestan_Rice #Gonbad_Kavos_Rice #Damsiah_Rice #Hashemi_Rice #Tarom_Rice #Fajr_Rice #Shirodi_Rice #Nada_Rice #Amberbo_Rice #Premium_Rice #Pure_Rice #Direct_Rice #Rice_Sale #Rice_Purchase #Wholesale_Rice #Rice_Export #Agriculture_Iran #Paddy_Field #Iranian_Product #IranianRice #PremiumRice #PersianRice #RiceExport #RiceProducer #PremiumQuality\n\n💚 MonirDiamond | Persian Heritage. Premium Quality. 💎",
-      "tags": [
-        "برنج ایرانی، برنج شمال، برنج گلستان، برنج گنبد کاووس، برنج ممتاز، برنج اعلا، برنج اصل ایرانی، برنج دم‌سیاه، برنج هاشمی، برنج طارم، برنج فجر، برنج شیرودی، برنج ندا، برنج عنبربو، فروش برنج، خرید برنج، فروش عمده برنج، فروش جزئی برنج، صادرات برنج، تولیدکننده برنج، تولید مستقیم برنج، شالیزار، کشاورزی ایران، محصولات کشاورزی، برنج خوش‌پخت، برنج خوش‌عطر، برنج طبیعی، برنج باکیفیت، تجارت برنج، برند منیردایموند، منیر دایموند، مونیر دایموند، برنج اصیل ایرانیIranian Rice",
-        "Persian Rice",
-        "Premium Rice",
-        "Northern Rice",
-        "Golestan Rice",
-        "Gonbad Kavous Rice",
-        "Damsiah Rice",
-        "Black Tailed Rice",
-        "Hashemi Rice",
-        "Tarom Rice",
-        "Fajr Rice",
-        "Shiroodi Rice",
-        "Neda Rice",
-        "Anbarbo Rice",
-        "Pure Rice",
-        "Natural Rice",
-        "Organic Rice",
-        "High Quality Rice",
-        "Premium Quality Rice",
-        "Rice Producer",
-        "Rice Supplier",
-        "Rice Manufacturer",
-        "Rice Wholesale",
-        "Rice Retail",
-        "Rice Export",
-        "Iranian Rice Export",
-        "Persian Rice Export",
-        "Direct Rice Production",
-        "Rice Farming",
-        "Rice Cultivation",
-        "Paddy Field",
-        "Iranian Agriculture",
-        "Agricultural Products",
-        "Persian Food",
-        "Authentic Iranian Rice",
-        "MonirDiamond",
-        "Monir Diamond",
-        "MonirDiamond Rice"
-      ]
-    },
-    "submittedAt": "2026-12-25T00:33:23.679Z"
-  },
-  {
-    "id": "import-place-node-712612524",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
-    "fa": {
-      "name": "یاران دریان",
-      "category": "سوپرمارکت",
-      "address": "گلستان ۲, Tehran",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "یاران دریان",
-      "category": "Supermarket",
-      "address": "گلستان ۲, Tehran",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-723987521",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
-    "fa": {
-      "name": "افق کوروش",
-      "category": "سوپرمارکت",
-      "address": "Tehran",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "افق کوروش",
-      "category": "Supermarket",
-      "address": "Tehran",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-1179498440",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
-    "fa": {
-      "name": "سوپر مارکت وصال",
-      "category": "سوپرمارکت",
-      "address": "Tehran",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "سوپر مارکت وصال",
-      "category": "Supermarket",
-      "address": "Tehran",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-1334446930",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
-    "fa": {
-      "name": "سوپر مارکت فرشید",
-      "category": "سوپرمارکت",
-      "address": "Tehran",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "سوپر مارکت فرشید",
-      "category": "Supermarket",
-      "address": "Tehran",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-1334489725",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
-    "fa": {
-      "name": "هایپر مارکت درخشان دریانی",
-      "category": "سوپرمارکت",
-      "address": "Tehran",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "هایپر مارکت درخشان دریانی",
-      "category": "Supermarket",
-      "address": "Tehran",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-1849874187",
-    "phone": "",
-    "rating": 4.4,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
-    "fa": {
-      "name": "سوپرمارکت قادری",
-      "category": "سوپرمارکت",
-      "address": "Tehran",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "سوپرمارکت قادری",
-      "category": "Supermarket",
-      "address": "Tehran",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2315968587",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
-    "fa": {
-      "name": "بوفه",
-      "category": "سوپرمارکت",
-      "address": "Tehran",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "بوفه",
-      "category": "Supermarket",
-      "address": "Tehran",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2484981347",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
-    "fa": {
-      "name": "جانبو",
-      "category": "سوپرمارکت",
-      "address": "Tehran",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "جانبو",
-      "category": "Supermarket",
-      "address": "Tehran",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3029554735",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
-    "fa": {
-      "name": "بازار میوه و تره بار توحید",
-      "category": "سوپرمارکت",
-      "address": "Tehran",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "بازار میوه و تره بار توحید",
-      "category": "Supermarket",
-      "address": "Tehran",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3663770439",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "تهران",
-      "en": "Tehran"
-    },
-    "fa": {
-      "name": "سوپر گلمنش",
-      "category": "سوپرمارکت",
-      "address": "دوازده متری قیطریه, Tehran",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "سوپر گلمنش",
-      "category": "Supermarket",
-      "address": "دوازده متری قیطریه, Tehran",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2086244109",
-    "phone": "",
-    "rating": 3.8,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "آلما",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "آلما",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2098390205",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کوروش",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "کوروش",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2112949571",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "باران",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "باران",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4056773557",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "فیروز",
-      "category": "کافه",
-      "address": "جلفا, Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "فیروز",
-      "category": "Café",
-      "address": "جلفا, Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4107484089",
-    "phone": "+98 930 913 2434",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "آب انار دونه",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "آب انار دونه",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4223400194",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "سیمون",
-      "category": "کافه",
-      "address": "میدان جلفا, Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "سیمون",
-      "category": "Café",
-      "address": "میدان جلفا, Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4286636991",
-    "phone": "",
-    "rating": 3.8,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کافه آرامیس",
-      "category": "کافه",
-      "address": "سعادت آباد, Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "کافه آرامیس",
-      "category": "Café",
-      "address": "سعادت آباد, Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4368445902",
-    "phone": "+98 913 311 8340",
-    "rating": 4.4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کافه شانت",
-      "category": "کافه",
-      "address": "جلفا, Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "کافه شانت",
-      "category": "Café",
-      "address": "جلفا, Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4370580489",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کافی شاپ",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "کافی شاپ",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4423407489",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کافه ناروان",
-      "category": "کافه",
-      "address": "Isfahan",
-      "description": "کافه محلی برای نوشیدنی و استراحت.",
-      "tags": []
-    },
-    "en": {
-      "name": "کافه ناروان",
-      "category": "Café",
-      "address": "Isfahan",
-      "description": "Local café for drinks and relaxation.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-27283421",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "بریانی بیشه",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "بریانی بیشه یک رستوران در اصفهان است که تخصص آن سرو بریانی می‌باشد.",
-      "tags": []
-    },
-    "en": {
-      "name": "بریانی بیشه",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Biryani Bishe is a restaurant in Isfahan specializing in biryani.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-455978658",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "رستوران ۳۳",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "رستوران ۳۳ در اصفهان واقع شده و غذاهای متنوع ایرانی سرو می‌کند.",
-      "tags": []
-    },
-    "en": {
-      "name": "رستوران ۳۳",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Restaurant 33 is located in Isfahan and serves a variety of Iranian dishes.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-455984199",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "رستوران شهریار",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "رستوران شهریار در اصفهان، غذاهای سنتی ایرانی را سرو می‌کند.",
-      "tags": []
-    },
-    "en": {
-      "name": "رستوران شهریار",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Shahriar Restaurant in Isfahan serves traditional Iranian cuisine.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-455991518",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "بریانی اعظم",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "بریانی اعظم یک رستوران در اصفهان است.",
-      "tags": []
-    },
-    "en": {
-      "name": "بریانی اعظم",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Biryani Azam is a restaurant located in Isfahan.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-455992230",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "بریانی اعظم شعبه ۱",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "بریانی اعظم شعبه ۱ یک رستوران در اصفهان است که به سرو بریانی معروف می‌پردازد.",
-      "tags": []
-    },
-    "en": {
-      "name": "بریانی اعظم شعبه ۱",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Biryani Azam Branch 1 is a restaurant in Isfahan that serves biryani.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-455992469",
-    "phone": "+983132205774",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "بریانی شاد",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "بریانی شاد یک رستوران در اصفهان است که به سرو بریانی معروف است.",
-      "tags": []
-    },
-    "en": {
-      "name": "بریانی شاد",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Biryani Shad is a restaurant in Isfahan that serves biryani.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-1495235106",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "رستوران شهرزاد",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "رستوران شهرزاد یک رستوران در اصفهان است که در مرکز شهر واقع شده و غذاهای محلی ارائه می‌دهد.",
-      "tags": []
-    },
-    "en": {
-      "name": "رستوران شهرزاد",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Shahrzad Restaurant is a restaurant in Isfahan, located downtown and serving local cuisine.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-1799092066",
-    "phone": "+983134470045",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "بریان حاج محمود",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "بریان حاج محمود یک رستوران در اصفهان است که غذاهای سنتی ارائه می‌دهد.",
-      "tags": []
-    },
-    "en": {
-      "name": "بریان حاج محمود",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Baryan Haj Mahmoud is a restaurant located in Isfahan.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2046014921",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "رستوران پارسه",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "رستوران پارسه یک رستوران در اصفهان است که در مرکز شهر واقع شده است.",
-      "tags": []
-    },
-    "en": {
-      "name": "رستوران پارسه",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Parsa Restaurant is a restaurant located in Isfahan, Iran.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2051100751",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "بام اصفهان",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "بام اصفهان یک رستوران در شهر اصفهان است که غذاهای محلی ارائه می‌دهد.",
-      "tags": []
-    },
-    "en": {
-      "name": "بام اصفهان",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Bam Isfahan is a restaurant located in Isfahan, offering local cuisine.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2052083439",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "سیب",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "سیب یک رستوران در اصفهان است که در مرکز شهر واقع شده است.",
-      "tags": []
-    },
-    "en": {
-      "name": "سیب",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Apple is a restaurant located in Isfahan, Iran.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2082543757",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "رستوران شرکت برق",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "رستوران شرکت برق در اصفهان، غذاهای سنتی ایرانی را سرو می‌کند.",
-      "tags": []
-    },
-    "en": {
-      "name": "رستوران شرکت برق",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Rashtorān Sherkat Barq in Isfahan serves traditional Iranian cuisine.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2086341082",
-    "phone": "",
-    "rating": 4.8,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "فارسی",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "رستوران فارسی در اصفهان، غذاهای ایرانی را سرو می‌کند.",
-      "tags": []
-    },
-    "en": {
-      "name": "فارسی",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "فارسی Restaurant in Isfahan serves traditional Iranian cuisine.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2112949567",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کله پاچه ساحل",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "رستوران کله پاچه ساحل در اصفهان، متخصص سرو غذاهای سنتی ایرانی به‌ویژه کله‌پاچه است.",
-      "tags": []
-    },
-    "en": {
-      "name": "کله پاچه ساحل",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Kalleh Pacheh Sahel is a restaurant in Isfahan offering traditional Iranian dishes, especially kalleh pacheh.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2625606366",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "دیزی و کبابی بیشه حبیب",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "دیزی و کبابی بیشه حبیب یک رستوران در اصفهان است که غذاهای سنتی ایرانی سرو می‌کند.",
-      "tags": []
-    },
-    "en": {
-      "name": "دیزی و کبابی بیشه حبیب",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Bishe Habib Dizi & Kababi is a restaurant in Isfahan offering traditional Iranian dishes.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3131074191",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "رستوران سرزمین غذا",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "رستوران سرزمین غذا در اصفهان واقع شده و به عنوان یک رستوران محلی فعالیت می‌کند.",
-      "tags": []
-    },
-    "en": {
-      "name": "رستوران سرزمین غذا",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Land of Food Restaurant is located in Isfahan and operates as a local restaurant.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3131079164",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "یکتا",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "یکتا یک رستوران در شهر اصفهان است.",
-      "tags": []
-    },
-    "en": {
-      "name": "یکتا",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Yekta is a restaurant located in Isfahan.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3232006389",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "آتایار",
-      "category": "رستوران",
-      "address": "Isfahan",
-      "description": "آتایار یک رستوران در اصفهان است که در مرکز شهر واقع شده است.",
-      "tags": []
-    },
-    "en": {
-      "name": "آتایار",
-      "category": "Restaurant",
-      "address": "Isfahan",
-      "description": "Atayar is a restaurant located in Isfahan.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3426304193",
-    "phone": "+983136248100;+983136248101",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "خانه معلم شماره یک اصفهان",
-      "category": "رستوران",
-      "address": "خیابان ارتش, Isfahan",
-      "description": "خانه معلم شماره یک اصفهان یک رستوران در خیابان ارتش اصفهان است.",
-      "tags": []
-    },
-    "en": {
-      "name": "خانه معلم شماره یک اصفهان",
-      "category": "Restaurant",
-      "address": "خیابان ارتش, Isfahan",
-      "description": "Home Teacher No.1 Isfahan is a restaurant located on Artesh Street in Isfahan.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-413530180",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه مرکزی",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه مرکزی",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-413530649",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه امداد",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه امداد",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-455971709",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "دکتر بهرام پرخیده",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "دکتر بهرام پرخیده",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-455994780",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه شبانه روزی پاسارگاد",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه شبانه روزی پاسارگاد",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-1388637087",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه عطار",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه عطار",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-1388637122",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه آبان",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه آبان",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2046836963",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه شبانه روزی دکتر کربکندی",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه شبانه روزی دکتر کربکندی",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-military-node-2061153054",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "Military",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "Military",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2082415841",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه بیمارستان شریعتی",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه بیمارستان شریعتی",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2082417844",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه دکتر میرزایی",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه دکتر میرزایی",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2096608815",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه پارس",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه پارس",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2096617148",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "ایران",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "ایران",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2100504214",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه دکتر تیموری",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه دکتر تیموری",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2100507549",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه دکتر صابری",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه دکتر صابری",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2100535156",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه دکتر برنامنش",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه دکتر برنامنش",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2100535157",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "داروخانه دکتر قدسی",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "داروخانه دکتر قدسی",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2100541207",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پویا",
-      "category": "داروخانه",
-      "address": "Isfahan",
-      "description": "داروخانه محلی با داروهای عمومی.",
-      "tags": []
-    },
-    "en": {
-      "name": "پویا",
-      "category": "Pharmacy",
-      "address": "Isfahan",
-      "description": "Local pharmacy with general medicines.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2099455210",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "صبا",
-      "category": "نانوایی",
-      "address": "Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "صبا",
-      "category": "Bakery",
-      "address": "Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3544458023",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "نانوایی سنگک",
-      "category": "نانوایی",
-      "address": "Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "نانوایی سنگک",
-      "category": "Bakery",
-      "address": "Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-bakeri-node-3550399464",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "bakeri",
-      "category": "نانوایی",
-      "address": "Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "bakeri",
-      "category": "Bakery",
-      "address": "Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3652938134",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "نان حجیم گلها",
-      "category": "نانوایی",
-      "address": "mosala, Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "نان حجیم گلها",
-      "category": "Bakery",
-      "address": "mosala, Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4145244593",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "نانوایی حسین آقا",
-      "category": "نانوایی",
-      "address": "Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "نانوایی حسین آقا",
-      "category": "Bakery",
-      "address": "Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4202424776",
-    "phone": "",
-    "rating": 4.4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "نانوایی لواش",
-      "category": "نانوایی",
-      "address": "Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "نانوایی لواش",
-      "category": "Bakery",
-      "address": "Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4234758489",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "شهر نان",
-      "category": "نانوایی",
-      "address": "Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "شهر نان",
-      "category": "Bakery",
-      "address": "Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4369857491",
-    "phone": "",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "خشکه پزی",
-      "category": "نانوایی",
-      "address": "Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "خشکه پزی",
-      "category": "Bakery",
-      "address": "Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4404467790",
-    "phone": "",
-    "rating": 4.4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "نانوایی آقارضا",
-      "category": "نانوایی",
-      "address": "Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "نانوایی آقارضا",
-      "category": "Bakery",
-      "address": "Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4472161289",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "مسجد جامع جولرستان",
-      "category": "نانوایی",
-      "address": "شهید مطهری, Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "مسجد جامع جولرستان",
-      "category": "Bakery",
-      "address": "شهید مطهری, Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4582809890",
-    "phone": "+98 31 32208669",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کافه نان شایسته",
-      "category": "نانوایی",
-      "address": "Isfahan",
-      "description": "نانوایی محلی با نان تازه روزانه.",
-      "tags": []
-    },
-    "en": {
-      "name": "کافه نان شایسته",
-      "category": "Bakery",
-      "address": "Isfahan",
-      "description": "Local bakery with fresh daily bread.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-904267047",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "گلها",
-      "category": "سوپرمارکت",
-      "address": "Isfahan",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "گلها",
-      "category": "Supermarket",
-      "address": "Isfahan",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-1388637123",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "دلفین",
-      "category": "سوپرمارکت",
-      "address": "Isfahan",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "دلفین",
-      "category": "Supermarket",
-      "address": "Isfahan",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2080871020",
-    "phone": "",
-    "rating": 4.4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "راتا",
-      "category": "سوپرمارکت",
-      "address": "Isfahan",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "راتا",
-      "category": "Supermarket",
-      "address": "Isfahan",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2085867709",
-    "phone": "",
-    "rating": 4.4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "آرارات",
-      "category": "سوپرمارکت",
-      "address": "Isfahan",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرارات",
-      "category": "Supermarket",
-      "address": "Isfahan",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2091986626",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "۱۱۸",
-      "category": "سوپرمارکت",
-      "address": "Isfahan",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "۱۱۸",
-      "category": "Supermarket",
-      "address": "Isfahan",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2101157331",
-    "phone": "+98 913 126 5342",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "سوپر مکاس-کرمی",
-      "category": "سوپرمارکت",
-      "address": "مصلی, Isfahan",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "سوپر مکاس-کرمی",
-      "category": "Supermarket",
-      "address": "مصلی, Isfahan",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3144060908",
-    "phone": "+98 31 3459 7039",
-    "rating": 4.3,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "سوپر ۲۳- استکی",
-      "category": "سوپرمارکت",
-      "address": "مجتمع نقش جهان, Isfahan",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "سوپر ۲۳- استکی",
-      "category": "Supermarket",
-      "address": "مجتمع نقش جهان, Isfahan",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3232005865",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "هفت نگین",
-      "category": "سوپرمارکت",
-      "address": "Isfahan",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "هفت نگین",
-      "category": "Supermarket",
-      "address": "Isfahan",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3452098262",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "کوثر ۵",
-      "category": "سوپرمارکت",
-      "address": "Isfahan",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "کوثر ۵",
-      "category": "Supermarket",
-      "address": "Isfahan",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3544676444",
-    "phone": "",
-    "rating": 4.4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "هایپراستار",
-      "category": "سوپرمارکت",
-      "address": "Isfahan",
-      "description": "سوپرمارکت محلی با اقلام روزمره.",
-      "tags": []
-    },
-    "en": {
-      "name": "هایپراستار",
-      "category": "Supermarket",
-      "address": "Isfahan",
-      "description": "Local supermarket with everyday items.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-411334874",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پمپ بنزین شهروکار",
-      "category": "پمپ بنزین",
-      "address": "خیابان طیب, Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "پمپ بنزین شهروکار",
-      "category": "Gas Station",
-      "address": "خیابان طیب, Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-1561129506",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پمپ بنزین چمران",
-      "category": "پمپ بنزین",
-      "address": "Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "پمپ بنزین چمران",
-      "category": "Gas Station",
-      "address": "Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-2086276670",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پمپ بنزین حکیم نظامی",
-      "category": "پمپ بنزین",
-      "address": "حکیم نظامی, Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "پمپ بنزین حکیم نظامی",
-      "category": "Gas Station",
-      "address": "حکیم نظامی, Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3232010766",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پمپ گاز سپاهان شهر",
-      "category": "پمپ بنزین",
-      "address": "Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "پمپ گاز سپاهان شهر",
-      "category": "Gas Station",
-      "address": "Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3234205817",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پمپ بنزین سپاهان شهر",
-      "category": "پمپ بنزین",
-      "address": "Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "پمپ بنزین سپاهان شهر",
-      "category": "Gas Station",
-      "address": "Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3718895707",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پمپ گاز",
-      "category": "پمپ بنزین",
-      "address": "Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "پمپ گاز",
-      "category": "Gas Station",
-      "address": "Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-3718895714",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پمپ گاز کمربندی شرق ضلع شرقی",
-      "category": "پمپ بنزین",
-      "address": "Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "پمپ گاز کمربندی شرق ضلع شرقی",
-      "category": "Gas Station",
-      "address": "Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-cng-node-4041231217",
-    "phone": "",
-    "rating": 4,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "جایگاه CNG",
-      "category": "پمپ بنزین",
-      "address": "Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "جایگاه CNG",
-      "category": "Gas Station",
-      "address": "Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4120857189",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "جایگاه سوخت پترو آیریک",
-      "category": "پمپ بنزین",
-      "address": "Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "جایگاه سوخت پترو آیریک",
-      "category": "Gas Station",
-      "address": "Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4330664057",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پمپ بنزین وحید",
-      "category": "پمپ بنزین",
-      "address": "Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "پمپ بنزین وحید",
-      "category": "Gas Station",
-      "address": "Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-cng-node-4378783392",
-    "phone": "",
-    "rating": 4.6,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "جایگاه CNG رشادی",
-      "category": "پمپ بنزین",
-      "address": "Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "جایگاه CNG رشادی",
-      "category": "Gas Station",
-      "address": "Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-lpg-node-4397071495",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "پمپ قدیمی گاز LPG",
-      "category": "پمپ بنزین",
-      "address": "Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "پمپ قدیمی گاز LPG",
-      "category": "Gas Station",
-      "address": "Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4485186040",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "اصفهان",
-      "en": "Isfahan"
-    },
-    "fa": {
-      "name": "جایگاه سوخت مهدی",
-      "category": "پمپ بنزین",
-      "address": "نواب صفوی, Isfahan",
-      "description": "پمپ بنزین محلی.",
-      "tags": []
-    },
-    "en": {
-      "name": "جایگاه سوخت مهدی",
-      "category": "Gas Station",
-      "address": "نواب صفوی, Isfahan",
-      "description": "Local fuel station.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4295462290",
-    "phone": "",
-    "rating": 4.8,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
-    "fa": {
-      "name": "آرایشگاه مردانه مبین",
-      "category": "آرایشگاه",
-      "address": "Shiraz",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه مردانه مبین",
-      "category": "Barbershop",
-      "address": "Shiraz",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4295487989",
-    "phone": "",
-    "rating": 4.5,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
-    "fa": {
-      "name": "آرایشگاه زنانه الهه شرقی",
-      "category": "آرایشگاه",
-      "address": "Shiraz",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه زنانه الهه شرقی",
-      "category": "Barbershop",
-      "address": "Shiraz",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4412651905",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
-    "fa": {
-      "name": "آرایشگاه کیوان",
-      "category": "آرایشگاه",
-      "address": "Shiraz",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه کیوان",
-      "category": "Barbershop",
-      "address": "Shiraz",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4513643815",
-    "phone": "",
-    "rating": 4.4,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
-    "fa": {
-      "name": "آرایشگاه مردانه اسکان",
-      "category": "آرایشگاه",
-      "address": "فدک, Shiraz",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه مردانه اسکان",
-      "category": "Barbershop",
-      "address": "فدک, Shiraz",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4527831078",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
-    "fa": {
-      "name": "آرایشگاه مردانه جلوه",
-      "category": "آرایشگاه",
-      "address": "علامه امینی, Shiraz",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه مردانه جلوه",
-      "category": "Barbershop",
-      "address": "علامه امینی, Shiraz",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4575899010",
-    "phone": "",
-    "rating": 3.9,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
-    "fa": {
-      "name": "آرایشگاه کوروش",
-      "category": "آرایشگاه",
-      "address": "بلواردولت غربی, Shiraz",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه کوروش",
-      "category": "Barbershop",
-      "address": "بلواردولت غربی, Shiraz",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4585061145",
-    "phone": "",
-    "rating": 4.2,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
-    "fa": {
-      "name": "آرایشگاه مردانه بارکد",
-      "category": "آرایشگاه",
-      "address": "Shiraz",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه مردانه بارکد",
-      "category": "Barbershop",
-      "address": "Shiraz",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-4605337590",
-    "phone": "",
-    "rating": 4.1,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
-    "fa": {
-      "name": "پیرایش پارسه",
-      "category": "آرایشگاه",
-      "address": "Shiraz",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "پیرایش پارسه",
-      "category": "Barbershop",
-      "address": "Shiraz",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5055689979",
-    "phone": "",
-    "rating": 4.7,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
-    "fa": {
-      "name": "آرایشگاه مهدی",
-      "category": "آرایشگاه",
-      "address": "شهیدان تجلی, Shiraz",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه مهدی",
-      "category": "Barbershop",
-      "address": "شهیدان تجلی, Shiraz",
-      "description": "Local barbershop offering haircuts and grooming.",
-      "tags": []
-    }
-  },
-  {
-    "id": "import-place-node-5090060822",
-    "phone": "",
-    "rating": 4.4,
-    "city": {
-      "fa": "شیراز",
-      "en": "Shiraz"
-    },
-    "fa": {
-      "name": "آرایشگاه مردانه جوان",
-      "category": "آرایشگاه",
-      "address": "Shiraz",
-      "description": "آرایشگاه محلی با خدمات کوتاهی مو و اصلاح.",
-      "tags": []
-    },
-    "en": {
-      "name": "آرایشگاه مردانه جوان",
-      "category": "Barbershop",
-      "address": "Shiraz",
-      "description": "Local barbershop offering haircuts and grooming.",
       "tags": []
     }
   }
