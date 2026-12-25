@@ -23,6 +23,208 @@
   <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.default.min.css" rel="stylesheet">
 
   <style>
+    /* === Hero Advanced === */
+    .hero-advanced {
+      position: relative;
+      padding: 80px 0 60px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at top right, rgba(17, 103, 93, 0.15), transparent 60%),
+        radial-gradient(ellipse at bottom left, rgba(56, 189, 248, 0.1), transparent 60%),
+        linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    }
+    .hero-advanced .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #11675d;
+      background: rgba(17, 103, 93, 0.08);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      animation: heroPulse 2s ease-in-out infinite;
+    }
+    @keyframes heroPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.2); }
+    }
+    .hero-title {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #0f172a;
+      margin: 0 0 16px;
+    }
+    .hero-title-accent {
+      display: inline-block;
+      background: linear-gradient(135deg, #11675d, #0d9488, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .hero-advanced .hero-copy {
+      font-size: 16px;
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+
+    .hero-search-bar {
+      display: flex;
+      gap: 8px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(17, 103, 93, 0.15);
+      border: 1px solid rgba(17, 103, 93, 0.1);
+      margin-bottom: 20px;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-search-input-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .hero-search-icon {
+      position: absolute;
+      right: 14px;
+      font-size: 16px;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    [dir="rtl"] .hero-search-icon { right: auto; left: 14px; }
+    .hero-search-input {
+      width: 100%;
+      padding: 12px 40px;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      font-family: inherit;
+      color: #0f172a;
+      outline: none;
+    }
+    .hero-search-input::placeholder { color: #94a3b8; }
+    .hero-search-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 22px;
+      background: linear-gradient(135deg, #11675d, #0d9488);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .hero-search-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(17, 103, 93, 0.35);
+    }
+
+    .hero-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    .hero-quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 14px;
+      background: #fff;
+      color: #475569;
+      border: 1px solid rgba(17, 103, 93, 0.15);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .hero-quick-chip:hover {
+      background: rgba(17, 103, 93, 0.08);
+      color: #11675d;
+      border-color: rgba(17, 103, 93, 0.3);
+      transform: translateY(-1px);
+    }
+    .hero-quick-chip-cta {
+      background: linear-gradient(135deg, #11675d, #0d9488);
+      color: #fff;
+      border-color: transparent;
+    }
+    .hero-quick-chip-cta:hover {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #fff;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(17, 103, 93, 0.12);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: #11675d;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .hero-orb-three {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15), transparent 70%);
+      bottom: -50px;
+      right: 20%;
+      pointer-events: none;
+    }
+
+    /* === Search Panel === */
     .search-panel {
       background: linear-gradient(135deg, rgba(17, 103, 93, 0.08), rgba(56, 189, 248, 0.05));
       border: 1px solid rgba(17, 103, 93, 0.15);
@@ -178,6 +380,14 @@
       .search-panel { padding: 18px; }
       .search-input-wrapper input { font-size: 16px; }
     }
+    @media (max-width: 640px) {
+      .hero-advanced { padding: 50px 0 40px; }
+      .hero-search-bar { flex-direction: column; }
+      .hero-search-btn { width: 100%; justify-content: center; }
+      .hero-stats { gap: 8px; }
+      .hero-stat-num { font-size: 18px; }
+      .hero-stat-label { font-size: 10px; }
+    }
   </style>
 
   <script defer src="js/i18n.js"></script>
@@ -204,14 +414,61 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero hero-advanced">
       <div class="container hero-content">
-        <p class="eyebrow" data-i18n="heroEyebrow">YOUR NEIGHBORHOOD, DISCOVERED</p>
-        <h1 data-i18n="heroTitle">Find the right local business</h1>
-        <p class="hero-copy" data-i18n="heroCopy">Discover trusted shops, cafés, restaurants, and services around Tehran.</p>
-        <a class="text-link hero-link" href="#search-section"><span data-i18n="browseAll">Browse all businesses</span><span aria-hidden="true"> ↓</span></a>
+        <p class="eyebrow hero-eyebrow">
+          <span class="hero-dot"></span>
+          <span data-i18n="heroEyebrow">YOUR NEIGHBORHOOD, DISCOVERED</span>
+        </p>
+        <h1 class="hero-title">
+          <span data-i18n="heroTitleLine1">در فهرست جست‌وجو کنید</span><br>
+          <span class="hero-title-accent" data-i18n="heroTitleLine2">کسب‌وکار محلی مناسبتان</span><br>
+          <span data-i18n="heroTitleLine3">را همین نزدیکی پیدا کنید.</span>
+        </h1>
+        <p class="hero-copy" data-i18n="heroCopy">تهران، ایران — کشف کسب‌وکارهای محلی، کافه‌ها، رستوران‌ها و خدمات در یک نگاه.</p>
+
+        <div class="hero-search-bar">
+          <div class="hero-search-input-wrap">
+            <span class="hero-search-icon">🔍</span>
+            <input
+              id="hero-search"
+              type="search"
+              class="hero-search-input"
+              placeholder="جستجو در نام، آدرس، دسته‌بندی..."
+              autocomplete="off"
+            >
+          </div>
+          <button type="button" class="hero-search-btn" id="hero-search-btn">
+            <span>جستجو</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="hero-quick-links">
+          <a href="#search-section" class="hero-quick-chip">🗺️ بر اساس استان</a>
+          <a href="#search-section" class="hero-quick-chip">🏙️ بر اساس شهر</a>
+          <a href="#search-section" class="hero-quick-chip">🏷️ بر اساس دسته</a>
+          <a href="advertise.html" class="hero-quick-chip hero-quick-chip-cta">➕ ثبت کسب‌وکار</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="hero-stat-count">—</div>
+            <div class="hero-stat-label" data-i18n="heroStatBusinesses">کسب‌وکار</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">۳۱</div>
+            <div class="hero-stat-label" data-i18n="heroStatProvinces">استان</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">۱۰۰+</div>
+            <div class="hero-stat-label" data-i18n="heroStatCategories">دسته‌بندی</div>
+          </div>
+        </div>
       </div>
-      <div class="hero-orb hero-orb-one" aria-hidden="true"></div><div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-three" aria-hidden="true"></div>
     </section>
 
     <section class="section container" id="search-section">
@@ -713,12 +970,42 @@
           const data = await res.json();
           console.log("[loadAll] received:", Array.isArray(data) ? data.length : typeof data, "items");
           state.all = Array.isArray(data) ? data : [];
+          updateHeroStat();
           applyFilters();
         } catch (e) {
           console.error("[loadAll] error:", e);
           showToast("خطا در دریافت داده: " + e.message, "error");
           el.grid.innerHTML = "";
           el.empty.hidden = false;
+        }
+      }
+
+      function updateHeroStat() {
+        const stat = document.getElementById("hero-stat-count");
+        if (!stat) return;
+        stat.textContent = state.all.length > 0 ? state.all.length.toLocaleString("fa-IR") : "—";
+      }
+
+      function wireHeroSearch() {
+        const heroInput = document.getElementById("hero-search");
+        const heroBtn = document.getElementById("hero-search-btn");
+        const mainInput = document.getElementById("search-query");
+
+        function runHeroSearch() {
+          if (!heroInput || !mainInput) return;
+          const q = heroInput.value.trim();
+          mainInput.value = q;
+          state.query = q.toLowerCase();
+          state.page = 1;
+          applyFilters();
+          document.getElementById("search-section").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        if (heroBtn) heroBtn.addEventListener("click", runHeroSearch);
+        if (heroInput) {
+          heroInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); runHeroSearch(); }
+          });
         }
       }
 
@@ -746,6 +1033,7 @@
       function boot() {
         populateCategories();
         initTomSelect();
+        wireHeroSearch();
         loadAll();
         const y = document.getElementById("current-year");
         if (y) y.textContent = new Date().getFullYear();
