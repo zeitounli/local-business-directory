@@ -25,6 +25,52 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.default.min.css" rel="stylesheet">
   <script defer src="js/i18n.js"></script>
+
+  <style>
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+    }
+    .toast {
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: auto;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toast.success { background: #16a34a; }
+    .toast.error { background: #dc2626; }
+    .toast.info { background: #2563eb; }
+
+    /* Auto-save status */
+    #autosave-status {
+      display: inline-block;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-right: 8px;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -42,7 +88,11 @@
     <h1 data-i18n="advertiseTitle">ثبت کسب‌وکار در ویترین محلی</h1>
     <p data-i18n="advertiseCopy">اطلاعات کسب‌وکار خود را وارد کنید تا در سایت نمایش داده شود.</p>
 
-    <form id="advertise-form" class="form-card">
+    <div style="text-align:left;margin-bottom:8px;">
+      <span id="autosave-status">💾 ذخیره‌ی خودکار فعال</span>
+    </div>
+
+    <form id="advertise-form" class="form-card" autocomplete="off">
       <!-- === دسته‌بندی (اجباری) === -->
       <label for="category">دسته‌بندی *</label>
       <select id="category" name="category" required placeholder="جستجو یا انتخاب دسته...">
@@ -229,7 +279,7 @@
         </optgroup>
       </select>
 
-      <!-- === نام کسب‌وکار (اختیاری — از دسته‌بندی پر می‌شود) === -->
+      <!-- === نام کسب‌وکار (اختیاری) === -->
       <label for="name_fa">نام کسب‌وکار (فارسی) — اختیاری</label>
       <input id="name_fa" name="name_fa" maxlength="160" placeholder="اگر خالی باشد، از دسته‌بندی پر می‌شود">
 
@@ -273,7 +323,7 @@
         <option value="آذربایجان غربی">آذربایجان غربی</option>
       </select>
 
-      <!-- === شهر (وابسته به استان — اجباری) === -->
+      <!-- === شهر === -->
       <label for="city_fa">شهر (فارسی) *</label>
       <select id="city_fa" name="city_fa" required>
         <option value="">ابتدا استان را انتخاب کنید</option>
@@ -292,7 +342,7 @@
       <!-- === نقشه و GPS === -->
       <label>موقعیت روی نقشه</label>
       <p class="hint" style="font-size:12px;color:#666;margin:4px 0 8px;">
-        روی نقشه کلیک کنید یا دکمه‌ی «📍 موقعیت فعلی من» را بزنید. آدرس خودکار پر می‌شود.
+        روی نقشه کلیک کنید یا دکمه‌ی «📍 موقعیت فعلی من» را بزنید. آدرس خودکار پر و فرم ذخیره می‌شود.
       </p>
       <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
         <button type="button" id="gps-btn" style="padding:8px 12px;background:#16a34a;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit;">
@@ -325,6 +375,9 @@
     <p id="form-status" class="form-status" role="status" hidden></p>
   </main>
 
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
 
@@ -332,6 +385,7 @@
     (function () {
       "use strict";
       const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
+      const AUTOSAVE_KEY = "lbd_autosave_v1";
 
       const CATEGORY_FA = {
         "Restaurant": "رستوران", "Fast Food": "فست‌فود", "Café": "کافه", "Coffee Shop": "قهوه‌فروشی", "Tea House": "چای‌خانه", "Juice & Ice Cream": "آبمیوه و بستنی", "Pastry Shop": "قنادی", "Bakery": "نانوایی", "Kebab House": "کبابی", "Pizza Shop": "پیتزا فروشی", "Sandwich Shop": "ساندویچ فروشی", "Rice Store": "برنج‌فروشی", "Grocery Store": "خواربار فروشی", "Supermarket": "سوپرمارکت", "Fruits & Vegetables": "میوه و سبزی‌فروشی", "Butcher": "قصابی", "Poultry & Fish": "مرغ و ماهی فروشی", "Dairy Shop": "لبنیات فروشی", "Herbal Shop": "عطاری", "Spice Shop": "ادویه‌فروشی", "Nuts & Dried Fruits": "خشکبار فروشی", "Beverage Store": "نوشیدنی فروشی",
@@ -346,7 +400,6 @@
         "Workshop": "کارگاه تولیدی", "Wood Workshop": "کارگاه چوب", "Metal Workshop": "کارگاه فلز", "Sewing Workshop": "کارگاه خیاطی", "Shoe Workshop": "کارگاه کفش", "Gold Workshop": "کارگاه طلا", "Pottery Workshop": "کارگاه سفال", "Glass Workshop": "کارگاه شیشه", "Electrical Workshop": "کارگاه برق", "Plumbing Workshop": "کارگاه لوله‌کشی", "Welding Workshop": "کارگاه جوشکاری", "Printing Workshop": "کارگاه چاپ", "Carpet Weaving": "کارگاه قالی‌بافی"
       };
 
-      // === نگاشت استان → شهرها ===
       const PROVINCE_CITIES = {
         "تهران": ["تهران", "اسلامشهر", "شهریار", "ورامین", "ری", "پاکدشت", "دماوند", "فیروزکوه", "رباط‌کریم", "پیشوا"],
         "اصفهان": ["اصفهان", "کاشان", "نجف‌آباد", "خمینی‌شهر", "شهرضا", "شاهین‌شهر", "فولادشهر", "زرین‌شهر"],
@@ -395,6 +448,7 @@
 
       const form = document.getElementById("advertise-form");
       const status = document.getElementById("form-status");
+      const autosaveStatus = document.getElementById("autosave-status");
       const latInput = document.getElementById("lat");
       const lngInput = document.getElementById("lng");
       const locationStatus = document.getElementById("location-status");
@@ -407,7 +461,6 @@
       const nameEnInput = document.getElementById("name_en");
       const categorySelect = document.getElementById("category");
 
-      // === Tom Select ===
       let tomSelectInstance = null;
       if (typeof TomSelect !== "undefined") {
         tomSelectInstance = new TomSelect("#category", {
@@ -418,6 +471,85 @@
           searchField: ["text"],
           dropdownParent: "body"
         });
+      }
+
+      // === Toast ===
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => toast.classList.add("show"), 10);
+        setTimeout(() => {
+          toast.classList.remove("show");
+          setTimeout(() => toast.remove(), 300);
+        }, 2500);
+      }
+
+      // === Auto-save در localStorage ===
+      let autosaveTimer = null;
+      function scheduleAutosave() {
+        if (autosaveTimer) clearTimeout(autosaveTimer);
+        autosaveTimer = setTimeout(() => {
+          saveToLocalStorage();
+          autosaveStatus.textContent = "💾 ذخیره شد (" + new Date().toLocaleTimeString("fa-IR") + ")";
+        }, 500);
+      }
+
+      function saveToLocalStorage() {
+        try {
+          const fd = new FormData(form);
+          const data = {};
+          fd.forEach((v, k) => { data[k] = v; });
+          data.lat = latInput.value;
+          data.lng = lngInput.value;
+          data._savedAt = Date.now();
+          localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(data));
+        } catch (e) {
+          console.warn("Autosave failed:", e);
+        }
+      }
+
+      function restoreFromLocalStorage() {
+        try {
+          const raw = localStorage.getItem(AUTOSAVE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          // فیلدها
+          Object.keys(data).forEach(key => {
+            if (key === "lat" || key === "lng" || key === "_savedAt") return;
+            const el = form.elements[key];
+            if (el) {
+              if (el.type === "checkbox" || el.type === "radio") {
+                el.checked = data[key];
+              } else {
+                el.value = data[key] || "";
+              }
+            }
+          });
+          // Province → cities
+          if (data.province) {
+            provinceSelect.value = data.province;
+            updateCities();
+            if (data.city_fa) cityFaSelect.value = data.city_fa;
+          }
+          // Tom Select
+          if (data.category && tomSelectInstance) {
+            tomSelectInstance.setValue(data.category);
+          }
+          // Map marker
+          if (data.lat && data.lng) {
+            const lat = parseFloat(data.lat);
+            const lng = parseFloat(data.lng);
+            if (map && !marker) {
+              setMarker(lat, lng);
+              map.setView([lat, lng], 15);
+            }
+          }
+        } catch (e) {
+          console.warn("Restore failed:", e);
+        }
       }
 
       // === استان → شهر ===
@@ -436,27 +568,35 @@
         });
       }
 
-      provinceSelect.addEventListener("change", updateCities);
+      provinceSelect.addEventListener("change", () => {
+        updateCities();
+        scheduleAutosave();
+        tryAutoSubmit();
+      });
 
-      // === شهر فارسی → شهر انگلیسی ===
       cityFaSelect.addEventListener("change", () => {
         const cityFa = cityFaSelect.value;
         if (cityFa && CITY_EN[cityFa]) {
           cityEnInput.value = CITY_EN[cityFa];
         }
+        scheduleAutosave();
+        tryAutoSubmit();
       });
 
-      // === نام خودکار از دسته‌بندی ===
+      cityEnInput.addEventListener("input", () => { scheduleAutosave(); tryAutoSubmit(); });
+
       categorySelect.addEventListener("change", () => {
         const catEn = categorySelect.value;
         const catFa = CATEGORY_FA[catEn] || catEn;
-        if (!nameFaInput.value.trim() && catFa) {
-          nameFaInput.value = catFa;
-        }
-        if (!nameEnInput.value.trim() && catEn) {
-          nameEnInput.value = catEn;
-        }
+        if (!nameFaInput.value.trim() && catFa) nameFaInput.value = catFa;
+        if (!nameEnInput.value.trim() && catEn) nameEnInput.value = catEn;
+        scheduleAutosave();
+        tryAutoSubmit();
       });
+
+      // === Auto-save برای همه فیلدها ===
+      form.addEventListener("input", scheduleAutosave);
+      form.addEventListener("change", scheduleAutosave);
 
       // === نقشه ===
       let map = null;
@@ -474,6 +614,8 @@
           setMarker(e.latlng.lat, e.latlng.lng);
           reverseGeocode(e.latlng.lat, e.latlng.lng);
         });
+
+        restoreFromLocalStorage();
       }
 
       function setMarker(lat, lng) {
@@ -483,9 +625,11 @@
         lngInput.value = lng.toFixed(6);
         locationStatus.textContent = `📍 موقعیت: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
         locationStatus.style.color = "#22c55e";
+        scheduleAutosave();
+        tryAutoSubmit();
       }
 
-      // === Reverse Geocoding (مختصات → آدرس) ===
+      // === Reverse Geocoding ===
       async function reverseGeocode(lat, lng) {
         try {
           const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=fa,en`;
@@ -493,13 +637,14 @@
           const data = await res.json();
           if (data && data.display_name) {
             addressFaInput.value = data.display_name;
-            // تلاش برای آدرس انگلیسی
-            const urlEn = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=en`;
-            const resEn = await fetch(urlEn);
-            const dataEn = await resEn.json();
-            if (dataEn && dataEn.display_name) {
-              addressEnInput.value = dataEn.display_name;
-            }
+            scheduleAutosave();
+          }
+          const urlEn = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=en`;
+          const resEn = await fetch(urlEn);
+          const dataEn = await resEn.json();
+          if (dataEn && dataEn.display_name) {
+            addressEnInput.value = dataEn.display_name;
+            scheduleAutosave();
           }
         } catch (e) {
           console.warn("Reverse geocode failed:", e);
@@ -509,8 +654,7 @@
       // === GPS ===
       document.getElementById("gps-btn").addEventListener("click", () => {
         if (!navigator.geolocation) {
-          locationStatus.textContent = "❌ مرورگر از GPS پشتیبانی نمی‌کند";
-          locationStatus.style.color = "#ef4444";
+          showToast("❌ مرورگر از GPS پشتیبانی نمی‌کند", "error");
           return;
         }
         locationStatus.textContent = "⏳ در حال دریافت موقعیت...";
@@ -527,6 +671,7 @@
           (err) => {
             locationStatus.textContent = "❌ خطا در GPS: " + err.message;
             locationStatus.style.color = "#ef4444";
+            showToast("❌ خطا در دریافت موقعیت", "error");
           },
           { enableHighAccuracy: true, timeout: 10000 }
         );
@@ -538,6 +683,7 @@
         lngInput.value = "";
         locationStatus.textContent = "موقعیت پاک شد";
         locationStatus.style.color = "#94a3b8";
+        scheduleAutosave();
       });
 
       if (document.readyState === "loading") {
@@ -546,7 +692,73 @@
         initMap();
       }
 
-      // === ارسال فرم ===
+      // === Auto-submit به Worker ===
+      let submitLock = false;
+      async function tryAutoSubmit() {
+        if (submitLock) return;
+
+        const catEn = categorySelect.value;
+        const province = provinceSelect.value;
+        const cityFa = cityFaSelect.value;
+        const cityEn = cityEnInput.value.trim();
+
+        // شرط: فقط اگر همه‌ی فیلدهای اجباری + مختصات پر باشند
+        if (!catEn || !province || !cityFa || !cityEn || !latInput.value || !lngInput.value) {
+          return;
+        }
+
+        submitLock = true;
+        showToast("⏳ در حال ارسال خودکار...", "info");
+
+        const fd = new FormData(form);
+        const tags = String(fd.get("tags") || "").split(",").map(t => t.trim()).filter(Boolean);
+        const categoryFa = CATEGORY_FA[catEn] || catEn;
+        const nameFa = String(fd.get("name_fa") || "").trim() || categoryFa;
+        const nameEn = String(fd.get("name_en") || "").trim() || catEn;
+
+        const payload = {
+          city: { fa: cityFa, en: cityEn },
+          province,
+          phone: String(fd.get("phone") || "").trim(),
+          rating: 0,
+          tags,
+          lat: parseFloat(latInput.value),
+          lng: parseFloat(lngInput.value),
+          fa: {
+            name: nameFa,
+            category: categoryFa,
+            address: String(fd.get("address_fa") || "").trim() || "—",
+            description: String(fd.get("description_fa") || "").trim(),
+            tags
+          },
+          en: {
+            name: nameEn,
+            category: catEn,
+            address: String(fd.get("address_en") || "").trim() || "—",
+            description: String(fd.get("description_en") || "").trim(),
+            tags
+          }
+        };
+
+        try {
+          const res = await fetch(WORKER_URL + "/api/businesses/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "خطا در ارسال");
+          showToast("✅ کسب‌وکار خودکار ثبت شد!", "success");
+          // پاک کردن localStorage بعد از موفقیت
+          localStorage.removeItem(AUTOSAVE_KEY);
+        } catch (err) {
+          showToast("خطا: " + err.message, "error");
+        } finally {
+          submitLock = false;
+        }
+      }
+
+      // === ارسال دستی ===
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         status.hidden = true;
@@ -555,7 +767,6 @@
         const tags = String(fd.get("tags") || "").split(",").map(t => t.trim()).filter(Boolean);
         const categoryEn = String(fd.get("category") || "");
         const categoryFa = CATEGORY_FA[categoryEn] || categoryEn;
-
         const nameFa = String(fd.get("name_fa") || "").trim() || categoryFa;
         const nameEn = String(fd.get("name_en") || "").trim() || categoryEn;
 
@@ -594,18 +805,15 @@
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || "خطا در ارسال");
-          status.textContent = "✅ کسب‌وکار شما ثبت شد. به‌زودی در سایت نمایش داده می‌شود.";
-          status.style.color = "green";
-          status.hidden = false;
+          showToast("✅ کسب‌وکار شما ثبت شد!", "success");
+          localStorage.removeItem(AUTOSAVE_KEY);
           form.reset();
           if (tomSelectInstance) tomSelectInstance.clear();
           if (marker) { map.removeLayer(marker); marker = null; }
           locationStatus.textContent = "";
           updateCities();
         } catch (err) {
-          status.textContent = "خطا: " + err.message;
-          status.style.color = "red";
-          status.hidden = false;
+          showToast("خطا: " + err.message, "error");
         }
       });
     })();
