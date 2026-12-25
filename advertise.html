@@ -27,7 +27,6 @@
   <script defer src="js/i18n.js"></script>
 
   <style>
-    /* Toast */
     #toast-container {
       position: fixed;
       bottom: 20px;
@@ -55,15 +54,11 @@
       max-width: 90%;
       text-align: center;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
     .toast.success { background: #16a34a; }
     .toast.error { background: #dc2626; }
     .toast.info { background: #2563eb; }
 
-    /* Auto-save status */
     #autosave-status {
       display: inline-block;
       font-size: 12px;
@@ -279,14 +274,12 @@
         </optgroup>
       </select>
 
-      <!-- === نام کسب‌وکار (اختیاری) === -->
       <label for="name_fa">نام کسب‌وکار (فارسی) — اختیاری</label>
       <input id="name_fa" name="name_fa" maxlength="160" placeholder="اگر خالی باشد، از دسته‌بندی پر می‌شود">
 
       <label for="name_en">نام کسب‌وکار (English) — اختیاری</label>
       <input id="name_en" name="name_en" maxlength="160" placeholder="If empty, will be filled from category">
 
-      <!-- === استان (اجباری) === -->
       <label for="province">استان *</label>
       <select id="province" name="province" required>
         <option value="">انتخاب کنید</option>
@@ -323,7 +316,6 @@
         <option value="آذربایجان غربی">آذربایجان غربی</option>
       </select>
 
-      <!-- === شهر === -->
       <label for="city_fa">شهر (فارسی) *</label>
       <select id="city_fa" name="city_fa" required>
         <option value="">ابتدا استان را انتخاب کنید</option>
@@ -332,14 +324,12 @@
       <label for="city_en">شهر (English) *</label>
       <input id="city_en" name="city_en" maxlength="100" required>
 
-      <!-- === آدرس (اختیاری — از نقشه پر می‌شود) === -->
       <label for="address_fa">آدرس (فارسی) — اختیاری</label>
       <textarea id="address_fa" name="address_fa" maxlength="500" placeholder="با کلیک روی نقشه، خودکار پر می‌شود"></textarea>
 
       <label for="address_en">آدرس (English) — اختیاری</label>
       <textarea id="address_en" name="address_en" maxlength="500" placeholder="Auto-filled from map click"></textarea>
 
-      <!-- === نقشه و GPS === -->
       <label>موقعیت روی نقشه</label>
       <p class="hint" style="font-size:12px;color:#666;margin:4px 0 8px;">
         روی نقشه کلیک کنید یا دکمه‌ی «📍 موقعیت فعلی من» را بزنید. آدرس خودکار پر و فرم ذخیره می‌شود.
@@ -375,7 +365,6 @@
     <p id="form-status" class="form-status" role="status" hidden></p>
   </main>
 
-  <!-- Toast Container -->
   <div id="toast-container"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -473,7 +462,6 @@
         });
       }
 
-      // === Toast ===
       function showToast(message, type = "info") {
         const container = document.getElementById("toast-container");
         const toast = document.createElement("div");
@@ -487,7 +475,6 @@
         }, 2500);
       }
 
-      // === Auto-save در localStorage ===
       let autosaveTimer = null;
       function scheduleAutosave() {
         if (autosaveTimer) clearTimeout(autosaveTimer);
@@ -516,7 +503,6 @@
           const raw = localStorage.getItem(AUTOSAVE_KEY);
           if (!raw) return;
           const data = JSON.parse(raw);
-          // فیلدها
           Object.keys(data).forEach(key => {
             if (key === "lat" || key === "lng" || key === "_savedAt") return;
             const el = form.elements[key];
@@ -528,17 +514,14 @@
               }
             }
           });
-          // Province → cities
           if (data.province) {
             provinceSelect.value = data.province;
             updateCities();
             if (data.city_fa) cityFaSelect.value = data.city_fa;
           }
-          // Tom Select
           if (data.category && tomSelectInstance) {
             tomSelectInstance.setValue(data.category);
           }
-          // Map marker
           if (data.lat && data.lng) {
             const lat = parseFloat(data.lat);
             const lng = parseFloat(data.lng);
@@ -552,7 +535,6 @@
         }
       }
 
-      // === استان → شهر ===
       function updateCities() {
         const province = provinceSelect.value;
         cityFaSelect.innerHTML = '<option value="">انتخاب کنید</option>';
@@ -594,11 +576,9 @@
         tryAutoSubmit();
       });
 
-      // === Auto-save برای همه فیلدها ===
       form.addEventListener("input", scheduleAutosave);
       form.addEventListener("change", scheduleAutosave);
 
-      // === نقشه ===
       let map = null;
       let marker = null;
 
@@ -629,7 +609,6 @@
         tryAutoSubmit();
       }
 
-      // === Reverse Geocoding ===
       async function reverseGeocode(lat, lng) {
         try {
           const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=fa,en`;
@@ -651,7 +630,6 @@
         }
       }
 
-      // === GPS ===
       document.getElementById("gps-btn").addEventListener("click", () => {
         if (!navigator.geolocation) {
           showToast("❌ مرورگر از GPS پشتیبانی نمی‌کند", "error");
@@ -692,7 +670,6 @@
         initMap();
       }
 
-      // === Auto-submit به Worker ===
       let submitLock = false;
       async function tryAutoSubmit() {
         if (submitLock) return;
@@ -702,7 +679,6 @@
         const cityFa = cityFaSelect.value;
         const cityEn = cityEnInput.value.trim();
 
-        // شرط: فقط اگر همه‌ی فیلدهای اجباری + مختصات پر باشند
         if (!catEn || !province || !cityFa || !cityEn || !latInput.value || !lngInput.value) {
           return;
         }
@@ -749,7 +725,6 @@
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || "خطا در ارسال");
           showToast("✅ کسب‌وکار خودکار ثبت شد!", "success");
-          // پاک کردن localStorage بعد از موفقیت
           localStorage.removeItem(AUTOSAVE_KEY);
         } catch (err) {
           showToast("خطا: " + err.message, "error");
@@ -758,7 +733,6 @@
         }
       }
 
-      // === ارسال دستی ===
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         status.hidden = true;
