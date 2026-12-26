@@ -28,12 +28,13 @@
         <h2 data-i18n="contactTitle">Let's get in touch</h2>
         <p><a data-config-email href="mailto:YOUR_REAL_EMAIL@example.com">YOUR_REAL_EMAIL@example.com</a><br><a data-config-phone href="tel:+98">+98...</a></p>
       </div>
-      <form class="form-card" id="contact-form">
-        <label for="contact-name" data-i18n="yourNameLabel">Your name</label><input id="contact-name" name="name" required autocomplete="name">
-        <label for="contact-email" data-i18n="emailLabel">Email address</label><input id="contact-email" name="email" type="email" required autocomplete="email">
-        <label for="contact-message" data-i18n="messageLabel">Message</label><textarea id="contact-message" name="message" rows="5" required></textarea>
+      <form class="form-card" id="contact-form" novalidate>
+        <label for="contact-name" data-i18n="yourNameLabel">Your name</label><input id="contact-name" name="name" required maxlength="100" autocomplete="name">
+        <label for="contact-email" data-i18n="emailLabel">Email address</label><input id="contact-email" name="email" type="email" required maxlength="254" autocomplete="email">
+        <label for="contact-message" data-i18n="messageLabel">Message</label><textarea id="contact-message" name="message" rows="5" required maxlength="3000"></textarea>
+        <div class="hp-field" aria-hidden="true"><label for="contact-website">Website</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <button class="button button-primary" type="submit" data-i18n="sendMessage">Send message</button>
-        <p class="form-note" data-i18n="staticFormNote">This demo has no submission server; your information is not sent or stored.</p>
+        <p class="form-note" data-i18n="contactFormNote">Your details are only used to reply to your message.</p>
         <p class="form-status" id="contact-status" role="status" hidden></p>
       </form>
     </section>

@@ -130,4 +130,4 @@ MIT. See [`LICENSE`](LICENSE).
 
 ## Contact
 
-For project questions, use the email address shown on the [contact page](contact.html). That address and the site's other contact details are configured in [`config.json`](config.json).
+For project questions, use the email address shown on the [contact page](contact.html). That address and the site's other contact details are configured in [`config.json`](config.json). The contact form posts to the Cloudflare Worker at `/api/contact`, which validates the message and appends it to `data/contact-messages.json`; deploy the Worker (`cd worker && npx wrangler deploy`) and make sure `GITHUB_TOKEN` is set for the form to save messages. The repository is public, so saved messages are publicly readable.

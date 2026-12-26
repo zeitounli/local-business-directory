@@ -1,6 +1,13 @@
 (function () {
   "use strict";
 
+  const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
+  const CONTACT_FIELD_ERRORS = {
+    name: "contactErrorName",
+    email: "contactErrorEmail",
+    message: "contactErrorMessage"
+  };
+
   const categoryKeys = {
     "Auto Parts": "categoryAutoParts",
     "Auto Repair": "categoryAutoRepair",
@@ -237,17 +244,97 @@
     });
   }
 
+  function setFormStatus(form, key, isError) {
+    const status = form.querySelector(".form-status");
+    if (!status) return;
+    status.dataset.i18n = key;
+    status.textContent = I18N.t(key);
+    status.hidden = false;
+    status.classList.toggle("is-error", Boolean(isError));
+    status.setAttribute("role", isError ? "alert" : "status");
+  }
+
   function initializeForms() {
-    ["contact-form", "advertise-form"].forEach(function (id) {
-      const form = document.getElementById(id);
-      if (!form) return;
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        const status = form.querySelector(".form-status");
-        status.dataset.i18n = "formNotSent";
-        status.hidden = false;
-        I18N.apply();
-      });
+    const form = document.getElementById("contact-form");
+    if (!form) return;
+    const submitButton = form.querySelector('button[type="submit"]');
+    const fields = {
+      name: form.elements.namedItem("name"),
+      email: form.elements.namedItem("email"),
+      message: form.elements.namedItem("message")
+    };
+    const honeypot = form.elements.namedItem("website");
+    let inFlight = false;
+
+    function value(field) {
+      return field && typeof field.value === "string" ? field.value.trim() : "";
+    }
+
+    function clientValidationKey() {
+      const name = value(fields.name);
+      if (name.length < 2 || name.length > 100) return "contactErrorName";
+      const email = value(fields.email);
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return "contactErrorEmail";
+      const message = value(fields.message);
+      if (message.length < 2 || message.length > 3000) return "contactErrorMessage";
+      return "";
+    }
+
+    function setBusy(busy) {
+      inFlight = busy;
+      form.setAttribute("aria-busy", String(busy));
+      if (!submitButton) return;
+      submitButton.disabled = busy;
+      const key = busy ? "contactSending" : "sendMessage";
+      submitButton.dataset.i18n = key;
+      submitButton.textContent = I18N.t(key);
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (inFlight) return;
+      const problem = clientValidationKey();
+      if (problem) {
+        setFormStatus(form, problem, true);
+        return;
+      }
+      setBusy(true);
+      setFormStatus(form, "contactSending", false);
+      try {
+        const response = await fetch(WORKER_URL + "/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: value(fields.name),
+            email: value(fields.email),
+            message: value(fields.message),
+            website: value(honeypot),
+            language: I18N.getLanguage()
+          })
+        });
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (error) {
+          result = null;
+        }
+        if (response.ok && result && result.ok) {
+          form.reset();
+          setFormStatus(form, "contactSuccess", false);
+        } else if (response.status === 400 && result && CONTACT_FIELD_ERRORS[result.field]) {
+          setFormStatus(form, CONTACT_FIELD_ERRORS[result.field], true);
+        } else if (response.status === 429) {
+          setFormStatus(form, "contactErrorRate", true);
+        } else if (response.status === 404 || response.status === 503) {
+          setFormStatus(form, "contactErrorUnavailable", true);
+        } else {
+          setFormStatus(form, "contactErrorGeneric", true);
+        }
+      } catch (error) {
+        setFormStatus(form, "contactErrorNetwork", true);
+      } finally {
+        setBusy(false);
+      }
     });
   }
 

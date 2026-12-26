@@ -1,6 +1,7 @@
 const ALLOWED_ORIGIN = "https://zeitounli.github.io";
 const DATA_PATH = "data/businesses.json";
 const PENDING_PATH = "data/pending-submissions.json";
+const CONTACT_PATH = "data/contact-messages.json";
 const MAX_BODY_BYTES = 65536;
 
 class RequestError extends Error {
@@ -331,6 +332,164 @@ async function submitBusiness(request, env) {
   return jsonResponse({ ok: true, id: business.id }, 201);
 }
 
+// ---- Contact form -----------------------------------------------------------
+// Messages are appended to data/contact-messages.json with the same optimistic
+// GitHub Contents API pattern as addBusiness (fresh read + pull-SHA + retry).
+const CONTACT_LIMITS = { name: 100, email: 254, phone: 30, message: 3000 };
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_PATTERN = /^\+?[0-9][0-9\s\-()]{6,24}$/;
+const CONTACT_RATE_WINDOW_MS = 10 * 60 * 1000;
+const CONTACT_DEFAULT_RATE_LIMIT = 5;
+const contactRateBuckets = new Map();
+
+function contactRateLimit(env) {
+  const value = Number(env.CONTACT_RATE_LIMIT);
+  return Number.isFinite(value) && value > 0 ? Math.floor(value) : CONTACT_DEFAULT_RATE_LIMIT;
+}
+
+// Best-effort per-isolate throttle keyed by Cloudflare's client IP header.
+function contactRateLimited(request, env) {
+  const limit = contactRateLimit(env);
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const now = Date.now();
+  const bucket = contactRateBuckets.get(ip);
+  if (!bucket || now - bucket.start >= CONTACT_RATE_WINDOW_MS) {
+    contactRateBuckets.set(ip, { start: now, count: 1 });
+    if (contactRateBuckets.size > 5000) {
+      for (const [key, entry] of contactRateBuckets) {
+        if (now - entry.start >= CONTACT_RATE_WINDOW_MS) contactRateBuckets.delete(key);
+      }
+    }
+    return false;
+  }
+  if (bucket.count >= limit) return true;
+  bucket.count += 1;
+  return false;
+}
+
+function cleanContactText(value) {
+  return String(value).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
+}
+
+function validateContactInput(input) {
+  const raw = (name) => (typeof input[name] === "string" ? cleanContactText(input[name]) : "");
+  const name = raw("name");
+  if (name.length < 2 || name.length > CONTACT_LIMITS.name) {
+    return { field: "name", error: "Please enter your name (2 to 100 characters)." };
+  }
+  const email = raw("email");
+  if (email.length > CONTACT_LIMITS.email || !EMAIL_PATTERN.test(email)) {
+    return { field: "email", error: "Please enter a valid email address." };
+  }
+  const phone = raw("phone");
+  if (phone && (phone.length > CONTACT_LIMITS.phone || !PHONE_PATTERN.test(phone))) {
+    return { field: "phone", error: "Please enter a valid phone number." };
+  }
+  const message = raw("message");
+  if (message.length < 2 || message.length > CONTACT_LIMITS.message) {
+    return { field: "message", error: "Please write a message between 2 and 3000 characters." };
+  }
+  const language = input.language === "en" ? "en" : "fa";
+  return { value: { name, email, phone, message, language } };
+}
+
+async function readContactMessages(env) {
+  const { repo, branch } = githubConfig(env);
+  const response = await fetch(
+    `https://api.github.com/repos/${repo}/contents/${CONTACT_PATH}?ref=${encodeURIComponent(branch)}`,
+    { headers: githubHeaders(env) }
+  );
+  if (response.status === 404) return { messages: [], sha: null, repo, branch };
+  if (!response.ok) {
+    const errText = await response.text().catch(() => "");
+    throw new Error(`GitHub read failed: HTTP ${response.status} — ${errText.slice(0, 300)}`);
+  }
+  const file = await response.json();
+  let contentText = null;
+  if (file.encoding === "base64" && typeof file.content === "string" && file.content.length > 0) {
+    contentText = decodeBase64Text(file.content);
+  }
+  if (!contentText) {
+    if (!file.sha) throw new Error(`GitHub did not return a blob SHA for ${CONTACT_PATH}.`);
+    const blobRes = await fetch(`https://api.github.com/repos/${repo}/git/blobs/${file.sha}`, {
+      headers: githubHeaders(env)
+    });
+    if (!blobRes.ok) {
+      const errText = await blobRes.text().catch(() => "");
+      throw new Error(`GitHub blob read failed: HTTP ${blobRes.status} — ${errText.slice(0, 300)}`);
+    }
+    const blob = await blobRes.json();
+    if (blob.encoding !== "base64" || typeof blob.content !== "string" || !blob.content) {
+      throw new Error("GitHub returned an unsupported contact message file format.");
+    }
+    contentText = decodeBase64Text(blob.content);
+  }
+  let messages;
+  try {
+    messages = JSON.parse(contentText);
+  } catch (error) {
+    throw new Error(`contact-messages.json is not valid JSON: ${error.message}`);
+  }
+  if (!Array.isArray(messages)) throw new Error("The contact message file must be a JSON array.");
+  return { messages, sha: file.sha, repo, branch };
+}
+
+async function saveContactMessage(env, record) {
+  for (let attempt = 1; attempt <= MAX_ADD_ATTEMPTS; attempt += 1) {
+    const current = await readContactMessages(env);
+    const updated = [...current.messages, record];
+    const body = {
+      message: `New contact message ${record.id}`,
+      content: encodeBase64(`${JSON.stringify(updated, null, 2)}\n`),
+      branch: current.branch
+    };
+    if (current.sha) body.sha = current.sha;
+    const response = await fetch(
+      `https://api.github.com/repos/${current.repo}/contents/${CONTACT_PATH}`,
+      { method: "PUT", headers: githubHeaders(env, true), body: JSON.stringify(body) }
+    );
+    if (response.ok) return { ok: true };
+    if (response.status === 409 || response.status === 422) {
+      if (attempt < MAX_ADD_ATTEMPTS) {
+        await new Promise((resolve) => setTimeout(resolve, 150 * attempt));
+        continue;
+      }
+      return { ok: false, status: 409, error: "The mailbox changed while saving. Please retry." };
+    }
+    const errText = await response.text().catch(() => "");
+    return { ok: false, status: 502, error: `GitHub could not save the message: HTTP ${response.status} — ${errText.slice(0, 300)}` };
+  }
+  return { ok: false, status: 409, error: "The mailbox changed while saving. Please retry." };
+}
+
+async function submitContact(request, env) {
+  if (!env.GITHUB_TOKEN) return jsonResponse({ error: "Contact form is not configured." }, 503);
+  const input = await readJson(request);
+  // Honeypot: bots that fill the hidden "website" field get a fake success.
+  if (typeof input.website === "string" && input.website.trim()) {
+    return jsonResponse({ ok: true }, 201);
+  }
+  if (contactRateLimited(request, env)) {
+    return jsonResponse(
+      { error: "Too many messages. Please wait a few minutes and try again." },
+      429,
+      { "Retry-After": String(Math.ceil(CONTACT_RATE_WINDOW_MS / 1000)) }
+    );
+  }
+  const validated = validateContactInput(input);
+  if (validated.error) {
+    return jsonResponse({ error: validated.error, field: validated.field }, 400);
+  }
+  const record = {
+    id: `msg-${crypto.randomUUID()}`,
+    ...validated.value,
+    createdAt: new Date().toISOString()
+  };
+  const saved = await saveContactMessage(env, record);
+  if (!saved.ok) return jsonResponse({ error: saved.error }, saved.status);
+  return jsonResponse({ ok: true, id: record.id }, 201);
+}
+
 async function readJson(request) {
   const length = Number(request.headers.get("Content-Length") || 0);
   if (length > MAX_BODY_BYTES) throw new RequestError("Request body is too large.", 413);
@@ -618,6 +777,11 @@ export default {
       }
       if (url.pathname === "/api/businesses/submit" && request.method === "POST") {
         const response = await submitBusiness(request, env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      if (url.pathname === "/api/contact" && request.method === "POST") {
+        const response = await submitContact(request, env);
         const body = await response.text();
         return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
       }
