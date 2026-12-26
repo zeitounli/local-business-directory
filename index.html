@@ -863,32 +863,37 @@
         state.city = getValue(el.city, tsCity);
         state.page = 1;
 
-        state.filtered = state.all.filter(b => {
-          if (state.province) {
-            const bp = b.province; const bpFa = (bp && bp.fa) ? bp.fa : bp;
-            if (bpFa !== state.province) return false;
-          }
-          if (state.city) {
-            const bc = b.city;
-            const bcFa = (bc && bc.fa) ? bc.fa : bc;
-            const bcEn = (bc && bc.en) ? bc.en : bc;
-            if (bcFa !== state.city && bcEn !== state.city) return false;
-          }
-          if (state.category) {
-            const bcat = (b.fa && b.fa.category) || (b.en && b.en.category) || "";
-            if (bcat !== state.category && bcat !== CATEGORY_FA[state.category]) return false;
-          }
-          if (state.query) {
-            const haystack = [
-              b.fa?.name, b.en?.name, b.fa?.category, b.en?.category,
-              b.fa?.address, b.en?.address, b.fa?.description, b.en?.description,
-              ...(b.fa?.tags || []), ...(b.en?.tags || []),
-              b.city?.fa, b.city?.en, b.province?.fa, b.province?.en, b.phone
-            ].filter(Boolean).join(" ").toLowerCase();
-            if (!haystack.includes(state.query)) return false;
-          }
-          return true;
-        });
+        if (!searchIndex || searchIndex.length !== state.all.length) {
+          buildSearchIndex();
+        }
+
+        const query = state.query;
+        const province = state.province;
+        const city = state.city;
+        const category = state.category;
+        const categoryFa = category ? CATEGORY_FA[category] : null;
+
+        state.filtered = searchIndex
+          .filter(item => {
+            const b = item.ref;
+            if (province) {
+              const bp = b.province; const bpFa = (bp && bp.fa) ? bp.fa : bp;
+              if (bpFa !== province) return false;
+            }
+            if (city) {
+              const bc = b.city;
+              const bcFa = (bc && bc.fa) ? bc.fa : bc;
+              const bcEn = (bc && bc.en) ? bc.en : bc;
+              if (bcFa !== city && bcEn !== city) return false;
+            }
+            if (category) {
+              const bcat = (b.fa && b.fa.category) || (b.en && b.en.category) || "";
+              if (bcat !== category && bcat !== categoryFa) return false;
+            }
+            if (query && !item.haystack.includes(query)) return false;
+            return true;
+          })
+          .map(item => item.ref);
 
         renderChips();
         render();
@@ -1015,6 +1020,20 @@
       const CACHE_KEY = "lbd_businesses_cache_v1";
       const CACHE_TTL = 24 * 60 * 60 * 1000;
 
+      let searchIndex = null;
+
+      function buildSearchIndex() {
+        searchIndex = state.all.map(b => ({
+          ref: b,
+          haystack: [
+            b.fa?.name, b.en?.name, b.fa?.category, b.en?.category,
+            b.fa?.address, b.en?.address, b.fa?.description, b.en?.description,
+            ...(b.fa?.tags || []), ...(b.en?.tags || []),
+            b.city?.fa, b.city?.en, b.province?.fa, b.province?.en, b.phone
+          ].filter(Boolean).join(" ").toLowerCase()
+        }));
+      }
+
       async function loadAll() {
         el.grid.innerHTML = Array(6).fill(0).map(() => `
           <div class="skeleton-card">
@@ -1032,6 +1051,7 @@
             const parsed = JSON.parse(cached);
             if (parsed && parsed.data && Array.isArray(parsed.data) && (Date.now() - parsed.ts) < CACHE_TTL) {
               state.all = parsed.data;
+              buildSearchIndex();
               updateHeroStat();
               applyFilters();
               fetchFresh().catch(() => {});
@@ -1049,6 +1069,7 @@
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           state.all = Array.isArray(data) ? data : [];
+          buildSearchIndex();
           try {
             localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: state.all }));
           } catch (e) {}
