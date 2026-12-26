@@ -13,14 +13,50 @@ function persianYear() {
 }
 
 const categories = {
-  Barbershop: { key: "Barbershop", slug: "barbershops", en: "Barbershops", fa: "آرایشگاه‌ها", faSingular: "آرایشگاه", icon: "✂" },
+  "Auto Parts": { key: "Auto Parts", slug: "auto-parts", en: "Auto Parts Stores", fa: "لوازم یدکی خودرو", faSingular: "فروشگاه لوازم یدکی خودرو", icon: "🔧" },
   "Auto Repair": { key: "Auto Repair", slug: "auto-repair", en: "Auto Repair", fa: "تعمیرگاه‌های خودرو", faSingular: "تعمیرگاه خودرو", icon: "⚙" },
+  "Bakery": { key: "Bakery", slug: "bakeries", en: "Bakeries", fa: "نانوایی‌ها", faSingular: "نانوایی", icon: "🥖" },
+  "Banking": { key: "Banking", slug: "banking", en: "Banking Services", fa: "خدمات بانکی", faSingular: "خدمات بانکی", icon: "🏦" },
+  "Barbershop": { key: "Barbershop", slug: "barbershops", en: "Barbershops", fa: "آرایشگاه‌ها", faSingular: "آرایشگاه", icon: "✂" },
+  "Bookstore": { key: "Bookstore", slug: "bookstores", en: "Bookstores", fa: "کتاب‌فروشی‌ها", faSingular: "کتاب‌فروشی", icon: "📚" },
+  "Butcher": { key: "Butcher", slug: "butchers", en: "Butchers", fa: "قصابی‌ها", faSingular: "قصابی", icon: "🥩" },
   "Café": { key: "Café", slug: "cafes", en: "Cafes", fa: "کافه‌ها", faSingular: "کافه", icon: "☕" },
-  Restaurant: { key: "Restaurant", slug: "restaurants", en: "Restaurants", fa: "رستوران‌ها", faSingular: "رستوران", icon: "🍽" },
-  Pharmacy: { key: "Pharmacy", slug: "pharmacies", en: "Pharmacies", fa: "داروخانه‌ها", faSingular: "داروخانه", icon: "💊" },
-  Bakery: { key: "Bakery", slug: "bakeries", en: "Bakeries", fa: "نانوایی‌ها", faSingular: "نانوایی", icon: "🥖" },
-  Supermarket: { key: "Supermarket", slug: "supermarkets", en: "Supermarkets", fa: "سوپرمارکت‌ها", faSingular: "سوپرمارکت", icon: "🛒" },
-  "Gas Station": { key: "Gas Station", slug: "gas-stations", en: "Gas Stations", fa: "پمپ‌های بنزین", faSingular: "پمپ بنزین", icon: "⛽" }
+  "Car Dealership": { key: "Car Dealership", slug: "car-dealerships", en: "Car Dealerships", fa: "نمایشگاه‌های خودرو", faSingular: "نمایشگاه خودرو", icon: "🚗" },
+  "Cinema": { key: "Cinema", slug: "cinemas", en: "Cinemas", fa: "سینماها", faSingular: "سینما", icon: "🎬" },
+  "Clothing": { key: "Clothing", slug: "clothing", en: "Clothing Stores", fa: "فروشگاه‌های پوشاک", faSingular: "فروشگاه پوشاک", icon: "👕" },
+  "Cosmetics": { key: "Cosmetics", slug: "cosmetics", en: "Cosmetics Stores", fa: "فروشگاه‌های آرایشی‌بهداشتی", faSingular: "فروشگاه آرایشی‌بهداشتی", icon: "💄" },
+  "Dentist": { key: "Dentist", slug: "dentists", en: "Dentists", fa: "دندان‌پزشکان", faSingular: "دندان‌پزشک", icon: "🦷" },
+  "Doctor": { key: "Doctor", slug: "doctors", en: "Doctors", fa: "پزشکان", faSingular: "پزشک", icon: "🩺" },
+  "Dry Cleaner": { key: "Dry Cleaner", slug: "dry-cleaners", en: "Dry Cleaners", fa: "خشک‌شویی‌ها", faSingular: "خشک‌شویی", icon: "🧼" },
+  "Electronics": { key: "Electronics", slug: "electronics", en: "Electronics Stores", fa: "فروشگاه‌های لوازم برقی", faSingular: "فروشگاه لوازم برقی", icon: "📺" },
+  "Flower Shop": { key: "Flower Shop", slug: "flower-shops", en: "Flower Shops", fa: "گل‌فروشی‌ها", faSingular: "گل‌فروشی", icon: "💐" },
+  "Fruits & Vegetables": { key: "Fruits & Vegetables", slug: "fruit-vegetable-shops", en: "Fruit & Vegetable Shops", fa: "میوه و سبزی‌فروشی‌ها", faSingular: "میوه و سبزی‌فروشی", icon: "🍎" },
+  "Furniture": { key: "Furniture", slug: "furniture", en: "Furniture Stores", fa: "فروشگاه‌های مبلمان", faSingular: "فروشگاه مبلمان", icon: "🛋" },
+  "Gas Station": { key: "Gas Station", slug: "gas-stations", en: "Gas Stations", fa: "پمپ‌های بنزین", faSingular: "پمپ بنزین", icon: "⛽" },
+  "Grocery Store": { key: "Grocery Store", slug: "grocery-stores", en: "Grocery Stores", fa: "خواربارفروشی‌ها", faSingular: "خواربارفروشی", icon: "🛍" },
+  "Gym": { key: "Gym", slug: "gyms", en: "Gyms", fa: "باشگاه‌های بدنسازی", faSingular: "باشگاه بدنسازی", icon: "🏋" },
+  "Hospital": { key: "Hospital", slug: "hospitals", en: "Hospitals", fa: "بیمارستان‌ها", faSingular: "بیمارستان", icon: "🏥" },
+  "Hotel": { key: "Hotel", slug: "hotels", en: "Hotels", fa: "هتل‌ها", faSingular: "هتل", icon: "🏨" },
+  "Jewelry": { key: "Jewelry", slug: "jewelry", en: "Jewelry Stores", fa: "طلافروشی‌ها", faSingular: "طلافروشی", icon: "💍" },
+  "Laundry": { key: "Laundry", slug: "laundries", en: "Laundries", fa: "لباس‌شویی‌ها", faSingular: "لباس‌شویی", icon: "🧺" },
+  "Mobile Shop": { key: "Mobile Shop", slug: "mobile-shops", en: "Mobile Phone Shops", fa: "فروشگاه‌های موبایل", faSingular: "فروشگاه موبایل", icon: "📱" },
+  "Optical Store": { key: "Optical Store", slug: "optical-stores", en: "Optical Stores", fa: "عینک‌فروشی‌ها", faSingular: "عینک‌فروشی", icon: "👓" },
+  "Pharmacy": { key: "Pharmacy", slug: "pharmacies", en: "Pharmacies", fa: "داروخانه‌ها", faSingular: "داروخانه", icon: "💊" },
+  "Photography": { key: "Photography", slug: "photography", en: "Photography Studios", fa: "آتلیه‌های عکاسی", faSingular: "آتلیه عکاسی", icon: "📷" },
+  "Printing": { key: "Printing", slug: "printing", en: "Print Shops", fa: "چاپخانه‌ها", faSingular: "چاپخانه", icon: "🖨" },
+  "Real Estate": { key: "Real Estate", slug: "real-estate", en: "Real Estate Agencies", fa: "مشاوران املاک", faSingular: "مشاور املاک", icon: "🏠" },
+  "Restaurant": { key: "Restaurant", slug: "restaurants", en: "Restaurants", fa: "رستوران‌ها", faSingular: "رستوران", icon: "🍽" },
+  "School": { key: "School", slug: "schools", en: "Schools", fa: "مدرسه‌ها", faSingular: "مدرسه", icon: "🏫" },
+  "Shoe Store": { key: "Shoe Store", slug: "shoe-stores", en: "Shoe Stores", fa: "فروشگاه‌های کفش", faSingular: "فروشگاه کفش", icon: "👟" },
+  "Sports Equipment": { key: "Sports Equipment", slug: "sports-equipment", en: "Sports Equipment Stores", fa: "فروشگاه‌های لوازم ورزشی", faSingular: "فروشگاه لوازم ورزشی", icon: "⚽" },
+  "Stationery": { key: "Stationery", slug: "stationery", en: "Stationery Shops", fa: "فروشگاه‌های لوازم‌التحریر", faSingular: "فروشگاه لوازم‌التحریر", icon: "✏" },
+  "Supermarket": { key: "Supermarket", slug: "supermarkets", en: "Supermarkets", fa: "سوپرمارکت‌ها", faSingular: "سوپرمارکت", icon: "🛒" },
+  "Swimming Pool": { key: "Swimming Pool", slug: "swimming-pools", en: "Swimming Pools", fa: "استخرها", faSingular: "استخر", icon: "🏊" },
+  "Tailor": { key: "Tailor", slug: "tailors", en: "Tailors", fa: "خیاطی‌ها", faSingular: "خیاطی", icon: "🧵" },
+  "Tire Shop": { key: "Tire Shop", slug: "tire-shops", en: "Tire Shops", fa: "لاستیک‌فروشی‌ها", faSingular: "لاستیک‌فروشی", icon: "🛞" },
+  "Toy Store": { key: "Toy Store", slug: "toy-stores", en: "Toy Stores", fa: "اسباب‌بازی‌فروشی‌ها", faSingular: "اسباب‌بازی‌فروشی", icon: "🧸" },
+  "Travel Agency": { key: "Travel Agency", slug: "travel-agencies", en: "Travel Agencies", fa: "آژانس‌های مسافرتی", faSingular: "آژانس مسافرتی", icon: "✈" },
+  "Veterinary": { key: "Veterinary", slug: "veterinary", en: "Veterinary Clinics", fa: "دامپزشکی‌ها", faSingular: "دامپزشکی", icon: "🐾" }
 };
 
 const cityContent = {
@@ -149,6 +185,102 @@ const priceRanges = {
   },
 };
 
+
+const cityCostFactors = {
+  Tehran: 1.15, Isfahan: 0.95, Shiraz: 0.95, Mashhad: 0.92, Tabriz: 0.9,
+  Karaj: 0.95, Ahvaz: 0.9, Qom: 0.9, Rasht: 0.9, Yazd: 0.88
+};
+
+// Illustrative national base ranges; each city scales them with its cost factor.
+// Categories for cities listed in priceRanges above use those explicit overrides.
+const categoryPriceBases = {
+  "Auto Parts": { min: 300000, max: 6000000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Auto Repair": { min: 1200000, max: 7000000, unitEn: "for common service work", unitFa: "برای خدمات متداول" },
+  "Bakery": { min: 15000, max: 130000, unitEn: "per purchase", unitFa: "برای هر خرید" },
+  "Banking": { min: 50000, max: 400000, unitEn: "per service", unitFa: "برای هر خدمات" },
+  "Barbershop": { min: 200000, max: 600000, unitEn: "per visit", unitFa: "برای هر نوبت" },
+  "Bookstore": { min: 80000, max: 1200000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Butcher": { min: 300000, max: 2500000, unitEn: "per purchase", unitFa: "برای هر خرید" },
+  "Café": { min: 120000, max: 450000, unitEn: "per person", unitFa: "برای هر نفر" },
+  "Car Dealership": { min: 500000000, max: 4000000000, unitEn: "per vehicle", unitFa: "برای هر خودرو" },
+  "Cinema": { min: 80000, max: 300000, unitEn: "per ticket", unitFa: "برای هر بلیت" },
+  "Clothing": { min: 500000, max: 5000000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Cosmetics": { min: 200000, max: 3000000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Dentist": { min: 800000, max: 15000000, unitEn: "per service", unitFa: "برای هر خدمات" },
+  "Doctor": { min: 300000, max: 1200000, unitEn: "per visit", unitFa: "برای هر ویزیت" },
+  "Dry Cleaner": { min: 100000, max: 600000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Electronics": { min: 1000000, max: 40000000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Flower Shop": { min: 300000, max: 3000000, unitEn: "per order", unitFa: "برای هر سفارش" },
+  "Fruits & Vegetables": { min: 100000, max: 900000, unitEn: "per basket", unitFa: "برای هر سبد خرید" },
+  "Furniture": { min: 2000000, max: 40000000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Grocery Store": { min: 150000, max: 1500000, unitEn: "per basket", unitFa: "برای هر سبد خرید" },
+  "Gym": { min: 800000, max: 3000000, unitEn: "per month", unitFa: "برای هر ماه" },
+  "Hospital": { min: 1000000, max: 30000000, unitEn: "for common services", unitFa: "برای خدمات متداول" },
+  "Hotel": { min: 1500000, max: 12000000, unitEn: "per night", unitFa: "برای هر شب" },
+  "Jewelry": { min: 3000000, max: 60000000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Laundry": { min: 80000, max: 500000, unitEn: "per load", unitFa: "برای هر بسته" },
+  "Mobile Shop": { min: 2000000, max: 40000000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Optical Store": { min: 800000, max: 6000000, unitEn: "per pair", unitFa: "برای هر عینک" },
+  "Pharmacy": { min: 40000, max: 450000, unitEn: "for common medicines", unitFa: "برای داروهای متداول" },
+  "Photography": { min: 500000, max: 8000000, unitEn: "per session", unitFa: "برای هر جلسه" },
+  "Printing": { min: 50000, max: 800000, unitEn: "per order", unitFa: "برای هر سفارش" },
+  "Real Estate": { min: 1000000, max: 10000000, unitEn: "per deal", unitFa: "برای هر معامله" },
+  "Restaurant": { min: 250000, max: 1000000, unitEn: "per person", unitFa: "برای هر نفر" },
+  "School": { min: 15000000, max: 120000000, unitEn: "per school year", unitFa: "برای هر سال تحصیلی" },
+  "Shoe Store": { min: 700000, max: 4000000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Sports Equipment": { min: 500000, max: 8000000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Stationery": { min: 50000, max: 600000, unitEn: "per purchase", unitFa: "برای هر خرید" },
+  "Supermarket": { min: 180000, max: 1800000, unitEn: "per basket", unitFa: "برای هر سبد خرید" },
+  "Swimming Pool": { min: 150000, max: 500000, unitEn: "per session", unitFa: "برای هر جلسه" },
+  "Tailor": { min: 300000, max: 3500000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Tire Shop": { min: 1500000, max: 9000000, unitEn: "per tire", unitFa: "برای هر حلقه لاستیک" },
+  "Toy Store": { min: 200000, max: 2500000, unitEn: "per item", unitFa: "برای هر قلم" },
+  "Travel Agency": { min: 5000000, max: 80000000, unitEn: "per booking", unitFa: "برای هر رزرو" },
+  "Veterinary": { min: 300000, max: 2500000, unitEn: "per visit", unitFa: "برای هر مراجعه" },
+  "Gas Station": { freeEn: "Free – 1,000,000 toman for fuel top-up", freeFa: "رایگان تا حدود ۱ میلیون تومان برای سوخت‌گیری" }
+};
+
+function persianDigits(text) {
+  return String(text).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
+}
+
+function trimDecimal(value) {
+  return String(Number(value.toFixed(1))).replace(/\.0$/, "");
+}
+
+function formatPersianAmount(value) {
+  if (value >= 1e9) return persianDigits(trimDecimal(value / 1e9)) + " میلیارد";
+  if (value >= 1e6) return persianDigits(trimDecimal(value / 1e6)) + " میلیون";
+  if (value >= 1e3) return persianDigits(trimDecimal(value / 1e3)) + " هزار";
+  return persianDigits(String(value));
+}
+
+function roundAmount(value) {
+  const step = value >= 1e9 ? 5e7 : value >= 1e8 ? 5e6 : value >= 1e6 ? 1e5 : value >= 1e5 ? 1e4 : 1e3;
+  return Math.round(value / step) * step;
+}
+
+function hasPriceGuide(cityEn, categoryKey) {
+  if (priceRanges[cityEn] && priceRanges[cityEn][categoryKey]) return true;
+  return Boolean(categoryPriceBases[categoryKey]);
+}
+
+function getPriceRange(cityEn, categoryKey, language) {
+  const explicit = priceRanges[cityEn] && priceRanges[cityEn][categoryKey];
+  if (explicit) return explicit[language === "en" ? 0 : 1];
+  const base = categoryPriceBases[categoryKey];
+  if (!base) throw new Error("Add a price guide for " + categoryKey + " to the generator.");
+  if (base.freeEn) return language === "en" ? base.freeEn : base.freeFa;
+  const factor = cityCostFactors[cityEn] || 1;
+  const min = roundAmount(base.min * factor);
+  const max = roundAmount(base.max * factor);
+  if (language === "en") {
+    return min.toLocaleString("en-US") + "–" + max.toLocaleString("en-US") + " toman " + base.unitEn;
+  }
+  return "حدود " + formatPersianAmount(min) + " تا " + formatPersianAmount(max) + " تومان " + base.unitFa;
+}
+
+
 function escapeHtml(value) {
   return String(value == null ? "" : value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -200,7 +332,7 @@ function getIntro(city, category, language) {
   const places = language === "en"
     ? city.neighborhoods.join(", ")
     : city.neighborhoodsFa.join("، ");
-  const range = priceRanges[city.en][category.key][language === "en" ? 0 : 1];
+  const range = getPriceRange(city.en, category.key, language);
   if (language === "en") {
     return "Choosing the right " + category.en.toLowerCase() + " in " + city.en +
       " starts with comparing location, service details, and availability instead of relying on one headline rating. Around " +
@@ -218,7 +350,7 @@ function countWords(text) {
 }
 
 function makeFaq(city, category, language) {
-  const range = priceRanges[city.en][category.key][language === "en" ? 0 : 1];
+  const range = getPriceRange(city.en, category.key, language);
   if (language === "en") {
     return [
       {
@@ -272,7 +404,7 @@ function renderCard(business, language, category) {
   const tags = content.tags.slice(0, 2).map((tag) => '<span class="tag">' + escapeHtml(tag) + '</span>').join("");
   return '<article class="business-card">' +
     '<div class="card-art" aria-hidden="true"><span>' + category.icon + '</span><span class="card-art-city">' + escapeHtml(cityName) + '</span></div>' +
-    '<div class="card-content"><div class="card-meta"><span class="category-pill">' + escapeHtml(content.category) + '</span><span class="rating"><span aria-hidden="true">★</span> ' + Number(business.rating).toFixed(1) + '</span></div>' +
+    '<div class="card-content"><div class="card-meta"><span class="category-pill">' + escapeHtml(language === "fa" ? category.fa : category.en) + '</span><span class="rating"><span aria-hidden="true">★</span> ' + Number(business.rating).toFixed(1) + '</span></div>' +
     '<h3><a href="business.html?id=' + encodeURIComponent(business.id) + '">' + escapeHtml(content.name) + '</a></h3>' +
     '<p class="card-description">' + escapeHtml(content.description) + '</p><p class="card-address"><span aria-hidden="true">⌖</span> ' + escapeHtml(content.address) + '</p>' +
     '<div class="tag-list">' + tags + '</div><a class="card-link" href="business.html?id=' + encodeURIComponent(business.id) + '">' +
@@ -290,15 +422,18 @@ function renderBrowseLinks(language, availablePages) {
   const lang = language;
   const cityGroups = Object.entries(cityContent).map(([cityEn, city]) => {
     const cityName = lang === "fa" ? city.fa : cityEn;
-    const cats = Object.entries(categories).filter(([, category]) => {
+    const catEntries = Object.entries(categories).filter(([, category]) => {
       return availablePages.has(city.slug + "-" + category.slug);
-    }).map(([, category]) => {
+    });
+    const cats = catEntries.map(([, category]) => {
       const slug = city.slug + "-" + category.slug;
       const label = lang === "fa" ? category.fa : category.en;
       return '<a href="' + slug + '.html">' + escapeHtml(label) + '</a>';
     }).join("");
     if (!cats) return "";
-    return '<div><h3>' + escapeHtml(cityName) + '</h3><div class="seo-browse-links">' + cats + '</div></div>';
+    const open = city.slug === config.defaultCity ? " open" : "";
+    return '<details class="seo-browse-city"' + open + '><summary>' + escapeHtml(cityName) +
+      ' <span>(' + catEntries.length + ')</span></summary><div class="seo-browse-links">' + cats + '</div></details>';
   }).filter(Boolean).join("");
   return '<section class="seo-browse" data-generated-city-category-links><h2>' +
     (lang === "fa" ? "راهنما بر اساس شهر و دسته‌بندی" : "Browse by city and category") +
@@ -534,8 +669,7 @@ function main() {
       skippedCategories.set(label, (skippedCategories.get(label) || 0) + 1);
       continue;
     }
-    const cityPrices = priceRanges[cityName];
-    if (!cityPrices || !cityPrices[categoryName]) {
+    if (!hasPriceGuide(cityName, categoryName)) {
       skippedForPriceGuide += 1;
       continue;
     }

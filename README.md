@@ -7,7 +7,7 @@
 [![Languages: 2](https://img.shields.io/badge/Languages-2%20(FA%20%7C%20EN)-blue)](#languages)
 [![Live Demo](https://img.shields.io/badge/Live-Demo-success)](https://zeitounli.github.io/local-business-directory/)
 
-A bilingual, static directory for discovering neighborhood businesses in Tehran, Isfahan, and Shiraz. Built with HTML, CSS, and JavaScript, it runs on GitHub Pages without a framework, backend, package installation, or third-party runtime service.
+A bilingual, static directory for discovering neighborhood businesses across ten Iranian cities—Tehran, Isfahan, Shiraz, Mashhad, Tabriz, Karaj, Ahvaz, Qom, Rasht, and Yazd—covering 44 everyday categories. Built with HTML, CSS, and JavaScript, it runs on GitHub Pages without a framework, backend, package installation, or third-party runtime service.
 
 ## Live demo
 
@@ -91,7 +91,8 @@ Importing from Google Places or Foursquare returns normalized records for review
 
 1. Add the bilingual city/category data to `data/businesses.json`.
 2. Add the city's slug, localized label, and neighborhood content—or category's slug and labels—in `scripts/generate-seo-pages.js`.
-3. Run the generator and validation commands above, then review the generated guides, homepage/directory links, and sitemap.
+3. Add a city cost factor in `cityCostFactors` and an illustrative price range (explicit override in `priceRanges`, or an entry in `categoryPriceBases`) so the city/category guide can be generated. Categories without any price guide are skipped rather than failing the build.
+4. Run the generator and validation commands above, then review the generated guides, homepage/directory links, and sitemap.
 
 ## Deploy on GitHub Pages
 

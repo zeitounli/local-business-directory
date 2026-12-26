@@ -2,13 +2,49 @@
   "use strict";
 
   const categoryKeys = {
-    "Barbershop": "categoryBarbershop",
+    "Auto Parts": "categoryAutoParts",
     "Auto Repair": "categoryAutoRepair",
-    "Café": "categoryCafe",
-    "Restaurant": "categoryRestaurant",
-    "Florist": "categoryFlorist",
-    "Bookshop": "categoryBookshop",
     "Bakery": "categoryBakery",
+    "Banking": "categoryBanking",
+    "Barbershop": "categoryBarbershop",
+    "Bookstore": "categoryBookstore",
+    "Butcher": "categoryButcher",
+    "Café": "categoryCafe",
+    "Car Dealership": "categoryCarDealership",
+    "Cinema": "categoryCinema",
+    "Clothing": "categoryClothing",
+    "Cosmetics": "categoryCosmetics",
+    "Dentist": "categoryDentist",
+    "Doctor": "categoryDoctor",
+    "Dry Cleaner": "categoryDryCleaner",
+    "Electronics": "categoryElectronics",
+    "Flower Shop": "categoryFlowerShop",
+    "Fruits & Vegetables": "categoryFruitsVegetables",
+    "Furniture": "categoryFurniture",
+    "Gas Station": "categoryGasStation",
+    "Grocery Store": "categoryGroceryStore",
+    "Gym": "categoryGym",
+    "Hospital": "categoryHospital",
+    "Hotel": "categoryHotel",
+    "Jewelry": "categoryJewelry",
+    "Laundry": "categoryLaundry",
+    "Mobile Shop": "categoryMobileShop",
+    "Optical Store": "categoryOpticalStore",
+    "Pharmacy": "categoryPharmacy",
+    "Photography": "categoryPhotography",
+    "Printing": "categoryPrinting",
+    "Real Estate": "categoryRealEstate",
+    "Restaurant": "categoryRestaurant",
+    "School": "categorySchool",
+    "Shoe Store": "categoryShoeStore",
+    "Sports Equipment": "categorySportsEquipment",
+    "Stationery": "categoryStationery",
+    "Supermarket": "categorySupermarket",
+    "Swimming Pool": "categorySwimmingPool",
+    "Tailor": "categoryTailor",
+    "Tire Shop": "categoryTireShop",
+    "Toy Store": "categoryToyStore",
+    "Travel Agency": "categoryTravelAgency",
     "Veterinary": "categoryVeterinary"
   };
   const pageMeta = {
@@ -54,8 +90,7 @@
 
   function categoryIcon(category) {
     return {
-      "Barbershop": "✂", "Auto Repair": "⚙", "Café": "☕", "Restaurant": "🍽",
-      "Florist": "✿", "Bookshop": "▤", "Bakery": "◒", "Veterinary": "♧"
+      "Auto Parts": "🔧", "Auto Repair": "⚙", "Bakery": "🥖", "Banking": "🏦", "Barbershop": "✂", "Bookstore": "📚", "Butcher": "🥩", "Café": "☕", "Car Dealership": "🚗", "Cinema": "🎬", "Clothing": "👕", "Cosmetics": "💄", "Dentist": "🦷", "Doctor": "🩺", "Dry Cleaner": "🧼", "Electronics": "📺", "Flower Shop": "💐", "Fruits & Vegetables": "🍎", "Furniture": "🛋", "Gas Station": "⛽", "Grocery Store": "🛍", "Gym": "🏋", "Hospital": "🏥", "Hotel": "🏨", "Jewelry": "💍", "Laundry": "🧺", "Mobile Shop": "📱", "Optical Store": "👓", "Pharmacy": "💊", "Photography": "📷", "Printing": "🖨", "Real Estate": "🏠", "Restaurant": "🍽", "School": "🏫", "Shoe Store": "👟", "Sports Equipment": "⚽", "Stationery": "✏", "Supermarket": "🛒", "Swimming Pool": "🏊", "Tailor": "🧵", "Tire Shop": "🛞", "Toy Store": "🧸", "Travel Agency": "✈", "Veterinary": "🐾"
     }[category] || "⌂";
   }
 

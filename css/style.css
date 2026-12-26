@@ -152,6 +152,10 @@ h1, h2, h3, p { margin-block-start: 0; }
 .seo-browse { padding: 18px; margin-block: 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .seo-browse h2, .seo-browse h3 { margin-block: 0 10px; font-size: 1.08rem; }
 .seo-browse h3 { margin-block-start: 18px; font-size: .96rem; }
+.seo-browse-city { margin-block-start: 8px; border-block-start: 1px solid var(--line); padding-block-start: 8px; }
+.seo-browse-city > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.seo-browse-city > summary span { color: var(--muted); font-weight: 400; font-size: .85rem; }
+.seo-browse-city[open] > summary { margin-block-end: 10px; }
 .seo-browse-links { display: flex; flex-wrap: wrap; gap: 9px; }
 .seo-browse-links a { padding: 5px 10px; border-radius: 20px; background: var(--primary-soft); color: var(--primary-dark); font-size: .83rem; }
 .seo-page-intro { max-width: 850px; margin-block: 18px 26px; color: var(--muted); }
