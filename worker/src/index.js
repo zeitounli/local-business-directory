@@ -139,14 +139,22 @@ async function readGitHubBusinesses(env) {
   const { repo, branch } = githubConfig(env);
   const url = `https://api.github.com/repos/${repo}/contents/${DATA_PATH}?ref=${encodeURIComponent(branch)}`;
   const response = await fetch(url, { headers: githubHeaders(env) });
-  if (!response.ok) throw new Error("Unable to read the business directory from GitHub.");
+  if (!response.ok) {
+    const errText = await response.text().catch(() => "");
+    throw new Error(`GitHub read failed: HTTP ${response.status} — ${errText.slice(0, 300)}`);
+  }
   const file = await response.json();
   if (file.encoding !== "base64" || typeof file.content !== "string") {
     throw new Error("GitHub returned an unsupported business file format.");
   }
   const binary = atob(file.content.replace(/\s/g, ""));
   const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-  const businesses = JSON.parse(new TextDecoder().decode(bytes));
+  let businesses;
+  try {
+    businesses = JSON.parse(new TextDecoder().decode(bytes));
+  } catch (err) {
+    throw new Error(`businesses.json is not valid JSON: ${err.message}`);
+  }
   if (!Array.isArray(businesses)) throw new Error("The business directory must be a JSON array.");
   return { businesses, sha: file.sha, repo, branch };
 }
@@ -190,7 +198,10 @@ async function addBusiness(request, env) {
   if (response.status === 409 || response.status === 422) {
     return jsonResponse({ error: "The directory changed while saving. Please retry." }, 409);
   }
-  if (!response.ok) return jsonResponse({ error: "GitHub could not save the business listing." }, 502);
+  if (!response.ok) {
+    const errText = await response.text().catch(() => "");
+    return jsonResponse({ error: `GitHub could not save: HTTP ${response.status} — ${errText.slice(0, 300)}` }, 502);
+  }
   return jsonResponse({ ok: true, id: business.id }, 201);
 }
 
@@ -236,7 +247,8 @@ async function submitBusiness(request, env) {
     body: JSON.stringify(putBody)
   });
   if (!putRes.ok) {
-    return jsonResponse({ error: "Could not save submission." }, 502);
+    const errText = await putRes.text().catch(() => "");
+    return jsonResponse({ error: `Could not save submission: HTTP ${putRes.status} — ${errText.slice(0, 300)}` }, 502);
   }
   return jsonResponse({ ok: true, id: business.id }, 201);
 }
@@ -547,8 +559,12 @@ export default {
       }
       return jsonResponse({ error: "Not found." }, 404, cors);
     } catch (error) {
+      console.error("[Worker error]", error && error.stack ? error.stack : error);
       if (error instanceof RequestError) return jsonResponse({ error: error.message }, error.status, cors);
-      return jsonResponse({ error: "The request could not be completed." }, 500, cors);
+      return jsonResponse({
+        error: error && error.message ? error.message : "The request could not be completed.",
+        stack: error && error.stack ? String(error.stack).slice(0, 500) : undefined
+      }, 500, cors);
     }
   }
 };
