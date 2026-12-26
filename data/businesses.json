@@ -327005,22 +327005,22 @@
     }
   },
   {
-    "id": "b4dc42b3-83c6-4196-b5a4-edb12f53823e",
+    "id": "be782ad5-8852-4162-ad73-34880e61c7e2",
     "phone": "",
-    "rating": 4.4,
+    "rating": 4.7,
     "city": {
       "fa": "Tehran",
       "en": "Tehran"
     },
     "fa": {
-      "name": "آرایشگاه آرش",
+      "name": "امیر",
       "category": "آرایشگاه",
       "address": "Tehran",
       "description": "",
       "tags": []
     },
     "en": {
-      "name": "آرایشگاه آرش",
+      "name": "امیر",
       "category": "Barbershop",
       "address": "Tehran",
       "description": "",
