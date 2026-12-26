@@ -1,6 +1,6 @@
 # Cloudflare Worker API
 
-This Worker backs the static site's admin page. It reads and updates `data/businesses.json` through the GitHub Contents API. Keep all API tokens in Cloudflare secrets; never add them to this repository or the browser.
+This Worker backs the static site's admin page. It reads and updates `data/businesses.json` through the GitHub Contents API. Large files (over 1 MB, where the Contents API omits `content`) are read through the Git Data API using the file's blob SHA, so a cached raw URL can never be committed back over newer data. Keep all API tokens in Cloudflare secrets; never add them to this repository or the browser.
 
 ## Deploy
 
@@ -43,7 +43,7 @@ The configured GitHub repository and branch default to `zeitounli/local-business
 ## Endpoints
 
 - `GET /api/businesses/list` — return the current business array.
-- `POST /api/businesses/add` — validate and append a bilingual business record via GitHub's Contents API.
+- `POST /api/businesses/add` — validate and append a bilingual business record via GitHub's Contents API. Both `fa.description` and `en.description` must be non-empty and `city.fa` must be the Persian city name (e.g. `تهران`). Concurrent-edit conflicts (HTTP 409/422) are retried up to three times against fresh data.
 - `POST /api/businesses/fetch` — return search results from `manual`, `google_places`, or `foursquare`; imported records are returned for review and are not saved until submitted to `/add`.
 - `POST /api/businesses/generate-content` — optionally generate Persian and English descriptions using an OpenAI-compatible chat completions endpoint. This endpoint returns descriptions for review and does not save them.
 - `OPTIONS *` — handle browser CORS preflight requests.

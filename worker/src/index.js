@@ -135,7 +135,16 @@ function githubHeaders(env, json = false) {
   return headers;
 }
 
-// ✅ خواندن فایل businesses.json — هم از content هم از download_url (فایل‌های بزرگ)
+// خواندن businesses.json: content برای فایل‌های کوچک، Git Data API blob برای فایل‌های بزرگ
+function decodeBase64Text(value) {
+  const binary = atob(String(value).replace(/\s/g, ""));
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 async function readGitHubBusinesses(env) {
   const { repo, branch } = githubConfig(env);
   const url = `https://api.github.com/repos/${repo}/contents/${DATA_PATH}?ref=${encodeURIComponent(branch)}`;
@@ -146,31 +155,29 @@ async function readGitHubBusinesses(env) {
   }
   const file = await response.json();
 
-  // ۱) تلاش برای خواندن از content (base64) — فایل‌های کوچک‌تر
+  // ۱) فایل‌های کوچک: content به‌صورت base64 در همان پاسخ Contents API می‌آید.
   let contentText = null;
   if (file.encoding === "base64" && typeof file.content === "string" && file.content.length > 0) {
-    try {
-      const binary = atob(file.content.replace(/\s/g, ""));
-      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-      contentText = new TextDecoder().decode(bytes);
-    } catch (e) {
-      contentText = null;
-    }
+    contentText = decodeBase64Text(file.content);
   }
 
-  // ۲) اگر content خالی بود (فایل بزرگ)، از download_url بخوان
-  if (!contentText && file.download_url) {
-    const rawRes = await fetch(file.download_url, {
-      headers: { "User-Agent": "local-business-directory-worker" }
-    });
-    if (!rawRes.ok) {
-      throw new Error(`GitHub download_url failed: HTTP ${rawRes.status}`);
-    }
-    contentText = await rawRes.text();
-  }
-
+  // ۲) فایل‌های بزرگ (بیش از ۱ مگابایت): Contents API محتوا را خالی برمی‌گرداند.
+  //    به‌جای download_url (که می‌تواند تا چند دقیقه نسخهٔ کش‌شدهٔ قدیمی را بدهد)
+  //    همان blob را با SHA تغییرناپذیرش از Git Data API می‌خوانیم.
   if (!contentText) {
-    throw new Error("GitHub returned an empty business file.");
+    if (!file.sha) throw new Error("GitHub did not return a blob SHA for businesses.json.");
+    const blobRes = await fetch(`https://api.github.com/repos/${repo}/git/blobs/${file.sha}`, {
+      headers: githubHeaders(env)
+    });
+    if (!blobRes.ok) {
+      const errText = await blobRes.text().catch(() => "");
+      throw new Error(`GitHub blob read failed: HTTP ${blobRes.status} — ${errText.slice(0, 300)}`);
+    }
+    const blob = await blobRes.json();
+    if (blob.encoding !== "base64" || typeof blob.content !== "string" || !blob.content) {
+      throw new Error("GitHub returned an unsupported business file format.");
+    }
+    contentText = decodeBase64Text(blob.content);
   }
 
   let businesses;
@@ -192,41 +199,88 @@ function encodeBase64(value) {
   return btoa(binary);
 }
 
+const DIRECTORY_CITY_FA = {
+  tehran: "تهران",
+  isfahan: "اصفهان",
+  shiraz: "شیراز",
+  mashhad: "مشهد",
+  tabriz: "تبریز",
+  karaj: "کرج",
+  ahvaz: "اهواز",
+  qom: "قم",
+  rasht: "رشت",
+  yazd: "یزد"
+};
+const PERSIAN_CITY_PATTERN = /^[\u0600-\u06FF\u200c\s-]+$/;
+const MAX_ADD_ATTEMPTS = 3;
+
+function normalizePersian(value) {
+  return String(value || "").replace(/[يكى]/g, (character) => ({ "ي": "ی", "ك": "ک", "ى": "ی" }[character])).replace(/\u200c/g, "").replace(/\s+/g, " ").trim();
+}
+
+// نگهبان اسکیمای ژنراتور: رکورد باید شرح فارسی/انگلیسی غیرخالی و نام فارسی شهر داشته باشد،
+// وگرنه صفحات SEO ساخته نمی‌شوند و ورک‌فلوهای Validate/Regenerate شکست می‌خورند.
+function validateDirectoryBusiness(business) {
+  for (const language of ["fa", "en"]) {
+    if (!text(business[language].description)) {
+      throw new Error(language === "fa"
+        ? "Persian description (fa.description) is required."
+        : "English description (en.description) is required.");
+    }
+  }
+  const cityFa = business.city.fa;
+  if (!text(cityFa) || !PERSIAN_CITY_PATTERN.test(cityFa)) {
+    throw new Error("Persian city name (city.fa) must be written in Persian letters, for example تهران.");
+  }
+  const expectedCityFa = DIRECTORY_CITY_FA[business.city.en.toLowerCase()];
+  if (expectedCityFa && normalizePersian(cityFa) !== normalizePersian(expectedCityFa)) {
+    throw new Error(`city.fa must be the Persian name for ${business.city.en}: ${expectedCityFa}.`);
+  }
+}
+
 async function addBusiness(request, env) {
   if (!env.GITHUB_TOKEN) return jsonResponse({ error: "Business submissions are not configured." }, 503);
   const input = await readJson(request);
   let business;
   try {
     business = normalizeBusiness(input);
+    validateDirectoryBusiness(business);
   } catch (error) {
     return jsonResponse({ error: error.message }, 400);
   }
-  const current = await readGitHubBusinesses(env);
-  if (current.businesses.some((entry) => entry.id === business.id)) {
-    return jsonResponse({ error: "A business with this ID already exists." }, 409);
-  }
-  const updated = [...current.businesses, business];
-  const response = await fetch(
-    `https://api.github.com/repos/${current.repo}/contents/${DATA_PATH}`,
-    {
-      method: "PUT",
-      headers: githubHeaders(env, true),
-      body: JSON.stringify({
-        message: `Add business listing ${business.id}`,
-        content: encodeBase64(`${JSON.stringify(updated, null, 2)}\n`),
-        sha: current.sha,
-        branch: current.branch
-      })
+  for (let attempt = 1; attempt <= MAX_ADD_ATTEMPTS; attempt += 1) {
+    const current = await readGitHubBusinesses(env);
+    if (current.businesses.some((entry) => entry.id === business.id)) {
+      return jsonResponse({ error: "A business with this ID already exists." }, 409);
     }
-  );
-  if (response.status === 409 || response.status === 422) {
-    return jsonResponse({ error: "The directory changed while saving. Please retry." }, 409);
-  }
-  if (!response.ok) {
+    const updated = [...current.businesses, business];
+    const response = await fetch(
+      `https://api.github.com/repos/${current.repo}/contents/${DATA_PATH}`,
+      {
+        method: "PUT",
+        headers: githubHeaders(env, true),
+        body: JSON.stringify({
+          message: `Add business listing ${business.id}`,
+          content: encodeBase64(`${JSON.stringify(updated, null, 2)}\n`),
+          sha: current.sha,
+          branch: current.branch
+        })
+      }
+    );
+    if (response.ok) {
+      return jsonResponse({ ok: true, id: business.id }, 201);
+    }
+    if (response.status === 409 || response.status === 422) {
+      if (attempt < MAX_ADD_ATTEMPTS) {
+        await new Promise((resolve) => setTimeout(resolve, 150 * attempt));
+        continue;
+      }
+      return jsonResponse({ error: "The directory changed while saving. Please retry." }, 409);
+    }
     const errText = await response.text().catch(() => "");
     return jsonResponse({ error: `GitHub could not save: HTTP ${response.status} — ${errText.slice(0, 300)}` }, 502);
   }
-  return jsonResponse({ ok: true, id: business.id }, 201);
+  return jsonResponse({ error: "The directory changed while saving. Please retry." }, 409);
 }
 
 async function submitBusiness(request, env) {
