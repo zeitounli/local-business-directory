@@ -255,11 +255,52 @@ test("retries a 409 conflict against fresh data and keeps concurrent records", a
 });
 
 
+const mailboxRepo = "zeitounli/lbd-contact-messages";
+const mailboxToken = "test-mailbox-token";
+const mailboxEnv = { ...env, CONTACT_REPO: mailboxRepo, CONTACT_REPO_TOKEN: mailboxToken };
+const mailboxMetadataUrl = `https://api.github.com/repos/${mailboxRepo}`;
+const mailboxContentsPath = `/repos/${mailboxRepo}/contents/contact-messages.json`;
+const mailboxContentsUrl = `https://api.github.com${mailboxContentsPath}`;
+const mailboxContentsRefUrl = `${mailboxContentsUrl}?ref=main`;
+const publicRepo = "zeitounli/local-business-directory";
+
+// Records every GitHub request for the private contact mailbox. By default the
+// repository metadata says it is private, the messages file does not exist yet
+// (404), and the first PUT succeeds.
+function mockContactStorage(log, { repoStatus = 200, isPrivate = true, putStatus = 201 } = {}) {
+  return async (url, options = {}) => {
+    const href = String(url);
+    const method = options.method || "GET";
+    if (method === "GET" && href === mailboxMetadataUrl) {
+      if (repoStatus !== 200) return new Response(JSON.stringify({ message: "error" }), { status: repoStatus });
+      return new Response(JSON.stringify({ full_name: mailboxRepo, private: isPrivate }), { status: 200 });
+    }
+    if (method === "GET" && href === mailboxContentsRefUrl) {
+      return new Response(JSON.stringify({ message: "Not Found" }), { status: 404 });
+    }
+    if (method === "PUT" && href === mailboxContentsUrl) {
+      if (putStatus !== 201) {
+        log.push({ type: "put-failed", href, status: putStatus });
+        return new Response(JSON.stringify({ message: "error" }), { status: putStatus });
+      }
+      const body = JSON.parse(options.body);
+      log.push({
+        type: "saved",
+        href,
+        authorization: options.headers.Authorization,
+        records: decodeBase64Json(body.content)
+      });
+      return new Response(JSON.stringify({ content: { sha: "saved-sha" } }), { status: 201 });
+    }
+    throw new Error(`Unexpected fetch: ${method} ${href}`);
+  };
+}
+
 test("contact rejects invalid messages before touching GitHub", async () => {
   const originalFetch = globalThis.fetch;
   let calls = 0;
   globalThis.fetch = async () => { calls += 1; return new Response("{}"); };
-  const contactEnv = { ...env, CONTACT_RATE_LIMIT: "100" };
+  const contactEnv = { ...mailboxEnv, CONTACT_RATE_LIMIT: "100" };
   try {
     const cases = [
       [{ email: "a@b.co", message: "سلام" }, "name"],
@@ -290,7 +331,7 @@ test("contact honeypot returns a silent success without saving", async () => {
   try {
     const response = await worker.fetch(
       contactRequest(validContact({ website: "https://spam.example" }), { ip: "203.0.113.11" }),
-      env
+      mailboxEnv
     );
     assert.equal(response.status, 201);
     assert.deepEqual(await response.json(), { ok: true });
@@ -300,23 +341,27 @@ test("contact honeypot returns a silent success without saving", async () => {
   }
 });
 
-test("contact creates data/contact-messages.json with a validated record", async () => {
+test("contact creates contact-messages.json in the private mailbox repository with a validated record", async () => {
   const originalFetch = globalThis.fetch;
   const requested = [];
   let saved;
   globalThis.fetch = async (url, options = {}) => {
     const href = String(url);
     const method = options.method || "GET";
-    requested.push({ href, method });
-    if (method === "GET" && href.includes("/contents/data/contact-messages.json?ref=main")) {
+    requested.push({ href, method, authorization: options.headers && options.headers.Authorization });
+    if (method === "GET" && href === mailboxMetadataUrl) {
+      return new Response(JSON.stringify({ full_name: mailboxRepo, private: true }), { status: 200 });
+    }
+    if (method === "GET" && href === mailboxContentsRefUrl) {
       return new Response(JSON.stringify({ message: "Not Found" }), { status: 404 });
     }
-    if (method === "PUT" && href.endsWith("/contents/data/contact-messages.json")) {
+    if (method === "PUT" && href === mailboxContentsUrl) {
       const body = JSON.parse(options.body);
       saved = {
         sha: body.sha,
         branch: body.branch,
         message: body.message,
+        authorization: options.headers.Authorization,
         records: decodeBase64Json(body.content)
       };
       return new Response(JSON.stringify({ content: { sha: "new-contact-sha" } }), { status: 201 });
@@ -328,10 +373,12 @@ test("contact creates data/contact-messages.json with a validated record", async
       name: "  منیرالدین  ",
       email: "  monir@example.com ",
       message: "  سلام، درباره فهرست یک پیشنهاد دارم.  "
-    }), { ip: "203.0.113.20" }), env);
+    }), { ip: "203.0.113.20" }), mailboxEnv);
     assert.equal(response.status, 201);
     const body = await response.json();
     assert.equal(body.ok, true);
+    assert.equal(body.stored, true);
+    assert.equal(body.emailSent, false);
     assert.match(body.id, /^msg-[0-9a-f-]{36}$/);
     assert.equal(saved.sha, undefined, "a new file must not send a sha");
     assert.equal(saved.branch, "main");
@@ -346,25 +393,38 @@ test("contact creates data/contact-messages.json with a validated record", async
     assert.equal(record.phone, "");
     assert.ok(Number.isFinite(Date.parse(record.createdAt)));
     assert.equal(response.headers.get("Access-Control-Allow-Origin"), origin);
+    assert.equal(saved.authorization, `Bearer ${mailboxToken}`);
+    assert.ok(requested.every((entry) => entry.href.startsWith(`https://api.github.com/repos/${mailboxRepo}`)));
+    assert.ok(
+      requested.every((entry) => !entry.href.includes(`/repos/${publicRepo}`)),
+      "the public site repository must never be contacted for contact messages"
+    );
+    assert.ok(
+      requested.every((entry) => entry.authorization === `Bearer ${mailboxToken}`),
+      "mailbox calls must use CONTACT_REPO_TOKEN, not the public repository GITHUB_TOKEN"
+    );
   } finally {
     globalThis.fetch = originalFetch;
   }
 });
 
-test("contact appends to existing messages using the current file sha", async () => {
+test("contact appends to existing messages in the private mailbox using the current file sha", async () => {
   const originalFetch = globalThis.fetch;
   let saved;
   globalThis.fetch = async (url, options = {}) => {
     const href = String(url);
     const method = options.method || "GET";
-    if (method === "GET") {
+    if (method === "GET" && href === mailboxMetadataUrl) {
+      return new Response(JSON.stringify({ full_name: mailboxRepo, private: true }), { status: 200 });
+    }
+    if (method === "GET" && href === mailboxContentsRefUrl) {
       return new Response(JSON.stringify({
         sha: "contact-sha-1",
         encoding: "base64",
         content: btoa(JSON.stringify([{ id: "msg-existing", name: "Earlier" }]))
       }), { status: 200 });
     }
-    if (method === "PUT") {
+    if (method === "PUT" && href === mailboxContentsUrl) {
       const body = JSON.parse(options.body);
       saved = { sha: body.sha, records: decodeBase64Json(body.content) };
       return new Response(JSON.stringify({ content: { sha: "contact-sha-2" } }), { status: 200 });
@@ -372,8 +432,10 @@ test("contact appends to existing messages using the current file sha", async ()
     throw new Error(`Unexpected fetch: ${method} ${href}`);
   };
   try {
-    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.21" }), env);
+    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.21" }), mailboxEnv);
     assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.stored, true);
     assert.equal(saved.sha, "contact-sha-1");
     assert.deepEqual(saved.records.map((record) => record.id).slice(0, 1), ["msg-existing"]);
     assert.equal(saved.records.length, 2);
@@ -383,7 +445,7 @@ test("contact appends to existing messages using the current file sha", async ()
   }
 });
 
-test("contact reads a large messages file through the Git Data API blob", async () => {
+test("contact reads a large messages file in the private mailbox through the Git Data API blob", async () => {
   const originalFetch = globalThis.fetch;
   const requestedUrls = [];
   let saved;
@@ -391,22 +453,25 @@ test("contact reads a large messages file through the Git Data API blob", async 
     const href = String(url);
     const method = options.method || "GET";
     requestedUrls.push(href);
-    if (href.includes("/git/blobs/contact-blob-sha")) {
+    if (method === "GET" && href === mailboxMetadataUrl) {
+      return new Response(JSON.stringify({ full_name: mailboxRepo, private: true }), { status: 200 });
+    }
+    if (method === "GET" && href === `https://api.github.com/repos/${mailboxRepo}/git/blobs/contact-blob-sha`) {
       return new Response(JSON.stringify({
         sha: "contact-blob-sha",
         encoding: "base64",
         content: btoa(JSON.stringify([{ id: "msg-large-file" }]))
       }), { status: 200 });
     }
-    if (method === "GET") {
+    if (method === "GET" && href === mailboxContentsRefUrl) {
       return new Response(JSON.stringify({
         sha: "contact-blob-sha",
         encoding: "none",
         content: "",
-        download_url: "https://raw.githubusercontent.com/zeitounli/local-business-directory/main/data/contact-messages.json"
+        download_url: `https://raw.githubusercontent.com/${mailboxRepo}/main/contact-messages.json`
       }), { status: 200 });
     }
-    if (method === "PUT") {
+    if (method === "PUT" && href === mailboxContentsUrl) {
       const body = JSON.parse(options.body);
       saved = { sha: body.sha, records: decodeBase64Json(body.content) };
       return new Response(JSON.stringify({ content: { sha: "contact-sha-next" } }), { status: 200 });
@@ -414,9 +479,9 @@ test("contact reads a large messages file through the Git Data API blob", async 
     throw new Error(`Unexpected fetch: ${method} ${href}`);
   };
   try {
-    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.22" }), env);
+    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.22" }), mailboxEnv);
     assert.equal(response.status, 201);
-    assert.ok(requestedUrls.some((href) => href.includes("/git/blobs/contact-blob-sha")));
+    assert.ok(requestedUrls.includes(`https://api.github.com/repos/${mailboxRepo}/git/blobs/contact-blob-sha`));
     assert.ok(!requestedUrls.some((href) => href.includes("raw.githubusercontent.com")));
     assert.equal(saved.sha, "contact-blob-sha");
     assert.deepEqual(saved.records.map((record) => record.id).slice(0, 1), ["msg-large-file"]);
@@ -431,26 +496,34 @@ test("contact retries a 409 conflict against fresh messages and keeps both", asy
   let reads = 0;
   let puts = 0;
   let saved;
-  globalThis.fetch = async (_url, options = {}) => {
-    if (options.method === "PUT") {
+  globalThis.fetch = async (url, options = {}) => {
+    const href = String(url);
+    const method = options.method || "GET";
+    if (method === "GET" && href === mailboxMetadataUrl) {
+      return new Response(JSON.stringify({ full_name: mailboxRepo, private: true }), { status: 200 });
+    }
+    if (method === "GET" && href === mailboxContentsRefUrl) {
+      reads += 1;
+      if (reads === 1) {
+        return new Response(JSON.stringify({ sha: "contact-sha-1", encoding: "base64", content: btoa("[]") }));
+      }
+      return new Response(JSON.stringify({
+        sha: "contact-sha-2",
+        encoding: "base64",
+        content: btoa(JSON.stringify([{ id: "msg-concurrent" }]))
+      }));
+    }
+    if (method === "PUT" && href === mailboxContentsUrl) {
       puts += 1;
       if (puts === 1) return new Response("conflict", { status: 409 });
       const body = JSON.parse(options.body);
       saved = { sha: body.sha, records: decodeBase64Json(body.content) };
       return new Response(JSON.stringify({ content: { sha: "contact-sha-3" } }), { status: 200 });
     }
-    reads += 1;
-    if (reads === 1) {
-      return new Response(JSON.stringify({ sha: "contact-sha-1", encoding: "base64", content: btoa("[]") }));
-    }
-    return new Response(JSON.stringify({
-      sha: "contact-sha-2",
-      encoding: "base64",
-      content: btoa(JSON.stringify([{ id: "msg-concurrent" }]))
-    }));
+    throw new Error(`Unexpected fetch: ${method} ${href}`);
   };
   try {
-    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.23" }), env);
+    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.23" }), mailboxEnv);
     assert.equal(response.status, 201);
     assert.equal(puts, 2);
     assert.equal(reads, 2);
@@ -466,13 +539,17 @@ test("contact retries a 409 conflict against fresh messages and keeps both", asy
 test("contact rate-limits repeated submissions per IP", async () => {
   const originalFetch = globalThis.fetch;
   let saves = 0;
-  globalThis.fetch = async (_url, options = {}) => {
+  globalThis.fetch = async (url, options = {}) => {
+    const href = String(url);
     const method = options.method || "GET";
-    if (method === "GET") return new Response("{}", { status: 404 });
+    if (method === "GET" && href === mailboxMetadataUrl) {
+      return new Response(JSON.stringify({ full_name: mailboxRepo, private: true }), { status: 200 });
+    }
+    if (method === "GET") return new Response(JSON.stringify({ message: "Not Found" }), { status: 404 });
     saves += 1;
     return new Response(JSON.stringify({ content: { sha: `sha-${saves}` } }), { status: 201 });
   };
-  const contactEnv = { ...env, CONTACT_RATE_LIMIT: "2" };
+  const contactEnv = { ...mailboxEnv, CONTACT_RATE_LIMIT: "2" };
   try {
     const send = (ip) => worker.fetch(contactRequest(validContact(), { ip }), contactEnv);
     assert.equal((await send("203.0.113.30")).status, 201);
@@ -488,33 +565,33 @@ test("contact rate-limits repeated submissions per IP", async () => {
   }
 });
 
-test("contact returns 503 without GITHUB_TOKEN and only accepts POST", async () => {
-  const unconfigured = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.40" }), { ...env, GITHUB_TOKEN: "" });
+test("contact returns 503 only when neither the private mailbox nor Resend is configured, and only accepts POST", async () => {
+  const unconfigured = await worker.fetch(
+    contactRequest(validContact(), { ip: "203.0.113.40" }),
+    { ...env, GITHUB_TOKEN: "" }
+  );
   assert.equal(unconfigured.status, 503);
   assert.match((await unconfigured.json()).error, /not configured/);
 
-  const wrongMethod = await worker.fetch(request("/api/contact", { token: null }), env);
+  const publicTokenOnly = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.41" }), env);
+  assert.equal(publicTokenOnly.status, 503, "the public repository GITHUB_TOKEN alone must not enable the contact form");
+
+  const missingRepo = await worker.fetch(
+    contactRequest(validContact(), { ip: "203.0.113.42" }),
+    { ...env, CONTACT_REPO_TOKEN: mailboxToken }
+  );
+  assert.equal(missingRepo.status, 503, "CONTACT_REPO_TOKEN without CONTACT_REPO is not configured");
+
+  const missingToken = await worker.fetch(
+    contactRequest(validContact(), { ip: "203.0.113.43" }),
+    { ...env, CONTACT_REPO: mailboxRepo }
+  );
+  assert.equal(missingToken.status, 503, "CONTACT_REPO without CONTACT_REPO_TOKEN is not configured");
+
+  const wrongMethod = await worker.fetch(request("/api/contact", { token: null }), mailboxEnv);
   assert.equal(wrongMethod.status, 404);
   assert.equal((await wrongMethod.json()).error, "Not found.");
 });
-
-// Records every GitHub request for the contact mailbox; returns 404 for reads so
-// the Worker creates a fresh file, and accepts the first PUT.
-function mockContactStorage(log) {
-  return async (url, options = {}) => {
-    const href = String(url);
-    const method = options.method || "GET";
-    if (href.endsWith("/contents/data/contact-messages.json?ref=main")) {
-      return new Response("{}", { status: 404 });
-    }
-    if (method === "PUT" && href.endsWith("/contents/data/contact-messages.json")) {
-      const body = JSON.parse(options.body);
-      log.push({ type: "saved", records: decodeBase64Json(body.content) });
-      return new Response(JSON.stringify({ content: { sha: "saved-sha" } }), { status: 201 });
-    }
-    throw new Error(`Unexpected fetch: ${method} ${href}`);
-  };
-}
 
 test("contact sends a Resend notification with escaped fields and reply-to the sender", async () => {
   const originalFetch = globalThis.fetch;
@@ -528,7 +605,7 @@ test("contact sends a Resend notification with escaped fields and reply-to the s
     }
     return storage(url, options);
   };
-  const contactEnv = { ...env, RESEND_API_KEY: "re_test_key" };
+  const contactEnv = { ...mailboxEnv, RESEND_API_KEY: "re_test_key" };
   try {
     const response = await worker.fetch(contactRequest(validContact({
       name: "منیر <b>الدین</b>",
@@ -539,6 +616,7 @@ test("contact sends a Resend notification with escaped fields and reply-to the s
     assert.equal(response.status, 201);
     const body = await response.json();
     assert.equal(body.ok, true);
+    assert.equal(body.stored, true);
     assert.equal(body.emailSent, true);
 
     const savedIndex = log.findIndex((entry) => entry.type === "saved");
@@ -546,6 +624,8 @@ test("contact sends a Resend notification with escaped fields and reply-to the s
     assert.ok(savedIndex >= 0 && emailIndex > savedIndex, "the message must be stored before the email is sent");
     const saved = log[savedIndex].records[0];
     assert.equal(saved.email, "monir@example.com");
+    assert.equal(log[savedIndex].href, mailboxContentsUrl);
+    assert.equal(log[savedIndex].authorization, `Bearer ${mailboxToken}`);
 
     const email = log[emailIndex];
     assert.equal(email.method, "POST");
@@ -583,7 +663,7 @@ test("contact omits the phone row when no phone was given and uses configured ad
     return storage(url, options);
   };
   const contactEnv = {
-    ...env,
+    ...mailboxEnv,
     RESEND_API_KEY: "re_test_key",
     CONTACT_TO_EMAIL: "inbox@example.org",
     CONTACT_FROM_EMAIL: "contact@example.org"
@@ -614,13 +694,14 @@ test("contact skips the email when RESEND_API_KEY is not configured", async () =
     return storage(url, options);
   };
   try {
-    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.52" }), env);
+    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.52" }), mailboxEnv);
     assert.equal(response.status, 201);
     const body = await response.json();
     assert.equal(body.ok, true);
+    assert.equal(body.stored, true);
     assert.equal(body.emailSent, false);
     assert.equal(emailCalls.length, 0);
-    assert.equal(log.filter((entry) => entry.type === "saved").length, 1, "the message is still stored");
+    assert.equal(log.filter((entry) => entry.type === "saved").length, 1, "the message is still stored in the private mailbox");
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -640,10 +721,11 @@ test("contact keeps the stored message and reports success when Resend fails", a
     return storage(url, options);
   };
   try {
-    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.53" }), { ...env, RESEND_API_KEY: "re_bad_key" });
+    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.53" }), { ...mailboxEnv, RESEND_API_KEY: "re_bad_key" });
     assert.equal(response.status, 201);
     const body = await response.json();
     assert.equal(body.ok, true);
+    assert.equal(body.stored, true);
     assert.equal(body.emailSent, false);
     const saved = log.find((entry) => entry.type === "saved");
     assert.ok(saved && saved.records.length === 1, "the message must stay stored");
@@ -671,10 +753,11 @@ test("contact treats a Resend network error as a soft failure", async () => {
     return storage(url, options);
   };
   try {
-    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.54" }), { ...env, RESEND_API_KEY: "re_test_key" });
+    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.54" }), { ...mailboxEnv, RESEND_API_KEY: "re_test_key" });
     assert.equal(response.status, 201);
     const body = await response.json();
     assert.equal(body.ok, true);
+    assert.equal(body.stored, true);
     assert.equal(body.emailSent, false);
     assert.equal(log.filter((entry) => entry.type === "saved").length, 1);
     assert.equal(errors.length, 1);
@@ -685,22 +768,234 @@ test("contact treats a Resend network error as a soft failure", async () => {
   }
 });
 
-test("contact does not send an email when the message could not be stored", async () => {
+test("contact emails the message and logs a clear error when the private mailbox is not configured", async () => {
   const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  const errors = [];
+  console.error = (...args) => errors.push(args.join(" "));
   const emailCalls = [];
   globalThis.fetch = async (url, options = {}) => {
-    if (String(url).includes("api.resend.com")) {
-      emailCalls.push(String(url));
-      return new Response("{}", { status: 200 });
+    const href = String(url);
+    if (href === "https://api.resend.com/emails") {
+      emailCalls.push({ href, body: JSON.parse(options.body) });
+      return new Response(JSON.stringify({ id: "email-789" }), { status: 200 });
     }
-    if ((options.method || "GET") === "PUT") return new Response("forbidden", { status: 403 });
-    return new Response("{}", { status: 404 });
+    throw new Error(`Unexpected fetch: ${href} ${options.method || "GET"}`);
   };
   try {
-    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.55" }), { ...env, RESEND_API_KEY: "re_test_key" });
-    assert.equal(response.status, 502);
-    assert.equal(emailCalls.length, 0);
+    const response = await worker.fetch(
+      contactRequest(validContact(), { ip: "203.0.113.56" }),
+      { ...env, RESEND_API_KEY: "re_test_key" }
+    );
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.stored, false);
+    assert.equal(body.emailSent, true);
+    assert.equal(emailCalls.length, 1);
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /\[Contact storage\]/);
+    assert.match(errors[0], /CONTACT_REPO or CONTACT_REPO_TOKEN is not configured/);
+    assert.ok(errors[0].includes(body.id));
+    assert.ok(!errors[0].includes("re_test_key"), "the API key must never be logged");
+    assert.ok(!emailCalls[0].href.includes(publicRepo));
+
+    // A token without the repository name is skipped the same way, email only.
+    const partial = await worker.fetch(
+      contactRequest(validContact(), { ip: "203.0.113.57" }),
+      { ...env, CONTACT_REPO_TOKEN: mailboxToken, RESEND_API_KEY: "re_test_key" }
+    );
+    assert.equal(partial.status, 201);
+    const partialBody = await partial.json();
+    assert.equal(partialBody.stored, false);
+    assert.equal(partialBody.emailSent, true);
+    assert.equal(emailCalls.length, 2);
+    assert.equal(errors.length, 2);
   } finally {
     globalThis.fetch = originalFetch;
+    console.error = originalError;
+  }
+});
+
+test("contact refuses the public site repository as the mailbox and never writes messages there", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  const errors = [];
+  console.error = (...args) => errors.push(args.join(" "));
+  const githubCalls = [];
+  globalThis.fetch = async (url, options = {}) => {
+    const href = String(url);
+    if (href === "https://api.resend.com/emails") {
+      return new Response(JSON.stringify({ id: "email-1" }), { status: 200 });
+    }
+    githubCalls.push(href);
+    throw new Error(`Unexpected fetch: ${href} ${options.method || "GET"}`);
+  };
+  try {
+    const response = await worker.fetch(
+      contactRequest(validContact(), { ip: "203.0.113.58" }),
+      { ...mailboxEnv, CONTACT_REPO: publicRepo, RESEND_API_KEY: "re_test_key" }
+    );
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.stored, false);
+    assert.equal(body.emailSent, true);
+    assert.equal(githubCalls.length, 0, "the public site repository must not be called at all");
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /cannot be the public site repository/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.error = originalError;
+  }
+});
+
+test("contact refuses a mailbox repository that is not private but still emails the message", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  const errors = [];
+  console.error = (...args) => errors.push(args.join(" "));
+  const log = [];
+  const storage = mockContactStorage(log, { isPrivate: false });
+  globalThis.fetch = async (url, options = {}) => {
+    if (String(url) === "https://api.resend.com/emails") {
+      return new Response(JSON.stringify({ id: "email-2" }), { status: 200 });
+    }
+    return storage(url, options);
+  };
+  try {
+    const response = await worker.fetch(
+      contactRequest(validContact(), { ip: "203.0.113.59" }),
+      { ...mailboxEnv, RESEND_API_KEY: "re_test_key" }
+    );
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.stored, false);
+    assert.equal(body.emailSent, true);
+    assert.equal(log.filter((entry) => entry.type === "saved").length, 0, "nothing may be written to a public repository");
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /is not private/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.error = originalError;
+  }
+});
+
+test("contact logs a clear error when the mailbox repository is missing or the token is rejected", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  const errors = [];
+  console.error = (...args) => errors.push(args.join(" "));
+  let mode = "missing";
+  const log = [];
+  globalThis.fetch = async (url, options = {}) => {
+    if (String(url) === "https://api.resend.com/emails") {
+      return new Response(JSON.stringify({ id: "email-3" }), { status: 200 });
+    }
+    return mockContactStorage(log, { repoStatus: mode === "missing" ? 404 : 403 })(url, options);
+  };
+  try {
+    const first = await worker.fetch(
+      contactRequest(validContact(), { ip: "203.0.113.60" }),
+      { ...mailboxEnv, RESEND_API_KEY: "re_test_key" }
+    );
+    assert.equal(first.status, 201);
+    const firstBody = await first.json();
+    assert.equal(firstBody.stored, false);
+    assert.equal(firstBody.emailSent, true);
+    assert.match(errors[0], /was not found/);
+    assert.ok(errors[0].includes(mailboxRepo));
+    assert.ok(!errors[0].includes(mailboxToken), "the token must never be logged");
+
+    mode = "forbidden";
+    const second = await worker.fetch(
+      contactRequest(validContact(), { ip: "203.0.113.61" }),
+      { ...mailboxEnv, RESEND_API_KEY: "re_test_key" }
+    );
+    assert.equal(second.status, 201);
+    const secondBody = await second.json();
+    assert.equal(secondBody.stored, false);
+    assert.equal(secondBody.emailSent, true);
+    assert.equal(errors.length, 2);
+    assert.match(errors[1], /HTTP 403/);
+    assert.equal(log.filter((entry) => entry.type === "saved").length, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.error = originalError;
+  }
+});
+
+test("contact emails the message and reports success when the private mailbox write fails", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  const errors = [];
+  console.error = (...args) => errors.push(args.join(" "));
+  const log = [];
+  const emailBodies = [];
+  const storage = mockContactStorage(log, { putStatus: 403 });
+  globalThis.fetch = async (url, options = {}) => {
+    const href = String(url);
+    if (href === "https://api.resend.com/emails") {
+      emailBodies.push(JSON.parse(options.body));
+      return new Response(JSON.stringify({ id: "email-4" }), { status: 200 });
+    }
+    assert.ok(href.startsWith(`https://api.github.com/repos/${mailboxRepo}`), `unexpected GitHub call: ${href}`);
+    return storage(url, options);
+  };
+  try {
+    const response = await worker.fetch(
+      contactRequest(validContact(), { ip: "203.0.113.62" }),
+      { ...mailboxEnv, RESEND_API_KEY: "re_test_key" }
+    );
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.stored, false);
+    assert.equal(body.emailSent, true);
+    assert.equal(log.filter((entry) => entry.type === "saved").length, 0);
+    assert.equal(log.filter((entry) => entry.type === "put-failed").length, 1);
+    assert.equal(emailBodies.length, 1);
+    assert.ok(emailBodies[0].html.includes(body.id));
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /\[Contact storage\]/);
+    assert.match(errors[0], /HTTP 403/);
+    assert.ok(errors[0].includes(body.id));
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.error = originalError;
+  }
+});
+
+test("contact returns 502 when both the private mailbox and the email fail", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  const errors = [];
+  console.error = (...args) => errors.push(args.join(" "));
+  const log = [];
+  const storage = mockContactStorage(log, { putStatus: 403 });
+  globalThis.fetch = async (url, options = {}) => {
+    if (String(url) === "https://api.resend.com/emails") {
+      return new Response(JSON.stringify({ message: "Resend is down" }), { status: 500 });
+    }
+    return storage(url, options);
+  };
+  try {
+    const response = await worker.fetch(
+      contactRequest(validContact(), { ip: "203.0.113.63" }),
+      { ...mailboxEnv, RESEND_API_KEY: "re_test_key" }
+    );
+    assert.equal(response.status, 502);
+    const body = await response.json();
+    assert.equal(body.ok, undefined);
+    assert.match(body.error, /could not be sent/);
+    assert.equal(errors.length, 2);
+    assert.match(errors[0], /\[Contact storage\]/);
+    assert.match(errors[1], /\[Contact email\]/);
+    assert.match(errors[1], /not stored/);
+    assert.match(errors[1], /HTTP 500/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.error = originalError;
   }
 });

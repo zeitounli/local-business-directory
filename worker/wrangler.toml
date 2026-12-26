@@ -6,9 +6,18 @@ compatibility_date = "2025-01-01"
 ALLOWED_ORIGIN = "https://zeitounli.github.io"
 GITHUB_BRANCH = "main"
 GITHUB_REPO = "zeitounli/local-business-directory"
+# Contact-form messages are saved in a SEPARATE PRIVATE repository, never in the
+# public site repository above. Create the private repo, then create a
+# fine-grained token limited to it with Contents: Read and write and store it as
+# a Worker secret: `npx wrangler secret put CONTACT_REPO_TOKEN` (never commit
+# tokens here). Until CONTACT_REPO and CONTACT_REPO_TOKEN both exist, messages
+# are only emailed (never written to the public repository).
+CONTACT_REPO = "zeitounli/lbd-contact-messages"
+# Optional branch in the private mailbox repository (default "main"):
+# CONTACT_REPO_BRANCH = "main"
 # Contact form notification email. RESEND_API_KEY is a secret and must NOT be
 # added here: set it with `npx wrangler secret put RESEND_API_KEY` (or in the
 # Cloudflare dashboard under Workers > local-business-api > Settings > Variables
-# and Secrets). Without the key, messages are only stored in the repository.
+# and Secrets). Without the key, messages are only stored in the private mailbox.
 CONTACT_TO_EMAIL = "zeitounli@gmail.com"
 CONTACT_FROM_EMAIL = "onboarding@resend.dev"

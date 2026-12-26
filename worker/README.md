@@ -1,6 +1,6 @@
 # Cloudflare Worker API
 
-This Worker backs the static site's admin page and the contact form. It reads and updates `data/businesses.json` through the GitHub Contents API. Large files (over 1 MB, where the Contents API omits `content`) are read through the Git Data API using the file's blob SHA, so a cached raw URL can never be committed back over newer data. Keep all API tokens in Cloudflare secrets; never add them to this repository or the browser.
+This Worker backs the static site's admin page and the contact form. It reads and updates `data/businesses.json` through the GitHub Contents API. Large files (over 1 MB, where the Contents API omits `content`) are read through the Git Data API using the file's blob SHA, so a cached raw URL can never be committed back over newer data. Contact-form messages are stored in a separate **private** GitHub repository, never in this public repository. Keep all API tokens in Cloudflare secrets; never add them to this repository or the browser.
 
 ## Deploy
 
@@ -14,16 +14,29 @@ This Worker backs the static site's admin page and the contact form. It reads an
 
    Use a fine-grained personal access token limited to `zeitounli/local-business-directory` with **Contents: Read and write** permission.
    `ADMIN_TOKEN` should be a separate high-entropy secret. The admin page asks for it and sends it as a bearer token; it is never stored in the public site.
-3. For contact-form email notifications, set the Resend API key as a secret:
+3. Set up the private contact mailbox repository:
+
+   - Create a separate **private** GitHub repository for contact-form messages (for example `zeitounli/lbd-contact-messages`).
+   - Create a second fine-grained personal access token limited to that repository with **Contents: Read and write** (repository metadata read is included by default and is used to verify the repository is private).
+   - Store it as a Worker secret:
+
+     ```sh
+     npx wrangler secret put CONTACT_REPO_TOKEN
+     ```
+
+   - Set `CONTACT_REPO` to `owner/name` of the private repository in [`wrangler.toml`](wrangler.toml) (already `zeitounli/lbd-contact-messages`; change it if you pick another name). `CONTACT_REPO_BRANCH` is optional and defaults to `main`.
+
+   The Worker appends messages to `contact-messages.json` in that repository. It refuses to write when the repository is missing, is not private, or the token lacks access, and it never falls back to the public site repository. Until `CONTACT_REPO` and `CONTACT_REPO_TOKEN` are both configured, messages are only emailed and a clear `[Contact storage]` error is logged; make sure `RESEND_API_KEY` is configured while the mailbox is not ready.
+4. For contact-form email notifications, set the Resend API key as a secret:
 
    ```sh
    npx wrangler secret put RESEND_API_KEY
    ```
 
-   Create the key in the [Resend dashboard](https://resend.com/api-keys) (Sending access is enough) and paste it only into the Wrangler prompt or the Cloudflare dashboard, never into this repository, a commit, or chat. Without `RESEND_API_KEY` the contact form still stores messages in `data/contact-messages.json`; only the email is skipped. To set it without Wrangler, open **Cloudflare dashboard → Workers & Pages → local-business-api → Settings → Variables and Secrets → Add** and add a secret named `RESEND_API_KEY`.
+   Create the key in the [Resend dashboard](https://resend.com/api-keys) (Sending access is enough) and paste it only into the Wrangler prompt or Cloudflare dashboard, never into this repository, a commit, or chat. Without `RESEND_API_KEY` the contact form still stores messages in the private mailbox; only the email is skipped. To set it without Wrangler, open **Cloudflare dashboard → Workers & Pages → local-business-api → Settings → Variables and Secrets → Add** and add a secret named `RESEND_API_KEY`.
 
    The notification is sent to `CONTACT_TO_EMAIL` (default `zeitounli@gmail.com`) from `CONTACT_FROM_EMAIL` (default `onboarding@resend.dev`) and uses the sender's email as `Reply-To`. Both are plain variables in `wrangler.toml`; after verifying a domain in Resend, change `CONTACT_FROM_EMAIL` to an address on that domain so mail can reach recipients other than the Resend account owner.
-4. Optionally set provider secrets:
+5. Optionally set provider secrets:
 
    ```sh
    npx wrangler secret put GOOGLE_PLACES_KEY
@@ -39,13 +52,13 @@ This Worker backs the static site's admin page and the contact form. It reads an
    ```
 
    `LLM_URL` and `LLM_MODEL` are treated as secrets by these commands, although they are provider configuration, not credentials.
-5. Deploy from `worker/`:
+6. Deploy from `worker/`:
 
    ```sh
    npx wrangler deploy
    ```
 
-6. Copy the deployed `https://<worker-name>.<account>.workers.dev` URL into `WORKER_URL` in [`../js/admin.js`](../js/admin.js), commit that public URL, and publish the site on GitHub Pages.
+7. Copy the deployed `https://<worker-name>.<account>.workers.dev` URL into `WORKER_URL` in [`../js/admin.js`](../js/admin.js), commit that public URL, and publish the site on GitHub Pages.
 
 The configured GitHub repository and branch default to `zeitounli/local-business-directory` and `main` in `wrangler.toml`; change them with Worker variables if needed. Requests are restricted to the site's GitHub Pages origin, and write/provider endpoints require `ADMIN_TOKEN`. `ALLOW_ALL=1` disables the origin restriction and should only be used for local testing; it does not disable admin-token validation.
 
@@ -53,7 +66,7 @@ The configured GitHub repository and branch default to `zeitounli/local-business
 
 - `GET /api/businesses/list` — return the current business array.
 - `POST /api/businesses/add` — validate and append a bilingual business record via GitHub's Contents API. Both `fa.description` and `en.description` must be non-empty and `city.fa` must be the Persian city name (e.g. `تهران`). Concurrent-edit conflicts (HTTP 409/422) are retried up to three times against fresh data.
-- `POST /api/contact` — validate a contact-form message and append it to `data/contact-messages.json` via the same fresh-read + SHA + retry pattern as `/add`. Name 2–100 characters, valid email, optional phone, and message 2–3000 characters are required. A filled hidden `website` honeypot gets a silent success, and each client IP is limited to `CONTACT_RATE_LIMIT` (default 5) submissions per 10 minutes in Worker memory. No admin token is required, but `GITHUB_TOKEN` is. After the message is stored, the Worker emails it through Resend (`POST https://api.resend.com/emails`) to `CONTACT_TO_EMAIL` from `CONTACT_FROM_EMAIL`, with `Reply-To` set to the sender and all fields HTML-escaped. Responses include `emailSent`; a missing `RESEND_API_KEY` skips the email, and a Resend error or timeout is logged with `console.error` without failing the request (the stored message stays).
+- `POST /api/contact` — validate a contact-form message, store it in `contact-messages.json` in the private mailbox repository (`CONTACT_REPO` using the `CONTACT_REPO_TOKEN` secret) via the same fresh-read + SHA + retry pattern as `/add`, and email it through Resend. Name 2–100 characters, valid email, optional phone, and message 2–3000 characters are required. A filled hidden `website` honeypot gets a silent success, and each client IP is limited to `CONTACT_RATE_LIMIT` (default 5) submissions per 10 minutes in Worker memory. No admin token is required. Storage and email are independent: the Worker first verifies the mailbox repository is private, never writes to the public site repository, and never uses it as a fallback. Responses include `stored` and `emailSent`; when one channel works the request still returns `201` (missing mailbox configuration is logged as `[Contact storage]`, a missing `RESEND_API_KEY` skips the email, and a Resend or storage error is logged with `console.error` without undoing the other channel). If both channels fail it returns `502`. The mailbox is read with the Git Data API blob for large files so a cached `download_url` is never used.
 - `POST /api/businesses/fetch` — return search results from `manual`, `google_places`, or `foursquare`; imported records are returned for review and are not saved until submitted to `/add`.
 - `POST /api/businesses/generate-content` — optionally generate Persian and English descriptions using an OpenAI-compatible chat completions endpoint. This endpoint returns descriptions for review and does not save them.
 - `OPTIONS *` — handle browser CORS preflight requests.
@@ -62,4 +75,6 @@ Provider keys are optional. The manual source works without a search provider ke
 
 ## Contact messages
 
-The contact page posts to `/api/contact`, and the Worker stores each message in `data/contact-messages.json` and, when `RESEND_API_KEY` is set, emails a notification to `CONTACT_TO_EMAIL`. The email body has a Persian subject (`پیام جدید از فرم تماس سایت — <name>`) and lists name, email, phone (if given), form language, message ID, timestamp, and the message text. Resend only delivers from `onboarding@resend.dev` to the Resend account owner's address, so for other recipients verify a domain on resend.com and update `CONTACT_FROM_EMAIL`. Because this repository is public, those messages are readable by anyone; use a private repository (or change `CONTACT_PATH` and the repository settings) if messages must stay confidential. Rate limiting is per Worker isolate and best-effort; add Cloudflare WAF/Turnstile rules if stronger spam protection is needed. Deploy the Worker again (`npx wrangler deploy`) after pulling changes — the live Worker does not serve `/api/contact` until it is redeployed.
+The contact page posts to `/api/contact`. The Worker validates the message, appends it to `contact-messages.json` in the separate private repository named by `CONTACT_REPO`, and — when `RESEND_API_KEY` is set — emails a notification to `CONTACT_TO_EMAIL`. Storage uses a fresh read, the current file SHA, and up to three attempts on GitHub 409/422 conflicts. Before writing, the Worker checks the repository's metadata and refuses to continue unless it is private; `CONTACT_REPO` is also rejected if it equals the public site repository (`GITHUB_REPO`). The mailbox has its own fine-grained `CONTACT_REPO_TOKEN` secret; the public `GITHUB_TOKEN` is scoped to the public site repository and is not used for contact messages.
+
+Missing or unusable mailbox configuration is not an error for the visitor: the message is emailed, a clear `[Contact storage]` error (not including any token) is logged, and the public repository is never used as a fallback. Similarly, a missing `RESEND_API_KEY` skips the email, and a Resend failure is logged as `[Contact email]` while the stored message stays. As long as at least one channel succeeds the response is `201` with `{ ok: true, id, stored, emailSent }`; if both fail it is `502`. The email body has a Persian subject (`پیام جدید از فرم تماس سایت — <name>`) and lists name, email, phone (if given), form language, message ID, timestamp, and the message text, with the sender's address as `Reply-To`. Resend only delivers from `onboarding@resend.dev` to the Resend account owner's address, so for other recipients verify a domain on resend.com and update `CONTACT_FROM_EMAIL`. Rate limiting is per Worker isolate and best-effort; add Cloudflare WAF/Turnstile rules if stronger spam protection is needed. Deploy the Worker again (`npx wrangler deploy`) after pulling changes — the live Worker does not serve the updated `/api/contact` until it is redeployed.

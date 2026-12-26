@@ -1,7 +1,9 @@
 const ALLOWED_ORIGIN = "https://zeitounli.github.io";
 const DATA_PATH = "data/businesses.json";
 const PENDING_PATH = "data/pending-submissions.json";
-const CONTACT_PATH = "data/contact-messages.json";
+// Contact-form messages live in a separate PRIVATE GitHub repository (CONTACT_REPO),
+// never in this public site repository. Path inside that dedicated repository:
+const CONTACT_MAILBOX_PATH = "contact-messages.json";
 const MAX_BODY_BYTES = 65536;
 
 class RequestError extends Error {
@@ -333,8 +335,11 @@ async function submitBusiness(request, env) {
 }
 
 // ---- Contact form -----------------------------------------------------------
-// Messages are appended to data/contact-messages.json with the same optimistic
-// GitHub Contents API pattern as addBusiness (fresh read + pull-SHA + retry).
+// Messages are appended to contact-messages.json in a separate PRIVATE repository
+// (CONTACT_REPO + secret CONTACT_REPO_TOKEN) with the same optimistic GitHub
+// Contents API pattern as addBusiness (fresh read + pull-SHA + retry). The public
+// site repository is never used as a mailbox and never used as a fallback: the
+// public GITHUB_TOKEN is scoped to that repository only.
 const CONTACT_LIMITS = { name: 100, email: 254, phone: 30, message: 3000 };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_PATTERN = /^\+?[0-9][0-9\s\-()]{6,24}$/;
@@ -397,11 +402,43 @@ function validateContactInput(input) {
   return { value: { name, email, phone, message, language } };
 }
 
-async function readContactMessages(env) {
-  const { repo, branch } = githubConfig(env);
+// Reads the optional private-mailbox configuration. Returns { ok: false, reason }
+// instead of throwing so the contact form can keep emailing when storage is missing.
+function contactMailboxConfig(env) {
+  const repo = typeof env.CONTACT_REPO === "string" ? env.CONTACT_REPO.trim() : "";
+  const token = typeof env.CONTACT_REPO_TOKEN === "string" ? env.CONTACT_REPO_TOKEN.trim() : "";
+  if (!repo || !token) {
+    return { ok: false, reason: "CONTACT_REPO or CONTACT_REPO_TOKEN is not configured." };
+  }
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+    return { ok: false, reason: "CONTACT_REPO is not a valid owner/name repository." };
+  }
+  const publicRepo = String(env.GITHUB_REPO || "zeitounli/local-business-directory").trim().toLowerCase();
+  if (repo.toLowerCase() === publicRepo) {
+    return { ok: false, reason: "CONTACT_REPO must be a private repository and cannot be the public site repository (GITHUB_REPO)." };
+  }
+  const branch = typeof env.CONTACT_REPO_BRANCH === "string" && env.CONTACT_REPO_BRANCH.trim()
+    ? env.CONTACT_REPO_BRANCH.trim()
+    : "main";
+  return { ok: true, repo, branch, token };
+}
+
+function contactMailboxHeaders(mailbox, json = false) {
+  const headers = {
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "local-business-directory-worker",
+    Authorization: `Bearer ${mailbox.token}`
+  };
+  if (json) headers["Content-Type"] = "application/json";
+  return headers;
+}
+
+async function readContactMessages(mailbox) {
+  const { repo, branch } = mailbox;
   const response = await fetch(
-    `https://api.github.com/repos/${repo}/contents/${CONTACT_PATH}?ref=${encodeURIComponent(branch)}`,
-    { headers: githubHeaders(env) }
+    `https://api.github.com/repos/${repo}/contents/${CONTACT_MAILBOX_PATH}?ref=${encodeURIComponent(branch)}`,
+    { headers: contactMailboxHeaders(mailbox) }
   );
   if (response.status === 404) return { messages: [], sha: null, repo, branch };
   if (!response.ok) {
@@ -414,9 +451,9 @@ async function readContactMessages(env) {
     contentText = decodeBase64Text(file.content);
   }
   if (!contentText) {
-    if (!file.sha) throw new Error(`GitHub did not return a blob SHA for ${CONTACT_PATH}.`);
+    if (!file.sha) throw new Error(`GitHub did not return a blob SHA for ${CONTACT_MAILBOX_PATH}.`);
     const blobRes = await fetch(`https://api.github.com/repos/${repo}/git/blobs/${file.sha}`, {
-      headers: githubHeaders(env)
+      headers: contactMailboxHeaders(mailbox)
     });
     if (!blobRes.ok) {
       const errText = await blobRes.text().catch(() => "");
@@ -432,15 +469,37 @@ async function readContactMessages(env) {
   try {
     messages = JSON.parse(contentText);
   } catch (error) {
-    throw new Error(`contact-messages.json is not valid JSON: ${error.message}`);
+    throw new Error(`${CONTACT_MAILBOX_PATH} is not valid JSON: ${error.message}`);
   }
   if (!Array.isArray(messages)) throw new Error("The contact message file must be a JSON array.");
   return { messages, sha: file.sha, repo, branch };
 }
 
-async function saveContactMessage(env, record) {
+// Refuses to write unless the target repository exists and is private, so a
+// misconfigured CONTACT_REPO can never publish visitors' details.
+async function verifyPrivateMailbox(mailbox) {
+  const response = await fetch(`https://api.github.com/repos/${mailbox.repo}`, {
+    headers: contactMailboxHeaders(mailbox)
+  });
+  if (response.status === 404) {
+    return { ok: false, error: `Mailbox repository ${mailbox.repo} was not found. Create it as a private repository and grant CONTACT_REPO_TOKEN Contents: Read and write.` };
+  }
+  if (!response.ok) {
+    const errText = await response.text().catch(() => "");
+    return { ok: false, error: `GitHub mailbox check failed: HTTP ${response.status} — ${errText.slice(0, 200)}` };
+  }
+  const info = await response.json().catch(() => null);
+  if (!info || info.private !== true) {
+    return { ok: false, error: `Mailbox repository ${mailbox.repo} is not private; refusing to store contact messages there.` };
+  }
+  return { ok: true };
+}
+
+async function saveContactMessage(mailbox, record) {
+  const mailboxCheck = await verifyPrivateMailbox(mailbox);
+  if (!mailboxCheck.ok) return mailboxCheck;
   for (let attempt = 1; attempt <= MAX_ADD_ATTEMPTS; attempt += 1) {
-    const current = await readContactMessages(env);
+    const current = await readContactMessages(mailbox);
     const updated = [...current.messages, record];
     const body = {
       message: `New contact message ${record.id}`,
@@ -449,8 +508,8 @@ async function saveContactMessage(env, record) {
     };
     if (current.sha) body.sha = current.sha;
     const response = await fetch(
-      `https://api.github.com/repos/${current.repo}/contents/${CONTACT_PATH}`,
-      { method: "PUT", headers: githubHeaders(env, true), body: JSON.stringify(body) }
+      `https://api.github.com/repos/${mailbox.repo}/contents/${CONTACT_MAILBOX_PATH}`,
+      { method: "PUT", headers: contactMailboxHeaders(mailbox, true), body: JSON.stringify(body) }
     );
     if (response.ok) return { ok: true };
     if (response.status === 409 || response.status === 422) {
@@ -458,16 +517,19 @@ async function saveContactMessage(env, record) {
         await new Promise((resolve) => setTimeout(resolve, 150 * attempt));
         continue;
       }
-      return { ok: false, status: 409, error: "The mailbox changed while saving. Please retry." };
+      return { ok: false, error: "The mailbox changed while saving. Please retry." };
     }
     const errText = await response.text().catch(() => "");
-    return { ok: false, status: 502, error: `GitHub could not save the message: HTTP ${response.status} — ${errText.slice(0, 300)}` };
+    return { ok: false, error: `GitHub could not save the message: HTTP ${response.status} — ${errText.slice(0, 300)}` };
   }
-  return { ok: false, status: 409, error: "The mailbox changed while saving. Please retry." };
+  return { ok: false, error: "The mailbox changed while saving. Please retry." };
 }
 
 async function submitContact(request, env) {
-  if (!env.GITHUB_TOKEN) return jsonResponse({ error: "Contact form is not configured." }, 503);
+  const mailbox = contactMailboxConfig(env);
+  if (!mailbox.ok && !env.RESEND_API_KEY) {
+    return jsonResponse({ error: "Contact form is not configured." }, 503);
+  }
   const input = await readJson(request);
   // Honeypot: bots that fill the hidden "website" field get a fake success.
   if (typeof input.website === "string" && input.website.trim()) {
@@ -489,13 +551,32 @@ async function submitContact(request, env) {
     ...validated.value,
     createdAt: new Date().toISOString()
   };
-  const saved = await saveContactMessage(env, record);
-  if (!saved.ok) return jsonResponse({ error: saved.error }, saved.status);
+
+  // Storage (private repository) and the Resend email are independent: whichever
+  // channel works is enough to answer the visitor with a success.
+  let stored;
+  if (mailbox.ok) {
+    try {
+      stored = await saveContactMessage(mailbox, record);
+    } catch (error) {
+      stored = { ok: false, error: error && error.message ? error.message : String(error) };
+    }
+  } else {
+    stored = { ok: false, error: mailbox.reason };
+  }
+  if (!stored.ok) {
+    console.error(`[Contact storage] Message ${record.id} was not stored in the private mailbox: ${stored.error}`);
+  }
+
   const email = await sendContactEmail(env, record);
   if (!email.sent && !email.skipped) {
-    console.error(`[Contact email] Message ${record.id} was saved but the notification email failed: ${email.error}`);
+    console.error(`[Contact email] Message ${record.id} was ${stored.ok ? "stored in the private mailbox" : "not stored"} and the notification email failed: ${email.error}`);
   }
-  return jsonResponse({ ok: true, id: record.id, emailSent: Boolean(email.sent) }, 201);
+
+  if (!stored.ok && !email.sent) {
+    return jsonResponse({ error: "Your message could not be sent. Please try again later." }, 502);
+  }
+  return jsonResponse({ ok: true, id: record.id, stored: Boolean(stored.ok), emailSent: Boolean(email.sent) }, 201);
 }
 
 function escapeHtml(value) {
@@ -561,7 +642,7 @@ function buildContactEmail(env, record) {
 }
 
 // Sends the notification through Resend. Never throws: a failed or skipped email
-// must not undo the message that was already stored in the repository.
+// must not undo the message that was already stored in the private mailbox.
 async function sendContactEmail(env, record) {
   if (!env.RESEND_API_KEY) {
     return { sent: false, skipped: true, reason: "RESEND_API_KEY is not configured." };
