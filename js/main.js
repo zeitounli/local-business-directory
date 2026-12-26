@@ -341,6 +341,7 @@
       }
     }
     layoutDirectoryWindow();
+    refreshDirectoryMap();
   }
 
   // ---------------------------------------------------------------------------
@@ -522,6 +523,7 @@
     if (term) params.set("q", term);
     if (category) params.set("category", category);
     if (city) params.set("city", city);
+    if (mapState.active) params.set("view", "map");
     const query = params.toString();
     history.replaceState(null, "", window.location.pathname + (query ? "?" + query : ""));
   }
@@ -685,11 +687,337 @@
       }
       populateProvinceFilter(manifest, code);
       bindDirectoryFilterForm(form);
+      bindDirectoryViewSwitch();
       renderProvinceDirectory(code, { city: urlCity });
+      if (params.get("view") === "map") setDirectoryView("map");
     }).catch(function (error) {
       console.error("Unable to load the province index:", error);
       showLoadError();
     });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Map view: Leaflet 1.9 draws the base map (same library as advertise.html)
+  // and Supercluster (mapbox/supercluster, the clustering engine behind Mapbox
+  // GL JS) groups the points on the client. Only the current result set is
+  // indexed — one province, or the matches of a nationwide search — so a phone
+  // never loads all ~102k records at once. The map follows the list filters
+  // one way: filters change the map, never the other way around.
+  // ---------------------------------------------------------------------------
+  const MAP_LIBRARIES = {
+    css: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    leaflet: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    supercluster: "https://unpkg.com/supercluster@8.0.1/dist/supercluster.min.js",
+    tiles: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  };
+  const MAP_DEFAULT_CENTER = [35.6892, 51.389];
+  const mapState = {
+    active: false, map: null, layers: null, index: null, byId: null,
+    points: 0, withoutCoords: 0, lastItems: null, lastLanguage: "", frame: 0, loading: null,
+    renderKey: "", skipPan: 0
+  };
+
+  function loadMapAsset(kind, href) {
+    return new Promise(function (resolve, reject) {
+      let element;
+      if (kind === "css") {
+        element = document.createElement("link");
+        element.rel = "stylesheet";
+        element.href = href;
+      } else {
+        element = document.createElement("script");
+        element.src = href;
+        element.async = true;
+        element.crossOrigin = "";
+      }
+      element.onload = function () { resolve(); };
+      element.onerror = function () { reject(new Error("Unable to load " + href)); };
+      document.head.appendChild(element);
+    });
+  }
+
+  function ensureMapLibraries() {
+    if (mapState.loading) return mapState.loading;
+    mapState.loading = Promise.resolve().then(function () {
+      if (window.L && window.Supercluster) return;
+      if (!window.L) loadMapAsset("css", MAP_LIBRARIES.css).catch(function () {});
+      const leaflet = window.L ? Promise.resolve() : loadMapAsset("script", MAP_LIBRARIES.leaflet).then(function () {
+        if (!window.L) throw new Error("Leaflet did not initialise");
+      });
+      const supercluster = window.Supercluster ? Promise.resolve() : loadMapAsset("script", MAP_LIBRARIES.supercluster).then(function () {
+        if (!window.Supercluster) throw new Error("Supercluster did not initialise");
+      });
+      return Promise.all([leaflet, supercluster]);
+    }).catch(function (error) {
+      mapState.loading = null;
+      throw error;
+    });
+    return mapState.loading;
+  }
+
+  function businessCoords(business) {
+    if (!business || business.lat == null || business.lng == null) return null;
+    const lat = Number(business.lat);
+    const lng = Number(business.lng);
+    if (!isFinite(lat) || !isFinite(lng)) return null;
+    if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+    return [lat, lng];
+  }
+
+  function initDirectoryMap() {
+    const container = document.getElementById("business-map");
+    if (!container || !window.L || !window.Supercluster) return null;
+    if (mapState.map) return mapState.map;
+    const map = window.L.map(container, { minZoom: 4, maxZoom: 18, zoomControl: true, attributionControl: true });
+    window.L.tileLayer(MAP_LIBRARIES.tiles, { maxZoom: 19, attribution: MAP_LIBRARIES.attribution }).addTo(map);
+    map.setView(MAP_DEFAULT_CENTER, 10);
+    mapState.layers = window.L.layerGroup().addTo(map);
+    map.on("moveend", function () {
+      // Leaflet nudges ("auto-pans") the map to fit an open popup; that shift must not rebuild the markers.
+      if (mapState.skipPan > 0) { mapState.skipPan = 0; return; }
+      scheduleMapRender();
+    });
+    map.on("zoomend", scheduleMapRender);
+    map.on("resize", scheduleMapRender);
+    mapState.map = map;
+    return map;
+  }
+
+  function scheduleMapRender() {
+    if (mapState.frame) return;
+    mapState.frame = window.requestAnimationFrame(function () {
+      mapState.frame = 0;
+      renderMapClusters();
+    });
+  }
+
+  function mapSizeClass(count) {
+    if (count >= 1000) return "lg";
+    if (count >= 100) return "md";
+    if (count >= 10) return "sm";
+    return "xs";
+  }
+
+  function mapSizePixels(sizeClass) {
+    return { xs: 34, sm: 40, md: 46, lg: 54 }[sizeClass] || 34;
+  }
+
+  function businessPopupHtml(business) {
+    const content = localized(business, I18N.getLanguage());
+    const categoryKey = categoryKeys[business.en.category];
+    const categoryName = categoryKey ? I18N.t(categoryKey) : content.category;
+    const rating = Number(business.rating);
+    const ratingHtml = isFinite(rating) ? '<span class="map-popup-rating"><span aria-hidden="true">★</span> ' + escapeHtml(rating.toFixed(1)) + "</span>" : "";
+    return '<div class="map-popup">' +
+      '<p class="map-popup-meta"><span>' + escapeHtml(categoryName) + "</span>" + ratingHtml + "</p>" +
+      "<h3>" + escapeHtml(content.name) + "</h3>" +
+      '<p class="map-popup-address">' + escapeHtml(content.address) + "</p>" +
+      '<a class="map-popup-link" href="business.html?id=' + encodeURIComponent(business.id) + '">' + escapeHtml(I18N.t("viewDetails")) + '<span aria-hidden="true"> →</span></a>' +
+      "</div>";
+  }
+
+  function zoomIntoCluster(feature, position) {
+    const map = mapState.map;
+    if (!map || !mapState.index) return;
+    const expansion = mapState.index.getClusterExpansionZoom(feature.properties.cluster_id);
+    const current = Math.round(map.getZoom());
+    const zoom = Math.min(Math.max(Number(expansion) || current + 2, current + 1), 18);
+    map.setView(position, zoom);
+  }
+
+  function renderMapClusters() {
+    const map = mapState.map;
+    const layers = mapState.layers;
+    if (!map || !layers) return;
+    // Re-rendering replaces the markers; drop any popup still tied to a removed marker.
+    map.closePopup();
+    const popupPane = map.getPane("popupPane");
+    if (popupPane) {
+      while (popupPane.firstChild) popupPane.removeChild(popupPane.firstChild);
+    }
+    const index = mapState.index;
+    if (!index) { layers.clearLayers(); mapState.renderKey = ""; return; }
+    const L = window.L;
+    const byId = mapState.byId;
+    const zoom = Math.round(map.getZoom());
+    const bounds = map.getBounds();
+    const clusters = index.getClusters([bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()], zoom);
+    // Small pans that bring no new cluster into view keep the existing markers (and any open popup).
+    let renderKey = String(zoom);
+    for (let i = 0; i < clusters.length; i++) {
+      const props = clusters[i].properties;
+      renderKey += "|" + (props.cluster ? "c" + props.cluster_id + ":" + props.point_count : "p" + props.id);
+    }
+    if (renderKey === mapState.renderKey) return;
+    mapState.renderKey = renderKey;
+    layers.clearLayers();
+    for (let i = 0; i < clusters.length; i++) {
+      const feature = clusters[i];
+      const coords = feature.geometry.coordinates;
+      const position = [coords[1], coords[0]];
+      if (feature.properties && feature.properties.cluster) {
+        const count = feature.properties.point_count;
+        const sizeClass = mapSizeClass(count);
+        const pixels = mapSizePixels(sizeClass);
+        const title = I18N.t("mapClusterTitle").replace("{count}", formatNumber(count));
+        const marker = L.marker(position, {
+          icon: L.divIcon({
+            className: "map-cluster map-cluster-" + sizeClass,
+            html: '<span aria-hidden="true">' + escapeHtml(formatNumber(count)) + "</span>",
+            iconSize: [pixels, pixels],
+            iconAnchor: [pixels / 2, pixels / 2]
+          }),
+          title: title,
+          keyboard: true,
+          zIndexOffset: 500
+        });
+        marker.on("click", function () { zoomIntoCluster(feature, position); });
+        layers.addLayer(marker);
+        continue;
+      }
+      const business = byId ? byId.get(feature.properties.id) : null;
+      if (!business) continue;
+      const content = localized(business, I18N.getLanguage());
+      const marker = L.marker(position, {
+        icon: L.divIcon({
+          className: "map-pin",
+          html: '<span aria-hidden="true">' + escapeHtml(categoryIcon(business.en.category)) + "</span>",
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -16]
+        }),
+        title: content.name,
+        keyboard: true,
+        riseOnHover: true
+      });
+      marker.bindPopup(businessPopupHtml(business), { maxWidth: 240, minWidth: 190, autoPanPadding: [24, 24] });
+      marker.on("popupopen", function () { mapState.skipPan = 1; });
+      layers.addLayer(marker);
+    }
+  }
+
+  function fitMapToPoints(features) {
+    const map = mapState.map;
+    if (!map || !features.length) return;
+    let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+    for (let i = 0; i < features.length; i++) {
+      const coords = features[i].geometry.coordinates;
+      if (coords[1] < minLat) minLat = coords[1];
+      if (coords[1] > maxLat) maxLat = coords[1];
+      if (coords[0] < minLng) minLng = coords[0];
+      if (coords[0] > maxLng) maxLng = coords[0];
+    }
+    if (features.length === 1 || (minLat === maxLat && minLng === maxLng)) {
+      map.setView([minLat, minLng], 15);
+      return;
+    }
+    map.fitBounds([[minLat, minLng], [maxLat, maxLng]], { padding: [24, 24], maxZoom: 14 });
+  }
+
+  function updateMapChrome() {
+    const count = document.getElementById("map-count");
+    if (count) {
+      const onMap = I18N.t("mapCountOnMap").replace("{count}", formatNumber(mapState.points));
+      const without = I18N.t("mapNoLocation").replace("{count}", formatNumber(mapState.withoutCoords));
+      count.textContent = onMap + " · " + without;
+    }
+    const empty = document.getElementById("map-empty");
+    if (empty) empty.hidden = mapState.points > 0;
+  }
+
+  function setMapStatus(message) {
+    const status = document.getElementById("map-status");
+    if (!status) return;
+    status.textContent = message || "";
+    status.hidden = !message;
+  }
+
+  function buildMapIndex(items, language) {
+    const features = [];
+    const byId = new Map();
+    let without = 0;
+    for (let i = 0; i < items.length; i++) {
+      const business = items[i];
+      const coords = businessCoords(business);
+      if (!coords) { without++; continue; }
+      if (!business.id) continue;
+      byId.set(business.id, business);
+      features.push({ type: "Feature", properties: { id: business.id }, geometry: { type: "Point", coordinates: [coords[1], coords[0]] } });
+    }
+    mapState.points = features.length;
+    mapState.withoutCoords = without;
+    mapState.byId = byId;
+    mapState.index = features.length ? new window.Supercluster({ radius: 60, maxZoom: 15, minPoints: 2 }).load(features) : null;
+    mapState.renderKey = "";
+    updateMapChrome();
+    fitMapToPoints(features);
+    renderMapClusters();
+  }
+
+  function refreshDirectoryMap(force) {
+    if (!mapState.active || !mapState.map) return;
+    const items = directoryView.items || [];
+    const language = I18N.getLanguage();
+    if (!force && items === mapState.lastItems && language === mapState.lastLanguage) return;
+    mapState.lastItems = items;
+    mapState.lastLanguage = language;
+    setMapStatus("");
+    buildMapIndex(items, language);
+  }
+
+  function setDirectoryView(view) {
+    const host = document.getElementById("business-list");
+    const panel = document.getElementById("map-panel");
+    const listButton = document.getElementById("view-list-button");
+    const mapButton = document.getElementById("view-map-button");
+    if (!host || !panel) return;
+    const active = view === "map";
+    mapState.active = active;
+    if (listButton) {
+      listButton.classList.toggle("selected", !active);
+      listButton.setAttribute("aria-pressed", String(!active));
+    }
+    if (mapButton) {
+      mapButton.classList.toggle("selected", active);
+      mapButton.setAttribute("aria-pressed", String(active));
+    }
+    host.hidden = active;
+    panel.hidden = !active;
+    if (active) {
+      if (!mapState.map) setMapStatus(I18N.t("mapLoading"));
+      ensureMapLibraries().then(function () {
+        if (!mapState.active) return;
+        const map = initDirectoryMap();
+        if (!map) throw new Error("Map container unavailable");
+        map.invalidateSize();
+        refreshDirectoryMap(true);
+      }).catch(function (error) {
+        console.error("Unable to load the map:", error);
+        setMapStatus(I18N.t("mapLoadError"));
+      });
+    } else {
+      if (mapState.map) mapState.map.closePopup();
+      setMapStatus("");
+      refreshDirectoryLayout();
+    }
+    const params = new URLSearchParams(window.location.search);
+    if (active) params.set("view", "map");
+    else params.delete("view");
+    const query = params.toString();
+    history.replaceState(null, "", window.location.pathname + (query ? "?" + query : ""));
+  }
+
+  function bindDirectoryViewSwitch() {
+    const listButton = document.getElementById("view-list-button");
+    const mapButton = document.getElementById("view-map-button");
+    if (!listButton || !mapButton || listButton.dataset.bound === "1") return;
+    listButton.dataset.bound = "1";
+    mapButton.dataset.bound = "1";
+    listButton.addEventListener("click", function () { if (mapState.active) setDirectoryView("list"); });
+    mapButton.addEventListener("click", function () { if (!mapState.active) setDirectoryView("map"); });
+    const back = document.getElementById("map-back");
+    if (back) back.addEventListener("click", function () { if (mapState.active) setDirectoryView("list"); });
   }
 
   function initializeFeatured() {

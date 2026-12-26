@@ -123,6 +123,15 @@ def validate_business_record(business, label):
     if not isinstance(fa_block, dict) or fa_block.get("category") != category:
         fail(f"{label}: fa.category must match en.category.")
         valid = False
+    # Optional coordinates for the map view: either both are numbers in range or neither is present.
+    lat, lng = business.get("lat"), business.get("lng")
+    if lat is not None or lng is not None:
+        if not all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in (lat, lng)):
+            fail(f"{label}: lat and lng must both be numbers.")
+            valid = False
+        elif not (-90 <= lat <= 90 and -180 <= lng <= 180):
+            fail(f"{label}: lat/lng out of range.")
+            valid = False
     return valid
 
 

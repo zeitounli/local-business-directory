@@ -13,7 +13,9 @@
  *
  * Existing province files are merged (dedupe by OSM type/id), never truncated.
  * Existing records (including hand-edited or LLM-generated descriptions) are kept as-is;
- * only OSM ids that are not on disk yet are added.
+ * only OSM ids that are not on disk yet are added. Each record stores lat/lng for the
+ * map view; records saved before lat/lng existed get their coordinates filled in once
+ * (nothing else on them changes).
  *
  * Automatic rotation (used by the scheduled workflow):
  *   node scripts/fetch-provinces-osm.mjs --provinces=auto --batch=5 --delay=5000 \
@@ -121,6 +123,7 @@ const slugify = (v) => String(v || "place").toLowerCase().normalize("NFKD")
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "place";
 const faDigits = (v) => String(v).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 const clean = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+const round6 = (v) => Math.round(Number(v) * 1e6) / 1e6;
 
 async function overpassOnce(query, timeoutMs) {
   const deadline = Date.now() + timeoutMs;
@@ -355,7 +358,9 @@ function buildRecord(el, region, category, settlement) {
   const cityEn = canonical.en;
   const phone = clean(t.phone || t["contact:phone"] || t["contact:mobile"]);
   const id = `${region.code.toLowerCase()}-${slugify(name)}-${osmKey}`;
-  return {
+  const lat = el.lat != null ? el.lat : el.center && el.center.lat;
+  const lon = el.lon != null ? el.lon : el.center && el.center.lon;
+  const record = {
     id,
     phone: phone.slice(0, 60),
     rating: deterministicRating(osmKey),
@@ -375,6 +380,12 @@ function buildRecord(el, region, category, settlement) {
       tags: []
     }
   };
+  // Coordinates power the map view (and let the Worker/normalizer keep them).
+  if (lat != null && lon != null && Number.isFinite(Number(lat)) && Number.isFinite(Number(lon))) {
+    record.lat = round6(lat);
+    record.lng = round6(lon);
+  }
+  return record;
 }
 
 function categoryOf(tags) {
@@ -540,16 +551,17 @@ function renderReport(summary) {
   }
   lines.push(`- استان‌ها (${summary.codes.length}): ${summary.codes.join(", ") || "—"}`);
   lines.push(`- رکورد جدید: +${summary.added} — مجموع بانک داده: ${summary.datasetTotal}`);
+  if (summary.coordsFilled) lines.push(`- مختصات تکمیل‌شده برای رکوردهای قدیمی: ${summary.coordsFilled}`);
   lines.push(`- موفق: ${summary.okCount} | ناموفق: ${summary.failedCount}${summary.failedCount ? " (دفعهٔ بعد دوباره امتحان می‌شود)" : ""}`);
   lines.push(`- مدت اجرا: ${summary.elapsedSeconds} ثانیه`);
   if (summary.results.length) {
     lines.push("");
-    lines.push("| استان | وضعیت | جدید | مجموع | شهرها | توضیح |");
-    lines.push("| --- | --- | ---: | ---: | ---: | --- |");
+    lines.push("| استان | وضعیت | جدید | مختصات | مجموع | شهرها | توضیح |");
+    lines.push("| --- | --- | ---: | ---: | ---: | ---: | --- |");
     for (const r of summary.results) {
       const name = r.fa ? `${r.code} — ${r.fa}` : r.code;
-      if (r.ok) lines.push(`| ${name} | ✅ | +${r.added} | ${r.total} | ${r.cities} | ${r.note || ""} |`);
-      else lines.push(`| ${name} | ⚠️ ناموفق | — | — | — | ${r.error || "Overpass در دسترس نبود (احتمالاً 429/تایم‌اوت)"} |`);
+      if (r.ok) lines.push(`| ${name} | ✅ | +${r.added} | +${r.coordsFilled || 0} | ${r.total} | ${r.cities} | ${r.note || ""} |`);
+      else lines.push(`| ${name} | ⚠️ ناموفق | — | — | — | — | ${r.error || "Overpass در دسترس نبود (احتمالاً 429/تایم‌اوت)"} |`);
     }
   }
   return lines.join("\n") + "\n";
@@ -581,11 +593,12 @@ async function fetchProvince(region) {
   const started = Date.now();
   console.log(`\n=== ${region.code} ${region.fa} (${region.en}) rel=${region.relId} ===`);
   const existing = readProvince(region.code);
-  const existingKeys = new Set();
+  const existingByKey = new Map();
   for (const record of existing) {
     const key = osmKeyOfId(record.id);
-    if (key) existingKeys.add(key);
+    if (key) existingByKey.set(key, record);
   }
+  const existingKeys = new Set(existingByKey.keys());
   console.log(`  existing records: ${existing.length}`);
 
   console.log("  settlements...");
@@ -600,17 +613,29 @@ async function fetchProvince(region) {
   console.log(`  raw elements: ${elements.length}`);
 
   const byKey = new Map();
-  let skippedNoName = 0, skippedNoCategory = 0, skippedNoCoord = 0, skippedDup = 0;
+  let skippedNoName = 0, skippedNoCategory = 0, skippedNoCoord = 0, skippedDup = 0, coordsFilled = 0;
   for (const el of elements) {
     const t = el.tags || {};
     const lat = el.lat != null ? el.lat : el.center && el.center.lat;
     const lon = el.lon != null ? el.lon : el.center && el.center.lon;
     if (lat == null || lon == null) { skippedNoCoord++; continue; }
+    const key = `${el.type}-${el.id}`;
+    // Existing records are never rewritten, but a record saved before the map
+    // feature (no lat/lng) gets its coordinates filled in from OSM once.
+    if (existingKeys.has(key)) {
+      const record = existingByKey.get(key);
+      if (record && (typeof record.lat !== "number" || typeof record.lng !== "number")) {
+        record.lat = round6(lat);
+        record.lng = round6(lon);
+        coordsFilled++;
+      }
+      skippedDup++;
+      continue;
+    }
     const category = categoryOf(t);
     if (!category) { skippedNoCategory++; continue; }
     if (!clean(t.name)) { skippedNoName++; continue; }
-    const key = `${el.type}-${el.id}`;
-    if (existingKeys.has(key) || byKey.has(key)) { skippedDup++; continue; }
+    if (byKey.has(key)) { skippedDup++; continue; }
     let settlement = null;
     if (settlements.length) {
       const near = nearestSettlements(lat, lon, settlements);
@@ -627,8 +652,8 @@ async function fetchProvince(region) {
   const merged = sortRecords(existing.concat(fresh));
   writeProvince(region.code, merged);
   const elapsed = ((Date.now() - started) / 1000).toFixed(1);
-  console.log(`  +${fresh.length} new, total ${merged.length} (skipped: noname ${skippedNoName}, nocoord ${skippedNoCoord}, dup ${skippedDup}) in ${elapsed}s`);
-  return { code: region.code, fa: region.fa, ok: true, added: fresh.length, total: merged.length, cities: new Set(merged.map((b) => b.city.en)).size, note: settlements.length ? "" : "نام شهرها از نام استان استفاده شد" };
+  console.log(`  +${fresh.length} new, ${coordsFilled} coords filled, total ${merged.length} (skipped: noname ${skippedNoName}, nocoord ${skippedNoCoord}, dup ${skippedDup}) in ${elapsed}s`);
+  return { code: region.code, fa: region.fa, ok: true, added: fresh.length, coordsFilled, total: merged.length, cities: new Set(merged.map((b) => b.city.en)).size, note: settlements.length ? "" : "نام شهرها از نام استان استفاده شد" };
 }
 
 async function main() {
@@ -684,6 +709,7 @@ async function main() {
     if (r.ok) {
       entry.lastSuccess = nowIso;
       entry.added = r.added;
+      entry.coordsFilled = r.coordsFilled || 0;
       entry.total = r.total;
       entry.cities = r.cities;
       entry.error = null;
@@ -698,7 +724,7 @@ async function main() {
   if (!skipped) {
     console.log("\n=== SUMMARY ===");
     for (const r of results) {
-      console.log(r.ok ? `  ${r.code}: +${r.added} new, ${r.total} total, ${r.cities} cities` : `  ${r.code}: FAILED (${r.error || "unknown"})`);
+      console.log(r.ok ? `  ${r.code}: +${r.added} new, ${r.coordsFilled || 0} coords filled, ${r.total} total, ${r.cities} cities` : `  ${r.code}: FAILED (${r.error || "unknown"})`);
     }
     console.log(`  dataset total: ${index.total} records in ${index.provinces.length} province files`);
   }
@@ -720,10 +746,11 @@ async function main() {
     okCount: okResults.length,
     failedCount: failedResults.length,
     added: okResults.reduce((sum, r) => sum + (r.added || 0), 0),
+    coordsFilled: okResults.reduce((sum, r) => sum + (r.coordsFilled || 0), 0),
     datasetTotal: skipped ? null : index.total,
     elapsedSeconds,
     results: results.map((r) => ({
-      code: r.code, fa: r.fa, ok: !!r.ok, added: r.added ?? 0, total: r.total ?? null,
+      code: r.code, fa: r.fa, ok: !!r.ok, added: r.added ?? 0, coordsFilled: r.coordsFilled ?? 0, total: r.total ?? null,
       cities: r.cities ?? null, note: r.note || "", error: r.ok ? null : (r.error || "fetch failed")
     }))
   };

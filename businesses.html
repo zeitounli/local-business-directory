@@ -39,6 +39,19 @@
 <p class="section-hint" id="province-hint" hidden data-i18n="allProvincesHint">Pick a province to browse its businesses, or type a search to look across all 31 provinces.</p>
       <p class="results-count" id="directory-loading" hidden data-i18n="directoryLoading">Loading businesses…</p>
       <p class="results-count" id="results-count" aria-live="polite"></p>
+      <div class="view-switch" role="group" aria-label="View mode" data-i18n-aria-label="viewSwitchLabel">
+        <button type="button" class="view-tab selected" id="view-list-button" aria-pressed="true" data-i18n="viewList">List</button>
+        <button type="button" class="view-tab" id="view-map-button" aria-pressed="false" data-i18n="viewMap">Map</button>
+      </div>
+      <section class="map-panel" id="map-panel" hidden aria-label="Business map" data-i18n-aria-label="mapRegionLabel">
+        <div class="map-toolbar">
+          <p class="map-count" id="map-count" aria-live="polite"></p>
+          <button type="button" class="button button-outline map-back" id="map-back" data-i18n="mapBackToList">Back to list</button>
+        </div>
+        <p class="map-status" id="map-status" role="status" hidden></p>
+        <p class="map-empty" id="map-empty" hidden data-i18n="mapEmpty">None of these results have a map location yet.</p>
+        <div class="business-map" id="business-map"></div>
+      </section>
       <div class="business-grid" id="business-list" role="feed"></div>
       <p class="empty-state" id="business-empty" hidden data-i18n="noResults">No matches yet. Try a different search or filter.</p>
     </section>

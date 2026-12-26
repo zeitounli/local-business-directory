@@ -147,10 +147,15 @@ jobs:
             cat /tmp/osm-fetch-report.md
           } > /tmp/osm-issue-comment.md
           gh label create osm-fetch-log --color 0E8A16 --description "Automatic OSM province fetches" --force >/dev/null 2>&1 || true
-          NUM=$(gh issue list --repo "${GITHUB_REPOSITORY}" --label osm-fetch-log --state open --limit 1 --json number --jq '.[0].number // empty')
+          NUM=$(gh issue list --repo "${GITHUB_REPOSITORY}" --label osm-fetch-log --state open --limit 1 --json number --jq '.[0].number // empty' 2>/dev/null || true)
           if [ -z "$NUM" ]; then
-            gh issue create --repo "${GITHUB_REPOSITORY}" --title "OSM auto-fetch log" --label osm-fetch-log \
-              --body "گزارش خودکار هر اجرای واکشی استان‌ها از OpenStreetMap. زمان‌بندی: روزانه ۰۰:۳۰ UTC (۰۴:۰۰ به وقت تهران)؛ هر روز ۵ استان کهن‌تر از همه به‌صورت چرخشی واکشی می‌شوند (دورهٔ کامل ۳۱ استان: حدود ۷ روز). هر کامنت زیر، خلاصهٔ یک اجراست." >/dev/null
-            NUM=$(gh issue list --repo "${GITHUB_REPOSITORY}" --label osm-fetch-log --state open --limit 1 --json number --jq '.[0].number')
+            # The search-backed list can lag right after creation, so read the number from the returned URL.
+            URL=$(gh issue create --repo "${GITHUB_REPOSITORY}" --title "OSM auto-fetch log" --label osm-fetch-log \
+              --body "گزارش خودکار هر اجرای واکشی استان‌ها از OpenStreetMap. زمان‌بندی: روزانه ۰۰:۳۰ UTC (۰۴:۰۰ به وقت تهران)؛ هر روز ۵ استان کهن‌تر از همه به‌صورت چرخشی واکشی می‌شوند (دورهٔ کامل ۳۱ استان: حدود ۷ روز). هر کامنت زیر، خلاصهٔ یک اجراست.")
+            NUM=$(printf '%s' "$URL" | sed -E 's#.*/issues/([0-9]+).*#\1#')
+          fi
+          if [ -z "$NUM" ]; then
+            echo "::warning::Could not find or create the osm-fetch-log issue; report stays in the job summary."
+            exit 0
           fi
           gh issue comment "$NUM" --repo "${GITHUB_REPOSITORY}" --body-file /tmp/osm-issue-comment.md
