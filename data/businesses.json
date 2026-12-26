@@ -327005,24 +327005,24 @@
     }
   },
   {
-    "id": "fa93f9bb-8564-4d6e-a5bc-7b4007912495",
+    "id": "97f61565-64f3-4914-a5a6-0e7c487db2d4",
     "phone": "",
-    "rating": 4.7,
+    "rating": 4.6,
     "city": {
       "fa": "Tehran",
       "en": "Tehran"
     },
     "fa": {
-      "name": "پیرایش سناتور",
+      "name": "آرایشگاه شهروز",
       "category": "آرایشگاه",
-      "address": "Tehran",
+      "address": "سلمان فارسی, Tehran",
       "description": "",
       "tags": []
     },
     "en": {
-      "name": "پیرایش سناتور",
+      "name": "آرایشگاه شهروز",
       "category": "Barbershop",
-      "address": "Tehran",
+      "address": "سلمان فارسی, Tehran",
       "description": "",
       "tags": []
     }
