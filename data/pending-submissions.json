@@ -281,5 +281,32 @@
       "tags": []
     },
     "submittedAt": "2026-12-26T21:12:10.008Z"
+  },
+  {
+    "id": "pending-d3a47455-051d-4820-bb9a-b7898bf305b4",
+    "phone": "09305170108",
+    "rating": 0,
+    "city": {
+      "fa": "گنبد کاووس",
+      "en": "Gonbadkavoos"
+    },
+    "lat": 37.259601,
+    "lng": 55.17182,
+    "postal_code": "4971758766",
+    "fa": {
+      "name": "قهوه‌فروشی",
+      "category": "قهوه‌فروشی",
+      "address": "فرودگاه, منطقه ۱, گنبد کاووس, دهستان فجر, بخش مرکزی, شهرستان گنبد کاووس, استان گلستان, 49716-34463, ایران",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "Coffee Shop",
+      "category": "Coffee Shop",
+      "address": "شهید فلاحی, منطقه ۱, Gonbad-e Qabus, دهستان فجر, بخش مرکزی, Gonbad-e-Kavus County, Golestan Province, 49716-34463, Iran",
+      "description": "",
+      "tags": []
+    },
+    "submittedAt": "2026-12-26T21:12:16.019Z"
   }
 ]
