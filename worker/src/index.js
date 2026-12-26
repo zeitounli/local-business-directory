@@ -135,6 +135,7 @@ function githubHeaders(env, json = false) {
   return headers;
 }
 
+// ✅ خواندن فایل businesses.json — هم از content هم از download_url (فایل‌های بزرگ)
 async function readGitHubBusinesses(env) {
   const { repo, branch } = githubConfig(env);
   const url = `https://api.github.com/repos/${repo}/contents/${DATA_PATH}?ref=${encodeURIComponent(branch)}`;
@@ -144,14 +145,37 @@ async function readGitHubBusinesses(env) {
     throw new Error(`GitHub read failed: HTTP ${response.status} — ${errText.slice(0, 300)}`);
   }
   const file = await response.json();
-  if (file.encoding !== "base64" || typeof file.content !== "string") {
-    throw new Error("GitHub returned an unsupported business file format.");
+
+  // ۱) تلاش برای خواندن از content (base64) — فایل‌های کوچک‌تر
+  let contentText = null;
+  if (file.encoding === "base64" && typeof file.content === "string" && file.content.length > 0) {
+    try {
+      const binary = atob(file.content.replace(/\s/g, ""));
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+      contentText = new TextDecoder().decode(bytes);
+    } catch (e) {
+      contentText = null;
+    }
   }
-  const binary = atob(file.content.replace(/\s/g, ""));
-  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+
+  // ۲) اگر content خالی بود (فایل بزرگ)، از download_url بخوان
+  if (!contentText && file.download_url) {
+    const rawRes = await fetch(file.download_url, {
+      headers: { "User-Agent": "local-business-directory-worker" }
+    });
+    if (!rawRes.ok) {
+      throw new Error(`GitHub download_url failed: HTTP ${rawRes.status}`);
+    }
+    contentText = await rawRes.text();
+  }
+
+  if (!contentText) {
+    throw new Error("GitHub returned an empty business file.");
+  }
+
   let businesses;
   try {
-    businesses = JSON.parse(new TextDecoder().decode(bytes));
+    businesses = JSON.parse(contentText);
   } catch (err) {
     throw new Error(`businesses.json is not valid JSON: ${err.message}`);
   }
