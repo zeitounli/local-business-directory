@@ -42,12 +42,13 @@ jobs:
                   "urlList": batch,
               })
               print(f"Submitting {len(batch)} URLs ({start + 1}-{start + len(batch)} of {len(urls)}).")
+              # Pass the payload on stdin; it is too large for a command-line argument.
               subprocess.run([
                   "curl", "--fail-with-body", "--silent", "--show-error",
                   "--request", "POST",
                   "--header", "Content-Type: application/json; charset=utf-8",
-                  "--data-binary", payload,
+                  "--data-binary", "@-",
                   "https://api.indexnow.org/indexnow",
-              ], check=True)
+              ], input=payload.encode("utf-8"), check=True)
           print(f"Submitted {len(urls)} URLs in {(len(urls) + batch_size - 1) // batch_size} request(s).")
           PY
