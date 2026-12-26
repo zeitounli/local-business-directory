@@ -497,3 +497,210 @@ test("contact returns 503 without GITHUB_TOKEN and only accepts POST", async () 
   assert.equal(wrongMethod.status, 404);
   assert.equal((await wrongMethod.json()).error, "Not found.");
 });
+
+// Records every GitHub request for the contact mailbox; returns 404 for reads so
+// the Worker creates a fresh file, and accepts the first PUT.
+function mockContactStorage(log) {
+  return async (url, options = {}) => {
+    const href = String(url);
+    const method = options.method || "GET";
+    if (href.endsWith("/contents/data/contact-messages.json?ref=main")) {
+      return new Response("{}", { status: 404 });
+    }
+    if (method === "PUT" && href.endsWith("/contents/data/contact-messages.json")) {
+      const body = JSON.parse(options.body);
+      log.push({ type: "saved", records: decodeBase64Json(body.content) });
+      return new Response(JSON.stringify({ content: { sha: "saved-sha" } }), { status: 201 });
+    }
+    throw new Error(`Unexpected fetch: ${method} ${href}`);
+  };
+}
+
+test("contact sends a Resend notification with escaped fields and reply-to the sender", async () => {
+  const originalFetch = globalThis.fetch;
+  const log = [];
+  const storage = mockContactStorage(log);
+  globalThis.fetch = async (url, options = {}) => {
+    const href = String(url);
+    if (href === "https://api.resend.com/emails") {
+      log.push({ type: "email", headers: options.headers, body: JSON.parse(options.body), method: options.method });
+      return new Response(JSON.stringify({ id: "email-123" }), { status: 200 });
+    }
+    return storage(url, options);
+  };
+  const contactEnv = { ...env, RESEND_API_KEY: "re_test_key" };
+  try {
+    const response = await worker.fetch(contactRequest(validContact({
+      name: "منیر <b>الدین</b>",
+      email: "monir@example.com",
+      phone: "+989370906942",
+      message: "سلام <script>alert(1)</script> & \"نقل قول\"\nخط دوم"
+    }), { ip: "203.0.113.50" }), contactEnv);
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.emailSent, true);
+
+    const savedIndex = log.findIndex((entry) => entry.type === "saved");
+    const emailIndex = log.findIndex((entry) => entry.type === "email");
+    assert.ok(savedIndex >= 0 && emailIndex > savedIndex, "the message must be stored before the email is sent");
+    const saved = log[savedIndex].records[0];
+    assert.equal(saved.email, "monir@example.com");
+
+    const email = log[emailIndex];
+    assert.equal(email.method, "POST");
+    assert.equal(email.headers.Authorization, "Bearer re_test_key");
+    assert.equal(email.headers["Content-Type"], "application/json");
+    assert.deepEqual(email.body.to, ["zeitounli@gmail.com"]);
+    assert.equal(email.body.from, "onboarding@resend.dev");
+    assert.equal(email.body.reply_to, "monir@example.com");
+    assert.match(email.body.subject, /^پیام جدید از فرم تماس سایت — منیر <b>الدین<\/b>$/);
+    assert.ok(!/[\r\n]/.test(email.body.subject), "subject must stay on one line");
+    assert.ok(email.body.html.includes("&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;نقل قول&quot;"));
+    assert.ok(!email.body.html.includes("<script>"));
+    assert.ok(email.body.html.includes("&lt;b&gt;الدین&lt;/b&gt;"), "name must be HTML-escaped");
+    assert.ok(email.body.html.includes("+989370906942"));
+    assert.ok(email.body.html.includes("monir@example.com"));
+    assert.ok(email.body.html.includes("msg-"));
+    assert.ok(email.body.text.includes("monir@example.com"));
+    assert.ok(email.body.text.includes("+989370906942"));
+    assert.ok(email.body.text.includes("سلام <script>alert(1)</script>"));
+    assert.ok(email.body.html.includes(saved.id), "email references the stored message id");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("contact omits the phone row when no phone was given and uses configured addresses", async () => {
+  const originalFetch = globalThis.fetch;
+  const log = [];
+  const storage = mockContactStorage(log);
+  globalThis.fetch = async (url, options = {}) => {
+    if (String(url) === "https://api.resend.com/emails") {
+      log.push({ type: "email", body: JSON.parse(options.body) });
+      return new Response(JSON.stringify({ id: "email-456" }), { status: 200 });
+    }
+    return storage(url, options);
+  };
+  const contactEnv = {
+    ...env,
+    RESEND_API_KEY: "re_test_key",
+    CONTACT_TO_EMAIL: "inbox@example.org",
+    CONTACT_FROM_EMAIL: "contact@example.org"
+  };
+  try {
+    const response = await worker.fetch(contactRequest(validContact({ language: "en" }), { ip: "203.0.113.51" }), contactEnv);
+    assert.equal(response.status, 201);
+    const email = log.find((entry) => entry.type === "email");
+    assert.deepEqual(email.body.to, ["inbox@example.org"]);
+    assert.equal(email.body.from, "contact@example.org");
+    assert.ok(!email.body.html.includes("موبایل"), "no phone row without a phone");
+    assert.ok(email.body.text.includes("English"));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("contact skips the email when RESEND_API_KEY is not configured", async () => {
+  const originalFetch = globalThis.fetch;
+  const log = [];
+  const storage = mockContactStorage(log);
+  const emailCalls = [];
+  globalThis.fetch = async (url, options = {}) => {
+    if (String(url).includes("api.resend.com")) {
+      emailCalls.push(String(url));
+      return new Response("{}", { status: 200 });
+    }
+    return storage(url, options);
+  };
+  try {
+    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.52" }), env);
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.emailSent, false);
+    assert.equal(emailCalls.length, 0);
+    assert.equal(log.filter((entry) => entry.type === "saved").length, 1, "the message is still stored");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("contact keeps the stored message and reports success when Resend fails", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  const errors = [];
+  console.error = (...args) => errors.push(args.join(" "));
+  const log = [];
+  const storage = mockContactStorage(log);
+  globalThis.fetch = async (url, options = {}) => {
+    if (String(url) === "https://api.resend.com/emails") {
+      return new Response(JSON.stringify({ message: "API key is invalid" }), { status: 401 });
+    }
+    return storage(url, options);
+  };
+  try {
+    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.53" }), { ...env, RESEND_API_KEY: "re_bad_key" });
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.emailSent, false);
+    const saved = log.find((entry) => entry.type === "saved");
+    assert.ok(saved && saved.records.length === 1, "the message must stay stored");
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /401/);
+    assert.ok(errors[0].includes(saved.records[0].id));
+    assert.ok(!errors[0].includes("re_bad_key"), "the API key must never be logged");
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.error = originalError;
+  }
+});
+
+test("contact treats a Resend network error as a soft failure", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalError = console.error;
+  const errors = [];
+  console.error = (...args) => errors.push(args.join(" "));
+  const log = [];
+  const storage = mockContactStorage(log);
+  globalThis.fetch = async (url, options = {}) => {
+    if (String(url) === "https://api.resend.com/emails") {
+      throw new TypeError("network down");
+    }
+    return storage(url, options);
+  };
+  try {
+    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.54" }), { ...env, RESEND_API_KEY: "re_test_key" });
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.emailSent, false);
+    assert.equal(log.filter((entry) => entry.type === "saved").length, 1);
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /network down/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.error = originalError;
+  }
+});
+
+test("contact does not send an email when the message could not be stored", async () => {
+  const originalFetch = globalThis.fetch;
+  const emailCalls = [];
+  globalThis.fetch = async (url, options = {}) => {
+    if (String(url).includes("api.resend.com")) {
+      emailCalls.push(String(url));
+      return new Response("{}", { status: 200 });
+    }
+    if ((options.method || "GET") === "PUT") return new Response("forbidden", { status: 403 });
+    return new Response("{}", { status: 404 });
+  };
+  try {
+    const response = await worker.fetch(contactRequest(validContact(), { ip: "203.0.113.55" }), { ...env, RESEND_API_KEY: "re_test_key" });
+    assert.equal(response.status, 502);
+    assert.equal(emailCalls.length, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

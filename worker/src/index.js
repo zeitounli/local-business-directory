@@ -340,6 +340,10 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_PATTERN = /^\+?[0-9][0-9\s\-()]{6,24}$/;
 const CONTACT_RATE_WINDOW_MS = 10 * 60 * 1000;
 const CONTACT_DEFAULT_RATE_LIMIT = 5;
+const CONTACT_DEFAULT_RECIPIENT = "zeitounli@gmail.com";
+const CONTACT_DEFAULT_SENDER = "onboarding@resend.dev";
+const RESEND_ENDPOINT = "https://api.resend.com/emails";
+const RESEND_TIMEOUT_MS = 10000;
 const contactRateBuckets = new Map();
 
 function contactRateLimit(env) {
@@ -487,7 +491,106 @@ async function submitContact(request, env) {
   };
   const saved = await saveContactMessage(env, record);
   if (!saved.ok) return jsonResponse({ error: saved.error }, saved.status);
-  return jsonResponse({ ok: true, id: record.id }, 201);
+  const email = await sendContactEmail(env, record);
+  if (!email.sent && !email.skipped) {
+    console.error(`[Contact email] Message ${record.id} was saved but the notification email failed: ${email.error}`);
+  }
+  return jsonResponse({ ok: true, id: record.id, emailSent: Boolean(email.sent) }, 201);
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function singleLine(value) {
+  return String(value).replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+// Reads a configured address (env var or wrangler.toml [vars]); falls back when unset or malformed.
+function contactAddress(value, fallback) {
+  const address = typeof value === "string" ? value.trim() : "";
+  if (address && address.length <= CONTACT_LIMITS.email && EMAIL_PATTERN.test(address) && !/[\r\n]/.test(address)) {
+    return address;
+  }
+  return fallback;
+}
+
+function buildContactEmail(env, record) {
+  const from = contactAddress(env.CONTACT_FROM_EMAIL || env.RESEND_FROM, CONTACT_DEFAULT_SENDER);
+  const to = contactAddress(env.CONTACT_TO_EMAIL || env.RESEND_TO, CONTACT_DEFAULT_RECIPIENT);
+  const name = singleLine(record.name).slice(0, 100);
+  const subject = `پیام جدید از فرم تماس سایت — ${name}`;
+  const rows = [
+    ["نام", record.name],
+    ["ایمیل", record.email]
+  ];
+  if (record.phone) rows.push(["موبایل", record.phone]);
+  rows.push(["زبان فرم", record.language === "en" ? "English" : "فارسی"]);
+  rows.push(["شناسه", record.id]);
+  rows.push(["زمان", record.createdAt]);
+
+  const htmlRows = rows
+    .map(([label, value]) =>
+      `<tr><th align="right" style="padding:6px 12px 6px 0;color:#555;font-weight:600;white-space:nowrap;vertical-align:top">${escapeHtml(label)}</th>` +
+      `<td style="padding:6px 0;vertical-align:top"><span dir="auto">${escapeHtml(value)}</span></td></tr>`
+    )
+    .join("");
+  const html =
+    `<!doctype html><html lang="fa" dir="rtl"><body style="margin:0;padding:16px;background:#f6f7f9;font-family:Tahoma,'Segoe UI',sans-serif;color:#1f2328">` +
+    `<div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e3e6ea;border-radius:10px;padding:20px">` +
+    `<h1 style="margin:0 0 12px;font-size:18px">پیام جدید از فرم تماس سایت</h1>` +
+    `<table role="presentation" style="border-collapse:collapse;font-size:14px;margin-bottom:16px">${htmlRows}</table>` +
+    `<div style="font-size:14px;font-weight:600;margin-bottom:6px">متن پیام</div>` +
+    `<div dir="auto" style="white-space:pre-wrap;font-size:14px;line-height:1.9;background:#f6f8fa;border-radius:8px;padding:12px">${escapeHtml(record.message)}</div>` +
+    `</div></body></html>`;
+  const text = [
+    "پیام جدید از فرم تماس سایت",
+    "",
+    ...rows.map(([label, value]) => `${label}: ${value}`),
+    "",
+    "متن پیام:",
+    record.message,
+    ""
+  ].join("\n");
+  return { from, to: [to], subject, html, text, reply_to: record.email };
+}
+
+// Sends the notification through Resend. Never throws: a failed or skipped email
+// must not undo the message that was already stored in the repository.
+async function sendContactEmail(env, record) {
+  if (!env.RESEND_API_KEY) {
+    return { sent: false, skipped: true, reason: "RESEND_API_KEY is not configured." };
+  }
+  try {
+    const response = await fetch(RESEND_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(buildContactEmail(env, record)),
+      signal: AbortSignal.timeout(RESEND_TIMEOUT_MS)
+    });
+    if (!response.ok) {
+      const errText = await response.text().catch(() => "");
+      return { sent: false, skipped: false, error: `Resend responded with HTTP ${response.status} — ${errText.slice(0, 300)}` };
+    }
+    let id = null;
+    try {
+      const body = await response.json();
+      if (body && typeof body.id === "string") id = body.id;
+    } catch (error) {
+      id = null;
+    }
+    return { sent: true, skipped: false, id };
+  } catch (error) {
+    return { sent: false, skipped: false, error: error && error.message ? error.message : String(error) };
+  }
 }
 
 async function readJson(request) {

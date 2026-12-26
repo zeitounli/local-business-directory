@@ -6,3 +6,9 @@ compatibility_date = "2025-01-01"
 ALLOWED_ORIGIN = "https://zeitounli.github.io"
 GITHUB_BRANCH = "main"
 GITHUB_REPO = "zeitounli/local-business-directory"
+# Contact form notification email. RESEND_API_KEY is a secret and must NOT be
+# added here: set it with `npx wrangler secret put RESEND_API_KEY` (or in the
+# Cloudflare dashboard under Workers > local-business-api > Settings > Variables
+# and Secrets). Without the key, messages are only stored in the repository.
+CONTACT_TO_EMAIL = "zeitounli@gmail.com"
+CONTACT_FROM_EMAIL = "onboarding@resend.dev"
