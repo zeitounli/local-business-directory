@@ -59,6 +59,18 @@ The `--check` option verifies generated pages and configured static metadata wit
 
 The interface and business records support **Persian (فارسی)** and **English**. Use the language switch in the header; the selection is saved in the browser.
 
+## Province data
+
+Business listings are split by province: `data/provinces/IR-XX.json` (one file per province, or `IR-XX.part2.json`, `IR-XX.part3.json`… for large provinces) plus `data/provinces/index.json`, which lists every province's record count, files and cities for the lazy-loaded directory. `data/search-index.json` is the manifest for the compact cross-province search index; its items live in `data/search-index-N.json` parts. `data/businesses.json` holds only the curated sample listings shown on the homepage.
+
+To fetch or refresh province data from OpenStreetMap (Overpass API), run:
+
+```bash
+node scripts/fetch-provinces-osm.mjs --provinces=IR-23,IR-10 --delay=5000
+```
+
+Use `--provinces=all` for every province. Existing files are merged and de-duplicated by OSM id. The manual **Fetch province businesses (OSM)** GitHub Actions workflow runs the same script with a province list input, then regenerates the pages, search index and sitemaps.
+
 ## Add a business
 
 Add a bilingual record to [`data/businesses.json`](data/businesses.json), following the schema and sourcing guidance in [`CONTRIBUTING.md`](CONTRIBUTING.md). Keep IDs unique and provide accurate business details with permission to publish. Listings and ratings currently in the repository are illustrative examples, not verified recommendations.
@@ -104,9 +116,11 @@ In repository **Settings → Pages**, choose **Deploy from a branch**, select `m
 .
 ├── .github/                 # Issue/PR templates and validation workflow
 ├── config.json              # Site identity, URL, guide year, contact
-├── data/businesses.json     # Bilingual business records
+├── data/businesses.json     # Curated bilingual sample businesses
+├── data/provinces/          # One JSON file per province plus index.json
+├── data/search-index.json   # Compact cross-province search index
 ├── worker/                  # Cloudflare Worker API and deployment guide
-├── scripts/                 # SEO page generator and site validator
+├── scripts/                 # SEO page generator, OSM fetch script and site validator
 ├── templates/               # City/category page template
 ├── screenshots/             # Real homepage and city/category screenshots
 ├── *.html                   # Static site pages and generated guides

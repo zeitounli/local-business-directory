@@ -5,8 +5,36 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const config = JSON.parse(fs.readFileSync(path.join(root, "config.json"), "utf8"));
-const businesses = JSON.parse(fs.readFileSync(path.join(root, "data/businesses.json"), "utf8"));
+const samples = JSON.parse(fs.readFileSync(path.join(root, "data/businesses.json"), "utf8"));
+const provincesDir = path.join(root, "data/provinces");
+
+// One JSON file per province (data/provinces/IR-XX.json), split into part files when
+// large (files: [...]) plus the manifest. Records outside the province files live in
+// data/businesses.json (curated samples).
+function loadProvinceEntries() {
+  const indexPath = path.join(provincesDir, "index.json");
+  if (!fs.existsSync(indexPath)) return [];
+  const manifest = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  return manifest.provinces.map(function (province) {
+    const files = Array.isArray(province.files) && province.files.length ? province.files : [province.file];
+    const records = [];
+    for (const file of files) {
+      const part = JSON.parse(fs.readFileSync(path.join(provincesDir, file), "utf8"));
+      if (!Array.isArray(part)) throw new Error(file + " must contain a list of businesses.");
+      records.push.apply(records, part);
+    }
+    return Object.assign({}, province, {
+      provinceSlug: String(province.slug || province.code).replace(/-province$/i, ""),
+      records: records
+    });
+  });
+}
+
+const provinceEntries = loadProvinceEntries();
+const businesses = samples.concat.apply(samples, provinceEntries.map(function (entry) { return entry.records; }));
 const template = fs.readFileSync(path.join(root, "templates/city-category.html"), "utf8");
+const provinceTemplate = fs.readFileSync(path.join(root, "templates/province.html"), "utf8");
+const MAX_CARDS = 48;
 
 function persianYear() {
   return String(config.guideYear).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
@@ -435,9 +463,20 @@ function renderBrowseLinks(language, availablePages) {
     return '<details class="seo-browse-city"' + open + '><summary>' + escapeHtml(cityName) +
       ' <span>(' + catEntries.length + ')</span></summary><div class="seo-browse-links">' + cats + '</div></details>';
   }).filter(Boolean).join("");
+  const provinceLinks = provinceEntries.slice().sort(function (a, b) {
+    return (b.count || b.records.length) - (a.count || a.records.length) || a.en.localeCompare(b.en, "en");
+  }).map(function (province) {
+    const label = lang === "fa" ? province.fa : String(province.en).replace(/\s+Province$/i, "");
+    return '<a href="' + province.provinceSlug + '-province.html">' + escapeHtml(label) + '</a>';
+  }).join("");
+  const provincesBlock = provinceLinks
+    ? '<details class="seo-browse-province"' + (lang === "fa" ? " open" : "") + '><summary>' +
+      (lang === "fa" ? "مرور بر اساس استان" : "Browse by province") + ' <span>(' + provinceEntries.length + ')</span></summary>' +
+      '<div class="seo-browse-links">' + provinceLinks + '</div></details>'
+    : "";
   return '<section class="seo-browse" data-generated-city-category-links><h2>' +
-    (lang === "fa" ? "راهنما بر اساس شهر و دسته‌بندی" : "Browse by city and category") +
-    '</h2>' + cityGroups + '</section>';
+    (lang === "fa" ? "راهنما بر اساس استان، شهر و دسته‌بندی" : "Browse by province, city and category") +
+    '</h2>' + provincesBlock + cityGroups + '</section>';
 }
 
 function renderRelatedLinks(city, category, availablePages) {
@@ -520,7 +559,16 @@ function makeStructuredData(slug, city, category, group, faFaq, enFaq) {
   };
 }
 
-function buildPage(cityEn, categoryEn, group, availablePages) {
+function renderMoreNote(shownCount, total, city, category) {
+  if (total <= shownCount) return "";
+  const href = "businesses.html?city=" + encodeURIComponent(city.en) + "&category=" + encodeURIComponent(category.key);
+  return '\n<p class="seo-disclaimer" data-lang-content="en">Showing the top ' + shownCount + ' of ' + total +
+    ' listings. <a href="' + escapeHtml(href) + '">See all ' + total + ' in the directory</a>.</p>' +
+    '\n<p class="seo-disclaimer" data-lang-content="fa" hidden>نمایش ' + faDigits(shownCount) + ' مورد برتر از ' +
+    faDigits(total) + ' رکورد. <a href="' + escapeHtml(href) + '">همهٔ ' + faDigits(total) + ' مورد را در فهرست ببینید</a>.</p>';
+}
+
+function buildPage(cityEn, categoryEn, group, availablePages, totalCount) {
   const city = { en: cityEn, ...cityContent[cityEn] };
   const category = categories[categoryEn];
   const slug = city.slug + "-" + category.slug;
@@ -572,7 +620,7 @@ function buildPage(cityEn, categoryEn, group, availablePages) {
     CITY_FA: escapeHtml(city.fa),
     CATEGORY_FA: escapeHtml(category.fa),
     BREADCRUMB_HTML: breadcrumb,
-    BUSINESS_CARDS: renderBusinessCards(group, category),
+    BUSINESS_CARDS: renderBusinessCards(group, category) + renderMoreNote(group.length, totalCount || group.length, city, category),
     FAQ_EN: renderFaq(enFaq),
     FAQ_FA: renderFaq(faFaq),
     RELATED_LINKS: renderRelatedLinks(city, category, availablePages),
@@ -607,18 +655,261 @@ function injectBrowseLinks(filePath, anchor, availablePages, languages = ["fa", 
   return html;
 }
 
-function buildSitemap(pageSlugs) {
-  const origin = config.siteUrl.replace(/\/+$/, "");
-  const staticPaths = [
-    "/", "/businesses.html", "/business.html",
-    ...businesses.map((business) => "/business.html?id=" + encodeURIComponent(business.id)),
-    "/advertise.html", "/about.html", "/contact.html"
+function faDigits(value) {
+  return String(value).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
+}
+
+function topRated(list, limit = MAX_CARDS) {
+  return list.slice().sort(function (a, b) {
+    return (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
+      String(a.en.name).localeCompare(String(b.en.name), "en");
+  }).slice(0, limit);
+}
+
+function renderProvinceCards(group) {
+  return ["fa", "en"].map(function (language) {
+    return '<div class="business-grid" data-lang-content="' + language + '"' + (language === "fa" ? " hidden" : "") + '>' +
+      group.map(function (business) {
+        const category = categories[business.en.category] || {
+          key: business.en.category, slug: "business", en: business.en.category,
+          fa: business.fa.category, faSingular: business.fa.category, icon: "📍"
+        };
+        return renderCard(business, language, category);
+      }).join("\n") + '</div>';
+  }).join("\n");
+}
+
+function provinceDirectoryUrl(code, params) {
+  const query = ["province=" + encodeURIComponent(code)];
+  for (const [key, value] of Object.entries(params || {})) {
+    query.push(encodeURIComponent(key) + "=" + encodeURIComponent(value));
+  }
+  return "businesses.html?" + query.join("&");
+}
+
+function provinceFaq(province, language) {
+  if (language === "fa") {
+    return [
+      { question: "چه کسب‌وکارهایی در استان " + province.fa + " فهرست شده‌اند؟",
+        answer: "رکوردهای این صفحه از OpenStreetMap گرفته شده‌اند و در دسته‌بندی‌های محلی مانند نانوایی، داروخانه، کافه و تعمیرگاه خودرو قرار می‌گیرند؛ برای دیدن همهٔ آن‌ها فیلترهای فهرست را بر همین استان بگذارید." },
+      { question: "چطور فقط کسب‌وکارهای یک شهر یا دسته‌بندی را ببینم؟",
+        answer: "از پیوندهای شهرها و دسته‌بندی‌های همین صفحه استفاده کنید؛ هر پیوند فهرست را با همان استان، شهر یا دسته‌بندی باز می‌کند." }
+    ];
+  }
+  return [
+    { question: "Which businesses are listed in " + province.en + "?",
+      answer: "Listings come from OpenStreetMap and fall into local categories such as bakeries, pharmacies, cafes and auto repair shops; set the directory filters to this province to see every record." },
+    { question: "How do I see only one city or category?",
+      answer: "Use the city and category links on this page; each link opens the directory scoped to this province together with that city or category." }
   ];
-  const uniquePaths = Array.from(new Set(staticPaths));
-  const ordinaryEntries = uniquePaths.map((entry) =>
+}
+
+function buildProvincePage(entry) {
+  const records = entry.records;
+  const code = entry.code;
+  const slug = entry.provinceSlug + "-province";
+  const pageUrl = getPageUrl(slug);
+  const origin = config.siteUrl.replace(/\/+$/, "");
+  const total = records.length;
+  const yearFa = persianYear();
+
+  const cityStats = new Map();
+  const categoryStats = new Map();
+  for (const business of records) {
+    const cityKey = business.city.en;
+    if (!cityStats.has(cityKey)) cityStats.set(cityKey, { city: business.city, count: 0 });
+    cityStats.get(cityKey).count += 1;
+    const category = business.en.category;
+    if (categories[category]) categoryStats.set(category, (categoryStats.get(category) || 0) + 1);
+  }
+  const topCities = Array.from(cityStats.values()).sort(function (a, b) {
+    return b.count - a.count || a.city.en.localeCompare(b.city.en, "en");
+  }).slice(0, 18);
+  const topCategories = Array.from(categoryStats.entries()).sort(function (a, b) {
+    return b[1] - a[1] || a[0].localeCompare(b[0], "en");
+  }).slice(0, 16);
+  const group = topRated(records);
+
+  const cityLinks = function (language) {
+    return topCities.map(function (item) {
+      const name = language === "fa" ? (item.city.fa || item.city.en) : item.city.en;
+      const count = language === "fa" ? faDigits(item.count) : String(item.count);
+      return '<a href="' + escapeHtml(provinceDirectoryUrl(code, { city: item.city.en })) + '">' +
+        escapeHtml(name) + ' (' + count + ')</a>';
+    }).join("");
+  };
+  const categoryLinks = function (language) {
+    return topCategories.map(function ([name, count]) {
+      const label = language === "fa" ? categories[name].fa : categories[name].en;
+      const shown = language === "fa" ? faDigits(count) : String(count);
+      return '<a href="' + escapeHtml(provinceDirectoryUrl(code, { category: name })) + '">' +
+        escapeHtml(label) + ' (' + shown + ')</a>';
+    }).join("");
+  };
+
+  const cityEnNames = topCities.slice(0, 3).map(function (item) { return item.city.en; });
+  const cityFaNames = topCities.slice(0, 3).map(function (item) { return item.city.fa || item.city.en; });
+  const catEnNames = topCategories.slice(0, 3).map(function ([name]) { return categories[name].en.toLowerCase(); });
+  const catFaNames = topCategories.slice(0, 3).map(function ([name]) { return categories[name].fa; });
+
+  const titleEn = "Local Businesses in " + entry.en + " — Directory Guide " + config.guideYear;
+  const titleFa = "کسب‌وکارهای محلی استان " + entry.fa + " — راهنمای فهرست " + yearFa;
+  const descriptionEn = "Browse " + total + " local businesses across " + entry.en + ", from " + cityEnNames.join(", ") +
+    " to smaller towns, grouped by city and category.";
+  const descriptionFa = "مرور " + faDigits(total) + " کسب‌وکار محلی در استان " + entry.fa + "؛ از " +
+    cityFaNames.join("، ") + " تا شهرها و روستاهای کوچک‌تر، به‌تفکیک شهر و دسته‌بندی.";
+  const introEn = "The directory lists " + total + " businesses across " + entry.en + ", from " + cityEnNames[0] +
+    " and " + cityEnNames[1] + " to smaller towns and villages. Every listing belongs to one of " +
+    categoryStats.size + " local categories, including " + catEnNames.join(", ") +
+    ". The city and category links on this page open the same directory filtered to that area, while the cards below highlight a few of the highest-rated examples. Details come from OpenStreetMap and generated descriptions; ratings are illustrative, so confirm hours and services directly with each business before you visit.";
+  const introFa = "این فهرست " + faDigits(total) + " کسب‌وکار را در استان " + entry.fa + " گرد آورده است؛ از " +
+    cityFaNames[0] + " و " + cityFaNames[1] + " تا شهرها و روستاهای کوچک‌تر. هر مورد در یکی از " +
+    faDigits(categoryStats.size) + " دسته‌بندی محلی جای می‌گیرد؛ از جمله " + catFaNames.join("، ") +
+    ". پیوندهای شهر و دسته‌بندی در همین صفحه فهرست را با همان استان و شهر یا دسته‌بندی باز می‌کنند و کارت‌های پایین چند نمونهٔ برتر را نشان می‌دهند. اطلاعات از OpenStreetMap و توضیح‌های تولیدشده آمده و امتیازها نمونه‌اند؛ پیش از مراجعه، ساعت کاری و خدمات را مستقیم از کسب‌وکار بپرسید.";
+
+  const breadcrumb = ["en", "fa"].map(function (language) {
+    const isFa = language === "fa";
+    return '<ol class="seo-links" data-lang-content="' + language + '"' + (isFa ? " hidden" : "") + '>' +
+      '<li><a href="index.html">' + (isFa ? "خانه" : "Home") + '</a></li>' +
+      '<li><a href="' + escapeHtml(provinceDirectoryUrl(code)) + '">' + (isFa ? "فهرست کسب‌وکارها" : "Directory") + '</a></li>' +
+      '<li aria-current="page">' + escapeHtml(isFa ? entry.fa : entry.en) + '</li></ol>';
+  }).join("");
+
+  const hreflangTags = [
+    '<link rel="alternate" hreflang="fa" href="' + escapeHtml(pageUrl + "?lang=fa") + '">',
+    '<link rel="alternate" hreflang="en" href="' + escapeHtml(pageUrl + "?lang=en") + '">',
+    '<link rel="alternate" hreflang="x-default" href="' + escapeHtml(pageUrl) + '">'
+  ].join("\n  ");
+
+  const faFaq = provinceFaq(entry, "fa");
+  const enFaq = provinceFaq(entry, "en");
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": pageUrl, "url": pageUrl, "name": titleEn, "description": descriptionEn },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": origin + "/" },
+          { "@type": "ListItem", "position": 2, "name": entry.en, "item": origin + "/" + slug + ".html" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "itemListElement": group.map(function (business, index) {
+          return {
+            "@type": "ListItem", "position": index + 1, "name": business.en.name,
+            "url": origin + "/business.html?id=" + encodeURIComponent(business.id)
+          };
+        })
+      }
+    ]
+  };
+
+  const data = {
+    META_DESCRIPTION: escapeHtml(descriptionEn),
+    META_TITLE: escapeHtml(titleEn),
+    SITE_NAME_EN: escapeHtml(config.siteName.en),
+    SITE_NAME_FA: escapeHtml(config.siteName.fa),
+    CANONICAL_URL: escapeHtml(pageUrl),
+    HREFLANG_TAGS: hreflangTags,
+    EYEBROW: escapeHtml(String(entry.en).toUpperCase()),
+    H1_EN: escapeHtml(titleEn),
+    H1_FA: escapeHtml(titleFa),
+    INTRO_EN: escapeHtml(introEn),
+    INTRO_FA: escapeHtml(introFa),
+    PROVINCE_EN: escapeHtml(entry.en),
+    PROVINCE_FA: escapeHtml(entry.fa),
+    GUIDE_YEAR: String(config.guideYear),
+    GUIDE_YEAR_FA: yearFa,
+    CITY_LINKS_EN: cityLinks("en"),
+    CITY_LINKS_FA: cityLinks("fa"),
+    CATEGORY_LINKS_EN: categoryLinks("en"),
+    CATEGORY_LINKS_FA: categoryLinks("fa"),
+    CITY_COUNT_EN: String(cityStats.size),
+    CITY_COUNT_FA: faDigits(cityStats.size),
+    CATEGORY_COUNT_EN: String(categoryStats.size),
+    CATEGORY_COUNT_FA: faDigits(categoryStats.size),
+    TOTAL_COUNT_EN: String(total),
+    TOTAL_COUNT_FA: faDigits(total),
+    BUSINESS_CARDS: renderProvinceCards(group),
+    FAQ_EN: renderFaq(enFaq),
+    FAQ_FA: renderFaq(faFaq),
+    BREADCRUMB_HTML: breadcrumb,
+    LANGUAGE_DATA: safeJson({
+      en: { title: titleEn, description: descriptionEn },
+      fa: { title: titleFa, description: descriptionFa }
+    }),
+    STRUCTURED_DATA: safeJson(structuredData)
+  };
+  return provinceTemplate.replace(/\{\{([A-Z0-9_]+)\}\}/g, function (_, key) {
+    if (!(key in data)) throw new Error("Missing template value: " + key + " in templates/province.html");
+    return data[key];
+  });
+}
+
+// The compact cross-province search index is split into part files so each stays under
+// GitHub's request-size limit for large provinces; data/search-index.json is the manifest.
+const SEARCH_INDEX_PART_BYTES = 3_500_000;
+
+function buildSearchIndex() {
+  const provinces = provinceEntries.map((entry) => entry.code);
+  const parts = [];
+  let current = [];
+  let bytes = 2; // []
+  const flush = function () {
+    if (!current.length) return;
+    parts.push(current);
+    current = [];
+    bytes = 2;
+  };
+  provinceEntries.forEach(function (entry, provinceIndex) {
+    entry.records.forEach(function (business, recordIndex) {
+      // Kept compact on purpose: every province record is listed here, so only
+      // names, city, category and tags make it into the global search blob.
+      const searchable = [
+        business.en.name, business.fa.name, business.en.category, business.fa.category,
+        (business.en.tags || []).join(" "), (business.fa.tags || []).join(" "),
+        business.city.en, business.city.fa
+      ].join(" ");
+      const item = [provinceIndex, recordIndex, searchable.toLocaleLowerCase().trim(), business.en.category];
+      const size = Buffer.byteLength(JSON.stringify(item), "utf8") + 1;
+      if (current.length && bytes + size > SEARCH_INDEX_PART_BYTES) flush();
+      current.push(item);
+      bytes += size;
+    });
+  });
+  flush();
+  const outputs = new Map();
+  const names = parts.map(function (_items, index) {
+    const name = "data/search-index-" + (index + 1) + ".json";
+    outputs.set(name, JSON.stringify(parts[index]));
+    return name;
+  });
+  outputs.set("data/search-index.json", JSON.stringify({
+    provinces: provinces,
+    parts: names,
+    total: parts.reduce(function (sum, list) { return sum + list.length; }, 0)
+  }));
+  return outputs;
+}
+
+const SITEMAP_BUSINESS_CHUNK = 40000;
+
+function buildSitemaps(pageSlugs) {
+  const origin = config.siteUrl.replace(/\/+$/, "");
+  const outputs = new Map();
+  const pagePaths = [
+    "/", "/businesses.html", "/business.html", "/advertise.html", "/about.html", "/contact.html"
+  ];
+  const plainEntries = Array.from(new Set(pagePaths)).map((entry) =>
     "  <url><loc>" + escapeXml(origin + entry) + "</loc></url>"
   );
-  const generatedEntries = pageSlugs.map((slug) => {
+  const generatedSlugs = [
+    ...provinceEntries.map((province) => province.provinceSlug + "-province"),
+    ...pageSlugs
+  ];
+  const generatedEntries = generatedSlugs.map((slug) => {
     const url = getPageUrl(slug);
     return [
       "  <url>",
@@ -629,9 +920,32 @@ function buildSitemap(pageSlugs) {
       "  </url>"
     ].join("\n");
   });
-  return '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-    ordinaryEntries.concat(generatedEntries).join("\n") + "\n</urlset>\n";
+  const header = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
+  outputs.set("sitemap-pages.xml", header + plainEntries.concat(generatedEntries).join("\n") + "\n</urlset>\n");
+
+  const businessIds = [];
+  for (const business of samples) businessIds.push(business.id);
+  for (const province of provinceEntries) {
+    for (const business of province.records) businessIds.push(business.id);
+  }
+  const uniqueBusinessIds = Array.from(new Set(businessIds));
+  const childSitemaps = ["sitemap-pages.xml"];
+  for (let start = 0; start < uniqueBusinessIds.length; start += SITEMAP_BUSINESS_CHUNK) {
+    const chunk = uniqueBusinessIds.slice(start, start + SITEMAP_BUSINESS_CHUNK);
+    const name = "sitemap-businesses-" + (start / SITEMAP_BUSINESS_CHUNK + 1) + ".xml";
+    childSitemaps.push(name);
+    outputs.set(name, header + chunk.map((id) =>
+      "  <url><loc>" + escapeXml(origin + "/business.html?id=" + encodeURIComponent(id)) + "</loc></url>"
+    ).join("\n") + "\n</urlset>\n");
+  }
+  outputs.set("sitemap.xml",
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    childSitemaps.map((name) =>
+      "  <sitemap><loc>" + escapeXml(origin + "/" + name) + "</loc></sitemap>"
+    ).join("\n") + "\n</sitemapindex>\n");
+  return outputs;
 }
 
 function escapeXml(value) {
@@ -714,22 +1028,43 @@ function main() {
       const group = groups.get(city + "\n" + category);
       if (!group || !group.length) continue;
       const slug = cityContent[city].slug + "-" + categories[category].slug;
-      outputs.set(slug + ".html", buildPage(city, category, group, availablePages));
+      outputs.set(slug + ".html", buildPage(city, category, topRated(group), availablePages, group.length));
     }
+  }
+  for (const province of provinceEntries) {
+    outputs.set(province.provinceSlug + "-province.html", buildProvincePage(province));
   }
 
   // The homepage keeps only the Persian browse block; the English block duplicated the same
   // links and both language blocks were rendered on every page load.
   outputs.set("index.html", injectBrowseLinks("index.html", '<section class="cta-band">', availablePages, ["fa"]));
   outputs.set("businesses.html", injectBrowseLinks("businesses.html", '<form class="filter-bar" id="directory-filters" role="search">', availablePages));
-  outputs.set("sitemap.xml", buildSitemap(pageSlugs));
+  buildSearchIndex().forEach((content, relativePath) => outputs.set(relativePath, content));
+  buildSitemaps(pageSlugs).forEach((content, relativePath) => outputs.set(relativePath, content));
+
+  const generatedMarker = "<!-- Generated by scripts/generate-seo-pages.js";
   for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
     if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
-    const html = outputs.has(entry.name)
-      ? outputs.get(entry.name)
-      : fs.readFileSync(path.join(root, entry.name), "utf8");
-    outputs.set(entry.name, applyConfiguredMetadata(entry.name, html));
+    if (outputs.has(entry.name)) {
+      outputs.set(entry.name, applyConfiguredMetadata(entry.name, outputs.get(entry.name)));
+      continue;
+    }
+    const diskHtml = fs.readFileSync(path.join(root, entry.name), "utf8");
+    // Orphaned pages from earlier runs (city×category pages no longer produced) are removed.
+    if (diskHtml.includes(generatedMarker)) continue;
+    outputs.set(entry.name, applyConfiguredMetadata(entry.name, diskHtml));
   }
+  const orphanPages = fs.readdirSync(root).filter((name) => {
+    if (!name.endsWith(".html") || outputs.has(name)) return false;
+    return fs.readFileSync(path.join(root, name), "utf8").includes(generatedMarker);
+  });
+  const orphanChunks = fs.readdirSync(root).filter((name) =>
+    /^sitemap-businesses-\d+\.xml$/.test(name) && !outputs.has(name)
+  ).concat(fs.existsSync(path.join(root, "sitemap-pages.xml")) && !outputs.has("sitemap-pages.xml") ? ["sitemap-pages.xml"] : []);
+  const orphanSearchParts = fs.readdirSync(path.join(root, "data")).filter((name) =>
+    /^search-index-\d+\.json$/.test(name) && !outputs.has("data/" + name)
+  ).map((name) => "data/" + name);
+  orphanChunks.push.apply(orphanChunks, orphanSearchParts);
   const unknownArguments = process.argv.slice(2).filter((argument) => argument !== "--check");
   if (unknownArguments.length) {
     throw new Error("Unsupported option: " + unknownArguments.join(" "));
@@ -742,17 +1077,23 @@ function main() {
     if (stale.length) {
       throw new Error("Generated files are out of date: " + stale.join(", ") + ". Run node scripts/generate-seo-pages.js.");
     }
+    const orphans = orphanPages.concat(orphanChunks);
+    if (orphans.length) {
+      throw new Error("Obsolete generated files are still present: " + orphans.join(", ") + ". Run node scripts/generate-seo-pages.js.");
+    }
     console.log("Verified " + outputs.size + " generated outputs are up to date without writing files.");
     return;
   }
 
+  orphanPages.concat(orphanChunks).forEach((name) => fs.rmSync(path.join(root, name), { force: true }));
   outputs.forEach((content, relativePath) => {
     fs.writeFileSync(path.join(root, relativePath), content);
   });
   const skippedCategoryList = Array.from(skippedCategories.entries()).sort((a, b) => b[1] - a[1]);
   const skippedTotal = skippedForCity + skippedForPriceGuide +
     skippedCategoryList.reduce((sum, entry) => sum + entry[1], 0);
-  console.log("Generated " + pageSlugs.length + " city×category pages from " +
+  console.log("Generated " + pageSlugs.length + " city×category pages and " + provinceEntries.length +
+    " province pages from " +
     eligibleCount + " of " + businesses.length + " businesses across " + cities.length + " cities and " +
     categoryNames.length + " categories with guide support.");
   if (skippedTotal) {

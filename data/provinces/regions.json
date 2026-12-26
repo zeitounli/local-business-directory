@@ -1,0 +1,405 @@
+[
+  {
+    "code": "IR-00",
+    "relId": 229958,
+    "fa": "مرکزی",
+    "en": "Markazi Province",
+    "slug": "markazi-province",
+    "bbox": [
+      33.3840881,
+      48.9497625,
+      35.5706074,
+      51.0553587
+    ]
+  },
+  {
+    "code": "IR-01",
+    "relId": 241472,
+    "fa": "گیلان",
+    "en": "Gilan Province",
+    "slug": "gilan-province",
+    "bbox": [
+      36.5503968,
+      48.5361814,
+      38.4602165,
+      50.595778
+    ]
+  },
+  {
+    "code": "IR-02",
+    "relId": 269900,
+    "fa": "مازندران",
+    "en": "Mazandaran Province",
+    "slug": "mazandaran-province",
+    "bbox": [
+      35.7613611,
+      50.3342888,
+      37.2031873,
+      54.1729727
+    ]
+  },
+  {
+    "code": "IR-03",
+    "relId": 2232180,
+    "fa": "آذربایجان شرقی",
+    "en": "East Azerbaijan Province",
+    "slug": "east-azerbaijan-province",
+    "bbox": [
+      36.7452781,
+      45.0934543,
+      39.4217256,
+      48.3458197
+    ]
+  },
+  {
+    "code": "IR-04",
+    "relId": 241593,
+    "fa": "آذربایجان غربی",
+    "en": "West Azerbaijan Province",
+    "slug": "west-azerbaijan-province",
+    "bbox": [
+      35.9677946,
+      44.0318908,
+      39.7824624,
+      47.5253102
+    ]
+  },
+  {
+    "code": "IR-05",
+    "relId": 241037,
+    "fa": "کرمانشاه",
+    "en": "Kermanshah Province",
+    "slug": "kermanshah-province",
+    "bbox": [
+      33.6889436,
+      45.407661,
+      35.284506,
+      48.1050029
+    ]
+  },
+  {
+    "code": "IR-06",
+    "relId": 3661581,
+    "fa": "خوزستان",
+    "en": "Khuzestan Province",
+    "slug": "khuzestan-province",
+    "bbox": [
+      29.6681498,
+      47.664111,
+      32.9971281,
+      50.5495663
+    ]
+  },
+  {
+    "code": "IR-07",
+    "relId": 255446,
+    "fa": "فارس",
+    "en": "Fars Province",
+    "slug": "fars-province",
+    "bbox": [
+      27.0680153,
+      50.6031831,
+      31.6696399,
+      55.7329556
+    ]
+  },
+  {
+    "code": "IR-08",
+    "relId": 229593,
+    "fa": "کرمان",
+    "en": "Kerman Province",
+    "slug": "kerman-province",
+    "bbox": [
+      26.4449954,
+      54.3703076,
+      31.9569589,
+      59.7254961
+    ]
+  },
+  {
+    "code": "IR-09",
+    "relId": 537657,
+    "fa": "خراسان رضوی",
+    "en": "Razavi Khorasan",
+    "slug": "razavi-khorasan",
+    "bbox": [
+      33.8825379,
+      56.221837,
+      37.705833,
+      61.2832642
+    ]
+  },
+  {
+    "code": "IR-10",
+    "relId": 241475,
+    "fa": "اصفهان",
+    "en": "Isfahan Province",
+    "slug": "isfahan-province",
+    "bbox": [
+      30.7099724,
+      49.6406339,
+      34.510984,
+      55.5612156
+    ]
+  },
+  {
+    "code": "IR-11",
+    "relId": 537693,
+    "fa": "سیستان و بلوچستان",
+    "en": "Sistan and Baluchestan Province",
+    "slug": "sistan-and-baluchestan-province",
+    "bbox": [
+      24.8353084,
+      58.7971223,
+      31.4865192,
+      63.3332704
+    ]
+  },
+  {
+    "code": "IR-12",
+    "relId": 241546,
+    "fa": "کردستان",
+    "en": "Kurdistan Province",
+    "slug": "kurdistan-province",
+    "bbox": [
+      34.7365695,
+      45.5576542,
+      36.4596013,
+      48.2901766
+    ]
+  },
+  {
+    "code": "IR-13",
+    "relId": 241038,
+    "fa": "همدان",
+    "en": "Hamadan Province",
+    "slug": "hamadan-province",
+    "bbox": [
+      34.0010465,
+      47.7971938,
+      35.7338618,
+      49.4727961
+    ]
+  },
+  {
+    "code": "IR-14",
+    "relId": 230033,
+    "fa": "چهارمحال و بختیاری",
+    "en": "Chaharmahal and Bakhtiyari Province",
+    "slug": "chaharmahal-and-bakhtiyari-province",
+    "bbox": [
+      31.1498667,
+      49.5000772,
+      32.8090731,
+      51.4343282
+    ]
+  },
+  {
+    "code": "IR-15",
+    "relId": 229893,
+    "fa": "لرستان",
+    "en": "Lorestan Province",
+    "slug": "lorestan-province",
+    "bbox": [
+      32.6534494,
+      46.8375315,
+      34.3782714,
+      50.0198148
+    ]
+  },
+  {
+    "code": "IR-16",
+    "relId": 229766,
+    "fa": "ایلام",
+    "en": "Ilam Province",
+    "slug": "ilam-province",
+    "bbox": [
+      32.048518,
+      45.69252,
+      34.0377041,
+      48.0356369
+    ]
+  },
+  {
+    "code": "IR-17",
+    "relId": 241478,
+    "fa": "کهگیلویه و بویر احمد",
+    "en": "Kohgiluye and Buyer Ahmad Province",
+    "slug": "kohgiluye-and-buyer-ahmad-province",
+    "bbox": [
+      29.9245595,
+      49.8862115,
+      31.4572918,
+      51.8882369
+    ]
+  },
+  {
+    "code": "IR-18",
+    "relId": 269575,
+    "fa": "بوشهر",
+    "en": "Bushehr Province",
+    "slug": "bushehr-province",
+    "bbox": [
+      26.9885614,
+      49.5783235,
+      30.2949624,
+      52.9134056
+    ]
+  },
+  {
+    "code": "IR-19",
+    "relId": 241473,
+    "fa": "زنجان",
+    "en": "Zanjan Province",
+    "slug": "zanjan-province",
+    "bbox": [
+      35.5779816,
+      47.1799518,
+      37.2492219,
+      49.4336719
+    ]
+  },
+  {
+    "code": "IR-20",
+    "relId": 241474,
+    "fa": "سمنان",
+    "en": "Semnan Province",
+    "slug": "semnan-province",
+    "bbox": [
+      34.2342332,
+      51.8335099,
+      37.3261317,
+      57.0523637
+    ]
+  },
+  {
+    "code": "IR-21",
+    "relId": 3300249,
+    "fa": "یزد",
+    "en": "Yazd Province",
+    "slug": "yazd-province",
+    "bbox": [
+      29.6004018,
+      52.8004999,
+      33.3824666,
+      56.6545639
+    ]
+  },
+  {
+    "code": "IR-22",
+    "relId": 3385992,
+    "fa": "هرمزگان",
+    "en": "Hormozgan Province",
+    "slug": "hormozgan-province",
+    "bbox": [
+      25.1992316,
+      52.4816508,
+      28.7907338,
+      59.2357725
+    ]
+  },
+  {
+    "code": "IR-23",
+    "relId": 537701,
+    "fa": "تهران",
+    "en": "Tehran Province",
+    "slug": "tehran-province",
+    "bbox": [
+      34.8652387,
+      50.3327898,
+      36.1016137,
+      53.1569031
+    ]
+  },
+  {
+    "code": "IR-24",
+    "relId": 269635,
+    "fa": "اردبیل",
+    "en": "Ardabil Province",
+    "slug": "ardabil-province",
+    "bbox": [
+      37.1043254,
+      47.2871719,
+      39.709146,
+      48.9214217
+    ]
+  },
+  {
+    "code": "IR-25",
+    "relId": 537702,
+    "fa": "قم",
+    "en": "Qom Province",
+    "slug": "qom-province",
+    "bbox": [
+      34.1581799,
+      50.0862046,
+      35.2186113,
+      51.9649046
+    ]
+  },
+  {
+    "code": "IR-26",
+    "relId": 241471,
+    "fa": "قزوین",
+    "en": "Qazvin Province",
+    "slug": "qazvin-province",
+    "bbox": [
+      35.3905895,
+      48.7244712,
+      36.8151799,
+      50.8820575
+    ]
+  },
+  {
+    "code": "IR-27",
+    "relId": 269903,
+    "fa": "گلستان",
+    "en": "Golestan Province",
+    "slug": "golestan-province",
+    "bbox": [
+      36.504826,
+      53.6601943,
+      38.125278,
+      56.369476
+    ]
+  },
+  {
+    "code": "IR-28",
+    "relId": 225444,
+    "fa": "خراسان شمالی",
+    "en": "North Khorasan Province",
+    "slug": "north-khorasan-province",
+    "bbox": [
+      36.5680462,
+      55.8692841,
+      38.285,
+      58.4191121
+    ]
+  },
+  {
+    "code": "IR-29",
+    "relId": 537658,
+    "fa": "خراسان جنوبی",
+    "en": "South Khorasan Province",
+    "slug": "south-khorasan-province",
+    "bbox": [
+      30.52283,
+      55.4049914,
+      35.1269001,
+      60.9459035
+    ]
+  },
+  {
+    "code": "IR-30",
+    "relId": 1015996,
+    "fa": "البرز",
+    "en": "Alborz Province",
+    "slug": "alborz-province",
+    "bbox": [
+      35.5271473,
+      50.1631517,
+      36.3508941,
+      51.525278
+    ]
+  }
+]

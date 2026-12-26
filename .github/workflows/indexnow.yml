@@ -26,7 +26,20 @@ jobs:
 
           namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
           root = ET.parse("sitemap.xml").getroot()
-          urls = [entry.findtext(namespace + "loc") for entry in root.findall(namespace + "url")]
+          if root.tag == namespace + "sitemapindex":
+              children = [entry.findtext(namespace + "loc") for entry in root.findall(namespace + "sitemap")]
+              if not children or any(not child for child in children):
+                  sys.exit("sitemap.xml must list child sitemaps with a loc")
+              urls = []
+              for child in children:
+                  name = child.rsplit("/", 1)[-1]
+                  child_root = ET.parse(name).getroot()
+                  child_urls = [entry.findtext(namespace + "loc") for entry in child_root.findall(namespace + "url")]
+                  if any(not url for url in child_urls):
+                      sys.exit(f"{name} contains a URL without a loc")
+                  urls.extend(child_urls)
+          else:
+              urls = [entry.findtext(namespace + "loc") for entry in root.findall(namespace + "url")]
           if not urls or any(not url for url in urls):
               sys.exit("sitemap.xml must contain at least one URL with a loc")
 

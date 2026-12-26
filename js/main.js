@@ -152,7 +152,8 @@
     firstRow: -1,
     lastRow: -1,
     pending: false,
-    bound: false
+    bound: false,
+    source: null
   };
 
   function measureDirectoryColumns() {
@@ -315,10 +316,12 @@
     const category = document.getElementById("category-filter").value;
     const city = document.getElementById("city-filter").value;
     const signature = [language, term, category, city].join("\u0001");
-    if (signature !== view.signature) {
+    if (signature !== view.signature || businesses !== view.source) {
       view.signature = signature;
-      if (!view.search || view.search.length !== businesses.length) {
+      view.source = businesses;
+      if (view.searchSource !== businesses) {
         view.search = buildDirectorySearchIndex(businesses);
+        view.searchSource = businesses;
       }
       const searchIndex = view.search;
       view.items = businesses.filter(function (business, position) {
@@ -340,35 +343,388 @@
     layoutDirectoryWindow();
   }
 
-  function populateFilters(businesses, initializeFromUrl) {
-    const categorySelect = document.getElementById("category-filter");
-    const citySelect = document.getElementById("city-filter");
-    if (!categorySelect || !citySelect) return;
-    const currentCategory = categorySelect.value;
-    const currentCity = citySelect.value;
-    const categories = Array.from(new Set(businesses.map(function (business) { return business.en.category; }))).sort();
-    const cities = Array.from(new Set(businesses.map(function (business) { return business.city.en; }))).sort();
-    const params = new URLSearchParams(window.location.search);
-    const selectedCategory = params.get("category");
-    const selectedCity = params.get("city");
-    categorySelect.innerHTML = '<option value="">' + escapeHtml(I18N.t("allCategories")) + '</option>' +
-      categories.map(function (category) {
-        const key = categoryKeys[category];
-        return '<option value="' + escapeHtml(category) + '">' + escapeHtml(key ? I18N.t(key) : category) + '</option>';
-      }).join("");
-    citySelect.innerHTML = '<option value="">' + escapeHtml(I18N.t("allCities")) + '</option>' +
-      cities.map(function (city) {
-        const business = businesses.find(function (entry) { return entry.city.en === city; });
-        return '<option value="' + escapeHtml(city) + '">' + escapeHtml(localized(business.city, I18N.getLanguage())) + '</option>';
-      }).join("");
-    if (categories.includes(currentCategory)) categorySelect.value = currentCategory;
-    else if (categories.includes(selectedCategory)) categorySelect.value = selectedCategory;
-    if (cities.includes(currentCity)) citySelect.value = currentCity;
-    else if (cities.includes(selectedCity)) citySelect.value = selectedCity;
-    if (initializeFromUrl) {
-      const query = params.get("q");
-      if (query) document.getElementById("directory-search").value = query;
+  // ---------------------------------------------------------------------------
+  // Data layer: one JSON file per province (data/provinces/IR-XX.json) listed in
+  // data/provinces/index.json. Files are fetched on demand and cached in memory.
+  // data/businesses.json stays as the small curated sample set.
+  // ---------------------------------------------------------------------------
+  const SAMPLE_DATA_URL = "data/businesses.json";
+  const PROVINCES_INDEX_URL = "data/provinces/index.json";
+  const SEARCH_INDEX_URL = "data/search-index.json";
+
+  const dataCache = { manifest: null, provinces: {}, searchIndex: null };
+  const directoryState = { manifest: null, code: "", records: [], loadToken: 0 };
+  let sampleBusinesses = [];
+  let detailBusiness = null;
+
+  function fetchJson(url) {
+    return fetch(url).then(function (response) {
+      if (!response.ok) throw new Error("Request failed (" + response.status + "): " + url);
+      return response.json();
+    });
+  }
+
+  function loadManifest() {
+    if (!dataCache.manifest) {
+      dataCache.manifest = fetchJson(PROVINCES_INDEX_URL).catch(function (error) {
+        dataCache.manifest = null;
+        throw error;
+      });
     }
+    return dataCache.manifest;
+  }
+
+  // A large province may be split into part files listed in its manifest entry
+  // (files: [...]); smaller provinces list a single file.
+  function loadProvince(code) {
+    const key = String(code || "").toUpperCase();
+    if (!dataCache.provinces[key]) {
+      dataCache.provinces[key] = loadManifest().then(function (manifest) {
+        const entry = manifest && (manifest.provinces || []).find(function (province) {
+          return province.code === key;
+        });
+        const files = entry && Array.isArray(entry.files) && entry.files.length ? entry.files : [key + ".json"];
+        return Promise.all(files.map(function (file) {
+          return fetchJson("data/provinces/" + encodeURIComponent(file));
+        })).then(function (lists) {
+          return lists.reduce(function (all, list) {
+            return Array.isArray(list) ? all.concat(list) : all;
+          }, []);
+        });
+      }).catch(function (error) {
+        delete dataCache.provinces[key];
+        throw error;
+      });
+    }
+    return dataCache.provinces[key];
+  }
+
+  function loadSamples() {
+    if (!dataCache.samples) {
+      dataCache.samples = fetchJson(SAMPLE_DATA_URL).then(function (list) {
+        return Array.isArray(list) ? list : [];
+      }).catch(function (error) {
+        dataCache.samples = null;
+        throw error;
+      });
+    }
+    return dataCache.samples;
+  }
+
+  // Curated samples (data/businesses.json) live outside the province files; fold
+  // the ones for cities present in a loaded province into its record list so the
+  // directory keeps showing them alongside the OSM listings.
+  function mergeSamples(records, samples) {
+    if (!samples || !samples.length) return records;
+    const ids = new Set(records.map(function (business) { return business.id; }));
+    const cities = new Set(records.map(function (business) { return business.city && business.city.en; }));
+    const extra = samples.filter(function (business) {
+      return business && business.city && cities.has(business.city.en) && !ids.has(business.id);
+    });
+    return extra.length ? records.concat(extra) : records;
+  }
+
+  // data/search-index.json is a manifest (provinces, parts, total); the compact
+  // items live in the part files and are concatenated once in manifest order.
+  function loadSearchIndex() {
+    if (!dataCache.searchIndex) {
+      dataCache.searchIndex = fetchJson(SEARCH_INDEX_URL).then(function (manifest) {
+        if (Array.isArray(manifest.items)) return manifest;
+        const parts = Array.isArray(manifest.parts) ? manifest.parts : [];
+        return Promise.all(parts.map(fetchJson)).then(function (lists) {
+          const items = [];
+          lists.forEach(function (list) {
+            if (Array.isArray(list)) items.push.apply(items, list);
+          });
+          manifest.items = items;
+          return manifest;
+        });
+      }).catch(function (error) {
+        dataCache.searchIndex = null;
+        throw error;
+      });
+    }
+    return dataCache.searchIndex;
+  }
+
+  function localizedProvince(province) {
+    return I18N.getLanguage() === "fa" ? province.fa : province.en;
+  }
+
+  function formatNumber(value) {
+    return new Intl.NumberFormat(I18N.getLanguage() === "fa" ? "fa-IR" : "en").format(value);
+  }
+
+  function populateCategoryFilter() {
+    const select = document.getElementById("category-filter");
+    if (!select) return;
+    const current = select.value;
+    const params = new URLSearchParams(window.location.search);
+    const categories = Object.keys(categoryKeys).sort();
+    select.innerHTML = '<option value="">' + escapeHtml(I18N.t("allCategories")) + "</option>" +
+      categories.map(function (category) {
+        return '<option value="' + escapeHtml(category) + '">' + escapeHtml(I18N.t(categoryKeys[category])) + "</option>";
+      }).join("");
+    if (categories.includes(current)) select.value = current;
+    else if (categories.includes(params.get("category"))) select.value = params.get("category");
+  }
+
+  function populateProvinceFilter(manifest, selectedCode) {
+    const select = document.getElementById("province-filter");
+    if (!select) return;
+    const provinces = manifest.provinces.slice().sort(function (a, b) {
+      return a.fa.localeCompare(b.fa, "fa");
+    });
+    select.innerHTML = '<option value="">' + escapeHtml(I18N.t("allProvinces")) + "</option>" +
+      provinces.map(function (province) {
+        return '<option value="' + escapeHtml(province.code) + '">' + escapeHtml(localizedProvince(province)) +
+          " (" + escapeHtml(formatNumber(province.count)) + ")</option>";
+      }).join("");
+    select.value = selectedCode || "";
+  }
+
+  function populateCityFilter(records, selectedCity) {
+    const select = document.getElementById("city-filter");
+    if (!select) return;
+    const seen = new Map();
+    (records || []).forEach(function (business) {
+      if (business && business.city && business.city.en && !seen.has(business.city.en)) seen.set(business.city.en, business.city);
+    });
+    const cities = Array.from(seen.keys()).sort(function (a, b) { return a.localeCompare(b, "en"); });
+    select.innerHTML = '<option value="">' + escapeHtml(I18N.t("allCities")) + "</option>" +
+      cities.map(function (city) {
+        const names = seen.get(city);
+        const label = I18N.getLanguage() === "fa" ? names.fa : names.en;
+        return '<option value="' + escapeHtml(city) + '">' + escapeHtml(label) + "</option>";
+      }).join("");
+    select.value = cities.includes(selectedCity) ? selectedCity : "";
+  }
+
+  function setProvinceHint(visible) {
+    const hint = document.getElementById("province-hint");
+    if (hint) hint.hidden = !visible;
+  }
+
+  function setDirectoryLoading(loading) {
+    const indicator = document.getElementById("directory-loading");
+    if (indicator) indicator.hidden = !loading;
+  }
+
+  function syncDirectoryUrl() {
+    const form = document.getElementById("directory-filters");
+    if (!form) return;
+    const params = new URLSearchParams();
+    const term = document.getElementById("directory-search").value.trim();
+    const category = document.getElementById("category-filter").value;
+    const city = document.getElementById("city-filter").value;
+    const province = document.getElementById("province-filter") ? document.getElementById("province-filter").value : "";
+    if (province) params.set("province", province);
+    if (term) params.set("q", term);
+    if (category) params.set("category", category);
+    if (city) params.set("city", city);
+    const query = params.toString();
+    history.replaceState(null, "", window.location.pathname + (query ? "?" + query : ""));
+  }
+
+  function renderProvinceDirectory(code, options) {
+    options = options || {};
+    const token = ++directoryState.loadToken;
+    directoryState.code = code;
+    setProvinceHint(false);
+    if (!code) { renderAllProvincesDirectory(token); return; }
+    setDirectoryLoading(true);
+    Promise.all([
+      loadProvince(code),
+      loadSamples().catch(function () { return []; })
+    ]).then(function (loaded) {
+      if (token !== directoryState.loadToken) return;
+      setDirectoryLoading(false);
+      const records = mergeSamples(loaded[0], loaded[1]);
+      directoryState.records = records;
+      const citySelect = document.getElementById("city-filter");
+      const keepCity = options.resetCity ? "" : (options.city || (citySelect ? citySelect.value : ""));
+      populateCityFilter(records, keepCity);
+      renderDirectory(records);
+    }).catch(function (error) {
+      if (token !== directoryState.loadToken) return;
+      setDirectoryLoading(false);
+      console.error("Unable to load province data:", error);
+      directoryState.records = [];
+      populateCityFilter([], "");
+      renderDirectory([]);
+      const count = document.getElementById("results-count");
+      if (count) count.textContent = I18N.t("provinceLoadError");
+    });
+  }
+
+  // "All provinces" search: the compiled data/search-index.json holds a compact
+  // [province, record, searchable text, category] tuple per business, so global
+  // search never has to download every province file. Only provinces that have
+  // at least one match are fetched, then filtered in full (address/tags too).
+  function renderAllProvincesDirectory(token) {
+    const searchInput = document.getElementById("directory-search");
+    const categorySelect = document.getElementById("category-filter");
+    const term = normalized(searchInput ? searchInput.value : "");
+    const category = categorySelect ? categorySelect.value : "";
+    populateCityFilter([], "");
+    if (!term) {
+      directoryState.records = [];
+      renderDirectory([]);
+      const count = document.getElementById("results-count");
+      if (count) count.textContent = I18N.t("allProvincesHint");
+      setProvinceHint(true);
+      return;
+    }
+    setProvinceHint(false);
+    setDirectoryLoading(true);
+    const count = document.getElementById("results-count");
+    if (count) count.textContent = I18N.t("searchingAllProvinces");
+    loadSearchIndex().then(function (index) {
+      if (token !== directoryState.loadToken) return;
+      const matchedByProvince = new Map();
+      const items = index.items;
+      for (let position = 0; position < items.length; position++) {
+        const entry = items[position];
+        if (entry[2].indexOf(term) === -1) continue;
+        if (category && entry[3] !== category) continue;
+        const code = index.provinces[entry[0]];
+        if (!matchedByProvince.has(code)) matchedByProvince.set(code, []);
+        matchedByProvince.get(code).push(entry[1]);
+      }
+      const codes = Array.from(matchedByProvince.keys());
+      if (!codes.length) {
+        setDirectoryLoading(false);
+        directoryState.records = [];
+        renderDirectory([]);
+        return;
+      }
+      // Fetch the provinces that hold matches and pick the matched records.
+      const pending = codes.map(loadProvince).concat([loadSamples().catch(function () { return []; })]);
+      Promise.all(pending).then(function (loaded) {
+        if (token !== directoryState.loadToken) return;
+        setDirectoryLoading(false);
+        const samples = loaded[loaded.length - 1];
+        const records = [];
+        codes.forEach(function (code, position) {
+          const list = loaded[position];
+          matchedByProvince.get(code).forEach(function (recordIndex) {
+            if (list[recordIndex]) records.push(list[recordIndex]);
+          });
+        });
+        (samples || []).forEach(function (business) { records.push(business); });
+        directoryState.records = records;
+        // renderDirectory re-applies the live search text, category and city
+        // filters, so the samples added above are narrowed here as well.
+        renderDirectory(records);
+      });
+    }).catch(function (error) {
+      if (token !== directoryState.loadToken) return;
+      setDirectoryLoading(false);
+      console.error("Unable to search across provinces:", error);
+      const counter = document.getElementById("results-count");
+      if (counter) counter.textContent = I18N.t("provinceLoadError");
+    });
+  }
+
+  function refreshDirectory() {
+    if (directoryState.code) renderDirectory(directoryState.records);
+    else renderAllProvincesDirectory(++directoryState.loadToken);
+  }
+
+  function bindDirectoryFilterForm(form) {
+    if (!form || form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      syncDirectoryUrl();
+      refreshDirectory();
+    });
+    let searchTimer = 0;
+    form.addEventListener("input", function (event) {
+      if (event.target && event.target.id === "directory-search") {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          searchTimer = 0;
+          refreshDirectory();
+        }, SEARCH_DEBOUNCE_MS);
+      } else {
+        clearTimeout(searchTimer);
+        refreshDirectory();
+      }
+    });
+    form.addEventListener("change", function (event) {
+      if (event.target && event.target.id === "province-filter") {
+        syncDirectoryUrl();
+        renderProvinceDirectory(event.target.value, { resetCity: true });
+      } else {
+        refreshDirectory();
+      }
+    });
+  }
+
+  function initializeDirectory() {
+    const form = document.getElementById("directory-filters");
+    if (!form || !document.getElementById("business-list")) return;
+    const params = new URLSearchParams(window.location.search);
+    populateCategoryFilter();
+    const searchInput = document.getElementById("directory-search");
+    if (searchInput && params.get("q")) searchInput.value = params.get("q");
+    loadManifest().then(function (manifest) {
+      directoryState.manifest = manifest;
+      let code = (params.get("province") || "").toUpperCase();
+      const urlCity = params.get("city") || "";
+      if (!code && urlCity) {
+        const found = manifest.provinces.find(function (province) {
+          return Array.isArray(province.cities) && province.cities.includes(urlCity);
+        });
+        if (found) code = found.code;
+      }
+      const explicitAll = params.get("province") === "all";
+      if (!explicitAll && !manifest.provinces.some(function (province) { return province.code === code; })) {
+        code = manifest.provinces.length ? manifest.provinces[0].code : "";
+      }
+      populateProvinceFilter(manifest, code);
+      bindDirectoryFilterForm(form);
+      renderProvinceDirectory(code, { city: urlCity });
+    }).catch(function (error) {
+      console.error("Unable to load the province index:", error);
+      showLoadError();
+    });
+  }
+
+  function initializeFeatured() {
+    fetchJson(SAMPLE_DATA_URL).then(function (list) {
+      if (!Array.isArray(list)) throw new Error("Directory data must be an array");
+      sampleBusinesses = list;
+      renderFeatured(list);
+    }).catch(function (error) {
+      console.error("Unable to load featured businesses:", error);
+      showLoadError();
+    });
+  }
+
+  function lookUpBusiness(id) {
+    return fetchJson(SAMPLE_DATA_URL).then(function (samples) {
+      const list = Array.isArray(samples) ? samples : [];
+      const sample = list.find(function (business) { return business.id === id; });
+      if (sample) return sample;
+      const match = /^(ir-\d\d)-/i.exec(String(id || ""));
+      if (!match) return null;
+      return loadProvince(match[1].toUpperCase()).then(function (records) {
+        return records.find(function (business) { return business.id === id; }) || null;
+      });
+    });
+  }
+
+  function initializeBusinessDetail() {
+    const id = new URLSearchParams(window.location.search).get("id");
+    lookUpBusiness(id).then(function (business) {
+      detailBusiness = business;
+      renderBusinessDetail(business ? [business] : []);
+    }).catch(function (error) {
+      console.error("Unable to load business detail:", error);
+      showLoadError();
+    });
   }
 
   function renderBusinessDetail(businesses) {
@@ -538,65 +894,31 @@
     initializeForms();
     applyPageMetadata();
 
-    fetch("data/businesses.json")
-      .then(function (response) {
-        if (!response.ok) throw new Error("Directory data request failed with status " + response.status);
-        return response.json();
-      })
-      .then(function (businesses) {
-        if (!Array.isArray(businesses)) throw new Error("Directory data must be an array");
-        window.businessDirectory = businesses;
-        renderFeatured(businesses);
-        populateFilters(businesses, true);
-        renderDirectory(businesses);
-        renderBusinessDetail(businesses);
+    const hasDirectory = Boolean(document.getElementById("business-list"));
+    const hasDetail = Boolean(document.getElementById("business-detail"));
+    const hasFeatured = Boolean(document.getElementById("featured-businesses"));
+    if (hasDirectory) initializeDirectory();
+    if (hasDetail) initializeBusinessDetail();
+    if (hasFeatured) initializeFeatured();
 
-        const filterForm = document.getElementById("directory-filters");
-        if (filterForm) {
-          filterForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            const params = new URLSearchParams();
-            const q = document.getElementById("directory-search").value.trim();
-            const category = document.getElementById("category-filter").value;
-            const city = document.getElementById("city-filter").value;
-            if (q) params.set("q", q);
-            if (category) params.set("category", category);
-            if (city) params.set("city", city);
-            const query = params.toString();
-            history.replaceState(null, "", window.location.pathname + (query ? "?" + query : ""));
-            renderDirectory(businesses);
-          });
-          let searchTimer = 0;
-          const applyFiltersNow = function () {
-            clearTimeout(searchTimer);
-            searchTimer = 0;
-            renderDirectory(businesses);
-          };
-          // Typing is debounced; select changes and submit stay immediate.
-          filterForm.addEventListener("input", function (event) {
-            if (event.target && event.target.id === "directory-search") {
-              clearTimeout(searchTimer);
-              searchTimer = setTimeout(function () {
-                searchTimer = 0;
-                renderDirectory(businesses);
-              }, SEARCH_DEBOUNCE_MS);
-            } else {
-              applyFiltersNow();
-            }
-          });
-          filterForm.addEventListener("change", applyFiltersNow);
-        }
-        window.addEventListener("languagechange", function () {
-          applyPageMetadata();
-          renderFeatured(businesses);
-          populateFilters(businesses, false);
-          renderDirectory(businesses);
-          renderBusinessDetail(businesses);
-        });
-      })
-      .catch(function (error) {
-        console.error("Unable to initialize the business directory:", error);
-        showLoadError();
-      });
+    window.addEventListener("languagechange", function () {
+      applyPageMetadata();
+      if (hasFeatured) renderFeatured(sampleBusinesses);
+      if (hasDirectory) {
+        const provinceSelect = document.getElementById("province-filter");
+        const categorySelect = document.getElementById("category-filter");
+        const citySelect = document.getElementById("city-filter");
+        const category = categorySelect ? categorySelect.value : "";
+        const city = citySelect ? citySelect.value : "";
+        populateCategoryFilter();
+        if (categorySelect) categorySelect.value = category;
+        if (!directoryState.manifest) return;
+        if (provinceSelect) populateProvinceFilter(directoryState.manifest, directoryState.code);
+        populateCityFilter(directoryState.records, city);
+        if (directoryState.code) renderDirectory(directoryState.records);
+        else refreshDirectory();
+      }
+      if (hasDetail) renderBusinessDetail(detailBusiness ? [detailBusiness] : []);
+    });
   });
 })();

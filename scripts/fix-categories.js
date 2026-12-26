@@ -189,32 +189,32 @@ function normalizeCategory(cat) {
   return CATEGORY_MAP[trimmed] || trimmed;
 }
 
-function main() {
-  if (!fs.existsSync(DATA_FILE)) {
-    console.error(`❌ File not found: ${DATA_FILE}`);
-    process.exit(1);
+const PROVINCES_DIR = path.join(__dirname, "..", "data", "provinces");
+
+function fixFile(file) {
+  if (!fs.existsSync(file)) {
+    console.error(`❌ File not found: ${file}`);
+    return null;
   }
 
   let data;
   try {
-    data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+    data = JSON.parse(fs.readFileSync(file, "utf8"));
   } catch (err) {
     console.error(`❌ Invalid JSON: ${err.message}`);
-    process.exit(1);
+    return null;
   }
 
   if (!Array.isArray(data)) {
-    console.error("❌ Root must be a JSON array.");
-    process.exit(1);
+    console.error(`❌ Root must be a JSON array: ${file}`);
+    return null;
   }
 
   let fixedFa = 0;
   let fixedEn = 0;
-  let total = 0;
 
   data.forEach((business) => {
     if (!business || typeof business !== "object") return;
-    total++;
 
     if (business.fa && typeof business.fa === "object" && business.fa.category) {
       const before = business.fa.category;
@@ -235,12 +235,45 @@ function main() {
     }
   });
 
-  fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2) + "\n", "utf8");
+  if (fixedFa || fixedEn) {
+    fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
+  }
 
-  console.log(`✅ Done. Total: ${total}`);
-  console.log(`   fa.category fixed: ${fixedFa}`);
-  console.log(`   en.category fixed: ${fixedEn}`);
-  console.log(`   → ${DATA_FILE}`);
+  return { total: data.length, fixedFa, fixedEn, changed: fixedFa + fixedEn > 0 };
+}
+
+function main() {
+  const files = [DATA_FILE];
+  if (fs.existsSync(PROVINCES_DIR)) {
+    fs.readdirSync(PROVINCES_DIR)
+      .filter((name) => /^IR-\d\d\.json$/.test(name))
+      .sort()
+      .forEach((name) => files.push(path.join(PROVINCES_DIR, name)));
+  }
+
+  let grandTotal = 0;
+  let grandFa = 0;
+  let grandEn = 0;
+  let failed = false;
+
+  files.forEach((file) => {
+    const result = fixFile(file);
+    if (!result) {
+      failed = true;
+      return;
+    }
+    grandTotal += result.total;
+    grandFa += result.fixedFa;
+    grandEn += result.fixedEn;
+    if (result.changed) {
+      console.log(`${path.relative(path.join(__dirname, ".."), file)}: fa ${result.fixedFa}, en ${result.fixedEn}`);
+    }
+  });
+
+  console.log(`✅ Done. Files: ${files.length}, total records: ${grandTotal}`);
+  console.log(`   fa.category fixed: ${grandFa}`);
+  console.log(`   en.category fixed: ${grandEn}`);
+  if (failed) process.exit(1);
 }
 
 main();
