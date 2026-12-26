@@ -118,5 +118,29 @@
       "tags": []
     },
     "submittedAt": "2026-12-26T16:10:06.092Z"
+  },
+  {
+    "id": "pending-ed259315-dabc-4ddd-b8b8-3f51c001d31f",
+    "phone": "",
+    "rating": 0,
+    "city": {
+      "fa": "گنبد کاووس",
+      "en": "Gonbad-e Kavus"
+    },
+    "fa": {
+      "name": "برنج‌فروشی",
+      "category": "برنج‌فروشی",
+      "address": "خیام شمالی, منطقه ۱, گنبد کاووس, دهستان فجر, بخش مرکزی, شهرستان گنبد کاووس, استان گلستان, 49761-22289, ایران",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "Rice Store",
+      "category": "Rice Store",
+      "address": "خیام شمالی, منطقه ۱, Gonbad-e Qabus, دهستان فجر, بخش مرکزی, Gonbad-e-Kavus County, Golestan Province, 49761-22289, Iran",
+      "description": "",
+      "tags": []
+    },
+    "submittedAt": "2026-12-26T16:10:10.426Z"
   }
 ]
