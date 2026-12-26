@@ -91,6 +91,23 @@ h1, h2, h3, p { margin-block-start: 0; }
 .empty-state { padding: 24px; border: 1px dashed #c9d6d0; border-radius: 10px; color: var(--muted); text-align: center; }
 .empty-state[hidden], .form-status[hidden] { display: none; }
 
+/* Directory grid: fixed row pitch for the windowed renderer. Titles and
+   descriptions are line-clamped to a fixed height, the category pill stays on
+   one line, and the rare tag chips sit on the card art instead of in flow. */
+.business-grid .card-content h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.8em; max-height: 2.8em; }
+.business-grid .card-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; height: 3.3em; max-height: 3.3em; min-height: 0; }
+.business-grid .category-pill { max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.business-grid .card-link { white-space: nowrap; }
+.business-grid .business-card { position: relative; }
+.business-grid .card-content .tag-list { position: absolute; z-index: 1; inset-block-start: 104px; inset-inline-start: 12px; max-width: 58%; flex-wrap: nowrap; overflow: hidden; gap: 5px; }
+.business-grid .card-content .tag-list .tag { border-color: rgba(25, 44, 42, .14); background: rgba(255, 255, 255, .8); }
+
+/* Windowed directory: #business-list keeps the full scroll height and the
+   inner grid (same .business-grid columns/gaps) is translated to the first
+   rendered row, so only a few rows exist in the DOM at any time. */
+.business-grid.is-virtualized { position: relative; display: block; }
+.business-grid.virtual-grid { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 100%; will-change: transform; }
+
 .cta-band { padding-block: 32px; background: var(--primary); color: white; }
 .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .cta-inner h2 { margin-block-end: 5px; font-size: 1.45rem; }
@@ -198,6 +215,7 @@ html[dir="rtl"] .eyebrow { letter-spacing: 0; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
   .business-grid { grid-template-columns: 1fr; gap: 14px; }
   .card-art { height: 128px; }
+  .business-grid .card-content .tag-list { inset-block-start: 92px; }
   .cta-inner { align-items: flex-start; flex-direction: column; gap: 19px; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 13px; }
   .footer-inner p { margin: 0; }

@@ -132,35 +132,212 @@
     return String(value || "").toLocaleLowerCase().trim();
   }
 
-  function renderDirectory(businesses) {
-    const host = document.getElementById("business-list");
-    if (!host) return;
+  // Virtualised directory grid.
+  // Windowing pattern for very long lists: the grid keeps the full scroll
+  // height while only the rows around the viewport live in the DOM. Modelled
+  // on react-window's FixedSizeGrid / overscanCount
+  // (https://github.com/bvaughn/react-window) and the spacer approach used by
+  // Clusterize.js (https://github.com/NeXTs/Clusterize.js).
+  const OVERSCAN_ROWS = 3;
+  const SEARCH_DEBOUNCE_MS = 250;
+  const directoryView = {
+    host: null,
+    grid: null,
+    search: null,
+    items: [],
+    signature: "",
+    columns: 0,
+    gap: 0,
+    rowHeight: 0,
+    firstRow: -1,
+    lastRow: -1,
+    pending: false,
+    bound: false
+  };
+
+  function measureDirectoryColumns() {
+    const view = directoryView;
+    if (!view.grid) return;
+    const styles = window.getComputedStyle(view.grid);
+    const tracks = (styles.gridTemplateColumns || "").trim();
+    let columns = 1;
+    if (tracks && tracks !== "none") {
+      const repeat = tracks.match(/^repeat\((\d+)/);
+      columns = repeat ? Number(repeat[1]) : tracks.split(/\s+/).length;
+    }
+    view.columns = Math.max(1, columns || 1);
+    view.gap = parseFloat(styles.rowGap) || parseFloat(styles.gap) || 0;
+  }
+
+  function noteDirectoryHeightChanged() {
+    const view = directoryView;
+    view.rowHeight = 0;
+    view.firstRow = -1;
+    view.lastRow = -1;
+    view.grid.textContent = "";
+  }
+
+  function measureDirectoryRowHeight() {
+    const view = directoryView;
+    if (!view.grid || view.items.length === 0) return 0;
     const language = I18N.getLanguage();
-    const term = normalized(document.getElementById("directory-search").value);
-    const category = document.getElementById("category-filter").value;
-    const city = document.getElementById("city-filter").value;
-    const filtered = businesses.filter(function (business) {
-      const content = localized(business, language);
+    const sampleSize = Math.min(view.items.length, Math.max(1, view.columns || 1));
+    let sample = "";
+    for (let index = 0; index < sampleSize; index++) sample += makeCard(view.items[index], language);
+    view.grid.innerHTML = sample;
+    let height = 0;
+    const cards = view.grid.children;
+    for (let index = 0; index < cards.length; index++) {
+      const cardHeight = cards[index].getBoundingClientRect().height;
+      if (cardHeight > height) height = cardHeight;
+    }
+    view.grid.textContent = "";
+    view.rowHeight = height;
+    return height;
+  }
+
+  function layoutDirectoryWindow() {
+    const view = directoryView;
+    if (!view.host || !view.grid) return;
+    const host = view.host;
+    const total = view.items.length;
+    if (total === 0) {
+      if (view.firstRow !== -1 || view.lastRow !== -1) {
+        view.grid.textContent = "";
+        view.firstRow = -1;
+        view.lastRow = -1;
+      }
+      host.style.height = "0px";
+      return;
+    }
+    const columns = Math.max(1, view.columns || 1);
+    const rowHeight = view.rowHeight || measureDirectoryRowHeight() || 400;
+    const pitch = rowHeight + view.gap;
+    const rowCount = Math.ceil(total / columns);
+    host.style.height = Math.round(rowCount * rowHeight + (rowCount - 1) * view.gap) + "px";
+
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const hostTop = host.getBoundingClientRect().top + scrollY;
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 800;
+    const firstVisible = Math.max(0, Math.min(rowCount - 1, Math.floor((scrollY - hostTop) / pitch)));
+    const visibleRows = Math.ceil(viewportHeight / pitch) + 1;
+    const startRow = Math.max(0, firstVisible - OVERSCAN_ROWS);
+    const endRow = Math.min(rowCount, firstVisible + visibleRows + OVERSCAN_ROWS);
+
+    if (startRow === view.firstRow && endRow === view.lastRow) return;
+    view.firstRow = startRow;
+    view.lastRow = endRow;
+
+    const from = startRow * columns;
+    const to = Math.min(total, endRow * columns);
+    const language = I18N.getLanguage();
+    let html = "";
+    for (let index = from; index < to; index++) html += makeCard(view.items[index], language);
+    view.grid.innerHTML = html;
+    view.grid.style.transform = "translate3d(0, " + (startRow * pitch) + "px, 0)";
+
+    // Feed pattern: each card reports where it sits inside the full result set.
+    const cards = view.grid.children;
+    for (let index = 0; index < cards.length; index++) {
+      cards[index].setAttribute("aria-posinset", String(from + index + 1));
+      cards[index].setAttribute("aria-setsize", String(total));
+    }
+  }
+
+  function scheduleDirectoryLayout() {
+    const view = directoryView;
+    if (view.pending) return;
+    view.pending = true;
+    window.requestAnimationFrame(function () {
+      view.pending = false;
+      layoutDirectoryWindow();
+    });
+  }
+
+  function refreshDirectoryLayout() {
+    const view = directoryView;
+    if (!view.host) return;
+    measureDirectoryColumns();
+    noteDirectoryHeightChanged();
+    layoutDirectoryWindow();
+  }
+
+  function ensureDirectoryView() {
+    const view = directoryView;
+    if (view.host) return view.host;
+    const host = document.getElementById("business-list");
+    if (!host) return null;
+    host.classList.add("is-virtualized");
+    host.setAttribute("role", "feed");
+    // The grid re-windows while scrolling, so it must not stay a live region;
+    // #results-count announces the result total instead.
+    host.removeAttribute("aria-live");
+    const grid = document.createElement("div");
+    grid.className = "business-grid virtual-grid";
+    host.appendChild(grid);
+    view.host = host;
+    view.grid = grid;
+    measureDirectoryColumns();
+    return host;
+  }
+
+  function bindDirectoryEvents() {
+    const view = directoryView;
+    if (view.bound) return;
+    view.bound = true;
+    window.addEventListener("scroll", scheduleDirectoryLayout, { passive: true });
+    let resizeTimer = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(refreshDirectoryLayout, 150);
+    });
+  }
+
+  function buildDirectorySearchIndex(businesses) {
+    return businesses.map(function (business) {
       const searchable = [
         business.en.name, business.en.category, business.en.address, business.en.description,
         (business.en.tags || []).join(" "), business.fa.name, business.fa.category,
         business.fa.address, business.fa.description, (business.fa.tags || []).join(" "),
         business.city.en, business.city.fa
       ].join(" ");
-      return (!term || normalized(searchable).includes(term)) &&
-        (!category || business.en.category === category) &&
-        (!city || business.city.en === city) && Boolean(content.name);
+      return normalized(searchable);
     });
-    host.innerHTML = filtered.map(function (business) {
-      return makeCard(business, language);
-    }).join("");
-    const empty = document.getElementById("business-empty");
-    if (empty) empty.hidden = filtered.length > 0;
-    const count = document.getElementById("results-count");
-    if (count) {
-      const countValue = new Intl.NumberFormat(language === "fa" ? "fa-IR" : "en").format(filtered.length);
-      count.textContent = I18N.t("resultCount").replace("{count}", countValue);
+  }
+
+  function renderDirectory(businesses) {
+    const host = ensureDirectoryView();
+    if (!host) return;
+    bindDirectoryEvents();
+    const view = directoryView;
+    const language = I18N.getLanguage();
+    const term = normalized(document.getElementById("directory-search").value);
+    const category = document.getElementById("category-filter").value;
+    const city = document.getElementById("city-filter").value;
+    const signature = [language, term, category, city].join("\u0001");
+    if (signature !== view.signature) {
+      view.signature = signature;
+      if (!view.search || view.search.length !== businesses.length) {
+        view.search = buildDirectorySearchIndex(businesses);
+      }
+      const searchIndex = view.search;
+      view.items = businesses.filter(function (business, position) {
+        if (!localized(business, language).name) return false;
+        if (category && business.en.category !== category) return false;
+        if (city && business.city.en !== city) return false;
+        if (term && searchIndex[position].indexOf(term) === -1) return false;
+        return true;
+      });
+      noteDirectoryHeightChanged();
+      const empty = document.getElementById("business-empty");
+      if (empty) empty.hidden = view.items.length > 0;
+      const count = document.getElementById("results-count");
+      if (count) {
+        const countValue = new Intl.NumberFormat(language === "fa" ? "fa-IR" : "en").format(view.items.length);
+        count.textContent = I18N.t("resultCount").replace("{count}", countValue);
+      }
     }
+    layoutDirectoryWindow();
   }
 
   function populateFilters(businesses, initializeFromUrl) {
@@ -389,8 +566,25 @@
             history.replaceState(null, "", window.location.pathname + (query ? "?" + query : ""));
             renderDirectory(businesses);
           });
-          filterForm.addEventListener("input", function () { renderDirectory(businesses); });
-          filterForm.addEventListener("change", function () { renderDirectory(businesses); });
+          let searchTimer = 0;
+          const applyFiltersNow = function () {
+            clearTimeout(searchTimer);
+            searchTimer = 0;
+            renderDirectory(businesses);
+          };
+          // Typing is debounced; select changes and submit stay immediate.
+          filterForm.addEventListener("input", function (event) {
+            if (event.target && event.target.id === "directory-search") {
+              clearTimeout(searchTimer);
+              searchTimer = setTimeout(function () {
+                searchTimer = 0;
+                renderDirectory(businesses);
+              }, SEARCH_DEBOUNCE_MS);
+            } else {
+              applyFiltersNow();
+            }
+          });
+          filterForm.addEventListener("change", applyFiltersNow);
         }
         window.addEventListener("languagechange", function () {
           applyPageMetadata();
