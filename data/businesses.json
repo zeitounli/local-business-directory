@@ -327005,24 +327005,24 @@
     }
   },
   {
-    "id": "7b35b40d-0758-475e-b3fe-b65872e0769d",
-    "phone": "+98 21 7789 8772",
-    "rating": 4.4,
+    "id": "91ab8c3a-78f7-45e7-917d-7a01b46987a1",
+    "phone": "",
+    "rating": 4.1,
     "city": {
       "fa": "Tehran",
       "en": "Tehran"
     },
     "fa": {
-      "name": "سالن آرایشگاه شونه قیچی",
+      "name": "فرشاد",
       "category": "آرایشگاه",
-      "address": "فرجام, 460, Tehran",
+      "address": "Tehran",
       "description": "",
       "tags": []
     },
     "en": {
-      "name": "سالن آرایشگاه شونه قیچی",
+      "name": "فرشاد",
       "category": "Barbershop",
-      "address": "فرجام, 460, Tehran",
+      "address": "Tehran",
       "description": "",
       "tags": []
     }
