@@ -18,26 +18,36 @@ jobs:
 
       - name: Submit sitemap URLs
         run: |
-          KEY="$(cat indexnow.txt)"
-          url_list="$(python3 -c '
+          python3 - <<'PY'
           import json
+          import subprocess
+          import sys
           import xml.etree.ElementTree as ET
 
           namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
           root = ET.parse("sitemap.xml").getroot()
           urls = [entry.findtext(namespace + "loc") for entry in root.findall(namespace + "url")]
           if not urls or any(not url for url in urls):
-              raise SystemExit("sitemap.xml must contain at least one URL with a loc")
-          print(json.dumps(urls))
-          ')"
-          payload="$(jq -n \
-            --arg host "zeitounli.github.io" \
-            --arg key "$KEY" \
-            --arg keyLocation "https://zeitounli.github.io/local-business-directory/indexnow.txt" \
-            --argjson urlList "$url_list" \
-            '{host: $host, key: $key, keyLocation: $keyLocation, urlList: $urlList}')"
-          curl --fail-with-body --silent --show-error \
-            --request POST \
-            --header "Content-Type: application/json; charset=utf-8" \
-            --data "$payload" \
-            https://api.indexnow.org/indexnow
+              sys.exit("sitemap.xml must contain at least one URL with a loc")
+
+          key = open("indexnow.txt", encoding="utf-8").read().strip()
+          # IndexNow rejects payloads with more than 10,000 URLs per request.
+          batch_size = 9000
+          for start in range(0, len(urls), batch_size):
+              batch = urls[start:start + batch_size]
+              payload = json.dumps({
+                  "host": "zeitounli.github.io",
+                  "key": key,
+                  "keyLocation": "https://zeitounli.github.io/local-business-directory/indexnow.txt",
+                  "urlList": batch,
+              })
+              print(f"Submitting {len(batch)} URLs ({start + 1}-{start + len(batch)} of {len(urls)}).")
+              subprocess.run([
+                  "curl", "--fail-with-body", "--silent", "--show-error",
+                  "--request", "POST",
+                  "--header", "Content-Type: application/json; charset=utf-8",
+                  "--data-binary", payload,
+                  "https://api.indexnow.org/indexnow",
+              ], check=True)
+          print(f"Submitted {len(urls)} URLs in {(len(urls) + batch_size - 1) // batch_size} request(s).")
+          PY

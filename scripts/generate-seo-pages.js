@@ -147,21 +147,6 @@ const priceRanges = {
     Supermarket: ["180,000–1,800,000 toman per basket", "حدود ۱۸۰ هزار تا ۱٫۸ میلیون تومان برای هر سبد"],
     "Gas Station": ["Free – 1,000,000 toman for fuel top-up", "رایگان تا حدود ۱ میلیون تومان برای سوخت‌گیری"]
   },
-  Qom: {
-    slug: "qom", fa: "قم",
-    neighborhoods: ["Haram", "Pardisan", "Safashahr", "Shahid Beheshti", "19 Dey", "Jomhouri"],
-    neighborhoodsFa: ["حرم", "پردیسان", "صفاشهر", "شهید بهشتی", "۱۹ دی", "جمهوری"]
-  },
-  Rasht: {
-    slug: "rasht", fa: "رشت",
-    neighborhoods: ["Golsar", "Manzariyeh", "Pirsara", "Saqqarisazi", "Sabzeh Meydan", "Chamarsara"],
-    neighborhoodsFa: ["گلسار", "منظریه", "پیرسرا", "ثقاری‌سازی", "سبزه‌میدان", "چمارسرا"]
-  },
-  Yazd: {
-    slug: "yazd", fa: "یزد",
-    neighborhoods: ["Amir Chakhmaq", "Safaieh", "Fahadan", "Azadshahr", "Kouhpayeh", "Mozafari"],
-    neighborhoodsFa: ["امیرچقماق", "صفائیه", "فهادان", "آزادشهر", "کوهپایه", "مظفری"]
-  }
 };
 
 function escapeHtml(value) {
@@ -528,10 +513,34 @@ function main() {
   }
   const ids = new Set();
   const groups = new Map();
+  const skippedCategories = new Map();
+  let skippedForCity = 0;
+  let skippedForPriceGuide = 0;
+  let eligibleCount = 0;
   for (const business of businesses) {
-    if (!business.id || !business.city || !business.city.en || !business.city.fa ||
-        typeof business.phone !== "string" || !Number.isFinite(Number(business.rating)) ||
-        !business.en || !business.fa || !categories[business.en.category]) {
+    if (!business.id || !business.city || !business.city.en || !business.city.fa) {
+      throw new Error("Each business must include a valid id and bilingual city.");
+    }
+    if (ids.has(business.id)) throw new Error("Duplicate business ID: " + business.id);
+    ids.add(business.id);
+    const cityName = business.city.en;
+    const categoryName = business.en && business.en.category;
+    if (!cityContent[cityName]) {
+      skippedForCity += 1;
+      continue;
+    }
+    if (!categoryName || !categories[categoryName]) {
+      const label = categoryName || "(missing category)";
+      skippedCategories.set(label, (skippedCategories.get(label) || 0) + 1);
+      continue;
+    }
+    const cityPrices = priceRanges[cityName];
+    if (!cityPrices || !cityPrices[categoryName]) {
+      skippedForPriceGuide += 1;
+      continue;
+    }
+    if (typeof business.phone !== "string" || !Number.isFinite(Number(business.rating)) ||
+        !business.en || !business.fa) {
       throw new Error("Each business must include the bilingual listing schema and a supported category.");
     }
     for (const language of ["fa", "en"]) {
@@ -540,14 +549,14 @@ function main() {
         throw new Error("Business " + business.id + " is missing required " + language + " fields.");
       }
     }
-    if (ids.has(business.id)) throw new Error("Duplicate business ID: " + business.id);
-    ids.add(business.id);
-    const key = business.city.en + "\n" + business.en.category;
+    eligibleCount += 1;
+    const key = cityName + "\n" + categoryName;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(business);
   }
-  const cities = Array.from(new Set(businesses.map((business) => business.city.en)));
-  const categoryNames = Array.from(new Set(businesses.map((business) => business.en.category)));
+  const groupKeys = Array.from(groups.keys());
+  const cities = Array.from(new Set(groupKeys.map((key) => key.split("\n")[0])));
+  const categoryNames = Array.from(new Set(groupKeys.map((key) => key.split("\n")[1])));
   if (cities.length < 3) throw new Error("Directory data must cover at least three cities.");
   if (categoryNames.length < 4) throw new Error("Directory data must cover at least four categories.");
 
@@ -602,9 +611,21 @@ function main() {
   outputs.forEach((content, relativePath) => {
     fs.writeFileSync(path.join(root, relativePath), content);
   });
+  const skippedCategoryList = Array.from(skippedCategories.entries()).sort((a, b) => b[1] - a[1]);
+  const skippedTotal = skippedForCity + skippedForPriceGuide +
+    skippedCategoryList.reduce((sum, entry) => sum + entry[1], 0);
   console.log("Generated " + pageSlugs.length + " city×category pages from " +
-    businesses.length + " businesses across " + cities.length + " cities and " +
-    categoryNames.length + " categories.");
+    eligibleCount + " of " + businesses.length + " businesses across " + cities.length + " cities and " +
+    categoryNames.length + " categories with guide support.");
+  if (skippedTotal) {
+    console.log("Skipped " + skippedTotal + " businesses without guide support: " +
+      skippedCategoryList.reduce((sum, entry) => sum + entry[1], 0) + " in " +
+      skippedCategoryList.length + " unsupported categories (" +
+      skippedCategoryList.slice(0, 15).map(([name, count]) => name + ": " + count).join(", ") +
+      (skippedCategoryList.length > 15 ? ", …" : "") + "), " +
+      skippedForCity + " in cities without guide content, " +
+      skippedForPriceGuide + " without a price guide for their city and category.");
+  }
   console.log(pageSlugs.map((slug) => slug + ".html").join("\n"));
 }
 
