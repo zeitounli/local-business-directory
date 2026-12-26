@@ -588,12 +588,14 @@ function buildPage(cityEn, categoryEn, group, availablePages) {
   });
 }
 
-function injectBrowseLinks(filePath, anchor, availablePages) {
+function injectBrowseLinks(filePath, anchor, availablePages, languages = ["fa", "en"]) {
   const file = path.join(root, filePath);
   let html = fs.readFileSync(file, "utf8");
   const block = '<!-- CITY_CATEGORY_LINKS_START -->\n' +
-    '<div data-lang-content="fa">' + renderBrowseLinks("fa", availablePages) + '</div>' +
-    '<div data-lang-content="en" hidden>' + renderBrowseLinks("en", availablePages) + '</div>\n<!-- CITY_CATEGORY_LINKS_END -->';
+    languages.map((language) =>
+      '<div data-lang-content="' + language + '"' + (language === "fa" ? "" : " hidden") + '>' +
+      renderBrowseLinks(language, availablePages) + '</div>'
+    ).join("") + '\n<!-- CITY_CATEGORY_LINKS_END -->';
   const markers = /<!-- CITY_CATEGORY_LINKS_START -->[\s\S]*?<!-- CITY_CATEGORY_LINKS_END -->/;
   if (markers.test(html)) {
     html = html.replace(markers, block);
@@ -716,7 +718,9 @@ function main() {
     }
   }
 
-  outputs.set("index.html", injectBrowseLinks("index.html", '<section class="cta-band">', availablePages));
+  // The homepage keeps only the Persian browse block; the English block duplicated the same
+  // links and both language blocks were rendered on every page load.
+  outputs.set("index.html", injectBrowseLinks("index.html", '<section class="cta-band">', availablePages, ["fa"]));
   outputs.set("businesses.html", injectBrowseLinks("businesses.html", '<form class="filter-bar" id="directory-filters" role="search">', availablePages));
   outputs.set("sitemap.xml", buildSitemap(pageSlugs));
   for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
