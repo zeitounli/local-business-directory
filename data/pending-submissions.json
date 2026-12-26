@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pending-6cfc465b-fa06-4c48-b70f-1ebe04b7e6be",
+    "phone": "",
+    "rating": 0,
+    "city": {
+      "fa": "گنبد کاووس",
+      "en": "Gonbad-e Kavus"
+    },
+    "fa": {
+      "name": "برنج‌فروشی",
+      "category": "برنج‌فروشی",
+      "address": "مریم, مهران, ناحیه ۱, منطقه ۴ شهر تهران, تهران, بخش مرکزی تهران, شهرستان تهران, استان تهران, 16638-15961, ایران",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "Rice Store",
+      "category": "Rice Store",
+      "address": "Maryam, Mehran, ناحیه ۱, District 4, Tehran, Central Tehran section, Tehran County, Tehran Province, 16638-15961, Iran",
+      "description": "",
+      "tags": []
+    },
+    "submittedAt": "2026-12-26T16:09:20.040Z"
+  }
+]
