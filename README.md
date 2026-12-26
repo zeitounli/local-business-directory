@@ -70,7 +70,25 @@ To fetch or refresh province data from OpenStreetMap (Overpass API), run:
 node scripts/fetch-provinces-osm.mjs --provinces=IR-23,IR-10 --delay=5000
 ```
 
-Use `--provinces=all` for every province. Existing files are merged and de-duplicated by OSM id. The manual **Fetch province businesses (OSM)** GitHub Actions workflow runs the same script with a province list input, then regenerates the pages, search index and sitemaps.
+Use `--provinces=all` for every province. Existing files are merged and de-duplicated by OSM id: only OSM ids that are not on disk yet are added; existing records — including hand-edited and generated descriptions — are never overwritten.
+
+### Automatic OSM refresh
+
+The **Fetch province businesses (OSM)** workflow (`.github/workflows/fetch-provinces.yml`) also runs on a schedule: **daily at 00:30 UTC = 04:00 Iran time (Asia/Tehran)**. GitHub may start a scheduled run a few minutes, occasionally an hour, late.
+
+Each scheduled run fetches a small rotating batch instead of all 31 provinces, to stay well inside the public Overpass API's fair-use quota:
+
+- `--provinces=auto --batch=5 --delay=5000 --min-interval-hours=12 --tolerant=1`
+- It picks the **5 provinces whose last successful fetch is oldest** (never-fetched first), so the whole country is refreshed roughly every **7 days** (31 provinces ÷ 5 per day).
+- `data/provinces/fetch-state.json` stores per-province `lastAttempt`, `lastSuccess`, `added`, `total`, `cities` and `status`. A province attempted within the last 12 hours is skipped, so repeated or late runs never hammer the same province. A rate-limited (HTTP 429) or timed-out province is recorded as `failed` without a new `lastSuccess`: the run still succeeds (`--tolerant=1`), the other provinces continue, and that province is first in line again on the next run.
+- Queries are spread over several public Overpass mirrors with back-off retries; the script splits a large province into bounding-box tiles on timeout and writes big provinces as part files.
+- After fetching, the workflow regenerates the SEO pages, search index and sitemaps, runs `scripts/validate-site.py` and `generate-seo-pages.js --check`, and commits the result (data files, `data/provinces/fetch-state.json`, generated pages) with a message like `chore(osm): auto-fetch +N new records (IR-... , ...)`. It pushes only when something actually changed.
+- Because commits made with `GITHUB_TOKEN` do not trigger other workflows, the workflow then dispatches the **Submit sitemap to IndexNow** workflow and requests a **GitHub Pages build** itself (only when new records were added).
+- Every run appends a Persian summary (provinces, `+N` new records, totals, failures and duration) to the **OSM auto-fetch log** issue (label `osm-fetch-log`) and to the Actions step summary. The issue is created on the first run.
+
+Limits to keep in mind: Overpass is a shared free service — do not raise the batch far above 5 provinces/day or drop the delay below ~4 s, or mirrors will answer 429 and the run will simply add less. 31 provinces with a 7-day cycle is roughly 4–5 provinces of queries per day, far below the quota. Scheduled runs on GitHub Actions can be delayed (or skipped under load) and are disabled after 60 days without repository activity, which the commits from this workflow keep alive. Repository growth is modest (each run rewrites only its province files and generated pages), but the repository should stay under GitHub's 1 GB soft guidance.
+
+Manual runs are still available from the Actions tab: dispatch the workflow with `provinces` set to a code list (e.g. `IR-23,IR-10`), `all`, or `auto` (rotation), plus optional `batch` and `delay` inputs. Running the script locally with `--provinces=auto --batch=5 --list-only=1` prints which provinces the next scheduled run would pick without calling Overpass.
 
 ## Add a business
 

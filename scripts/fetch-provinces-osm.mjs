@@ -12,6 +12,16 @@
  * Exit codes: 0 ok, 1 invalid province input / fatal error, 2 some province failed.
  *
  * Existing province files are merged (dedupe by OSM type/id), never truncated.
+ * Existing records (including hand-edited or LLM-generated descriptions) are kept as-is;
+ * only OSM ids that are not on disk yet are added.
+ *
+ * Automatic rotation (used by the scheduled workflow):
+ *   node scripts/fetch-provinces-osm.mjs --provinces=auto --batch=5 --delay=5000 \
+ *        --state=data/provinces/fetch-state.json --report=/tmp/osm-fetch-report.md \
+ *        --summary-json=/tmp/osm-fetch-summary.json --tolerant=1
+ * Options: --provinces=<all|auto|IR-XX,...>  --batch=<n>  --state=<path>
+ *          --min-interval-hours=<n>  --tolerant=1  --report=<path>  --summary-json=<path>
+ *          --list-only=1  --delay=<ms>  --max=<per-province cap, 0 = no cap>
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -96,6 +106,15 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => {
 }));
 const DELAY = Math.max(0, Number(args.delay || 800));
 const MAX_NEW = Math.max(0, Number(args.max || 0));
+const STATE_FILE = args.state || path.join(OUT_DIR, "fetch-state.json");
+const STATE_SCHEMA = 1;
+const MIN_INTERVAL_HOURS = Math.max(0, Number(args["min-interval-hours"] || 12));
+const MIN_INTERVAL_MS = MIN_INTERVAL_HOURS * 3600 * 1000;
+const BATCH_SIZE = Math.max(1, Math.floor(Number(args.batch || 5)));
+const TOLERANT = args.tolerant === "1";
+const LIST_ONLY = args["list-only"] === "1";
+const REPORT_FILE = args.report || "";
+const SUMMARY_JSON = args["summary-json"] || "";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const slugify = (v) => String(v || "place").toLowerCase().normalize("NFKD")
@@ -436,6 +455,106 @@ function readProvince(code) {
   return records;
 }
 
+// ---- Rotation state -------------------------------------------------------
+// data/provinces/fetch-state.json remembers when each province was last
+// attempted / last succeeded so the scheduled workflow can fetch a small batch
+// per run and come back to the stalest provinces first. A failed province keeps
+// its old lastSuccess, so it is retried on the next run.
+function readState() {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(STATE_FILE, "utf8"));
+    if (parsed && typeof parsed === "object" && parsed.provinces && typeof parsed.provinces === "object") {
+      return { version: STATE_SCHEMA, updatedAt: parsed.updatedAt || null, provinces: parsed.provinces };
+    }
+  } catch { /* first run or unreadable: start from an empty state */ }
+  return { version: STATE_SCHEMA, updatedAt: null, provinces: {} };
+}
+
+function writeState(state) {
+  fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
+  fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
+}
+
+function stateOf(state, code) {
+  return state.provinces[code] || {};
+}
+
+function selectBatch(regions, state, size) {
+  const now = Date.now();
+  const due = regions.filter((region) => {
+    const entry = stateOf(state, region.code);
+    if (!entry.lastAttempt) return true;
+    const attempted = Date.parse(entry.lastAttempt);
+    return !Number.isFinite(attempted) || now - attempted >= MIN_INTERVAL_MS;
+  });
+  // Stalest success first (never-succeeded provinces come first), then by code.
+  due.sort((a, b) => {
+    const sa = stateOf(state, a.code).lastSuccess || "";
+    const sb = stateOf(state, b.code).lastSuccess || "";
+    if (sa !== sb) return sa < sb ? -1 : 1;
+    return a.code.localeCompare(b.code);
+  });
+  return { codes: due.slice(0, size).map((r) => r.code), due: due.length };
+}
+
+function nextDueAt(state, regions) {
+  const times = [];
+  for (const region of regions) {
+    const entry = stateOf(state, region.code);
+    if (!entry.lastAttempt) return null;
+    const t = Date.parse(entry.lastAttempt);
+    if (Number.isFinite(t)) times.push(t + MIN_INTERVAL_MS);
+  }
+  if (!times.length) return null;
+  return new Date(Math.min(...times)).toISOString();
+}
+
+// ---- Run report -----------------------------------------------------------
+function tehranStamp(iso) {
+  try {
+    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+      timeZone: "Asia/Tehran", dateStyle: "medium", timeStyle: "short"
+    }).format(new Date(iso)) + " (تهران)";
+  } catch { return iso; }
+}
+
+function writeOutputs(summary, reportMarkdown) {
+  if (SUMMARY_JSON) {
+    fs.mkdirSync(path.dirname(SUMMARY_JSON), { recursive: true });
+    fs.writeFileSync(SUMMARY_JSON, JSON.stringify(summary, null, 2) + "\n");
+  }
+  if (REPORT_FILE) {
+    fs.mkdirSync(path.dirname(REPORT_FILE), { recursive: true });
+    fs.writeFileSync(REPORT_FILE, reportMarkdown);
+  }
+}
+
+function renderReport(summary) {
+  const lines = [];
+  lines.push(`### واکشی خودکار OSM — ${summary.finishedAt} UTC (${summary.tehranTime})`);
+  lines.push("");
+  lines.push(`- حالت: ${summary.mode === "auto" ? `چرخشی (دستهٔ ${summary.batch} استانی، حداقل ${summary.minIntervalHours} ساعت بین دو تلاش برای یک استان)` : summary.mode}`);
+  if (summary.skipped) {
+    lines.push(`- نتیجه: استانی برای واکشی موعدش نرسیده بود؛ اجرای بعدی حدود ${summary.nextDueAt || "نامشخص"} UTC.`);
+    return lines.join("\n") + "\n";
+  }
+  lines.push(`- استان‌ها (${summary.codes.length}): ${summary.codes.join(", ") || "—"}`);
+  lines.push(`- رکورد جدید: +${summary.added} — مجموع بانک داده: ${summary.datasetTotal}`);
+  lines.push(`- موفق: ${summary.okCount} | ناموفق: ${summary.failedCount}${summary.failedCount ? " (دفعهٔ بعد دوباره امتحان می‌شود)" : ""}`);
+  lines.push(`- مدت اجرا: ${summary.elapsedSeconds} ثانیه`);
+  if (summary.results.length) {
+    lines.push("");
+    lines.push("| استان | وضعیت | جدید | مجموع | شهرها | توضیح |");
+    lines.push("| --- | --- | ---: | ---: | ---: | --- |");
+    for (const r of summary.results) {
+      const name = r.fa ? `${r.code} — ${r.fa}` : r.code;
+      if (r.ok) lines.push(`| ${name} | ✅ | +${r.added} | ${r.total} | ${r.cities} | ${r.note || ""} |`);
+      else lines.push(`| ${name} | ⚠️ ناموفق | — | — | — | ${r.error || "Overpass در دسترس نبود (احتمالاً 429/تایم‌اوت)"} |`);
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+
 function buildIndex(regions) {
   let total = 0;
   const provinces = [];
@@ -477,7 +596,7 @@ async function fetchProvince(region) {
 
   console.log("  businesses...");
   const elements = await fetchBusinessElements(region, null, 0);
-  if (!elements) { console.warn(`  ! business fetch FAILED for ${region.code}`); return { code: region.code, ok: false }; }
+  if (!elements) { console.warn(`  ! business fetch FAILED for ${region.code}`); return { code: region.code, fa: region.fa, ok: false, error: "Overpass پاسخ نداد (429/تایم‌اوت/قطعی موقت)" }; }
   console.log(`  raw elements: ${elements.length}`);
 
   const byKey = new Map();
@@ -509,23 +628,37 @@ async function fetchProvince(region) {
   writeProvince(region.code, merged);
   const elapsed = ((Date.now() - started) / 1000).toFixed(1);
   console.log(`  +${fresh.length} new, total ${merged.length} (skipped: noname ${skippedNoName}, nocoord ${skippedNoCoord}, dup ${skippedDup}) in ${elapsed}s`);
-  return { code: region.code, ok: true, added: fresh.length, total: merged.length, cities: new Set(merged.map((b) => b.city.en)).size };
+  return { code: region.code, fa: region.fa, ok: true, added: fresh.length, total: merged.length, cities: new Set(merged.map((b) => b.city.en)).size, note: settlements.length ? "" : "نام شهرها از نام استان استفاده شد" };
 }
 
 async function main() {
   const regions = await loadRegions(args["refresh-regions"] === "1");
   const allCodes = regions.map((r) => r.code);
-  const requested = args.provinces || args._ || "all";
+  const requested = args.provinces || args._ || (args.batch ? "auto" : "all");
+  const state = readState();
+  const mode = requested === "auto" ? "auto" : requested === "all" ? "all" : "manual";
   let codes;
-  if (!requested || requested === "all") codes = allCodes;
+  let skipped = false;
+  if (mode === "auto") {
+    const pick = selectBatch(regions, state, BATCH_SIZE);
+    codes = pick.codes;
+    if (!codes.length) {
+      skipped = true;
+      console.log(`Auto batch: nothing due yet (min interval ${MIN_INTERVAL_HOURS}h). Next due around ${nextDueAt(state, regions) || "unknown"}.`);
+    }
+  } else if (mode === "all") codes = allCodes;
   else codes = String(requested).split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
   const invalid = codes.filter((c) => !allCodes.includes(c));
-  if (invalid.length || !codes.length) {
+  if (!skipped && (invalid.length || !codes.length)) {
     console.error(`Invalid province code(s): ${invalid.join(", ") || "(empty)"}`);
     console.error(`Valid codes: ${allCodes.join(", ")}`);
     process.exit(1);
   }
-  console.log(`Provinces to fetch: ${codes.join(", ")} (${codes.length})`);
+  if (LIST_ONLY) {
+    console.log(JSON.stringify({ mode, batch: BATCH_SIZE, minIntervalHours: MIN_INTERVAL_HOURS, codes, skipped }, null, 2));
+    return;
+  }
+  console.log(`Provinces to fetch: ${codes.join(", ") || "(none)"} (${codes.length}) [mode=${mode}]`);
   const started = Date.now();
   const results = [];
   for (const code of codes) {
@@ -534,18 +667,68 @@ async function main() {
       results.push(await fetchProvince(region));
     } catch (error) {
       console.error(`  ! ${code} crashed: ${error.message}`);
-      results.push({ code, ok: false });
+      results.push({ code, fa: region.fa, ok: false, error: error.message || "crash" });
     }
     await sleep(DELAY);
   }
-  const index = buildIndex(regions);
-  console.log("\n=== SUMMARY ===");
+
+  // Persist rotation state: lastAttempt always moves forward, lastSuccess only on success,
+  // so a rate-limited or timed-out province lands at the front of the queue next run.
+  const nowIso = new Date().toISOString();
+  state.version = STATE_SCHEMA;
+  state.updatedAt = nowIso;
+  state.settings = { batch: BATCH_SIZE, minIntervalHours: MIN_INTERVAL_HOURS };
   for (const r of results) {
-    console.log(r.ok ? `  ${r.code}: +${r.added} new, ${r.total} total, ${r.cities} cities` : `  ${r.code}: FAILED`);
+    const previous = stateOf(state, r.code);
+    const entry = { ...previous, lastAttempt: nowIso, status: r.ok ? "ok" : "failed" };
+    if (r.ok) {
+      entry.lastSuccess = nowIso;
+      entry.added = r.added;
+      entry.total = r.total;
+      entry.cities = r.cities;
+      entry.error = null;
+    } else {
+      entry.error = r.error || "fetch failed";
+    }
+    state.provinces[r.code] = entry;
   }
-  console.log(`  dataset total: ${index.total} records in ${index.provinces.length} province files`);
-  console.log(`  elapsed: ${((Date.now() - started) / 1000).toFixed(1)}s`);
-  if (results.some((r) => !r.ok)) process.exit(2);
+  if (!skipped) writeState(state);
+
+  const index = skipped ? { total: null, provinces: [] } : buildIndex(regions);
+  if (!skipped) {
+    console.log("\n=== SUMMARY ===");
+    for (const r of results) {
+      console.log(r.ok ? `  ${r.code}: +${r.added} new, ${r.total} total, ${r.cities} cities` : `  ${r.code}: FAILED (${r.error || "unknown"})`);
+    }
+    console.log(`  dataset total: ${index.total} records in ${index.provinces.length} province files`);
+  }
+  const elapsedSeconds = Number(((Date.now() - started) / 1000).toFixed(1));
+  console.log(`  elapsed: ${elapsedSeconds}s`);
+
+  const okResults = results.filter((r) => r.ok);
+  const failedResults = results.filter((r) => !r.ok);
+  const summary = {
+    generatedAt: nowIso,
+    finishedAt: new Date().toISOString(),
+    tehranTime: tehranStamp(new Date().toISOString()),
+    mode,
+    batch: BATCH_SIZE,
+    minIntervalHours: MIN_INTERVAL_HOURS,
+    skipped,
+    nextDueAt: skipped ? nextDueAt(state, regions) : undefined,
+    codes,
+    okCount: okResults.length,
+    failedCount: failedResults.length,
+    added: okResults.reduce((sum, r) => sum + (r.added || 0), 0),
+    datasetTotal: skipped ? null : index.total,
+    elapsedSeconds,
+    results: results.map((r) => ({
+      code: r.code, fa: r.fa, ok: !!r.ok, added: r.added ?? 0, total: r.total ?? null,
+      cities: r.cities ?? null, note: r.note || "", error: r.ok ? null : (r.error || "fetch failed")
+    }))
+  };
+  writeOutputs(summary, renderReport(summary));
+  if (failedResults.length && !TOLERANT) process.exit(2);
 }
 
 main().catch((error) => { console.error("Fatal:", error); process.exit(1); });

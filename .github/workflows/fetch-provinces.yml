@@ -1,19 +1,30 @@
 name: Fetch province businesses (OSM)
 
 on:
+  schedule:
+    # Daily at 00:30 UTC = 04:00 Asia/Tehran (Iran has no daylight saving time).
+    # GitHub can start scheduled runs a few minutes (occasionally an hour) late.
+    - cron: '30 0 * * *'
   workflow_dispatch:
     inputs:
       provinces:
-        description: 'Comma-separated province codes (e.g. IR-23,IR-10) or "all"'
+        description: 'Province codes (e.g. IR-23,IR-10), "all", or "auto" for the rotated daily batch'
         required: true
-        default: 'all'
+        default: 'auto'
+      batch:
+        description: 'When provinces=auto: how many stalest provinces to fetch in this run'
+        required: false
+        default: '5'
       delay:
         description: 'Pause in milliseconds between Overpass requests'
         required: false
-        default: '4000'
+        default: '5000'
 
 permissions:
   contents: write
+  actions: write
+  issues: write
+  pages: write
 
 concurrency:
   group: fetch-provinces
@@ -40,11 +51,25 @@ jobs:
         with:
           python-version: '3.x'
 
+      # Fetches only OSM ids that are not in data/provinces yet: existing (and
+      # hand-edited / LLM-generated) records are never overwritten. A failed or
+      # rate-limited province is reported in the summary, not retried forever, and
+      # is picked again on the next run because --tolerant=1 keeps the job green.
       - name: Fetch province files
         env:
-          PROVINCES: ${{ inputs.provinces }}
-          DELAY: ${{ inputs.delay }}
-        run: node scripts/fetch-provinces-osm.mjs --provinces="$PROVINCES" --delay="$DELAY"
+          PROVINCES: ${{ inputs.provinces || 'auto' }}
+          BATCH: ${{ inputs.batch || '5' }}
+          DELAY: ${{ inputs.delay || '5000' }}
+        run: |
+          node scripts/fetch-provinces-osm.mjs \
+            --provinces="$PROVINCES" \
+            --batch="$BATCH" \
+            --delay="$DELAY" \
+            --min-interval-hours=12 \
+            --tolerant=1 \
+            --state=data/provinces/fetch-state.json \
+            --report=/tmp/osm-fetch-report.md \
+            --summary-json=/tmp/osm-fetch-summary.json
 
       - name: Regenerate SEO pages and search index
         run: node scripts/generate-seo-pages.js
@@ -55,14 +80,77 @@ jobs:
       - name: Verify generated pages are up to date
         run: node scripts/generate-seo-pages.js --check
 
-      - name: Commit fetched data if any
+      - name: Commit fetched data, rotation state and generated pages
+        id: commit
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No province changes to commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "added=0" >> "$GITHUB_OUTPUT"
             exit 0
+          fi
+          ADDED=$(python3 -c "import json; print(json.load(open('/tmp/osm-fetch-summary.json'))['added'])")
+          CODES=$(python3 -c "import json; print(','.join(json.load(open('/tmp/osm-fetch-summary.json'))['codes']))")
+          if [ "$ADDED" -gt 0 ]; then
+            MSG="chore(osm): auto-fetch +${ADDED} new records (${CODES})"
+          else
+            MSG="chore(osm): update OSM fetch rotation state"
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore: fetch OSM businesses for selected provinces"
+          git commit -m "$MSG"
+          # Another workflow may have pushed while the fetch was running.
+          git pull --rebase origin main
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "added=${ADDED}" >> "$GITHUB_OUTPUT"
+          echo "codes=${CODES}" >> "$GITHUB_OUTPUT"
+
+      # Commits made with GITHUB_TOKEN do not trigger other workflows, so the
+      # site refresh (Pages build) and IndexNow submission are requested here.
+      - name: Refresh Pages and submit sitemap to IndexNow
+        if: steps.commit.outputs.pushed == 'true' && steps.commit.outputs.added != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "${{ steps.commit.outputs.added }} new records in ${{ steps.commit.outputs.codes }}"
+          if gh workflow run indexnow.yml --ref main; then
+            echo "IndexNow submission requested."
+          else
+            echo "::warning::Could not dispatch the IndexNow workflow."
+          fi
+          if gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "Pages build requested."
+          else
+            echo "::warning::Could not request a Pages build; Pages may update on the next push."
+          fi
+
+      - name: Publish run report to the tracking issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f /tmp/osm-fetch-report.md ]; then
+            echo "No fetch report was produced (the run failed before the fetch step)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cat /tmp/osm-fetch-report.md >> "$GITHUB_STEP_SUMMARY"
+          SKIPPED=$(python3 -c "import json; print('yes' if json.load(open('/tmp/osm-fetch-summary.json')).get('skipped') else 'no')" 2>/dev/null || echo no)
+          if [ "$SKIPPED" = "yes" ]; then
+            echo "Nothing was due this run; no issue comment added."
+            exit 0
+          fi
+          {
+            echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} (${GITHUB_EVENT_NAME})"
+            echo
+            cat /tmp/osm-fetch-report.md
+          } > /tmp/osm-issue-comment.md
+          gh label create osm-fetch-log --color 0E8A16 --description "Automatic OSM province fetches" --force >/dev/null 2>&1 || true
+          NUM=$(gh issue list --repo "${GITHUB_REPOSITORY}" --label osm-fetch-log --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$NUM" ]; then
+            gh issue create --repo "${GITHUB_REPOSITORY}" --title "OSM auto-fetch log" --label osm-fetch-log \
+              --body "گزارش خودکار هر اجرای واکشی استان‌ها از OpenStreetMap. زمان‌بندی: روزانه ۰۰:۳۰ UTC (۰۴:۰۰ به وقت تهران)؛ هر روز ۵ استان کهن‌تر از همه به‌صورت چرخشی واکشی می‌شوند (دورهٔ کامل ۳۱ استان: حدود ۷ روز). هر کامنت زیر، خلاصهٔ یک اجراست." >/dev/null
+            NUM=$(gh issue list --repo "${GITHUB_REPOSITORY}" --label osm-fetch-log --state open --limit 1 --json number --jq '.[0].number')
+          fi
+          gh issue comment "$NUM" --repo "${GITHUB_REPOSITORY}" --body-file /tmp/osm-issue-comment.md
