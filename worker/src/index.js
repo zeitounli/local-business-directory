@@ -70,6 +70,32 @@ function deterministicRating(seed) {
   return Math.round((3.8 + normalized * 1.0) * 10) / 10;
 }
 
+function normalizePostalCode(value) {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== "string") throw new Error("Postal code must be a string of 10 digits.");
+  const normalized = value.trim()
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/[\s-]/g, "");
+  if (!normalized) return undefined;
+  if (!/^\d{10}$/.test(normalized)) throw new Error("Postal code must be exactly 10 digits.");
+  return normalized;
+}
+
+function normalizeCoordinates(lat, lng) {
+  const hasLat = lat !== undefined && lat !== null && lat !== "";
+  const hasLng = lng !== undefined && lng !== null && lng !== "";
+  if (!hasLat && !hasLng) return null;
+  if (!hasLat || !hasLng) throw new Error("Latitude and longitude must be provided together.");
+  if (typeof lat !== "number" || !Number.isFinite(lat) || lat < -90 || lat > 90) {
+    throw new Error("Latitude must be a number between -90 and 90.");
+  }
+  if (typeof lng !== "number" || !Number.isFinite(lng) || lng < -180 || lng > 180) {
+    throw new Error("Longitude must be a number between -180 and 180.");
+  }
+  return { lat, lng };
+}
+
 function normalizeBusiness(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Invalid business data.");
   for (const language of ["fa", "en"]) {
@@ -99,6 +125,8 @@ function normalizeBusiness(input) {
       (typeof input.rating !== "number" || !Number.isFinite(input.rating) || input.rating < 0 || input.rating > 5)) {
     throw new Error("Rating must be a number between 0 and 5.");
   }
+  const postalCode = normalizePostalCode(input.postal_code);
+  const coordinates = normalizeCoordinates(input.lat, input.lng);
   const id = input.id === undefined ? crypto.randomUUID() : input.id;
   if (!id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
     throw new Error("ID must contain lowercase letters, numbers, and hyphens.");
@@ -109,6 +137,11 @@ function normalizeBusiness(input) {
     rating: input.rating === undefined ? 0 : input.rating,
     city
   };
+  if (coordinates) {
+    normalized.lat = coordinates.lat;
+    normalized.lng = coordinates.lng;
+  }
+  if (postalCode) normalized.postal_code = postalCode;
   for (const language of ["fa", "en"]) {
     normalized[language] = {
       name: String(input[language].name).trim(),

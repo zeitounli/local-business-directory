@@ -31,6 +31,7 @@ See [`screenshots/README.md`](screenshots/README.md) for bilingual captions.
 - **Local discovery:** Search and filter businesses by city and category.
 - **Search-friendly pages:** Generated city/category guides, sitemap, robots file, JSON-LD, hreflang, Open Graph, and Twitter Cards.
 - **Fast indexing:** Pushes to `main` submit every page URL in the sitemap to Bing and Yandex through IndexNow; the verification key is in the repository-root [`indexnow.txt`](indexnow.txt).
+- **Map-based submission:** [`advertise.html`](advertise.html) uses Leaflet + OpenStreetMap tiles with province/city recentring, address search and reverse geocoding through Nominatim (queued to ≥1 request/second, honours `Retry-After`, 5-minute cache), a draggable/keyboard-nudgeable marker, editable `lat`/`lng`, and an optional 10-digit `postal_code` field. A keyless 10-digit Iranian postal-code lookup is attempted via OSM and, when it finds nothing, the form explains that full lookup needs a keyed server proxy (`POSTAL_LOOKUP_URL`; keep provider keys such as `GNAF_KEY` as Worker secrets, never in the page).
 - **Static and lightweight:** Publish directly with GitHub Pages; no build dependencies or backend.
 - **Configurable identity:** Site name, demo URL, guide year, and contact details live in `config.json`.
 - **Accessible and responsive:** Keyboard-friendly navigation, visible focus, and mobile layouts.

@@ -999,3 +999,108 @@ test("contact returns 502 when both the private mailbox and the email fail", asy
     console.error = originalError;
   }
 });
+
+test("stores optional lat, lng and a normalized 10-digit postal_code on added businesses", async () => {
+  const originalFetch = globalThis.fetch;
+  let savedRecord;
+  globalThis.fetch = async (_url, options = {}) => {
+    if (options.method === "PUT") {
+      savedRecord = decodePutBody(options).records.at(-1);
+      return new Response(JSON.stringify({ content: { sha: "new-sha" } }), { status: 201 });
+    }
+    return new Response(JSON.stringify({ sha: "old-sha", encoding: "base64", content: btoa("[]") }));
+  };
+  try {
+    const response = await worker.fetch(request("/api/businesses/add", {
+      method: "POST",
+      payload: validPayload({ lat: 35.6892, lng: 51.389, postal_code: "۱۹۶۹۷۱۳۷۱۱" })
+    }), env);
+    assert.equal(response.status, 201);
+    assert.equal(savedRecord.lat, 35.6892);
+    assert.equal(savedRecord.lng, 51.389);
+    assert.equal(savedRecord.postal_code, "1969713711");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("omits lat, lng and postal_code when they are absent or blank", async () => {
+  const originalFetch = globalThis.fetch;
+  let savedRecord;
+  globalThis.fetch = async (_url, options = {}) => {
+    if (options.method === "PUT") {
+      savedRecord = decodePutBody(options).records.at(-1);
+      return new Response(JSON.stringify({ content: { sha: "new-sha" } }), { status: 201 });
+    }
+    return new Response(JSON.stringify({ sha: "old-sha", encoding: "base64", content: btoa("[]") }));
+  };
+  try {
+    const response = await worker.fetch(request("/api/businesses/add", {
+      method: "POST",
+      payload: validPayload({ lat: null, lng: null, postal_code: "   " })
+    }), env);
+    assert.equal(response.status, 201);
+    assert.equal("lat" in savedRecord, false);
+    assert.equal("lng" in savedRecord, false);
+    assert.equal("postal_code" in savedRecord, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("rejects out-of-range coordinates and malformed postal codes before touching GitHub", async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls += 1; return new Response("{}"); };
+  try {
+    const cases = [
+      [{ lat: 91, lng: 51.4 }, /Latitude/],
+      [{ lat: 35.7, lng: -181 }, /Longitude/],
+      [{ lat: 35.7 }, /together/],
+      [{ lng: 51.4 }, /together/],
+      [{ lat: "35.7", lng: 51.4 }, /Latitude/],
+      [{ lat: 35.7, lng: 51.4, postal_code: "12345" }, /10 digits/],
+      [{ lat: 35.7, lng: 51.4, postal_code: "19697137112" }, /10 digits/],
+      [{ lat: 35.7, lng: 51.4, postal_code: 1969713711 }, /string/]
+    ];
+    for (const [overrides, message] of cases) {
+      const response = await worker.fetch(request("/api/businesses/add", {
+        method: "POST",
+        payload: validPayload(overrides)
+      }), env);
+      assert.equal(response.status, 400, JSON.stringify(overrides));
+      assert.match((await response.json()).error, message);
+    }
+    assert.equal(calls, 0, "GitHub must not be called for invalid coordinates or postal codes");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("pending submissions keep validated lat, lng and postal_code", async () => {
+  const originalFetch = globalThis.fetch;
+  let saved;
+  globalThis.fetch = async (_url, options = {}) => {
+    if (options.method === "PUT") {
+      saved = decodePutBody(options).records.at(-1);
+      return new Response(JSON.stringify({ content: { sha: "pending-sha" } }), { status: 201 });
+    }
+    return new Response(JSON.stringify({ message: "Not Found" }), { status: 404 });
+  };
+  try {
+    const response = await worker.fetch(request("/api/businesses/submit", {
+      method: "POST",
+      token: null,
+      payload: validPayload({ id: undefined, lat: 29.5918, lng: 52.5837, postal_code: "7146713711" })
+    }), env);
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.match(body.id, /^pending-/);
+    assert.equal(saved.id, body.id);
+    assert.equal(saved.lat, 29.5918);
+    assert.equal(saved.lng, 52.5837);
+    assert.equal(saved.postal_code, "7146713711");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
