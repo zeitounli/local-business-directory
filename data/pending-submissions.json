@@ -46,5 +46,29 @@
       "tags": []
     },
     "submittedAt": "2026-12-26T16:09:38.342Z"
+  },
+  {
+    "id": "pending-62e37c79-89e3-447b-ad47-3f214458a31d",
+    "phone": "",
+    "rating": 0,
+    "city": {
+      "fa": "گنبد کاووس",
+      "en": "Gonbad-e Kavus"
+    },
+    "fa": {
+      "name": "برنج‌فروشی",
+      "category": "برنج‌فروشی",
+      "address": "منصور جرجانی, دهستان مزرعه جنوبی, بخش وشمگیر, شهرستان آق قلا, استان گلستان, ایران",
+      "description": "",
+      "tags": []
+    },
+    "en": {
+      "name": "Rice Store",
+      "category": "Rice Store",
+      "address": "منصور جرجانی, دهستان مزرعه جنوبی, بخش وشمگیر, Aqqala County, Golestan Province, Iran",
+      "description": "",
+      "tags": []
+    },
+    "submittedAt": "2026-12-26T16:09:56.969Z"
   }
 ]
