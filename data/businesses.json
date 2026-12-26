@@ -327005,22 +327005,22 @@
     }
   },
   {
-    "id": "feebf4da-c688-444c-a85b-689b61e2d39e",
+    "id": "be482fca-d35c-4829-9c56-2672ad07bcff",
     "phone": "",
-    "rating": 4,
+    "rating": 4.4,
     "city": {
       "fa": "Tehran",
       "en": "Tehran"
     },
     "fa": {
-      "name": "آرایش مردانه شیوا",
+      "name": "آرایشگاه آرش",
       "category": "آرایشگاه",
       "address": "Tehran",
       "description": "",
       "tags": []
     },
     "en": {
-      "name": "آرایش مردانه شیوا",
+      "name": "آرایشگاه آرش",
       "category": "Barbershop",
       "address": "Tehran",
       "description": "",
