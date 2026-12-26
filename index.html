@@ -1011,6 +1011,10 @@
         }[m]));
       }
 
+      // === Cache ===
+      const CACHE_KEY = "lbd_businesses_cache_v1";
+      const CACHE_TTL = 24 * 60 * 60 * 1000;
+
       async function loadAll() {
         el.grid.innerHTML = Array(6).fill(0).map(() => `
           <div class="skeleton-card">
@@ -1023,20 +1027,39 @@
         `).join("");
 
         try {
-          console.log("[loadAll] fetching:", `${WORKER_URL}/api/businesses/list`);
+          const cached = localStorage.getItem(CACHE_KEY);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && parsed.data && Array.isArray(parsed.data) && (Date.now() - parsed.ts) < CACHE_TTL) {
+              state.all = parsed.data;
+              updateHeroStat();
+              applyFilters();
+              fetchFresh().catch(() => {});
+              return;
+            }
+          }
+        } catch (e) {}
+
+        await fetchFresh();
+      }
+
+      async function fetchFresh() {
+        try {
           const res = await fetch(`${WORKER_URL}/api/businesses/list`, { mode: "cors" });
-          console.log("[loadAll] status:", res.status);
-          if (!res.ok) throw new Error(`HTTP ${res.status} — ${await res.text()}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
-          console.log("[loadAll] received:", Array.isArray(data) ? data.length : typeof data, "items");
           state.all = Array.isArray(data) ? data : [];
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: state.all }));
+          } catch (e) {}
           updateHeroStat();
           applyFilters();
         } catch (e) {
-          console.error("[loadAll] error:", e);
-          showToast("خطا در دریافت داده: " + e.message, "error");
-          el.grid.innerHTML = "";
-          el.empty.hidden = false;
+          if (state.all.length === 0) {
+            showToast("خطا در دریافت داده: " + e.message, "error");
+            el.grid.innerHTML = "";
+            el.empty.hidden = false;
+          }
         }
       }
 
