@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T09:51:09.387Z",
-  "total": 102213,
+  "updatedAt": "2026-12-27T10:17:12.591Z",
+  "total": 102214,
   "provinces": [
     {
       "code": "IR-23",
@@ -5735,7 +5735,7 @@
       "slug": "golestan-province",
       "fa": "گلستان",
       "en": "Golestan Province",
-      "count": 1211,
+      "count": 1212,
       "file": "IR-27.json",
       "files": [
         "IR-27.json"
