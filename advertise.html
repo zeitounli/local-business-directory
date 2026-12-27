@@ -1171,6 +1171,55 @@
         const note = document.createElement("span");
         note.textContent = "تا چند دقیقه در فهرست شهر، جست‌وجو و نقشه هم دیده می‌شود.";
         status.appendChild(note);
+        appendManageLink(status, data);
+      }
+
+      // Shows the private management link (and a copy button) after publishing.
+      // The link is the only way to edit or delete the listing later, so keep it safe.
+      function appendManageLink(container, data) {
+        const manage = data && data.manage;
+        if (!manage || !manage.url) return;
+        const row = document.createElement("span");
+        row.className = "manage-link-row";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.readOnly = true;
+        input.dir = "ltr";
+        input.value = manage.url;
+        input.setAttribute("aria-label", "لینک مدیریت کسب‌وکار");
+        input.addEventListener("focus", function () { input.select(); });
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "button button-outline";
+        copy.textContent = "کپی لینک مدیریت";
+        copy.addEventListener("click", async function () {
+          let copied = false;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(manage.url);
+              copied = true;
+            }
+          } catch (_) { copied = false; }
+          if (!copied) {
+            input.focus();
+            input.select();
+            try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
+          }
+          showToast(copied ? "لینک مدیریت کپی شد." : "کپی نشد؛ لینک را دستی انتخاب و کپی کنید.", copied ? "success" : "error");
+        });
+        const open = document.createElement("a");
+        open.href = manage.url;
+        open.target = "_blank";
+        open.rel = "noopener";
+        open.textContent = "باز کردن صفحهٔ مدیریت";
+        row.appendChild(input);
+        row.appendChild(copy);
+        row.appendChild(open);
+        container.appendChild(row);
+        const tip = document.createElement("span");
+        tip.className = "manage-link-note";
+        tip.textContent = "این لینک را جایی امن نگه دارید؛ فقط با همین لینک می‌توانید بعداً این کسب‌وکار را ویرایش یا حذف کنید.";
+        container.appendChild(tip);
       }
 
       function showPublishError(data) {

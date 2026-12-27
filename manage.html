@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مدیریت کسب‌وکار | ویترین محلی</title>
+  <meta name="description" content="اطلاعات کسب‌وکارتان را ویرایش کنید یا آن را از فهرست حذف کنید.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local Directory">
+  <meta property="og:title" content="مدیریت کسب‌وکار | ویترین محلی">
+  <meta property="og:description" content="اطلاعات کسب‌وکارتان را ویرایش کنید یا آن را از فهرست حذف کنید.">
+  <meta property="og:url" content="https://zeitounli.github.io/local-business-directory/manage.html">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="مدیریت کسب‌وکار | ویترین محلی">
+  <meta name="twitter:description" content="اطلاعات کسب‌وکارتان را ویرایش کنید یا آن را از فهرست حذف کنید.">
+
+  <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/manage.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/i18n.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Local Directory</span></a>
+      <div class="language-switch" aria-label="Language">
+        <button type="button" data-lang-switch="fa">فا</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang-switch="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container narrow section">
+    <h1 data-i18n="manageTitle">مدیریت کسب‌وکار</h1>
+    <p data-i18n="manageIntro">از این صفحه می‌توانید اطلاعات کسب‌وکارتان را ویرایش کنید یا آن را از فهرست حذف کنید.</p>
+
+    <p id="manage-loading" class="form-status" role="status" data-i18n="manageLoading">در حال بررسی لینک مدیریت…</p>
+
+    <div id="manage-error" class="manage-box" hidden>
+      <p id="manage-error-text" role="alert"></p>
+      <p><a class="text-link" href="index.html" data-i18n="manageBackHome">بازگشت به صفحهٔ اصلی</a></p>
+    </div>
+
+    <section id="manage-view" hidden aria-live="polite">
+      <span id="manage-badge" class="manage-badge"></span>
+      <div id="manage-summary" class="manage-summary"></div>
+
+      <form id="edit-form" class="form-card" novalidate hidden>
+        <h2 data-i18n="manageEditTitle">ویرایش اطلاعات</h2>
+        <p class="form-note" data-i18n="manageEditHint"></p>
+
+        <div class="form-row">
+          <div>
+            <label for="name_fa" data-i18n="manageNameFa">نام کسب‌وکار (فارسی)</label>
+            <input id="name_fa" name="name_fa" maxlength="120" autocomplete="off">
+          </div>
+          <div>
+            <label for="name_en" data-i18n="manageNameEn">نام کسب‌وکار (English)</label>
+            <input id="name_en" name="name_en" dir="ltr" maxlength="120" autocomplete="off">
+          </div>
+        </div>
+
+        <label for="category" data-i18n="categoryLabel">دسته‌بندی</label>
+        <select id="category" name="category"></select>
+
+        <div class="form-row">
+          <div>
+            <label for="address_fa" data-i18n="manageAddressFa">آدرس (فارسی)</label>
+            <input id="address_fa" name="address_fa" maxlength="300" autocomplete="off">
+          </div>
+          <div>
+            <label for="address_en" data-i18n="manageAddressEn">آدرس (English)</label>
+            <input id="address_en" name="address_en" dir="ltr" maxlength="300" autocomplete="off">
+          </div>
+        </div>
+
+        <label for="description_fa" data-i18n="manageDescriptionFa">توضیحات (فارسی)</label>
+        <textarea id="description_fa" name="description_fa" maxlength="1500"></textarea>
+
+        <label for="description_en" data-i18n="manageDescriptionEn">توضیحات (English)</label>
+        <textarea id="description_en" name="description_en" dir="ltr" maxlength="1500"></textarea>
+
+        <div class="form-row">
+          <div>
+            <label for="phone" data-i18n="managePhone">شماره تماس</label>
+            <input id="phone" name="phone" type="tel" dir="ltr" maxlength="40" autocomplete="off">
+          </div>
+          <div>
+            <label for="postal_code" data-i18n="managePostal">کد پستی ۱۰ رقمی</label>
+            <input id="postal_code" name="postal_code" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="lat" data-i18n="manageLat">عرض جغرافیایی (lat)</label>
+            <input id="lat" name="lat" inputmode="decimal" dir="ltr" autocomplete="off">
+          </div>
+          <div>
+            <label for="lng" data-i18n="manageLng">طول جغرافیایی (lng)</label>
+            <input id="lng" name="lng" inputmode="decimal" dir="ltr" autocomplete="off">
+          </div>
+        </div>
+
+        <label for="tags" data-i18n="manageTags">تگ‌ها (با کاما جدا کنید)</label>
+        <input id="tags" name="tags" autocomplete="off">
+
+        <!-- Request mode only: verify by email code (OpenStreetMap listings without an owner link) -->
+        <div id="edit-verify" class="manage-verify" hidden>
+          <h3 data-i18n="manageVerifyTitle">تأیید با ایمیل</h3>
+          <label for="edit-email" data-i18n="manageEmailLabel">نشانی ایمیل</label>
+          <input id="edit-email" type="email" dir="ltr" autocomplete="email" maxlength="254">
+          <div class="manage-actions">
+            <button type="button" id="edit-send-code" class="button button-outline" data-i18n="manageSendCode">ارسال کد تأیید</button>
+          </div>
+          <p id="edit-send-status" class="manage-step-status" role="status" hidden></p>
+          <label for="edit-code" data-i18n="manageCodeLabel">کد تأیید ۶ رقمی</label>
+          <input id="edit-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6">
+          <label for="edit-note" data-i18n="manageNoteLabel">توضیح برای مدیر (اختیاری)</label>
+          <textarea id="edit-note" maxlength="1000"></textarea>
+        </div>
+
+        <div class="manage-actions">
+          <button type="submit" id="edit-submit" class="button button-primary" data-i18n="manageSave">ذخیرهٔ تغییرات</button>
+          <a id="edit-view-link" class="text-link" href="index.html" target="_blank" rel="noopener" hidden data-i18n="manageViewUpdated">مشاهدهٔ صفحهٔ کسب‌وکار</a>
+        </div>
+        <p id="edit-status" class="form-status" role="status" hidden></p>
+      </form>
+
+      <form id="delete-form" class="form-card manage-danger" novalidate hidden>
+        <h2 data-i18n="manageDangerTitle">حذف کسب‌وکار</h2>
+        <p data-i18n="manageDangerCopy"></p>
+
+        <!-- Owner mode only: type DELETE to confirm -->
+        <div id="delete-owner" hidden>
+          <label for="delete-confirm" data-i18n="manageDeleteConfirmLabel">برای تأیید، کلمهٔ DELETE را بنویسید</label>
+          <input id="delete-confirm" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10">
+        </div>
+
+        <!-- Request mode only: verify by email code -->
+        <div id="delete-verify" class="manage-verify" hidden>
+          <h3 data-i18n="manageVerifyTitle">تأیید با ایمیل</h3>
+          <label for="delete-email" data-i18n="manageEmailLabel">نشانی ایمیل</label>
+          <input id="delete-email" type="email" dir="ltr" autocomplete="email" maxlength="254">
+          <div class="manage-actions">
+            <button type="button" id="delete-send-code" class="button button-outline" data-i18n="manageSendCode">ارسال کد تأیید</button>
+          </div>
+          <p id="delete-send-status" class="manage-step-status" role="status" hidden></p>
+          <label for="delete-code" data-i18n="manageCodeLabel">کد تأیید ۶ رقمی</label>
+          <input id="delete-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6">
+          <label for="delete-note" data-i18n="manageNoteLabel">توضیح برای مدیر (اختیاری)</label>
+          <textarea id="delete-note" maxlength="1000"></textarea>
+        </div>
+
+        <div class="manage-actions">
+          <button type="submit" id="delete-submit" class="button button-danger" data-i18n="manageDeleteButton">حذف قطعی کسب‌وکار</button>
+        </div>
+        <p id="delete-status" class="form-status is-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <div id="manage-done" class="manage-box" hidden>
+      <h2 data-i18n="manageDeletedTitle">این کسب‌وکار حذف شد</h2>
+      <p id="manage-done-text"></p>
+      <p data-i18n="manageDeletedNote"></p>
+      <p><a class="button button-primary" href="index.html" data-i18n="manageBackHome">بازگشت به صفحهٔ اصلی</a></p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
+      var params = new URLSearchParams(window.location.search);
+      var businessId = (params.get("id") || "").trim();
+      var token = (params.get("token") || "").trim();
+      var mode = token ? "owner" : "request";
+      var lang = "fa";
+      var els = {};
+      var state = {
+        business: null,
+        initial: "",
+        editStatus: null, editSend: null, deleteStatus: null, deleteSend: null,
+        error: null,
+        editBusy: false, deleteBusy: false
+      };
+
+      // همان ۴۴ دستهٔ مجاز سایت (ALLOWED_CATEGORIES در validate-site.py و categoryKeys در js/main.js).
+      var CATEGORY_KEYS = {
+        "Auto Parts": "categoryAutoParts", "Auto Repair": "categoryAutoRepair", "Bakery": "categoryBakery", "Banking": "categoryBanking",
+        "Barbershop": "categoryBarbershop", "Bookstore": "categoryBookstore", "Butcher": "categoryButcher", "Café": "categoryCafe",
+        "Car Dealership": "categoryCarDealership", "Cinema": "categoryCinema", "Clothing": "categoryClothing", "Cosmetics": "categoryCosmetics",
+        "Dentist": "categoryDentist", "Doctor": "categoryDoctor", "Dry Cleaner": "categoryDryCleaner", "Electronics": "categoryElectronics",
+        "Flower Shop": "categoryFlowerShop", "Fruits & Vegetables": "categoryFruitsVegetables", "Furniture": "categoryFurniture", "Gas Station": "categoryGasStation",
+        "Grocery Store": "categoryGroceryStore", "Gym": "categoryGym", "Hospital": "categoryHospital", "Hotel": "categoryHotel",
+        "Jewelry": "categoryJewelry", "Laundry": "categoryLaundry", "Mobile Shop": "categoryMobileShop", "Optical Store": "categoryOpticalStore",
+        "Pharmacy": "categoryPharmacy", "Photography": "categoryPhotography", "Printing": "categoryPrinting", "Real Estate": "categoryRealEstate",
+        "Restaurant": "categoryRestaurant", "School": "categorySchool", "Shoe Store": "categoryShoeStore", "Sports Equipment": "categorySportsEquipment",
+        "Stationery": "categoryStationery", "Supermarket": "categorySupermarket", "Swimming Pool": "categorySwimmingPool", "Tailor": "categoryTailor",
+        "Tire Shop": "categoryTireShop", "Toy Store": "categoryToyStore", "Travel Agency": "categoryTravelAgency", "Veterinary": "categoryVeterinary"
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      function T(key, vars) {
+        var text = window.I18N ? window.I18N.t(key) : key;
+        if (vars) {
+          Object.keys(vars).forEach(function (name) { text = text.replace("{" + name + "}", vars[name]); });
+        }
+        return text;
+      }
+
+      function digits(value) {
+        return String(value || "")
+          .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+          .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+      }
+
+      function parseTags(value) {
+        var seen = [];
+        String(value || "").split(/[,،]/).forEach(function (part) {
+          var tag = part.trim();
+          if (tag && seen.indexOf(tag) === -1) seen.push(tag);
+        });
+        return seen;
+      }
+
+      function api(path, payload) {
+        return fetch(WORKER_URL + path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            return { res: res, data: data };
+          });
+        });
+      }
+
+      // ---- messages (kept as descriptors so a language switch can repaint them) ----
+      function messageText(desc) {
+        if (!desc) return "";
+        return desc.raw ? desc.raw : T(desc.key, desc.vars);
+      }
+
+      function paint(el, desc, baseClass) {
+        if (!el) return;
+        if (!desc) { el.hidden = true; el.textContent = ""; return; }
+        el.hidden = false;
+        el.className = baseClass + (desc.isError ? " is-error" : "");
+        el.textContent = messageText(desc);
+      }
+
+      function paintMessages() {
+        paint(els.edit_status, state.editStatus, "form-status");
+        paint(els.delete_status, state.deleteStatus, "form-status is-error");
+        paint(els.edit_send_status, state.editSend, "manage-step-status");
+        paint(els.delete_send_status, state.deleteSend, "manage-step-status");
+        paint(els.error_text, state.error, "");
+      }
+
+      // ---- rendering ----
+      function categoryLabel(value) {
+        var key = CATEGORY_KEYS[value];
+        return key ? T(key) : (value || "");
+      }
+
+      function metaItem(label, value, ltr) {
+        var span = document.createElement("span");
+        span.className = "manage-meta";
+        var b = document.createElement("b");
+        b.textContent = label + ": ";
+        span.appendChild(b);
+        var v = document.createElement("span");
+        if (ltr) v.dir = "ltr";
+        v.textContent = value;
+        span.appendChild(v);
+        return span;
+      }
+
+      function renderSummary() {
+        var b = state.business;
+        if (!b || !els.summary) return;
+        var fa = b.fa || {}, en = b.en || {}, city = b.city || {}, province = b.province || {};
+        var name = (lang === "fa" ? fa.name : en.name) || fa.name || en.name || b.id;
+        var alt = lang === "fa" ? en.name : fa.name;
+        var address = (lang === "fa" ? fa.address : en.address) || fa.address || en.address || "";
+        var cityName = lang === "fa" ? (city.fa || city.en || "") : (city.en || city.fa || "");
+        var provinceName = lang === "fa" ? (province.fa || province.en || "") : (province.en || province.fa || "");
+
+        els.summary.textContent = "";
+        var h2 = document.createElement("h2");
+        h2.textContent = name;
+        els.summary.appendChild(h2);
+        if (alt && alt !== name) {
+          var pAlt = document.createElement("p");
+          pAlt.className = "manage-meta";
+          pAlt.dir = "auto";
+          pAlt.textContent = alt;
+          els.summary.appendChild(pAlt);
+        }
+        var pAddr = document.createElement("p");
+        pAddr.className = "manage-meta";
+        pAddr.dir = "auto";
+        pAddr.textContent = [address, cityName, provinceName].filter(Boolean).join(" · ");
+        els.summary.appendChild(pAddr);
+
+        var row = document.createElement("div");
+        row.className = "manage-meta-row";
+        row.appendChild(metaItem(T("manageSummaryCategory"), categoryLabel(en.category || fa.category)));
+        row.appendChild(metaItem(T("manageSummaryId"), b.id, true));
+        els.summary.appendChild(row);
+
+        var link = document.createElement("a");
+        link.href = b.url || ("business.html?id=" + encodeURIComponent(b.id));
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = T("manageViewPage");
+        els.summary.appendChild(link);
+
+        if (els.edit_view_link) els.edit_view_link.href = b.url || ("business.html?id=" + encodeURIComponent(b.id));
+      }
+
+      function fillCategorySelect(selected) {
+        var sel = els.category;
+        var current = selected !== undefined ? selected : sel.value;
+        sel.textContent = "";
+        var keys = Object.keys(CATEGORY_KEYS).sort(function (a, b) {
+          return T(CATEGORY_KEYS[a]).localeCompare(T(CATEGORY_KEYS[b]), lang === "fa" ? "fa" : "en");
+        });
+        keys.forEach(function (cat) {
+          var opt = document.createElement("option");
+          opt.value = cat;
+          opt.textContent = T(CATEGORY_KEYS[cat]);
+          sel.appendChild(opt);
+        });
+        if (current && !CATEGORY_KEYS[current]) {
+          var extra = document.createElement("option");
+          extra.value = current;
+          extra.textContent = current;
+          sel.appendChild(extra);
+        }
+        sel.value = current || "";
+      }
+
+      function fillForm(b) {
+        var fa = b.fa || {}, en = b.en || {};
+        els.name_fa.value = fa.name || "";
+        els.name_en.value = en.name || "";
+        fillCategorySelect(en.category || fa.category || "");
+        els.address_fa.value = fa.address || "";
+        els.address_en.value = en.address || "";
+        els.description_fa.value = fa.description || "";
+        els.description_en.value = en.description || "";
+        els.phone.value = b.phone || "";
+        els.postal_code.value = b.postal_code || "";
+        els.lat.value = b.lat !== null && b.lat !== undefined ? String(b.lat) : "";
+        els.lng.value = b.lng !== null && b.lng !== undefined ? String(b.lng) : "";
+        var tags = Array.isArray(fa.tags) && fa.tags.length ? fa.tags : (Array.isArray(en.tags) ? en.tags : []);
+        els.tags.value = tags.join(", ");
+        state.initial = JSON.stringify(readForm());
+      }
+
+      function readForm() {
+        return {
+          name_fa: els.name_fa.value.trim(),
+          name_en: els.name_en.value.trim(),
+          category: els.category.value,
+          address_fa: els.address_fa.value.trim(),
+          address_en: els.address_en.value.trim(),
+          description_fa: els.description_fa.value.trim(),
+          description_en: els.description_en.value.trim(),
+          phone: digits(els.phone.value.trim()),
+          postal_code: digits(els.postal_code.value.trim()),
+          lat: digits(els.lat.value.trim()),
+          lng: digits(els.lng.value.trim()),
+          tags: parseTags(els.tags.value)
+        };
+      }
+
+      function setButtonLabel(button, key) {
+        button.dataset.i18n = key;
+        button.textContent = T(key);
+      }
+
+      function applyModeLabels() {
+        if (state.editBusy) return;
+        setButtonLabel(els.edit_submit, mode === "owner" ? "manageSave" : "manageRequestSubmit");
+        if (!state.deleteBusy) setButtonLabel(els.delete_submit, mode === "owner" ? "manageDeleteButton" : "manageRequestDeleteButton");
+      }
+
+      function showError(desc) {
+        state.error = desc;
+        els.loading.hidden = true;
+        els.view.hidden = true;
+        els.error.hidden = false;
+        paintMessages();
+      }
+
+      function showView() {
+        els.loading.hidden = true;
+        els.error.hidden = true;
+        els.view.hidden = false;
+        els.badge.textContent = T(mode === "owner" ? "manageOwnerBadge" : "manageRequestBadge");
+        els.badge.className = "manage-badge" + (mode === "request" ? " is-request" : "");
+        els.edit_form.hidden = false;
+        els.delete_form.hidden = false;
+        els.edit_verify.hidden = mode !== "request";
+        els.delete_verify.hidden = mode !== "request";
+        els.delete_owner.hidden = mode !== "owner";
+        renderSummary();
+        fillForm(state.business);
+        applyModeLabels();
+      }
+
+      function focusField(form, field) {
+        if (!field || !form) return;
+        var prefix = form.id === "delete-form" ? "delete-" : "edit-";
+        var id = field;
+        if (field === "email" || field === "code" || field === "note") id = prefix + field;
+        var el = document.getElementById(id);
+        if (el && form.contains(el)) el.focus();
+      }
+
+      // ---- edit submit ----
+      function setEditBusy(busy) {
+        state.editBusy = busy;
+        els.edit_submit.disabled = busy;
+        if (busy) setButtonLabel(els.edit_submit, "manageSaving");
+        else applyModeLabels();
+      }
+
+      function buildUpdatePayload(f) {
+        var payload = {
+          id: businessId,
+          business: {
+            fa: { name: f.name_fa, category: f.category, address: f.address_fa, description: f.description_fa, tags: f.tags },
+            en: { name: f.name_en, category: f.category, address: f.address_en, description: f.description_en, tags: f.tags }
+          },
+          phone: f.phone,
+          postal_code: f.postal_code
+        };
+        var b = state.business || {};
+        var hadCoords = b.lat !== null && b.lat !== undefined && b.lat !== "" && b.lng !== null && b.lng !== undefined && b.lng !== "";
+        if (f.lat !== "" || f.lng !== "") {
+          payload.lat = f.lat;
+          payload.lng = f.lng;
+        } else if (hadCoords) {
+          payload.lat = "";
+          payload.lng = "";
+        }
+        return payload;
+      }
+
+      function onSubmitEdit(event) {
+        event.preventDefault();
+        if (state.editBusy) return;
+        var f = readForm();
+        var payload = buildUpdatePayload(f);
+        if (mode === "owner") {
+          payload.token = token;
+        } else {
+          var email = els.edit_email.value.trim();
+          var code = digits(els.edit_code.value.trim());
+          if (!email || !code) {
+            state.editStatus = { key: "manageEmailRequired", isError: true };
+            paintMessages();
+            (email ? els.edit_code : els.edit_email).focus();
+            return;
+          }
+          payload.email = email;
+          payload.code = code;
+          payload.note = els.edit_note.value.trim();
+        }
+        if (JSON.stringify(f) === state.initial) {
+          state.editStatus = { key: "manageUnchanged", isError: false };
+          paintMessages();
+          return;
+        }
+        state.editStatus = null;
+        paintMessages();
+        setEditBusy(true);
+        api("/api/businesses/update", payload).then(function (r) {
+          if (!r.res.ok || !r.data.ok) {
+            state.editStatus = { raw: r.data.error || T("manageLoadError"), isError: true };
+            paintMessages();
+            focusField(els.edit_form, r.data.field);
+            return;
+          }
+          if (r.data.business) {
+            state.business = r.data.business;
+            renderSummary();
+            fillForm(state.business);
+          }
+          if (r.data.status === "unchanged") {
+            state.editStatus = { key: "manageUnchanged", isError: false };
+          } else {
+            state.editStatus = { key: mode === "request" ? "manageRequestDone" : "manageSaved", isError: false };
+          }
+          paintMessages();
+        }).catch(function () {
+          state.editStatus = { key: "manageNetworkError", isError: true };
+          paintMessages();
+        }).then(function () {
+          setEditBusy(false);
+        });
+      }
+
+      // ---- delete submit ----
+      function setDeleteBusy(busy) {
+        state.deleteBusy = busy;
+        els.delete_submit.disabled = busy;
+        if (busy) setButtonLabel(els.delete_submit, "manageDeleting");
+        else applyModeLabels();
+      }
+
+      function onSubmitDelete(event) {
+        event.preventDefault();
+        if (state.deleteBusy) return;
+        var payload = { id: businessId };
+        if (mode === "owner") {
+          if (els.delete_confirm.value.trim() !== "DELETE") {
+            state.deleteStatus = { raw: T("manageDeleteConfirmLabel"), isError: true };
+            paintMessages();
+            els.delete_confirm.focus();
+            return;
+          }
+          payload.token = token;
+          payload.confirm = "DELETE";
+        } else {
+          var email = els.delete_email.value.trim();
+          var code = digits(els.delete_code.value.trim());
+          if (!email || !code) {
+            state.deleteStatus = { key: "manageEmailRequired", isError: true };
+            paintMessages();
+            (email ? els.delete_code : els.delete_email).focus();
+            return;
+          }
+          payload.email = email;
+          payload.code = code;
+          payload.note = els.delete_note.value.trim();
+        }
+        state.deleteStatus = null;
+        paintMessages();
+        setDeleteBusy(true);
+        api("/api/businesses/delete", payload).then(function (r) {
+          if (!r.res.ok || !r.data.ok) {
+            state.deleteStatus = { raw: r.data.error || T("manageLoadError"), isError: true };
+            paintMessages();
+            focusField(els.delete_form, r.data.field);
+            return;
+          }
+          els.view.hidden = true;
+          els.done.hidden = false;
+          els.done_text.textContent = "«" + (r.data.name || "") + "»";
+          window.scrollTo(0, 0);
+        }).catch(function () {
+          state.deleteStatus = { key: "manageNetworkError", isError: true };
+          paintMessages();
+        }).then(function () {
+          setDeleteBusy(false);
+        });
+      }
+
+      // ---- email verification code ----
+      function sendCode(which) {
+        var isEdit = which === "edit";
+        var emailInput = isEdit ? els.edit_email : els.delete_email;
+        var codeInput = isEdit ? els.edit_code : els.delete_code;
+        var button = isEdit ? els.edit_send_code : els.delete_send_code;
+        var email = emailInput.value.trim();
+        if (!email) {
+          if (isEdit) state.editSend = { key: "manageEmailRequired", isError: true };
+          else state.deleteSend = { key: "manageEmailRequired", isError: true };
+          paintMessages();
+          emailInput.focus();
+          return;
+        }
+        button.disabled = true;
+        button.textContent = T("manageSendingCode");
+        api("/api/businesses/verify/request", { id: businessId, action: isEdit ? "edit" : "delete", email: email }).then(function (r) {
+          if (!r.res.ok || !r.data.ok) {
+            if (isEdit) state.editSend = { raw: r.data.error || T("manageLoadError"), isError: true };
+            else state.deleteSend = { raw: r.data.error || T("manageLoadError"), isError: true };
+            paintMessages();
+            if (r.data.field === "email") emailInput.focus();
+            return;
+          }
+          if (isEdit) state.editSend = { key: "manageCodeSent", vars: { email: email }, isError: false };
+          else state.deleteSend = { key: "manageCodeSent", vars: { email: email }, isError: false };
+          paintMessages();
+          codeInput.focus();
+        }).catch(function () {
+          if (isEdit) state.editSend = { key: "manageNetworkError", isError: true };
+          else state.deleteSend = { key: "manageNetworkError", isError: true };
+          paintMessages();
+        }).then(function () {
+          button.disabled = false;
+          setButtonLabel(button, "manageSendCode");
+        });
+      }
+
+      function onLanguageChange() {
+        lang = window.I18N ? window.I18N.getLanguage() : lang;
+        paintMessages();
+        if (state.business) {
+          renderSummary();
+          fillCategorySelect(els.category.value);
+        }
+        if (state.business && els.view && !els.view.hidden) {
+          els.badge.textContent = T(mode === "owner" ? "manageOwnerBadge" : "manageRequestBadge");
+          if (!els.edit_submit.disabled) applyModeLabels();
+          if (!els.delete_submit.disabled) setButtonLabel(els.delete_submit, mode === "owner" ? "manageDeleteButton" : "manageRequestDeleteButton");
+          if (!els.edit_send_code.disabled) setButtonLabel(els.edit_send_code, "manageSendCode");
+          if (!els.delete_send_code.disabled) setButtonLabel(els.delete_send_code, "manageSendCode");
+        }
+      }
+
+      function start() {
+        if (!businessId) {
+          showError({ key: "manageIncompleteLink" });
+          return;
+        }
+        var path = mode === "owner" ? "/api/businesses/owner/lookup" : "/api/businesses/public-lookup";
+        var payload = mode === "owner" ? { id: businessId, token: token } : { id: businessId };
+        api(path, payload).then(function (r) {
+          if (!r.res.ok || !r.data.ok) {
+            showError({ raw: r.data.error || T("manageLoadError") });
+            return;
+          }
+          state.business = r.data.business;
+          showView();
+        }).catch(function () {
+          showError({ key: "manageNetworkError" });
+        });
+      }
+
+      function init() {
+        lang = window.I18N ? window.I18N.getLanguage() : "fa";
+        [
+          "loading", "view", "error", "error_text", "badge", "summary", "done", "done_text",
+          "edit-form", "edit-status", "edit-submit", "edit-view-link", "edit-verify",
+          "edit-email", "edit-send-code", "edit-send-status", "edit-code", "edit-note",
+          "delete-form", "delete-status", "delete-submit", "delete-verify", "delete-owner",
+          "delete-confirm", "delete-email", "delete-send-code", "delete-send-status", "delete-code", "delete-note",
+          "name_fa", "name_en", "category", "address_fa", "address_en", "description_fa", "description_en",
+          "phone", "postal_code", "lat", "lng", "tags"
+        ].forEach(function (id) {
+          els[id.replace(/-/g, "_")] = $(id);
+        });
+        els.edit_form = els.edit_form || $("edit-form");
+        els.delete_form = els.delete_form || $("delete-form");
+
+        els.edit_form.addEventListener("submit", onSubmitEdit);
+        els.delete_form.addEventListener("submit", onSubmitDelete);
+        els.edit_send_code.addEventListener("click", function () { sendCode("edit"); });
+        els.delete_send_code.addEventListener("click", function () { sendCode("delete"); });
+        window.addEventListener("languagechange", onLanguageChange);
+
+        start();
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>

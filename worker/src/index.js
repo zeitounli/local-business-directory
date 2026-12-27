@@ -1018,7 +1018,7 @@ function pickCity(cityStats, cityFa, cityEn) {
 
 // Appends the record to the province's last data part and updates the manifest
 // in a single commit. Retries against fresh data when the branch moved.
-async function publishDirectSubmission(prepared, env) {
+async function publishDirectSubmission(prepared, env, owner = null) {
   const { repo, branch } = githubConfig(env);
   const refPath = branch.split("/").map(encodeURIComponent).join("/");
   for (let attempt = 1; attempt <= SUBMIT_MAX_ATTEMPTS; attempt += 1) {
@@ -1145,6 +1145,9 @@ async function publishDirectSubmission(prepared, env) {
     };
     record.source = "website-form";
     record.submittedAt = nowIso;
+    // Only the SHA-256 of the owner token is stored in the public record; the
+    // raw token is returned once in the management link (manage.html).
+    if (owner && owner.tokenHash) record.ownerHash = owner.tokenHash;
 
     // Record order inside a part is not significant (validate-site.py only checks
     // ids and counts), so the record is simply appended to the last part.
@@ -1279,9 +1282,12 @@ async function submitBusiness(request, env) {
     throw error;
   }
 
+  const ownerToken = generateOwnerToken();
+  const ownerHash = await sha256Hex(ownerToken);
+
   let published;
   try {
-    published = await publishDirectSubmission(prepared, env);
+    published = await publishDirectSubmission(prepared, env, { tokenHash: ownerHash });
   } catch (error) {
     if (error instanceof PublicSubmitError) {
       return jsonResponse({ error: error.message, field: error.field, ...error.extra }, error.status);
@@ -1318,10 +1324,1033 @@ async function submitBusiness(request, env) {
     city: published.record.city,
     province: { code: published.province.code, fa: published.province.fa },
     url: `${SITE_PUBLIC_URL}/business.html?id=${encodeURIComponent(published.record.id)}`,
+    manage: {
+      url: `${SITE_PUBLIC_URL}/manage.html?id=${encodeURIComponent(published.record.id)}&token=${ownerToken}`,
+      token: ownerToken
+    },
     commit: published.commit,
     logged,
     regenerating
   }, 201);
+}
+
+// ---- Business self-service: owner edit/delete and verified change requests ----
+// A published record only carries a SHA-256 hash of its owner token (ownerHash).
+// The raw token exists only in the management link returned once at submit
+// time, so reading data/provinces never leaks a way to edit a listing. Listings
+// imported from OpenStreetMap have no token; their owners confirm an email
+// address with a 6-digit code and the request is logged + emailed to the admin.
+const OWNER_TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+const OWNER_HASH_PATTERN = /^[0-9a-f]{64}$/;
+const BUSINESS_ID_PATTERN = /^ir-\d\d-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const DELETE_CONFIRM_PHRASE = "DELETE";
+const MANAGE_RATE_WINDOW_MS = 10 * 60 * 1000;
+const MANAGE_DEFAULT_WRITE_LIMIT = 10;
+const MANAGE_DEFAULT_LOOKUP_LIMIT = 60;
+const MANAGE_DEFAULT_CODE_LIMIT = 5;
+const MANAGE_DEFAULT_CODE_EMAIL_LIMIT = 3;
+const VERIFY_CODE_WINDOW_MS = 10 * 60 * 1000;
+const VERIFY_CODE_TTL_MINUTES = 20;
+const MANAGE_NOT_READY = "سرویس مدیریت کسب‌وکار هنوز روی سرور فعال نشده است؛ لطفاً بعداً دوباره تلاش کنید.";
+const manageWriteBuckets = new Map();
+const manageLookupBuckets = new Map();
+const manageCodeBuckets = new Map();
+const manageCodeEmailBuckets = new Map();
+
+function envLimit(value, fallback) {
+  const number = Number(value);
+  return Number.isFinite(number) && number > 0 ? Math.floor(number) : fallback;
+}
+
+function throttleBuckets(store, key, limit, windowMs) {
+  const now = Date.now();
+  const bucket = store.get(key);
+  if (!bucket || now - bucket.start >= windowMs) {
+    store.set(key, { start: now, count: 1 });
+    if (store.size > 5000) {
+      for (const [entryKey, entry] of store) {
+        if (now - entry.start >= windowMs) store.delete(entryKey);
+      }
+    }
+    return false;
+  }
+  if (bucket.count >= limit) return true;
+  bucket.count += 1;
+  return false;
+}
+
+function clientKey(request) {
+  return request.headers.get("CF-Connecting-IP") || "unknown";
+}
+
+function bytesToHex(bytes) {
+  let out = "";
+  for (const byte of bytes) out += byte.toString(16).padStart(2, "0");
+  return out;
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value)));
+  return bytesToHex(new Uint8Array(digest));
+}
+
+async function hmacSha256Hex(secret, value) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(String(secret)),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(String(value)));
+  return bytesToHex(new Uint8Array(signature));
+}
+
+// 32 random bytes encoded as base64url without padding (43 characters).
+function generateOwnerToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function safeEqualText(a, b) {
+  const left = String(a);
+  const right = String(b);
+  if (left.length !== right.length) return false;
+  let diff = 0;
+  for (let index = 0; index < left.length; index += 1) {
+    diff |= left.charCodeAt(index) ^ right.charCodeAt(index);
+  }
+  return diff === 0;
+}
+
+function normalizeBusinessId(value) {
+  const id = typeof value === "string" ? value.trim().toLowerCase() : "";
+  return id.length <= 120 && BUSINESS_ID_PATTERN.test(id) ? id : "";
+}
+
+function provinceCodeFromBusinessId(id) {
+  const match = /^ir-(\d\d)-/.exec(String(id || ""));
+  return match ? `IR-${match[1]}` : "";
+}
+
+function normalizeEmailAddress(value) {
+  const email = typeof value === "string" ? value.trim().toLowerCase() : "";
+  return email.length <= CONTACT_LIMITS.email && EMAIL_PATTERN.test(email) && !/[\r\n]/.test(email) ? email : "";
+}
+
+function normalizeVerificationCode(value) {
+  const code = normalizeDigitsText(String(value ?? "")).replace(/\s+/g, "");
+  return /^\d{6}$/.test(code) ? code : "";
+}
+
+function ownerHashOf(record) {
+  const hash = record && typeof record.ownerHash === "string" ? record.ownerHash.toLowerCase() : "";
+  return OWNER_HASH_PATTERN.test(hash) ? hash : "";
+}
+
+function locateRecordInParts(parts, businessId) {
+  for (const part of parts) {
+    const position = part.records.findIndex((item) => item && item.id === businessId);
+    if (position >= 0) return { part, position, record: part.records[position] };
+  }
+  return null;
+}
+
+function cleanStringList(value, limit) {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item) => typeof item === "string").slice(0, limit);
+}
+
+function publicBusinessView(record, province) {
+  const fa = record.fa && typeof record.fa === "object" ? record.fa : {};
+  const en = record.en && typeof record.en === "object" ? record.en : {};
+  const city = record.city && typeof record.city === "object" ? record.city : {};
+  const lat = typeof record.lat === "number" && Number.isFinite(record.lat) ? record.lat : null;
+  const lng = typeof record.lng === "number" && Number.isFinite(record.lng) ? record.lng : null;
+  return {
+    id: record.id,
+    fa: {
+      name: typeof fa.name === "string" ? fa.name : "",
+      category: typeof fa.category === "string" ? fa.category : "",
+      address: typeof fa.address === "string" ? fa.address : "",
+      description: typeof fa.description === "string" ? fa.description : "",
+      tags: cleanStringList(fa.tags, SUBMIT_LIMITS.tags)
+    },
+    en: {
+      name: typeof en.name === "string" ? en.name : "",
+      category: typeof en.category === "string" ? en.category : "",
+      address: typeof en.address === "string" ? en.address : "",
+      description: typeof en.description === "string" ? en.description : "",
+      tags: cleanStringList(en.tags, SUBMIT_LIMITS.tags)
+    },
+    phone: typeof record.phone === "string" ? record.phone : "",
+    postal_code: typeof record.postal_code === "string" ? record.postal_code : "",
+    city: { fa: typeof city.fa === "string" ? city.fa : "", en: typeof city.en === "string" ? city.en : "" },
+    province: {
+      code: typeof province.code === "string" ? province.code : "",
+      fa: typeof province.fa === "string" ? province.fa : "",
+      en: typeof province.en === "string" ? province.en : ""
+    },
+    lat,
+    lng,
+    url: `${SITE_PUBLIC_URL}/business.html?id=${encodeURIComponent(record.id)}`
+  };
+}
+
+// Reads the manifest and every part of one province (read-only).
+async function readProvinceData(env, provinceCode) {
+  const { repo, branch } = githubConfig(env);
+  const refPath = branch.split("/").map(encodeURIComponent).join("/");
+  const snapshot = await readPublishSnapshot(env, repo, refPath);
+  const indexSha = snapshot.files.get(PROVINCES_INDEX_PATH);
+  if (!indexSha) throw new Error("The province manifest is missing from the repository.");
+  let index;
+  try {
+    index = JSON.parse(await readGitBlobText(env, repo, indexSha));
+  } catch (error) {
+    throw new Error(`data/provinces/index.json is not valid JSON: ${error.message}`);
+  }
+  const provinces = Array.isArray(index.provinces) ? index.provinces : [];
+  const province = provinces.find((item) => item && String(item.code || "").toUpperCase() === String(provinceCode).toUpperCase());
+  if (!province) return null;
+  const files = Array.isArray(province.files) && province.files.length ? province.files : [province.file];
+  const parts = [];
+  for (const file of files) {
+    const path = `${PROVINCES_DIR}/${file}`;
+    const sha = snapshot.files.get(path);
+    if (!sha) throw new Error(`${path} is listed in the manifest but missing from the repository.`);
+    const records = JSON.parse(await readGitBlobText(env, repo, sha));
+    if (!Array.isArray(records)) throw new Error(`${path} is not a JSON array.`);
+    parts.push({ path, file, records, changed: false });
+  }
+  return { repo, refPath, snapshot, index, provinces, province, parts };
+}
+
+async function findBusinessForManagement(env, businessId) {
+  const code = provinceCodeFromBusinessId(businessId);
+  if (!code) return null;
+  const data = await readProvinceData(env, code);
+  if (!data) return null;
+  const located = locateRecordInParts(data.parts, businessId);
+  if (!located) return null;
+  return { province: data.province, record: located.record, provinceCode: code };
+}
+
+// Shared atomic mutation: read snapshot → mutate parts in memory → one commit
+// (changed part files + manifest) → move the branch. Retries on 409/422 when
+// another commit landed in between, exactly like publishDirectSubmission.
+async function applyProvinceMutation(env, provinceCode, mutate) {
+  const { repo, branch } = githubConfig(env);
+  const refPath = branch.split("/").map(encodeURIComponent).join("/");
+  for (let attempt = 1; attempt <= SUBMIT_MAX_ATTEMPTS; attempt += 1) {
+    const snapshot = await readPublishSnapshot(env, repo, refPath);
+    const indexSha = snapshot.files.get(PROVINCES_INDEX_PATH);
+    if (!indexSha) throw new Error("The province manifest is missing from the repository.");
+    let index;
+    try {
+      index = JSON.parse(await readGitBlobText(env, repo, indexSha));
+    } catch (error) {
+      throw new Error(`data/provinces/index.json is not valid JSON: ${error.message}`);
+    }
+    const provinces = Array.isArray(index.provinces) ? index.provinces : [];
+    const province = provinces.find((item) => item && String(item.code || "").toUpperCase() === String(provinceCode).toUpperCase());
+    if (!province) throw new PublicSubmitError("id", "این کسب‌وکار در فهرست پیدا نشد.", 404);
+    const files = Array.isArray(province.files) && province.files.length ? province.files : [province.file];
+    const parts = [];
+    for (const file of files) {
+      const path = `${PROVINCES_DIR}/${file}`;
+      const sha = snapshot.files.get(path);
+      if (!sha) throw new Error(`${path} is listed in the manifest but missing from the repository.`);
+      const records = JSON.parse(await readGitBlobText(env, repo, sha));
+      if (!Array.isArray(records)) throw new Error(`${path} is not a JSON array.`);
+      parts.push({ path, file, records, changed: false });
+    }
+    const nowIso = new Date().toISOString();
+    const outcome = mutate({ parts, province, index, provinces, nowIso });
+    if (!outcome || outcome.notFound) {
+      throw new PublicSubmitError("id", "این کسب‌وکار پیدا نشد؛ ممکن است قبلاً حذف شده باشد.", 404);
+    }
+    if (outcome.denied) return { denied: true };
+    if (outcome.conflict) return { conflict: true };
+    const provinceInfo = { code: province.code, fa: province.fa, en: province.en };
+    if (outcome.unchanged) return { ...outcome.result, unchanged: true, province: provinceInfo, repo };
+    const changedParts = parts.filter((part) => part.changed);
+    if (!changedParts.length) throw new Error("The requested change did not modify any province data.");
+    index.updatedAt = nowIso;
+    const changes = changedParts.map((part) => [part.path, `[\n${part.records.map((item) => JSON.stringify(item)).join(",\n")}\n]\n`]);
+    changes.push([PROVINCES_INDEX_PATH, `${JSON.stringify(index, null, 2)}\n`]);
+    const tree = [];
+    for (const [path, content] of changes) {
+      tree.push({ path, mode: "100644", type: "blob", sha: await createGitBlob(env, repo, content) });
+    }
+    const treeRes = await fetch(`https://api.github.com/repos/${repo}/git/trees`, {
+      method: "POST",
+      headers: githubHeaders(env, true),
+      body: JSON.stringify({ base_tree: snapshot.treeSha, tree })
+    });
+    if (!treeRes.ok) {
+      const errText = await treeRes.text().catch(() => "");
+      throw new Error(`GitHub tree create failed: HTTP ${treeRes.status} — ${errText.slice(0, 200)}`);
+    }
+    const newTree = await treeRes.json();
+    if (!newTree.sha) throw new Error("GitHub did not return the new tree SHA.");
+    const commitRes = await fetch(`https://api.github.com/repos/${repo}/git/commits`, {
+      method: "POST",
+      headers: githubHeaders(env, true),
+      body: JSON.stringify({ message: outcome.message, tree: newTree.sha, parents: [snapshot.headSha] })
+    });
+    if (!commitRes.ok) {
+      const errText = await commitRes.text().catch(() => "");
+      throw new Error(`GitHub commit create failed: HTTP ${commitRes.status} — ${errText.slice(0, 200)}`);
+    }
+    const newCommit = await commitRes.json();
+    if (!newCommit.sha) throw new Error("GitHub did not return the new commit SHA.");
+    const patchRes = await fetch(`https://api.github.com/repos/${repo}/git/refs/heads/${refPath}`, {
+      method: "PATCH",
+      headers: githubHeaders(env, true),
+      body: JSON.stringify({ sha: newCommit.sha, force: false })
+    });
+    if (patchRes.ok) {
+      return { ...outcome.result, unchanged: false, province: provinceInfo, repo, commit: newCommit.sha };
+    }
+    if (patchRes.status === 409 || patchRes.status === 422) {
+      if (attempt < SUBMIT_MAX_ATTEMPTS) {
+        await new Promise((resolve) => setTimeout(resolve, 150 * attempt));
+        continue;
+      }
+      throw new PublicSubmitError("conflict", "فهرست همین لحظه در حال به‌روزرسانی بود؛ لطفاً چند لحظه بعد دوباره تلاش کنید.", 409);
+    }
+    const errText = await patchRes.text().catch(() => "");
+    throw new Error(`GitHub ref update failed: HTTP ${patchRes.status} — ${errText.slice(0, 200)}`);
+  }
+  throw new PublicSubmitError("conflict", "فهرست همین لحظه در حال به‌روزرسانی بود؛ لطفاً چند لحظه بعد دوباره تلاش کنید.", 409);
+}
+
+// Validates only the fields the owner may edit. City, province, id, source,
+// rating and ownerHash never change here; fields the owner did not touch are
+// kept exactly as stored so legacy OpenStreetMap records (1-letter names,
+// unusual phone formats, …) stay editable without re-failing submit rules.
+// The edit form sends contact and location fields next to the two language
+// blocks; accept them either at the top level or inside `business`.
+function mergeEditableFields(input) {
+  const submitted = input.business;
+  if (!submitted || typeof submitted !== "object" || Array.isArray(submitted)) return submitted;
+  const editable = { ...submitted };
+  for (const field of ["phone", "postal_code", "lat", "lng", "tags"]) {
+    if (editable[field] === undefined && input[field] !== undefined) editable[field] = input[field];
+  }
+  return editable;
+}
+
+function prepareBusinessEdit(submitted, existing) {
+  const fail = (field, message) => { throw new PublicSubmitError(field, message); };
+  const str = (value) => (typeof value === "string" ? value : "");
+  if (!submitted || typeof submitted !== "object" || Array.isArray(submitted)) {
+    fail("business", "اطلاعات ویرایش‌شده ارسال نشده است.");
+  }
+  if (submitted.id !== undefined && submitted.id !== existing.id) {
+    fail("id", "شناسهٔ کسب‌وکار قابل تغییر نیست.");
+  }
+  if (submitted.city !== undefined) {
+    const current = existing.city && typeof existing.city === "object" ? existing.city : {};
+    const next = submitted.city;
+    const same = typeof next === "string"
+      ? (next === current.fa || next === current.en)
+      : Boolean(next) && typeof next === "object" && str(next.fa) === str(current.fa) && str(next.en) === str(current.en);
+    if (!same) fail("city", "شهر از این فرم قابل تغییر نیست؛ برای جابه‌جایی با مدیر سایت تماس بگیرید.");
+  }
+  if (submitted.province !== undefined) {
+    fail("province", "استان از این فرم قابل تغییر نیست؛ برای جابه‌جایی با مدیر سایت تماس بگیرید.");
+  }
+  if (submitted.source !== undefined || submitted.ownerHash !== undefined || submitted.rating !== undefined || submitted.submittedAt !== undefined) {
+    fail("business", "این اطلاعات قابل تغییر نیست.");
+  }
+
+  const existingFa = existing.fa && typeof existing.fa === "object" ? existing.fa : {};
+  const existingEn = existing.en && typeof existing.en === "object" ? existing.en : {};
+  const submittedFa = submitted.fa && typeof submitted.fa === "object" && !Array.isArray(submitted.fa) ? submitted.fa : {};
+  const submittedEn = submitted.en && typeof submitted.en === "object" && !Array.isArray(submitted.en) ? submitted.en : {};
+  const sameText = (value, current) => str(value).trim() === str(current).trim();
+
+  const currentCategory = str(existingEn.category) || str(existingFa.category);
+  let category = currentCategory;
+  const rawCategory = submitted.category !== undefined
+    ? submitted.category
+    : (submittedEn.category !== undefined ? submittedEn.category : submittedFa.category);
+  if (rawCategory !== undefined) {
+    const wanted = cleanUserText(str(rawCategory));
+    if (!wanted) fail("category", "دسته‌بندی را انتخاب کنید.");
+    if (wanted !== currentCategory) {
+      const resolved = resolveCategory(wanted);
+      if (!resolved) fail("category", "دسته‌بندی انتخابی معتبر نیست؛ یکی از دسته‌های فهرست را انتخاب کنید.");
+      category = resolved;
+    }
+  }
+
+  const editName = (value, current, field, label) => {
+    if (value === undefined || sameText(value, current)) return str(current);
+    const cleaned = cleanUserText(str(value));
+    if (cleaned.length < 2 || cleaned.length > SUBMIT_LIMITS.name) {
+      fail(field, `${label} باید بین ۲ تا ${SUBMIT_LIMITS.name} نویسه باشد.`);
+    }
+    return cleaned;
+  };
+  const nameFa = editName(submittedFa.name, existingFa.name, "name_fa", "نام فارسی کسب‌وکار");
+  const nameEn = editName(submittedEn.name, existingEn.name, "name_en", "نام انگلیسی کسب‌وکار");
+
+  const cityFa = str(existing.city && existing.city.fa);
+  const cityEn = str(existing.city && existing.city.en);
+  const editAddress = (value, current, field, fallback) => {
+    if (value === undefined || sameText(value, current)) return str(current);
+    let cleaned = cleanUserText(str(value));
+    if (!cleaned || /^[-—–_.,،\s]+$/.test(cleaned)) cleaned = fallback;
+    if (cleaned.length > SUBMIT_LIMITS.address) {
+      fail(field, `آدرس طولانی است (حداکثر ${SUBMIT_LIMITS.address} نویسه).`);
+    }
+    return cleaned;
+  };
+  const addressFa = editAddress(submittedFa.address, existingFa.address, "address_fa", cityFa || nameFa);
+  const addressEn = editAddress(submittedEn.address, existingEn.address, "address_en", cityEn || nameEn);
+  const editDescription = (value, current, field, fallback) => {
+    if (value === undefined || sameText(value, current)) return str(current);
+    let cleaned = cleanUserText(str(value));
+    if (!cleaned) cleaned = fallback;
+    if (cleaned.length > SUBMIT_LIMITS.description) {
+      fail(field, `توضیحات طولانی است (حداکثر ${SUBMIT_LIMITS.description} نویسه).`);
+    }
+    return cleaned;
+  };
+  const descriptionFa = editDescription(submittedFa.description, existingFa.description, "description_fa", `${nameFa} در ${cityFa || addressFa}.`);
+  const descriptionEn = editDescription(submittedEn.description, existingEn.description, "description_en", `${nameEn} in ${cityEn || addressEn}.`);
+
+  let phone = str(existing.phone);
+  if (submitted.phone !== undefined && !sameText(submitted.phone, phone)) {
+    const normalized = normalizeDigitsText(cleanUserText(str(submitted.phone)));
+    if (normalized) {
+      if (normalized.length > SUBMIT_LIMITS.phone || !/^\+?[0-9][0-9\s\-()]{6,29}$/.test(normalized)) {
+        fail("phone", "شماره تماس معتبر نیست؛ مثلاً ۰۹۳۷۰۹۰۶۹۴۲.");
+      }
+      phone = normalized.replace(/[()]/g, "").replace(/\s+/g, " ").trim();
+    } else {
+      phone = "";
+    }
+  }
+
+  let postalCode = str(existing.postal_code);
+  let postalChanged = false;
+  if (submitted.postal_code !== undefined && !sameText(submitted.postal_code, postalCode)) {
+    postalChanged = true;
+    const rawPostal = str(submitted.postal_code).trim();
+    if (!rawPostal) {
+      postalCode = "";
+    } else {
+      let normalized = "";
+      try {
+        normalized = normalizePostalCode(rawPostal) || "";
+      } catch (error) {
+        fail("postal_code", "کد پستی باید دقیقاً ۱۰ رقم باشد.");
+      }
+      if (!/^\d{10}$/.test(normalized)) fail("postal_code", "کد پستی باید دقیقاً ۱۰ رقم باشد.");
+      postalCode = normalized;
+    }
+  }
+
+  const hadCoords = existing.lat !== undefined && existing.lat !== null && existing.lat !== ""
+    && existing.lng !== undefined && existing.lng !== null && existing.lng !== "";
+  let coords;
+  if (submitted.lat !== undefined || submitted.lng !== undefined) {
+    const hasLat = submitted.lat !== undefined && submitted.lat !== null && submitted.lat !== "";
+    const hasLng = submitted.lng !== undefined && submitted.lng !== null && submitted.lng !== "";
+    if (!hasLat && !hasLng) {
+      coords = null;
+    } else if (!hasLat || !hasLng) {
+      fail("lat", "موقعیت روی نقشه کامل نیست؛ هر دو مختصات lat و lng لازم است.");
+    } else {
+      const lat = Number(submitted.lat);
+      const lng = Number(submitted.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+        fail("lat", "مختصات موقعیت باید عدد باشد.");
+      }
+      if (lat < IRAN_BOUNDS.minLat || lat > IRAN_BOUNDS.maxLat || lng < IRAN_BOUNDS.minLng || lng > IRAN_BOUNDS.maxLng) {
+        fail("lat", "موقعیت انتخاب‌شده باید داخل ایران باشد.");
+      }
+      if (hadCoords && Number(existing.lat) === lat && Number(existing.lng) === lng) {
+        coords = undefined;
+      } else {
+        coords = { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 };
+      }
+    }
+  }
+
+  let tags;
+  const submittedTags = submitted.tags !== undefined
+    ? submitted.tags
+    : (submittedFa.tags !== undefined ? submittedFa.tags : submittedEn.tags);
+  if (submittedTags !== undefined) {
+    let rawTags = submittedTags;
+    if (typeof rawTags === "string") rawTags = rawTags.split(/[,،]/);
+    if (!Array.isArray(rawTags)) fail("tags", "تگ‌ها باید فهرستی از واژه‌ها باشند.");
+    const next = [];
+    for (const tag of rawTags) {
+      if (typeof tag !== "string") continue;
+      const clean = cleanUserText(tag).slice(0, SUBMIT_LIMITS.tag).trim();
+      if (clean && !next.includes(clean)) next.push(clean);
+      if (next.length >= SUBMIT_LIMITS.tags) break;
+    }
+    const currentFa = cleanStringList(existingFa.tags, 100);
+    const currentEn = cleanStringList(existingEn.tags, 100);
+    const same = next.length === currentFa.length && next.length === currentEn.length
+      && next.every((tag, index) => tag === currentFa[index] && tag === currentEn[index]);
+    if (!same) tags = next;
+  }
+
+  const record = { ...existing };
+  record.phone = phone;
+  if (postalChanged) {
+    if (postalCode) record.postal_code = postalCode;
+    else delete record.postal_code;
+  }
+  if (coords === null) {
+    delete record.lat;
+    delete record.lng;
+  } else if (coords) {
+    record.lat = coords.lat;
+    record.lng = coords.lng;
+  }
+  record.fa = {
+    ...existingFa,
+    name: nameFa,
+    category,
+    address: addressFa,
+    description: descriptionFa,
+    tags: tags || (Array.isArray(existingFa.tags) ? existingFa.tags : [])
+  };
+  record.en = {
+    ...existingEn,
+    name: nameEn,
+    category,
+    address: addressEn,
+    description: descriptionEn,
+    tags: tags || (Array.isArray(existingEn.tags) ? existingEn.tags : [])
+  };
+  return { record };
+}
+
+async function appendManageLog(env, entry, message) {
+  const mailbox = contactMailboxConfig(env);
+  if (!mailbox.ok) return false;
+  try {
+    const result = await saveContactMessage(mailbox, entry, SUBMISSIONS_LOG_PATH, message);
+    const ok = Boolean(result && result.ok);
+    if (!ok) console.error(`[Business manage] Audit log entry for ${entry.id} was not stored: ${result && result.error}`);
+    return ok;
+  } catch (error) {
+    console.error(`[Business manage] Audit log entry for ${entry.id} failed: ${error && error.message ? error.message : error}`);
+    return false;
+  }
+}
+
+// The verification code is an HMAC of (action, listing id, email, 10-minute
+// slot) keyed with a server secret (VERIFY_SECRET, falling back to ADMIN_TOKEN),
+// so the Worker stays stateless and a code only confirms the exact request it
+// was issued for. The previous slot is accepted too, giving ~10–20 minutes.
+function verificationSecret(env) {
+  for (const candidate of [env.VERIFY_SECRET, env.ADMIN_TOKEN]) {
+    if (typeof candidate === "string" && candidate.trim()) return candidate.trim();
+  }
+  return "";
+}
+
+async function verificationCodeFor(env, action, businessId, email, slot) {
+  const secret = verificationSecret(env);
+  if (!secret) return "";
+  const digest = await hmacSha256Hex(secret, `lbd-manage-v1|${action}|${businessId}|${email}|${slot}`);
+  return String(parseInt(digest.slice(0, 12), 16) % 1000000).padStart(6, "0");
+}
+
+async function verificationCodeValid(env, action, businessId, email, code) {
+  const slot = Math.floor(Date.now() / VERIFY_CODE_WINDOW_MS);
+  for (const candidate of [slot, slot - 1]) {
+    const expected = await verificationCodeFor(env, action, businessId, email, candidate);
+    if (expected && safeEqualText(expected, code)) return true;
+  }
+  return false;
+}
+
+function buildVerificationEmail(env, { action, businessId, email, code, businessName }) {
+  const from = contactAddress(env.CONTACT_FROM_EMAIL || env.RESEND_FROM, CONTACT_DEFAULT_SENDER);
+  const actionFa = action === "delete" ? "حذف" : "ویرایش";
+  const name = singleLine(businessName || businessId).slice(0, 120);
+  const subject = `کد تأیید ${actionFa} کسب‌وکار — ${code}`;
+  const html =
+    `<!doctype html><html lang="fa" dir="rtl"><body style="margin:0;padding:16px;background:#f6f7f9;font-family:Tahoma,'Segoe UI',sans-serif;color:#1f2328">` +
+    `<div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e3e6ea;border-radius:10px;padding:20px">` +
+    `<h1 style="margin:0 0 12px;font-size:18px">کد تأیید درخواست ${escapeHtml(actionFa)} کسب‌وکار</h1>` +
+    `<p style="margin:0 0 10px;font-size:14px;line-height:1.9">برای «${escapeHtml(name)}» با شناسه <span dir="ltr">${escapeHtml(businessId)}</span> درخواست ${escapeHtml(actionFa)} ثبت شده است. اگر این درخواست از طرف شماست، این کد را در صفحهٔ مدیریت وارد کنید:</p>` +
+    `<div dir="ltr" style="margin:0 0 12px;padding:12px;border-radius:8px;background:#f6f8fa;font-size:26px;font-weight:700;letter-spacing:6px;text-align:center">${escapeHtml(code)}</div>` +
+    `<p style="margin:0;font-size:13px;color:#57606a;line-height:1.9">این کد تا حدود ${VERIFY_CODE_TTL_MINUTES} دقیقه معتبر است. اگر شما این درخواست را نداده‌اید، این ایمیل را نادیده بگیرید؛ هیچ تغییری در فهرست ایجاد نمی‌شود.</p>` +
+    `</div></body></html>`;
+  const text = [
+    `کد تأیید درخواست ${actionFa} کسب‌وکار`,
+    "",
+    `کسب‌وکار: ${name} (${businessId})`,
+    `کد تأیید: ${code}`,
+    "",
+    `این کد تا حدود ${VERIFY_CODE_TTL_MINUTES} دقیقه معتبر است. اگر این درخواست از طرف شما نیست، این ایمیل را نادیده بگیرید.`,
+    ""
+  ].join("\n");
+  return { from, to: [email], subject, html, text };
+}
+
+function buildChangeRequestEmail(env, info) {
+  const from = contactAddress(env.CONTACT_FROM_EMAIL || env.RESEND_FROM, CONTACT_DEFAULT_SENDER);
+  const to = contactAddress(env.CONTACT_TO_EMAIL || env.RESEND_TO, CONTACT_DEFAULT_RECIPIENT);
+  const actionFa = info.wants === "delete" ? "حذف" : "ویرایش";
+  const name = singleLine(info.businessName || info.businessId).slice(0, 120);
+  const subject = info.applied
+    ? `تغییر اعمال‌شد با کد ایمیل («${actionFa}») — ${name} (${info.businessId})`
+    : `درخواست ${actionFa} کسب‌وکار — ${name} (${info.businessId})`;
+  const rows = [
+    ["نوع", info.applied ? `اعمال شد (${actionFa})` : `درخواست ${actionFa}`],
+    ["شناسه کسب‌وکار", info.businessId],
+    ["نام", name],
+    ["شهر / استان", `${info.city || ""} / ${info.province || ""}`],
+    ["ایمیل تأییدشده", info.email],
+    ["توضیح درخواست‌کننده", info.note || "—"],
+    ["زمان", info.at],
+    ["شناسه درخواست", info.requestId || "—"],
+    ["کامیت", info.commit || "—"]
+  ];
+  const htmlRows = rows
+    .map(([label, value]) =>
+      `<tr><th align="right" style="padding:6px 12px 6px 0;color:#555;font-weight:600;white-space:nowrap;vertical-align:top">${escapeHtml(label)}</th>` +
+      `<td style="padding:6px 0;vertical-align:top"><span dir="auto">${escapeHtml(value)}</span></td></tr>`
+    )
+    .join("");
+  const html =
+    `<!doctype html><html lang="fa" dir="rtl"><body style="margin:0;padding:16px;background:#f6f7f9;font-family:Tahoma,'Segoe UI',sans-serif;color:#1f2328">` +
+    `<div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e3e6ea;border-radius:10px;padding:20px">` +
+    `<h1 style="margin:0 0 12px;font-size:18px">${escapeHtml(subject)}</h1>` +
+    `<p style="margin:0 0 12px;font-size:14px;line-height:1.9">این ایمیل به نشانی‌ای فرستاده شده که با کد ۶ رقمی تأیید شده است. پاسخ به همین ایمیل به خود درخواست‌کننده می‌رسد.</p>` +
+    `<table role="presentation" style="border-collapse:collapse;font-size:14px">${htmlRows}</table>` +
+    `</div></body></html>`;
+  const text = [subject, "", ...rows.map(([label, value]) => `${label}: ${value}`), ""].join("\n");
+  return { from, to: [to], subject, html, text, reply_to: info.email };
+}
+
+// Sends one message through Resend. Never throws: a failed or skipped email
+// must not undo a change that was already committed.
+async function sendResendEmail(env, message) {
+  if (!env.RESEND_API_KEY) {
+    return { sent: false, skipped: true, reason: "RESEND_API_KEY is not configured." };
+  }
+  try {
+    const response = await fetch(RESEND_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(message),
+      signal: AbortSignal.timeout(RESEND_TIMEOUT_MS)
+    });
+    if (!response.ok) {
+      const errText = await response.text().catch(() => "");
+      return { sent: false, skipped: false, error: `Resend responded with HTTP ${response.status} — ${errText.slice(0, 300)}` };
+    }
+    let id = null;
+    try {
+      const body = await response.json();
+      if (body && typeof body.id === "string") id = body.id;
+    } catch (error) {
+      id = null;
+    }
+    return { sent: true, skipped: false, id };
+  } catch (error) {
+    return { sent: false, skipped: false, error: error && error.message ? error.message : String(error) };
+  }
+}
+
+function manageErrorResponse(error) {
+  if (error instanceof PublicSubmitError) {
+    return jsonResponse({ error: error.message, field: error.field, ...error.extra }, error.status);
+  }
+  throw error;
+}
+
+async function lookupBusinessOwner(request, env) {
+  if (!env.GITHUB_TOKEN) return jsonResponse({ error: MANAGE_NOT_READY }, 503);
+  const limit = envLimit(env.MANAGE_LOOKUP_LIMIT, MANAGE_DEFAULT_LOOKUP_LIMIT);
+  if (throttleBuckets(manageLookupBuckets, clientKey(request), limit, MANAGE_RATE_WINDOW_MS)) {
+    return jsonResponse({ error: "تعداد درخواست‌ها زیاد بود؛ لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید." }, 429);
+  }
+  const input = await readJson(request);
+  const id = normalizeBusinessId(input.id);
+  const token = typeof input.token === "string" ? input.token.trim() : "";
+  if (!id || !OWNER_TOKEN_PATTERN.test(token)) {
+    return jsonResponse({ error: "لینک مدیریت معتبر نیست؛ مطمئن شوید تمام لینک را کپی کرده‌اید." }, 403);
+  }
+  const found = await findBusinessForManagement(env, id);
+  if (!found) return jsonResponse({ error: "این کسب‌وکار پیدا نشد؛ ممکن است قبلاً حذف شده باشد." }, 404);
+  const stored = ownerHashOf(found.record);
+  if (!stored || !safeEqualText(stored, await sha256Hex(token))) {
+    return jsonResponse({ error: "این لینک مدیریت برای این کسب‌وکار معتبر نیست." }, 403);
+  }
+  return jsonResponse({ ok: true, business: publicBusinessView(found.record, found.province) }, 200);
+}
+
+// Public details of one listing, used by manage.html to show which business a
+// visitor is about to request a change for (no owner data, no token needed).
+async function lookupBusinessPublic(request, env) {
+  if (!env.GITHUB_TOKEN) return jsonResponse({ error: MANAGE_NOT_READY }, 503);
+  const limit = envLimit(env.MANAGE_LOOKUP_LIMIT, MANAGE_DEFAULT_LOOKUP_LIMIT);
+  if (throttleBuckets(manageLookupBuckets, clientKey(request), limit, MANAGE_RATE_WINDOW_MS)) {
+    return jsonResponse({ error: "تعداد درخواست‌ها زیاد بود؛ لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید." }, 429);
+  }
+  const input = await readJson(request);
+  const id = normalizeBusinessId(input.id);
+  if (!id) return jsonResponse({ error: "شناسهٔ کسب‌وکار معتبر نیست.", field: "id" }, 400);
+  const found = await findBusinessForManagement(env, id);
+  if (!found) return jsonResponse({ error: "این کسب‌وکار پیدا نشد؛ ممکن است قبلاً حذف شده باشد." }, 404);
+  const view = publicBusinessView(found.record, found.province);
+  return jsonResponse({
+    ok: true,
+    business: {
+      id: view.id,
+      fa: { name: view.fa.name, category: view.fa.category, address: view.fa.address },
+      en: { name: view.en.name, category: view.en.category },
+      city: view.city,
+      province: view.province,
+      url: view.url,
+      managed: Boolean(ownerHashOf(found.record))
+    }
+  }, 200);
+}
+
+async function requestChangeCode(request, env) {
+  if (!env.GITHUB_TOKEN) return jsonResponse({ error: MANAGE_NOT_READY }, 503);
+  const input = await readJson(request);
+  if (throttleBuckets(manageCodeBuckets, clientKey(request), envLimit(env.MANAGE_CODE_LIMIT, MANAGE_DEFAULT_CODE_LIMIT), MANAGE_RATE_WINDOW_MS)) {
+    return jsonResponse({ error: "تعداد درخواست کد زیاد بود؛ لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید." }, 429);
+  }
+  const id = normalizeBusinessId(input.id);
+  if (!id) {
+    return jsonResponse({ error: "شناسهٔ کسب‌وکار معتبر نیست؛ لینک صفحهٔ کسب‌وکار را کپی کنید یا شناسه را وارد کنید.", field: "id" }, 400);
+  }
+  const action = input.action === "delete" ? "delete" : (input.action === "edit" ? "edit" : "");
+  if (!action) return jsonResponse({ error: "نوع درخواست را انتخاب کنید.", field: "action" }, 400);
+  const email = normalizeEmailAddress(input.email);
+  if (!email) return jsonResponse({ error: "نشانی ایمیل را درست وارد کنید؛ مثلاً name@example.com.", field: "email" }, 400);
+  if (!env.RESEND_API_KEY) {
+    return jsonResponse({ error: "ارسال ایمیل هنوز روی سرور فعال نشده است؛ لطفاً بعداً دوباره تلاش کنید." }, 503);
+  }
+  if (!verificationSecret(env)) {
+    return jsonResponse({ error: "سرویس کد تأیید هنوز تنظیم نشده است." }, 503);
+  }
+  const emailLimit = envLimit(env.MANAGE_CODE_EMAIL_LIMIT, MANAGE_DEFAULT_CODE_EMAIL_LIMIT);
+  if (throttleBuckets(manageCodeEmailBuckets, `${email}|${action}|${id}`, emailLimit, MANAGE_RATE_WINDOW_MS)) {
+    return jsonResponse({ error: "برای این ایمیل به‌تازگی کد فرستاده شده؛ چند دقیقهٔ دیگر دوباره تلاش کنید." }, 429);
+  }
+  const found = await findBusinessForManagement(env, id);
+  if (!found) {
+    return jsonResponse({ error: "این کسب‌وکار پیدا نشد؛ شناسه یا لینک صفحهٔ کسب‌وکار را بررسی کنید." }, 404);
+  }
+  const slot = Math.floor(Date.now() / VERIFY_CODE_WINDOW_MS);
+  const code = await verificationCodeFor(env, action, id, email, slot);
+  const sent = await sendResendEmail(env, buildVerificationEmail(env, {
+    action, businessId: id, email, code,
+    businessName: (found.record.fa && found.record.fa.name) || id
+  }));
+  if (!sent.sent) {
+    console.error(`[Business manage] Verification email for ${id} failed: ${sent.error || sent.reason || "unknown error"}`);
+    return jsonResponse({ error: "ارسال ایمیل ممکن نشد؛ لطفاً چند لحظهٔ دیگر دوباره تلاش کنید." }, 502);
+  }
+  return jsonResponse({ ok: true, sent: true, expiresInMinutes: VERIFY_CODE_TTL_MINUTES }, 200);
+}
+
+// Resolves who is calling update/delete: either the owner token or a verified
+// email + 6-digit code. Returns { actor } or { response }.
+async function resolveManageActor(input, env, action) {
+  const id = normalizeBusinessId(input.id);
+  if (!id) return { response: jsonResponse({ error: "شناسهٔ کسب‌وکار معتبر نیست.", field: "id" }, 400) };
+  const token = typeof input.token === "string" ? input.token.trim() : "";
+  if (token) {
+    if (!OWNER_TOKEN_PATTERN.test(token)) {
+      return { response: jsonResponse({ error: "این لینک مدیریت برای این کسب‌وکار معتبر نیست." }, 403) };
+    }
+    return { id, actor: { mode: "owner", tokenHash: await sha256Hex(token) } };
+  }
+  const email = normalizeEmailAddress(input.email);
+  const code = normalizeVerificationCode(input.code);
+  if (!email || !code) {
+    return {
+      response: jsonResponse({
+        error: "برای این کار به لینک مدیریت نیاز است؛ یا ایمیل و کد تأیید ۶ رقمی را وارد کنید.",
+        field: !email ? "email" : "code"
+      }, 401)
+    };
+  }
+  if (!verificationSecret(env)) {
+    return { response: jsonResponse({ error: "سرویس کد تأیید هنوز تنظیم نشده است." }, 503) };
+  }
+  if (!(await verificationCodeValid(env, action, id, email, code))) {
+    return { response: jsonResponse({ error: "کد تأیید نادرست یا منقضی شده است؛ دوباره کد بگیرید.", field: "code" }, 403) };
+  }
+  return { id, actor: { mode: "email-code", email } };
+}
+
+function ownerCheckOutcome(actor, record) {
+  if (actor.mode !== "owner") return null;
+  const stored = ownerHashOf(record);
+  if (!stored || !safeEqualText(stored, actor.tokenHash)) return { denied: true };
+  return null;
+}
+
+async function updateBusiness(request, env) {
+  if (!env.GITHUB_TOKEN) return jsonResponse({ error: MANAGE_NOT_READY }, 503);
+  const limit = envLimit(env.MANAGE_RATE_LIMIT, MANAGE_DEFAULT_WRITE_LIMIT);
+  if (throttleBuckets(manageWriteBuckets, clientKey(request), limit, MANAGE_RATE_WINDOW_MS)) {
+    return jsonResponse({ error: "تعداد درخواست‌ها زیاد بود؛ لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید." }, 429);
+  }
+  const input = await readJson(request);
+  const resolved = await resolveManageActor(input, env, "edit");
+  if (resolved.response) return resolved.response;
+  const { id, actor } = resolved;
+  const note = cleanUserText(typeof input.note === "string" ? input.note : "").slice(0, 1000);
+
+  let outcome;
+  try {
+    outcome = await applyProvinceMutation(env, provinceCodeFromBusinessId(id), ({ parts, province, nowIso }) => {
+      const located = locateRecordInParts(parts, id);
+      if (!located) return { notFound: true };
+      const denied = ownerCheckOutcome(actor, located.record);
+      if (denied) return denied;
+      const prepared = prepareBusinessEdit(mergeEditableFields(input), located.record);
+      const withStamp = { ...prepared.record, updatedAt: nowIso };
+      const comparable = { ...prepared.record, updatedAt: located.record.updatedAt };
+      if (JSON.stringify(comparable) === JSON.stringify(located.record)) {
+        return { unchanged: true, result: { record: located.record, previous: located.record } };
+      }
+      const previous = located.record;
+      located.part.records[located.position] = withStamp;
+      located.part.changed = true;
+      return {
+        message: `feat(directory): edit business "${(withStamp.fa && withStamp.fa.name) || id}" (${province.code}, ${id})`,
+        result: { record: withStamp, previous }
+      };
+    });
+  } catch (error) {
+    return manageErrorResponse(error);
+  }
+  if (outcome.denied) return jsonResponse({ error: "این لینک مدیریت برای این کسب‌وکار معتبر نیست." }, 403);
+
+  if (outcome.unchanged) {
+    return jsonResponse({
+      ok: true,
+      id,
+      status: "unchanged",
+      business: publicBusinessView(outcome.record, outcome.province),
+      url: `${SITE_PUBLIC_URL}/business.html?id=${encodeURIComponent(id)}`
+    }, 200);
+  }
+
+  const at = new Date().toISOString();
+  const logged = await appendManageLog(env, {
+    id,
+    at,
+    action: "updated",
+    via: actor.mode === "owner" ? "owner-token" : "email-code",
+    commit: outcome.commit,
+    province: outcome.province.code,
+    record: outcome.record,
+    previous: outcome.previous,
+    ...(actor.mode === "email-code" ? { email: actor.email, note } : {}),
+    ip: clientKey(request),
+    userAgent: String(request.headers.get("User-Agent") || "").slice(0, 200)
+  }, `Log business edit ${id}`);
+
+  let notified = false;
+  if (actor.mode === "email-code") {
+    const email = await sendResendEmail(env, buildChangeRequestEmail(env, {
+      applied: true,
+      wants: "edit",
+      businessId: id,
+      businessName: (outcome.record.fa && outcome.record.fa.name) || id,
+      city: outcome.record.city && outcome.record.city.en,
+      province: outcome.province.fa || outcome.province.code,
+      email: actor.email,
+      note,
+      at,
+      commit: outcome.commit
+    }));
+    notified = Boolean(email.sent);
+    if (!email.sent && !email.skipped) {
+      console.error(`[Business manage] Admin notification for edit ${id} failed: ${email.error}`);
+    }
+  }
+
+  const regenerating = await dispatchRegeneration(env, outcome.repo);
+  return jsonResponse({
+    ok: true,
+    id,
+    status: "updated",
+    business: publicBusinessView(outcome.record, outcome.province),
+    url: `${SITE_PUBLIC_URL}/business.html?id=${encodeURIComponent(id)}`,
+    commit: outcome.commit,
+    logged,
+    notified,
+    regenerating
+  }, 200);
+}
+
+async function deleteBusiness(request, env) {
+  if (!env.GITHUB_TOKEN) return jsonResponse({ error: MANAGE_NOT_READY }, 503);
+  const limit = envLimit(env.MANAGE_RATE_LIMIT, MANAGE_DEFAULT_WRITE_LIMIT);
+  if (throttleBuckets(manageWriteBuckets, clientKey(request), limit, MANAGE_RATE_WINDOW_MS)) {
+    return jsonResponse({ error: "تعداد درخواست‌ها زیاد بود؛ لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید." }, 429);
+  }
+  const input = await readJson(request);
+  const resolved = await resolveManageActor(input, env, "delete");
+  if (resolved.response) return resolved.response;
+  const { id, actor } = resolved;
+  const note = cleanUserText(typeof input.note === "string" ? input.note : "").slice(0, 1000);
+  if (actor.mode === "owner" && input.confirm !== DELETE_CONFIRM_PHRASE) {
+    return jsonResponse({ error: "برای حذف، تأیید نهایی لازم است.", field: "confirm" }, 400);
+  }
+
+  let outcome;
+  try {
+    outcome = await applyProvinceMutation(env, provinceCodeFromBusinessId(id), ({ parts, province, index }) => {
+      const located = locateRecordInParts(parts, id);
+      if (!located) return { notFound: true };
+      const denied = ownerCheckOutcome(actor, located.record);
+      if (denied) return denied;
+      const previous = located.record;
+      located.part.records.splice(located.position, 1);
+      located.part.changed = true;
+      province.count = Math.max(0, (Number(province.count) || 0) - 1);
+      index.total = Math.max(0, (Number(index.total) || 0) - 1);
+      const cityEn = previous.city && typeof previous.city.en === "string" ? previous.city.en : "";
+      if (cityEn && Array.isArray(province.cities)) {
+        const stillUsed = parts.some((part) => part.records.some((item) => item && item.city && item.city.en === cityEn));
+        if (!stillUsed) province.cities = province.cities.filter((name) => name !== cityEn);
+      }
+      return {
+        message: `feat(directory): delete business "${(previous.fa && previous.fa.name) || id}" (${province.code}, ${id})`,
+        result: { record: previous, previous }
+      };
+    });
+  } catch (error) {
+    return manageErrorResponse(error);
+  }
+  if (outcome.denied) return jsonResponse({ error: "این لینک مدیریت برای این کسب‌وکار معتبر نیست." }, 403);
+
+  const at = new Date().toISOString();
+  const deletedRecord = outcome.previous;
+  // The removed record is kept verbatim in the private audit log, which is what
+  // /api/businesses/restore reads to undo a deletion.
+  const logged = await appendManageLog(env, {
+    id,
+    at,
+    action: "deleted",
+    via: actor.mode === "owner" ? "owner-token" : "email-code",
+    commit: outcome.commit,
+    province: outcome.province.code,
+    record: deletedRecord,
+    ...(actor.mode === "email-code" ? { email: actor.email, note } : {}),
+    ip: clientKey(request),
+    userAgent: String(request.headers.get("User-Agent") || "").slice(0, 200)
+  }, `Log business deletion ${id}`);
+
+  let notified = false;
+  if (actor.mode === "email-code") {
+    const email = await sendResendEmail(env, buildChangeRequestEmail(env, {
+      applied: true,
+      wants: "delete",
+      businessId: id,
+      businessName: (deletedRecord.fa && deletedRecord.fa.name) || id,
+      city: deletedRecord.city && deletedRecord.city.en,
+      province: outcome.province.fa || outcome.province.code,
+      email: actor.email,
+      note,
+      at,
+      commit: outcome.commit
+    }));
+    notified = Boolean(email.sent);
+    if (!email.sent && !email.skipped) {
+      console.error(`[Business manage] Admin notification for delete ${id} failed: ${email.error}`);
+    }
+  }
+
+  const regenerating = await dispatchRegeneration(env, outcome.repo);
+  return jsonResponse({
+    ok: true,
+    id,
+    status: "deleted",
+    name: (deletedRecord.fa && deletedRecord.fa.name) || id,
+    commit: outcome.commit,
+    logged,
+    notified,
+    regenerating
+  }, 200);
+}
+
+// Admin-only: puts back the most recent deleted copy of a listing from the
+// private audit log (CONTACT_REPO / business-submissions-log.json).
+async function restoreBusiness(request, env) {
+  if (!env.GITHUB_TOKEN) return jsonResponse({ error: MANAGE_NOT_READY }, 503);
+  const input = await readJson(request);
+  const id = normalizeBusinessId(input.id);
+  if (!id) return jsonResponse({ error: "شناسهٔ کسب‌وکار معتبر نیست.", field: "id" }, 400);
+  const mailbox = contactMailboxConfig(env);
+  if (!mailbox.ok) return jsonResponse({ error: "مخزن خصوصی لاگ تنظیم نشده است؛ بازگردانی ممکن نیست." }, 503);
+  const log = await readContactMessages(mailbox, SUBMISSIONS_LOG_PATH);
+  const entries = Array.isArray(log.messages) ? log.messages : [];
+  const deleted = [...entries].reverse().find((entry) => entry && entry.action === "deleted" && entry.id === id && entry.record && entry.record.id === id);
+  if (!deleted) {
+    return jsonResponse({ error: "نسخهٔ حذف‌شده‌ای برای این شناسه در لاگ خصوصی پیدا نشد." }, 404);
+  }
+
+  let outcome;
+  try {
+    outcome = await applyProvinceMutation(env, provinceCodeFromBusinessId(id), ({ parts, province, index }) => {
+      if (locateRecordInParts(parts, id)) return { conflict: true };
+      const last = parts[parts.length - 1];
+      last.records.push(deleted.record);
+      last.changed = true;
+      province.count = (Number(province.count) || 0) + 1;
+      index.total = (Number(index.total) || 0) + 1;
+      const cityEn = deleted.record.city && typeof deleted.record.city.en === "string" ? deleted.record.city.en : "";
+      if (cityEn && Array.isArray(province.cities)) {
+        const cities = new Set(province.cities);
+        if (!cities.has(cityEn)) province.cities = Array.from(cities.add(cityEn)).sort();
+      }
+      return {
+        message: `feat(directory): restore business "${(deleted.record.fa && deleted.record.fa.name) || id}" (${province.code}, ${id})`,
+        result: { record: deleted.record }
+      };
+    });
+  } catch (error) {
+    return manageErrorResponse(error);
+  }
+  if (outcome.conflict) {
+    return jsonResponse({ error: "این شناسه هم‌اکنون در فهرست وجود دارد؛ نیازی به بازگردانی نیست." }, 409);
+  }
+  const logged = await appendManageLog(env, {
+    id,
+    at: new Date().toISOString(),
+    action: "restored",
+    restoredFromCommit: deleted.commit || null,
+    commit: outcome.commit,
+    province: outcome.province.code,
+    ip: clientKey(request),
+    userAgent: String(request.headers.get("User-Agent") || "").slice(0, 200)
+  }, `Log business restore ${id}`);
+  const regenerating = await dispatchRegeneration(env, outcome.repo);
+  return jsonResponse({ ok: true, id, status: "restored", commit: outcome.commit, logged, regenerating }, 200);
 }
 
 // ---- Contact form -----------------------------------------------------------
@@ -1634,34 +2663,7 @@ function buildContactEmail(env, record) {
 // Sends the notification through Resend. Never throws: a failed or skipped email
 // must not undo the message that was already stored in the private mailbox.
 async function sendContactEmail(env, record) {
-  if (!env.RESEND_API_KEY) {
-    return { sent: false, skipped: true, reason: "RESEND_API_KEY is not configured." };
-  }
-  try {
-    const response = await fetch(RESEND_ENDPOINT, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(buildContactEmail(env, record)),
-      signal: AbortSignal.timeout(RESEND_TIMEOUT_MS)
-    });
-    if (!response.ok) {
-      const errText = await response.text().catch(() => "");
-      return { sent: false, skipped: false, error: `Resend responded with HTTP ${response.status} — ${errText.slice(0, 300)}` };
-    }
-    let id = null;
-    try {
-      const body = await response.json();
-      if (body && typeof body.id === "string") id = body.id;
-    } catch (error) {
-      id = null;
-    }
-    return { sent: true, skipped: false, id };
-  } catch (error) {
-    return { sent: false, skipped: false, error: error && error.message ? error.message : String(error) };
-  }
+  return sendResendEmail(env, buildContactEmail(env, record));
 }
 
 async function readJson(request) {
@@ -1951,6 +2953,38 @@ export default {
       }
       if (url.pathname === "/api/businesses/submit" && request.method === "POST") {
         const response = await submitBusiness(request, env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      if (url.pathname === "/api/businesses/owner/lookup" && request.method === "POST") {
+        const response = await lookupBusinessOwner(request, env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      if (url.pathname === "/api/businesses/public-lookup" && request.method === "POST") {
+        const response = await lookupBusinessPublic(request, env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      if (url.pathname === "/api/businesses/verify/request" && request.method === "POST") {
+        const response = await requestChangeCode(request, env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      if (url.pathname === "/api/businesses/update" && request.method === "POST") {
+        const response = await updateBusiness(request, env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      if (url.pathname === "/api/businesses/delete" && request.method === "POST") {
+        const response = await deleteBusiness(request, env);
+        const body = await response.text();
+        return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      }
+      if (url.pathname === "/api/businesses/restore" && request.method === "POST") {
+        const denied = adminAuthResponse(request, env);
+        if (denied) return new Response(await denied.text(), { status: denied.status, headers: { ...Object.fromEntries(denied.headers), ...cors } });
+        const response = await restoreBusiness(request, env);
         const body = await response.text();
         return new Response(body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
       }

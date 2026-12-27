@@ -82,6 +82,54 @@
     }
   };
 
+  // Self-service business management page (manage.html).
+  const manageTranslations = {
+    en: {
+      manageTitle: "Manage your business", manageIntro: "From this page you can edit your business details or remove the listing from the directory.",
+      manageLoading: "Checking your management link…", manageInvalidLink: "This management link isn't valid. Open the complete link exactly as you received it.",
+      manageIncompleteLink: "The link doesn't include a business id. Open the business page and use the “Request an edit or removal” link.",
+      manageNetworkError: "Couldn't reach the server. Check your connection and try again.", manageLoadError: "We couldn't load this business.",
+      manageOwnerBadge: "Management link verified", manageRequestBadge: "Request an edit or removal",
+      manageSummaryId: "ID", manageSummaryCity: "City / Province", manageSummaryCategory: "Category", manageViewPage: "View the public business page",
+      manageEditTitle: "Edit details", manageEditHint: "You can change the name, address, description, category, phone, postal code, location and tags. To move a listing to another city, please contact us.",
+      manageNameFa: "Business name (Persian)", manageNameEn: "Business name (English)", manageAddressFa: "Address (Persian)", manageAddressEn: "Address (English)",
+      manageDescriptionFa: "Description (Persian)", manageDescriptionEn: "Description (English)", managePhone: "Phone", managePostal: "10-digit postal code",
+      manageLat: "Latitude (lat)", manageLng: "Longitude (lng)", manageTags: "Tags (comma-separated)", manageSave: "Save changes", manageSaving: "Saving…",
+      manageSaved: "Your changes were saved and published.", manageUnchanged: "Nothing had changed, so nothing was saved.", manageViewUpdated: "View the business page",
+      manageDangerTitle: "Delete this business", manageDangerCopy: "Deleting removes the business from the city list, search and map. An admin can restore it from the log, but your management link will stop working.",
+      manageDeleteConfirmLabel: "Type DELETE to confirm", manageDeleteButton: "Delete this business", manageDeleting: "Deleting…", manageDeletedTitle: "This business has been deleted", manageDeletedNote: "It may take a few minutes to disappear from the city lists and search.",
+      manageBackHome: "Back to the home page",
+      manageRequestTitle: "Request an edit or removal", manageRequestCopy: "This listing has no management link because its details came from OpenStreetMap. To edit or remove it, enter your email and we'll send you a 6-digit code. Once you enter the code, the change is applied directly and the site admin is notified.",
+      manageVerifyTitle: "Verify with email", manageEmailLabel: "Email address", manageSendCode: "Send verification code", manageSendingCode: "Sending code…",
+      manageCodeSent: "We sent a verification code to {email}. It stays valid for 15 minutes.", manageCodeLabel: "6-digit verification code", manageNoteLabel: "Note for the admin (optional)", manageEmailRequired: "Enter your email and the verification code first.", manageRequestSubmit: "Apply changes with the code", manageRequestDeleteButton: "Submit removal request", manageRequestWorking: "Submitting…",
+      manageRequestDone: "Your changes were applied and the admin was notified.", manageRequestDeleteDone: "Your removal was applied and the admin was notified.", manageErrorPrefix: "Not saved: ",
+      manageClaimLink: "Are you the owner? Edit or remove this listing"
+    },
+    fa: {
+      manageTitle: "مدیریت کسب‌وکار", manageIntro: "از این صفحه می‌توانید اطلاعات کسب‌وکارتان را ویرایش کنید یا آن را از فهرست حذف کنید.",
+      manageLoading: "در حال بررسی لینک مدیریت…", manageInvalidLink: "این لینک مدیریت معتبر نیست. لینک را کامل و همان‌طور که دریافت کرده‌اید باز کنید.",
+      manageIncompleteLink: "شناسهٔ کسب‌وکار در لینک نیست. از صفحهٔ کسب‌وکار روی «درخواست ویرایش یا حذف» بزنید.",
+      manageNetworkError: "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.", manageLoadError: "بارگذاری اطلاعات این کسب‌وکار ممکن نشد.",
+      manageOwnerBadge: "لینک مدیریت معتبر است", manageRequestBadge: "درخواست ویرایش یا حذف",
+      manageSummaryId: "شناسه", manageSummaryCity: "شهر / استان", manageSummaryCategory: "دسته‌بندی", manageViewPage: "مشاهدهٔ صفحهٔ عمومی کسب‌وکار",
+      manageEditTitle: "ویرایش اطلاعات", manageEditHint: "نام، آدرس، توضیحات، دسته‌بندی، تلفن، کد پستی، مختصات و تگ‌ها را می‌توانید تغییر دهید. برای جابه‌جایی به شهر دیگر با ما تماس بگیرید.",
+      manageNameFa: "نام کسب‌وکار (فارسی)", manageNameEn: "نام کسب‌وکار (English)", manageAddressFa: "آدرس (فارسی)", manageAddressEn: "آدرس (English)",
+      manageDescriptionFa: "توضیحات (فارسی)", manageDescriptionEn: "توضیحات (English)", managePhone: "شماره تماس", managePostal: "کد پستی ۱۰ رقمی",
+      manageLat: "عرض جغرافیایی (lat)", manageLng: "طول جغرافیایی (lng)", manageTags: "تگ‌ها (با کاما جدا کنید)", manageSave: "ذخیرهٔ تغییرات", manageSaving: "در حال ذخیره…",
+      manageSaved: "تغییرات ذخیره و منتشر شد.", manageUnchanged: "چیزی تغییر نکرده بود؛ تغییری ذخیره نشد.", manageViewUpdated: "مشاهدهٔ صفحهٔ کسب‌وکار",
+      manageDangerTitle: "حذف کسب‌وکار", manageDangerCopy: "با حذف، این کسب‌وکار از فهرست شهر، جست‌وجو و نقشه برداشته می‌شود. مدیر می‌تواند آن را از لاگ بازگرداند، اما لینک مدیریت شما دیگر کار نمی‌کند.",
+      manageDeleteConfirmLabel: "برای تأیید، کلمهٔ DELETE را بنویسید", manageDeleteButton: "حذف قطعی کسب‌وکار", manageDeleting: "در حال حذف…", manageDeletedTitle: "این کسب‌وکار حذف شد", manageDeletedNote: "ممکن است چند دقیقه طول بکشد تا از فهرست شهرها و جست‌وجو هم پاک شود.",
+      manageBackHome: "بازگشت به صفحهٔ اصلی",
+      manageRequestTitle: "درخواست ویرایش یا حذف", manageRequestCopy: "این کسب‌وکار لینک مدیریت ندارد چون اطلاعاتش از نقشهٔ OpenStreetMap آمده است. برای ویرایش یا حذف، ایمیل خود را وارد کنید تا کد تأیید ۶ رقمی برایتان ایمیل شود. با وارد کردن کد، تغییر مستقیم اعمال می‌شود و به مدیر سایت هم اطلاع داده می‌شود.",
+      manageVerifyTitle: "تأیید با ایمیل", manageEmailLabel: "نشانی ایمیل", manageSendCode: "ارسال کد تأیید", manageSendingCode: "در حال ارسال کد…",
+      manageCodeSent: "کد تأیید به {email} فرستاده شد. تا ۱۵ دقیقه معتبر است.", manageCodeLabel: "کد تأیید ۶ رقمی", manageNoteLabel: "توضیح برای مدیر (اختیاری)", manageEmailRequired: "برای ادامه، ایمیل و کد تأیید را وارد کنید.", manageRequestSubmit: "ثبت تغییرات با کد تأیید", manageRequestDeleteButton: "ثبت درخواست حذف", manageRequestWorking: "در حال ثبت…",
+      manageRequestDone: "تغییرات شما اعمال شد و به مدیر اطلاع داده شد.", manageRequestDeleteDone: "درخواست حذف شما اعمال شد و به مدیر اطلاع داده شد.", manageErrorPrefix: "ذخیره نشد: ",
+      manageClaimLink: "صاحب این کسب‌وکار هستید؟ ویرایش یا حذف آن"
+    }
+  };
+  Object.assign(translations.en, manageTranslations.en);
+  Object.assign(translations.fa, manageTranslations.fa);
+
   function getSavedLanguage() {
     const requested = new URLSearchParams(window.location.search).get("lang");
     if (requested === "fa" || requested === "en") return requested;

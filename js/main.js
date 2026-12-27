@@ -1083,7 +1083,8 @@
       '<aside class="contact-card"><h2>' + escapeHtml(I18N.t("shareBusiness")) + '</h2><p class="contact-item"><strong>' + escapeHtml(I18N.t("addressLabel")) + '</strong><br>' + escapeHtml(content.address) + '<br>' + escapeHtml(city) + '</p>' +
       '<p class="contact-item"><strong>' + escapeHtml(I18N.t("categoryCaption")) + '</strong><br>' + escapeHtml(categoryName) + '</p>' +
       (phone ? '<a class="button button-primary button-full" href="tel:' + escapeHtml(phone) + '">' + escapeHtml(I18N.t("callBusiness")) + '</a>' : '') +
-      '<a class="button button-outline button-full" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(content.address + ", " + city) + '">' + escapeHtml(I18N.t("directions")) + '</a></aside></div>';
+      '<a class="button button-outline button-full" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(content.address + ", " + city) + '">' + escapeHtml(I18N.t("directions")) + '</a>' +
+      '<a class="text-link detail-manage-link" href="manage.html?id=' + encodeURIComponent(business.id) + '">' + escapeHtml(I18N.t("manageClaimLink")) + '</a></aside></div>';
 
     SEO.setPage({
       title: content.name + " | " + categoryName + " | " + I18N.t("brand"),
