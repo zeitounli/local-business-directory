@@ -102,8 +102,7 @@
       manageRequestTitle: "Request an edit or removal", manageRequestCopy: "This listing has no management link because its details came from OpenStreetMap. To edit or remove it, enter your email and we'll send you a 6-digit code. Once you enter the code, the change is applied directly and the site admin is notified.",
       manageVerifyTitle: "Verify with email", manageEmailLabel: "Email address", manageSendCode: "Send verification code", manageSendingCode: "Sending code…",
       manageCodeSent: "We sent a verification code to {email}. It stays valid for 15 minutes.", manageCodeLabel: "6-digit verification code", manageNoteLabel: "Note for the admin (optional)", manageEmailRequired: "Enter your email and the verification code first.", manageRequestSubmit: "Apply changes with the code", manageRequestDeleteButton: "Submit removal request", manageRequestWorking: "Submitting…",
-      manageRequestDone: "Your changes were applied and the admin was notified.", manageRequestDeleteDone: "Your removal was applied and the admin was notified.", manageErrorPrefix: "Not saved: ",
-      manageClaimLink: "Are you the owner? Edit or remove this listing"
+      manageRequestDone: "Your changes were applied and the admin was notified.", manageRequestDeleteDone: "Your removal was applied and the admin was notified.", manageErrorPrefix: "Not saved: ", manageTimeoutError: "The server didn't respond in time. Check your connection and reload the page.", manageClaimLink: "Are you the owner? Edit or remove this listing"
     },
     fa: {
       manageTitle: "مدیریت کسب‌وکار", manageIntro: "از این صفحه می‌توانید اطلاعات کسب‌وکارتان را ویرایش کنید یا آن را از فهرست حذف کنید.",
@@ -123,8 +122,7 @@
       manageRequestTitle: "درخواست ویرایش یا حذف", manageRequestCopy: "این کسب‌وکار لینک مدیریت ندارد چون اطلاعاتش از نقشهٔ OpenStreetMap آمده است. برای ویرایش یا حذف، ایمیل خود را وارد کنید تا کد تأیید ۶ رقمی برایتان ایمیل شود. با وارد کردن کد، تغییر مستقیم اعمال می‌شود و به مدیر سایت هم اطلاع داده می‌شود.",
       manageVerifyTitle: "تأیید با ایمیل", manageEmailLabel: "نشانی ایمیل", manageSendCode: "ارسال کد تأیید", manageSendingCode: "در حال ارسال کد…",
       manageCodeSent: "کد تأیید به {email} فرستاده شد. تا ۱۵ دقیقه معتبر است.", manageCodeLabel: "کد تأیید ۶ رقمی", manageNoteLabel: "توضیح برای مدیر (اختیاری)", manageEmailRequired: "برای ادامه، ایمیل و کد تأیید را وارد کنید.", manageRequestSubmit: "ثبت تغییرات با کد تأیید", manageRequestDeleteButton: "ثبت درخواست حذف", manageRequestWorking: "در حال ثبت…",
-      manageRequestDone: "تغییرات شما اعمال شد و به مدیر اطلاع داده شد.", manageRequestDeleteDone: "درخواست حذف شما اعمال شد و به مدیر اطلاع داده شد.", manageErrorPrefix: "ذخیره نشد: ",
-      manageClaimLink: "صاحب این کسب‌وکار هستید؟ ویرایش یا حذف آن"
+      manageRequestDone: "تغییرات شما اعمال شد و به مدیر اطلاع داده شد.", manageRequestDeleteDone: "درخواست حذف شما اعمال شد و به مدیر اطلاع داده شد.", manageErrorPrefix: "ذخیره نشد: ", manageTimeoutError: "سرور به‌موقع پاسخ نداد. اتصال اینترنت را بررسی کنید و صفحه را دوباره باز کنید.", manageClaimLink: "صاحب این کسب‌وکار هستید؟ ویرایش یا حذف آن"
     }
   };
   Object.assign(translations.en, manageTranslations.en);

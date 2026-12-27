@@ -233,16 +233,39 @@
         return seen;
       }
 
+      var API_TIMEOUT_MS = 15000;
+
       function api(path, payload) {
-        return fetch(WORKER_URL + path, {
+        var controller = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, API_TIMEOUT_MS) : null;
+        var options = {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
-        }).then(function (res) {
+        };
+        if (controller) options.signal = controller.signal;
+        return fetch(WORKER_URL + path, options).then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
             return { res: res, data: data };
           });
+        }).then(function (result) {
+          if (timer) clearTimeout(timer);
+          return result;
+        }, function (error) {
+          if (timer) clearTimeout(timer);
+          throw error;
         });
+      }
+
+      function isTimeout(error) {
+        return Boolean(error) && (error.name === "AbortError" || error.name === "TimeoutError");
+      }
+
+      // Error descriptor for a failed request: timeout, network or server message.
+      function failureDesc(error, fallbackKey) {
+        if (isTimeout(error)) return { key: "manageTimeoutError", isError: true };
+        if (error && error.serverMessage) return { raw: error.serverMessage, isError: true };
+        return { key: fallbackKey || "manageNetworkError", isError: true };
       }
 
       // ---- messages (kept as descriptors so a language switch can repaint them) ----
@@ -506,8 +529,8 @@
             state.editStatus = { key: mode === "request" ? "manageRequestDone" : "manageSaved", isError: false };
           }
           paintMessages();
-        }).catch(function () {
-          state.editStatus = { key: "manageNetworkError", isError: true };
+        }).catch(function (error) {
+          state.editStatus = failureDesc(error);
           paintMessages();
         }).then(function () {
           setEditBusy(false);
@@ -562,8 +585,8 @@
           els.done.hidden = false;
           els.done_text.textContent = "«" + (r.data.name || "") + "»";
           window.scrollTo(0, 0);
-        }).catch(function () {
-          state.deleteStatus = { key: "manageNetworkError", isError: true };
+        }).catch(function (error) {
+          state.deleteStatus = failureDesc(error);
           paintMessages();
         }).then(function () {
           setDeleteBusy(false);
@@ -598,9 +621,9 @@
           else state.deleteSend = { key: "manageCodeSent", vars: { email: email }, isError: false };
           paintMessages();
           codeInput.focus();
-        }).catch(function () {
-          if (isEdit) state.editSend = { key: "manageNetworkError", isError: true };
-          else state.deleteSend = { key: "manageNetworkError", isError: true };
+        }).catch(function (error) {
+          if (isEdit) state.editSend = failureDesc(error);
+          else state.deleteSend = failureDesc(error);
           paintMessages();
         }).then(function () {
           button.disabled = false;
@@ -633,20 +656,30 @@
         var payload = mode === "owner" ? { id: businessId, token: token } : { id: businessId };
         api(path, payload).then(function (r) {
           if (!r.res.ok || !r.data.ok) {
-            showError({ raw: r.data.error || T("manageLoadError") });
+            var desc = { raw: r.data.error || T("manageLoadError") };
+            if (r.res.status === 0 || r.res.status >= 500) desc.isError = true;
+            showError(desc);
             return;
           }
           state.business = r.data.business;
           showView();
-        }).catch(function () {
-          showError({ key: "manageNetworkError" });
+        }).catch(function (error) {
+          showError(failureDesc(error));
         });
       }
 
       function init() {
         lang = window.I18N ? window.I18N.getLanguage() : "fa";
+        // Page-level blocks (ids in the markup are prefixed with "manage-").
+        els.loading = $("manage-loading");
+        els.error = $("manage-error");
+        els.error_text = $("manage-error-text");
+        els.view = $("manage-view");
+        els.badge = $("manage-badge");
+        els.summary = $("manage-summary");
+        els.done = $("manage-done");
+        els.done_text = $("manage-done-text");
         [
-          "loading", "view", "error", "error_text", "badge", "summary", "done", "done_text",
           "edit-form", "edit-status", "edit-submit", "edit-view-link", "edit-verify",
           "edit-email", "edit-send-code", "edit-send-status", "edit-code", "edit-note",
           "delete-form", "delete-status", "delete-submit", "delete-verify", "delete-owner",
@@ -656,8 +689,17 @@
         ].forEach(function (id) {
           els[id.replace(/-/g, "_")] = $(id);
         });
-        els.edit_form = els.edit_form || $("edit-form");
-        els.delete_form = els.delete_form || $("delete-form");
+        // If any element is missing the page must still say something useful instead of spinning forever.
+        var missing = Object.keys(els).filter(function (key) { return !els[key]; });
+        if (missing.length) {
+          var loadingEl = $("manage-loading");
+          if (loadingEl) loadingEl.hidden = true;
+          var errorBox = $("manage-error");
+          var errorText = $("manage-error-text");
+          if (errorText) errorText.textContent = T("manageLoadError");
+          if (errorBox) errorBox.hidden = false;
+          return;
+        }
 
         els.edit_form.addEventListener("submit", onSubmitEdit);
         els.delete_form.addEventListener("submit", onSubmitDelete);
