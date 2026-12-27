@@ -682,7 +682,9 @@
         if (found) code = found.code;
       }
       const explicitAll = params.get("province") === "all";
-      if (!explicitAll && !manifest.provinces.some(function (province) { return province.code === code; })) {
+      if (explicitAll) {
+        code = "";
+      } else if (!manifest.provinces.some(function (province) { return province.code === code; })) {
         code = manifest.provinces.length ? manifest.provinces[0].code : "";
       }
       populateProvinceFilter(manifest, code);

@@ -30,7 +30,9 @@ ALLOWED_CATEGORIES = {
     "Restaurant", "School", "Shoe Store", "Sports Equipment", "Stationery", "Supermarket",
     "Swimming Pool", "Tailor", "Tire Shop", "Toy Store", "Travel Agency", "Veterinary",
 }
-PROVINCE_ID_PATTERN = re.compile(r"^ir-\d\d-[a-z0-9-]*-(?:node|way|relation)-\d+$")
+# OSM-derived records end in the OSM element id; records added by hand through the
+# submission review flow use ir-XX-manual-<slug> instead.
+PROVINCE_ID_PATTERN = re.compile(r"^ir-\d\d-(?:manual-[a-z0-9]+(?:-[a-z0-9]+)*|[a-z0-9-]*-(?:node|way|relation)-\d+)$")
 errors = []
 
 
