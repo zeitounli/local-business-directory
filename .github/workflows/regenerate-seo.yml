@@ -1,5 +1,10 @@
 name: Regenerate SEO pages
 
+# Rebuilds the generated pages, search index, sitemap and feeds after data
+# changes (including direct website submissions committed by the Worker, which
+# dispatch this workflow explicitly because GITHUB_TOKEN commits do not fire
+# `push` workflows). Validates before committing and asks Pages for a build.
+
 on:
   push:
     branches: [main]
@@ -7,10 +12,20 @@ on:
       - 'data/businesses.json'
       - 'data/provinces/**'
       - 'data/search-index.json'
+      - 'scripts/generate-seo-pages.js'
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
+  pages: write
+
+# Never run two regenerations at once: a second one could commit a half-stale
+# index on top of the first. Queue them instead of cancelling, so every new
+# record's run finishes.
+concurrency:
+  group: regenerate-seo
+  cancel-in-progress: false
 
 jobs:
   regenerate:
@@ -26,17 +41,67 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
       - name: Run SEO generator
         run: node scripts/generate-seo-pages.js
 
+      - name: Validate site
+        run: python3 scripts/validate-site.py
+
+      - name: Verify generated pages are up to date
+        run: node scripts/generate-seo-pages.js --check
+
       - name: Commit changes if any
+        id: commit
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "No changes to commit."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git add -A
           git commit -m "chore: regenerate SEO pages after data update [skip ci]"
-          git push
+          # Another workflow (OSM fetch, a second submission) may have pushed
+          # while we were generating. Rebase, regenerate for the newer data, and
+          # retry the push a few times instead of failing on a non-fast-forward.
+          for attempt in 1 2 3; do
+            if git push; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); rebasing on origin/main and regenerating."
+            git pull --rebase origin main
+            node scripts/generate-seo-pages.js
+            if [ -n "$(git status --porcelain)" ]; then
+              git add -A
+              git commit -m "chore: regenerate SEO pages after rebase [skip ci]"
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push regenerated pages after 3 attempts."
+          exit 1
+
+      # Commits made with GITHUB_TOKEN do not trigger other workflows or
+      # necessarily refresh Pages, so request the Pages build and the IndexNow
+      # submission explicitly after a real change.
+      - name: Refresh Pages and submit sitemap to IndexNow
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "Pages build requested."
+          else
+            echo "::warning::Could not request a Pages build; Pages may update on the next push."
+          fi
+          if gh workflow run indexnow.yml --ref main; then
+            echo "IndexNow submission requested."
+          else
+            echo "::warning::Could not dispatch the IndexNow workflow."
+          fi

@@ -3,6 +3,10 @@ name: Validate site
 on:
   push:
     branches: [main]
+    # Data-only commits are regenerated and fully validated by
+    # regenerate-seo.yml, so this workflow skips them to avoid duplicate runs.
+    paths-ignore:
+      - 'data/provinces/**'
   pull_request:
   workflow_dispatch:
 

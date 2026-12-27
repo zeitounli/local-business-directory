@@ -21,3 +21,11 @@ CONTACT_REPO = "zeitounli/lbd-contact-messages"
 # and Secrets). Without the key, messages are only stored in the private mailbox.
 CONTACT_TO_EMAIL = "zeitounli@gmail.com"
 CONTACT_FROM_EMAIL = "onboarding@resend.dev"
+# Public submissions through POST /api/businesses/submit are published directly:
+# the Worker validates them and commits the new record to data/provinces/<code>.json
+# + data/provinces/index.json with GITHUB_TOKEN (which therefore needs Contents: Read
+# and write on zeitounli/local-business-directory). GITHUB_TOKEN should also carry
+# Actions: Read and write so the Worker can dispatch regenerate-seo.yml right after
+# the commit; without it the site catches up on the workflow's next scheduled run.
+# Per-IP submissions allowed per 10 minutes (default 3):
+SUBMIT_RATE_LIMIT = "3"

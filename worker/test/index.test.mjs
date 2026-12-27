@@ -1076,31 +1076,3 @@ test("rejects out-of-range coordinates and malformed postal codes before touchin
     globalThis.fetch = originalFetch;
   }
 });
-
-test("pending submissions keep validated lat, lng and postal_code", async () => {
-  const originalFetch = globalThis.fetch;
-  let saved;
-  globalThis.fetch = async (_url, options = {}) => {
-    if (options.method === "PUT") {
-      saved = decodePutBody(options).records.at(-1);
-      return new Response(JSON.stringify({ content: { sha: "pending-sha" } }), { status: 201 });
-    }
-    return new Response(JSON.stringify({ message: "Not Found" }), { status: 404 });
-  };
-  try {
-    const response = await worker.fetch(request("/api/businesses/submit", {
-      method: "POST",
-      token: null,
-      payload: validPayload({ id: undefined, lat: 29.5918, lng: 52.5837, postal_code: "7146713711" })
-    }), env);
-    assert.equal(response.status, 201);
-    const body = await response.json();
-    assert.match(body.id, /^pending-/);
-    assert.equal(saved.id, body.id);
-    assert.equal(saved.lat, 29.5918);
-    assert.equal(saved.lng, 52.5837);
-    assert.equal(saved.postal_code, "7146713711");
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
-});

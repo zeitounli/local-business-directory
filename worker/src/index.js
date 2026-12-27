@@ -319,52 +319,1009 @@ async function addBusiness(request, env) {
   return jsonResponse({ error: "The directory changed while saving. Please retry." }, 409);
 }
 
-async function submitBusiness(request, env) {
-  if (!env.GITHUB_TOKEN) return jsonResponse({ error: "Business submissions are not configured." }, 503);
-  const input = await readJson(request);
-  let business;
+// ---- Direct publishing of website submissions -------------------------------
+// A submission from advertise.html is validated, sanitized and appended straight
+// to the matching data/provinces/IR-XX.json part (plus data/provinces/index.json)
+// in ONE atomic Git Data API commit on the default branch, so the new business
+// shows up in the city/province lists, search and map without manual approval.
+// The worker also asks GitHub to run the "Regenerate SEO pages" workflow
+// (search index, city pages, sitemap, Pages build), because commits made with
+// GITHUB_TOKEN never trigger push workflows on their own.
+const PROVINCES_DIR = "data/provinces";
+const PROVINCES_INDEX_PATH = "data/provinces/index.json";
+const SUBMISSIONS_LOG_PATH = "business-submissions-log.json";
+const REGENERATE_WORKFLOW = "regenerate-seo.yml";
+const SITE_PUBLIC_URL = "https://zeitounli.github.io/local-business-directory";
+
+const SUBMIT_RATE_WINDOW_MS = 10 * 60 * 1000;
+const SUBMIT_DEFAULT_RATE_LIMIT = 3;
+const SUBMIT_MAX_ATTEMPTS = 3;
+const SUBMIT_LIMITS = {
+  name: 120, address: 300, description: 1500, phone: 40, city: 60, tag: 40, tags: 8
+};
+// Rough bounding box of Iran; a submitted pin outside of it is rejected.
+const IRAN_BOUNDS = { minLat: 25, maxLat: 40, minLng: 43.5, maxLng: 63.5 };
+const LATIN_CITY_PATTERN = /^[A-Za-z][A-Za-z\s.'’-]{1,60}$/;
+const UNSAFE_TEXT_PATTERN = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+const submitRateBuckets = new Map();
+
+const ALLOWED_CATEGORIES = new Set([
+  "Auto Parts", "Auto Repair", "Bakery", "Banking",
+  "Barbershop", "Bookstore", "Butcher", "Café",
+  "Car Dealership", "Cinema", "Clothing", "Cosmetics",
+  "Dentist", "Doctor", "Dry Cleaner", "Electronics",
+  "Flower Shop", "Fruits & Vegetables", "Furniture", "Gas Station",
+  "Grocery Store", "Gym", "Hospital", "Hotel",
+  "Jewelry", "Laundry", "Mobile Shop", "Optical Store",
+  "Pharmacy", "Photography", "Printing", "Real Estate",
+  "Restaurant", "School", "Shoe Store", "Sports Equipment",
+  "Stationery", "Supermarket", "Swimming Pool", "Tailor",
+  "Tire Shop", "Toy Store", "Travel Agency", "Veterinary",
+]);
+
+// Persian label shown by the site for every canonical category (matches js/i18n.js).
+const CATEGORY_FA = {
+  "Auto Parts": "لوازم یدکی خودرو",
+  "Auto Repair": "تعمیرگاه خودرو",
+  "Bakery": "نانوایی",
+  "Banking": "خدمات بانکی",
+  "Barbershop": "آرایشگاه",
+  "Bookstore": "کتاب‌فروشی",
+  "Butcher": "قصابی",
+  "Café": "کافه",
+  "Car Dealership": "نمایشگاه خودرو",
+  "Cinema": "سینما",
+  "Clothing": "پوشاک",
+  "Cosmetics": "آرایشی‌بهداشتی",
+  "Dentist": "دندان‌پزشک",
+  "Doctor": "پزشک",
+  "Dry Cleaner": "خشک‌شویی",
+  "Electronics": "لوازم برقی",
+  "Flower Shop": "گل‌فروشی",
+  "Fruits & Vegetables": "میوه و سبزی‌فروشی",
+  "Furniture": "مبلمان",
+  "Gas Station": "پمپ بنزین",
+  "Grocery Store": "خواربارفروشی",
+  "Gym": "باشگاه بدنسازی",
+  "Hospital": "بیمارستان",
+  "Hotel": "هتل",
+  "Jewelry": "طلافروشی",
+  "Laundry": "لباس‌شویی",
+  "Mobile Shop": "فروشگاه موبایل",
+  "Optical Store": "عینک‌فروشی",
+  "Pharmacy": "داروخانه",
+  "Photography": "آتلیه عکاسی",
+  "Printing": "چاپخانه",
+  "Real Estate": "مشاور املاک",
+  "Restaurant": "رستوران",
+  "School": "مدرسه",
+  "Shoe Store": "فروشگاه کفش",
+  "Sports Equipment": "لوازم ورزشی",
+  "Stationery": "لوازم‌التحریر",
+  "Supermarket": "سوپرمارکت",
+  "Swimming Pool": "استخر",
+  "Tailor": "خیاطی",
+  "Tire Shop": "لاستیک‌فروشی",
+  "Toy Store": "اسباب‌بازی‌فروشی",
+  "Travel Agency": "آژانس مسافرتی",
+  "Veterinary": "دامپزشکی",
+};
+
+// Legacy form values (the old 160-option list) mapped onto the canonical 44 categories.
+const CATEGORY_ALIASES = {
+  "Fast Food": "Restaurant",
+  "Coffee Shop": "Café",
+  "Tea House": "Café",
+  "Juice & Ice Cream": "Café",
+  "Pastry Shop": "Bakery",
+  "Kebab House": "Restaurant",
+  "Pizza Shop": "Restaurant",
+  "Sandwich Shop": "Restaurant",
+  "Rice Store": "Grocery Store",
+  "Poultry & Fish": "Butcher",
+  "Dairy Shop": "Grocery Store",
+  "Herbal Shop": "Pharmacy",
+  "Spice Shop": "Grocery Store",
+  "Nuts & Dried Fruits": "Grocery Store",
+  "Beverage Store": "Grocery Store",
+  "Bag Store": "Clothing",
+  "Sportswear": "Clothing",
+  "Bridal Shop": "Clothing",
+  "Fabric Store": "Clothing",
+  "Watch Shop": "Jewelry",
+  "Perfume Shop": "Cosmetics",
+  "Home Appliances": "Electronics",
+  "Kitchenware": "Furniture",
+  "Carpet Store": "Furniture",
+  "Curtains": "Furniture",
+  "Computer Store": "Electronics",
+  "Gift Shop": "Stationery",
+  "Bicycle Shop": "Sports Equipment",
+  "Beauty Salon": "Barbershop",
+  "Tattoo Studio": "Barbershop",
+  "Massage": "Barbershop",
+  "Bathhouse / Spa": "Gym",
+  "Motorcycle Repair": "Auto Repair",
+  "Appliance Repair": "Electronics",
+  "Phone Repair": "Mobile Shop",
+  "Computer Repair": "Electronics",
+  "Watch Repair": "Jewelry",
+  "Locksmith": "Auto Repair",
+  "Shoe Repair": "Tailor",
+  "Typing & Translation": "Printing",
+  "Accounting": "Banking",
+  "Lawyer": "Real Estate",
+  "Engineering": "Real Estate",
+  "Insurance": "Banking",
+  "Exchange": "Banking",
+  "Postal": "Banking",
+  "Home Cleaning": "Laundry",
+  "Cardiologist": "Doctor",
+  "Pediatrician": "Doctor",
+  "Dermatologist": "Doctor",
+  "Gynecologist": "Doctor",
+  "Ophthalmologist": "Doctor",
+  "Physiotherapy": "Doctor",
+  "Laboratory": "Hospital",
+  "Radiology": "Hospital",
+  "Sonography": "Hospital",
+  "Clinic": "Hospital",
+  "Psychology": "Doctor",
+  "Family Counseling": "Doctor",
+  "Traditional Medicine": "Doctor",
+  "Midwifery": "Doctor",
+  "Kindergarten": "School",
+  "Language School": "School",
+  "Driving School": "School",
+  "Music School": "School",
+  "Art School": "School",
+  "Computer School": "School",
+  "Test Prep": "School",
+  "Vocational School": "School",
+  "Private Tutor": "School",
+  "Educational Consulting": "School",
+  "Sports Club": "Gym",
+  "Football Field": "Gym",
+  "Sports Hall": "Gym",
+  "Martial Arts": "Gym",
+  "Yoga Studio": "Gym",
+  "Pilates Studio": "Gym",
+  "Amusement Park": "Cinema",
+  "Playground": "Cinema",
+  "Theater": "Cinema",
+  "Museum": "Cinema",
+  "Art Gallery": "Cinema",
+  "Car Wash": "Auto Repair",
+  "Parking": "Auto Repair",
+  "Taxi Service": "Travel Agency",
+  "Car Rental": "Travel Agency",
+  "Motorcycle Shop": "Car Dealership",
+  "Moving Company": "Travel Agency",
+  "Hotel Apartment": "Hotel",
+  "Guest House": "Hotel",
+  "Inn": "Hotel",
+  "Eco-lodge": "Hotel",
+  "Tour Operator": "Travel Agency",
+  "Company Office": "Real Estate",
+  "Technical Office": "Real Estate",
+  "Architecture Office": "Real Estate",
+  "Engineering Office": "Real Estate",
+  "Accounting Office": "Banking",
+  "Law Office": "Real Estate",
+  "Insurance Office": "Banking",
+  "Employment Agency": "Real Estate",
+  "Printing House": "Printing",
+  "Publisher": "Printing",
+  "News Agency": "Printing",
+  "Workshop": "Tailor",
+  "Wood Workshop": "Tailor",
+  "Metal Workshop": "Tailor",
+  "Sewing Workshop": "Tailor",
+  "Shoe Workshop": "Tailor",
+  "Gold Workshop": "Jewelry",
+  "Pottery Workshop": "Furniture",
+  "Glass Workshop": "Tailor",
+  "Electrical Workshop": "Auto Repair",
+  "Plumbing Workshop": "Auto Repair",
+  "Welding Workshop": "Auto Repair",
+  "Printing Workshop": "Printing",
+  "Carpet Weaving": "Tailor",
+};
+
+// Old Persian option labels (legacy cached pages) mapped onto the canonical categories.
+const CATEGORY_FA_ALIASES = {
+  "رستوران": "Restaurant",
+  "فست فود": "Restaurant",
+  "کافه": "Café",
+  "قهوه فروشی": "Café",
+  "چای خانه": "Café",
+  "آبمیوه و بستنی": "Café",
+  "قنادی": "Bakery",
+  "نانوایی": "Bakery",
+  "کبابی": "Restaurant",
+  "پیتزا فروشی": "Restaurant",
+  "ساندویچ فروشی": "Restaurant",
+  "برنج فروشی": "Grocery Store",
+  "خواربار فروشی": "Grocery Store",
+  "سوپرمارکت": "Supermarket",
+  "میوه و سبزی فروشی": "Fruits & Vegetables",
+  "قصابی": "Butcher",
+  "مرغ و ماهی فروشی": "Butcher",
+  "لبنیات فروشی": "Grocery Store",
+  "عطاری": "Pharmacy",
+  "ادویه فروشی": "Grocery Store",
+  "خشکبار فروشی": "Grocery Store",
+  "نوشیدنی فروشی": "Grocery Store",
+  "پوشاک": "Clothing",
+  "کفش فروشی": "Shoe Store",
+  "کیف فروشی": "Clothing",
+  "پوشاک ورزشی": "Clothing",
+  "لباس عروس": "Clothing",
+  "پارچه فروشی": "Clothing",
+  "خیاطی": "Tailor",
+  "طلا و جواهر": "Jewelry",
+  "ساعت فروشی": "Jewelry",
+  "عینک فروشی": "Optical Store",
+  "لوازم آرایشی و بهداشتی": "Cosmetics",
+  "عطر و ادکلن": "Cosmetics",
+  "لوازم خانگی": "Electronics",
+  "لوازم آشپزخانه": "Furniture",
+  "مبلمان و دکوراسیون": "Furniture",
+  "فرش و موکت": "Furniture",
+  "پرده و پارچه": "Furniture",
+  "لوازم برقی": "Electronics",
+  "موبایل فروشی": "Mobile Shop",
+  "کامپیوتر و لپ تاپ": "Electronics",
+  "کتاب فروشی": "Bookstore",
+  "لوازم التحریر": "Stationery",
+  "اسباب بازی": "Toy Store",
+  "گل فروشی": "Flower Shop",
+  "هدیه فروشی": "Stationery",
+  "لوازم ورزشی": "Sports Equipment",
+  "دوچرخه فروشی": "Sports Equipment",
+  "آرایشگاه مردانه": "Barbershop",
+  "سالن زیبایی": "Barbershop",
+  "خالکوبی": "Barbershop",
+  "ماساژ": "Barbershop",
+  "حمام و سونا": "Gym",
+  "خشکشویی": "Dry Cleaner",
+  "لباسشویی": "Laundry",
+  "تعمیرگاه خودرو": "Auto Repair",
+  "تعمیرگاه موتورسیکلت": "Auto Repair",
+  "لوازم یدکی خودرو": "Auto Parts",
+  "لاستیک فروشی": "Tire Shop",
+  "تعمیر لوازم خانگی": "Electronics",
+  "تعمیر موبایل": "Mobile Shop",
+  "تعمیر کامپیوتر": "Electronics",
+  "تعمیر ساعت": "Jewelry",
+  "کلید سازی": "Auto Repair",
+  "تعمیر کفش": "Tailor",
+  "عکاسی": "Photography",
+  "چاپ و تبلیغات": "Printing",
+  "تایپ و ترجمه": "Printing",
+  "حسابداری": "Banking",
+  "وکالت": "Real Estate",
+  "مهندسی و معماری": "Real Estate",
+  "مشاور املاک": "Real Estate",
+  "بیمه": "Banking",
+  "صرافی": "Banking",
+  "خدمات بانکی": "Banking",
+  "خدمات پستی": "Banking",
+  "نظافت منزل": "Laundry",
+  "داروخانه": "Pharmacy",
+  "پزشک عمومی": "Doctor",
+  "دندانپزشکی": "Dentist",
+  "متخصص قلب": "Doctor",
+  "متخصص اطفال": "Doctor",
+  "متخصص پوست": "Doctor",
+  "متخصص زنان": "Doctor",
+  "متخصص چشم": "Doctor",
+  "فیزیوتراپی": "Doctor",
+  "آزمایشگاه": "Hospital",
+  "رادیولوژی": "Hospital",
+  "سونوگرافی": "Hospital",
+  "کلینیک": "Hospital",
+  "بیمارستان": "Hospital",
+  "دامپزشکی": "Veterinary",
+  "روانشناسی": "Doctor",
+  "مشاوره خانواده": "Doctor",
+  "طب سنتی": "Doctor",
+  "مامایی": "Doctor",
+  "مهدکودک": "School",
+  "دبستان / دبیرستان": "School",
+  "آموزشگاه زبان": "School",
+  "آموزشگاه رانندگی": "School",
+  "آموزشگاه موسیقی": "School",
+  "آموزشگاه هنر": "School",
+  "آموزشگاه کامپیوتر": "School",
+  "آموزشگاه کنکور": "School",
+  "آموزشگاه فنی وحرفه ای": "School",
+  "مربی خصوصی": "School",
+  "مشاوره تحصیلی": "School",
+  "باشگاه بدنسازی": "Gym",
+  "استخر": "Swimming Pool",
+  "باشگاه ورزشی": "Gym",
+  "زمین فوتبال": "Gym",
+  "سالن ورزشی": "Gym",
+  "باشگاه رزمی": "Gym",
+  "باشگاه یوگا": "Gym",
+  "باشگاه پیلاتس": "Gym",
+  "شهربازی": "Cinema",
+  "پارک بازی": "Cinema",
+  "سینما": "Cinema",
+  "تئاتر": "Cinema",
+  "موزه": "Cinema",
+  "گالری هنری": "Cinema",
+  "نمایشگاه خودرو": "Car Dealership",
+  "کارواش": "Auto Repair",
+  "پارکینگ": "Auto Repair",
+  "تاکسی سرویس": "Travel Agency",
+  "اجاره خودرو": "Travel Agency",
+  "موتورسیکلت فروشی": "Car Dealership",
+  "باربری": "Travel Agency",
+  "هتل": "Hotel",
+  "هتل آپارتمان": "Hotel",
+  "مهمان پذیر": "Hotel",
+  "مسافرخانه": "Hotel",
+  "اقامتگاه بوم گردی": "Hotel",
+  "آژانس مسافرتی": "Travel Agency",
+  "تور گردشگری": "Travel Agency",
+  "دفتر شرکت": "Real Estate",
+  "دفتر فنی": "Real Estate",
+  "دفتر معماری": "Real Estate",
+  "دفتر مهندسی": "Real Estate",
+  "دفتر حسابداری": "Banking",
+  "دفتر وکالت": "Real Estate",
+  "دفتر بیمه": "Banking",
+  "دفتر استخدام": "Real Estate",
+  "چاپخانه": "Printing",
+  "انتشارات": "Printing",
+  "خبرگزاری": "Printing",
+  "کارگاه تولیدی": "Tailor",
+  "کارگاه چوب": "Tailor",
+  "کارگاه فلز": "Tailor",
+  "کارگاه خیاطی": "Tailor",
+  "کارگاه کفش": "Tailor",
+  "کارگاه طلا": "Jewelry",
+  "کارگاه سفال": "Furniture",
+  "کارگاه شیشه": "Tailor",
+  "کارگاه برق": "Auto Repair",
+  "کارگاه لوله کشی": "Auto Repair",
+  "کارگاه جوشکاری": "Auto Repair",
+  "کارگاه چاپ": "Printing",
+  "کارگاه قالی بافی": "Tailor",
+  "آرایشگاه": "Barbershop",
+  "کتاب‌فروشی": "Bookstore",
+  "آرایشی‌بهداشتی": "Cosmetics",
+  "دندان‌پزشک": "Dentist",
+  "پزشک": "Doctor",
+  "خشک‌شویی": "Dry Cleaner",
+  "گل‌فروشی": "Flower Shop",
+  "میوه و سبزی‌فروشی": "Fruits & Vegetables",
+  "مبلمان": "Furniture",
+  "پمپ بنزین": "Gas Station",
+  "خواربارفروشی": "Grocery Store",
+  "طلافروشی": "Jewelry",
+  "لباس‌شویی": "Laundry",
+  "فروشگاه موبایل": "Mobile Shop",
+  "عینک‌فروشی": "Optical Store",
+  "آتلیه عکاسی": "Photography",
+  "مدرسه": "School",
+  "فروشگاه کفش": "Shoe Store",
+  "لوازم‌التحریر": "Stationery",
+  "لاستیک‌فروشی": "Tire Shop",
+  "اسباب‌بازی‌فروشی": "Toy Store",
+};
+
+
+class PublicSubmitError extends Error {
+  constructor(field, message, status = 400, extra = {}) {
+    super(message);
+    this.field = field;
+    this.status = status;
+    this.extra = extra;
+  }
+}
+
+function submitRateLimit(env) {
+  const value = Number(env.SUBMIT_RATE_LIMIT);
+  return Number.isFinite(value) && value > 0 ? Math.floor(value) : SUBMIT_DEFAULT_RATE_LIMIT;
+}
+
+// Best-effort per-isolate throttle keyed by Cloudflare's client IP header.
+function submitRateLimited(request, env) {
+  const limit = submitRateLimit(env);
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const now = Date.now();
+  const bucket = submitRateBuckets.get(ip);
+  if (!bucket || now - bucket.start >= SUBMIT_RATE_WINDOW_MS) {
+    submitRateBuckets.set(ip, { start: now, count: 1 });
+    if (submitRateBuckets.size > 5000) {
+      for (const [key, entry] of submitRateBuckets) {
+        if (now - entry.start >= SUBMIT_RATE_WINDOW_MS) submitRateBuckets.delete(key);
+      }
+    }
+    return false;
+  }
+  if (bucket.count >= limit) return true;
+  bucket.count += 1;
+  return false;
+}
+
+function normalizeDigitsText(value) {
+  return String(value ?? "")
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+}
+
+// Strips control characters and bidi overrides, collapses whitespace.
+function cleanUserText(value) {
+  return String(value ?? "").replace(UNSAFE_TEXT_PATTERN, " ").replace(/\s+/g, " ").trim();
+}
+
+// Comparison key for business names in Persian or English: unifies Arabic/Persian
+// letter variants and ZWNJ, drops punctuation and case.
+function nameKey(value) {
+  return cleanUserText(value)
+    .replace(/[يىئ]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[ۀة]/g, "ه")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ؤ/g, "و")
+    .replace(/[\u200c\u200d\u0640]/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .toLowerCase();
+}
+
+// Same as nameKey but also ignores word spacing, for city names such as
+// "Bandar-e Abbas" / "Bandar Abbas" or "گنبد کاووس" / "گنبدکاووس".
+function looseCityKey(value) {
+  return nameKey(value).replace(/ /g, "");
+}
+
+function canonicalPersianCity(value) {
+  return cleanUserText(value).replace(/[يى]/g, "ی").replace(/ك/g, "ک");
+}
+
+function phoneTailDigits(value) {
+  const digits = normalizeDigitsText(value).replace(/\D/g, "");
+  return digits.length >= 10 ? digits.slice(-10) : "";
+}
+
+function randomSuffix() {
+  const bytes = new Uint8Array(3);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function resolveCategory(raw) {
+  const value = cleanUserText(raw);
+  if (!value) return null;
+  if (ALLOWED_CATEGORIES.has(value)) return value;
+  if (CATEGORY_ALIASES[value]) return CATEGORY_ALIASES[value];
+  const lower = value.toLowerCase();
+  for (const category of ALLOWED_CATEGORIES) {
+    if (category.toLowerCase() === lower) return category;
+  }
+  const faLabel = value.replace(/\u200c/g, " ").replace(/\s+/g, " ");
+  if (CATEGORY_FA_ALIASES[value]) return CATEGORY_FA_ALIASES[value];
+  if (CATEGORY_FA_ALIASES[faLabel]) return CATEGORY_FA_ALIASES[faLabel];
+  return null;
+}
+
+// Validates and sanitizes the public form payload. Throws PublicSubmitError with
+// a user-facing Persian message; never touches GitHub.
+function preparePublicSubmission(input) {
+  const fail = (field, message) => { throw new PublicSubmitError(field, message); };
+  const str = (value) => (typeof value === "string" ? value : "");
+  const fa = input.fa && typeof input.fa === "object" && !Array.isArray(input.fa) ? input.fa : {};
+  const en = input.en && typeof input.en === "object" && !Array.isArray(input.en) ? input.en : {};
+  const blankish = (value) => !value || /^[-—–_.,،\s]+$/.test(value);
+
+  const category = resolveCategory(str(en.category)) || resolveCategory(str(fa.category));
+  if (!category) {
+    fail("category", "دسته‌بندی انتخابی معتبر نیست؛ یکی از دسته‌های فهرست را انتخاب کنید.");
+  }
+
+  const province = cleanUserText(str(input.province));
+  if (!province) fail("province", "استان را انتخاب کنید.");
+
+  const cityInput = typeof input.city === "string"
+    ? { fa: input.city, en: input.city }
+    : (input.city && typeof input.city === "object" && !Array.isArray(input.city) ? input.city : {});
+  const cityFa = canonicalPersianCity(str(cityInput.fa));
+  if (!cityFa || cityFa.length > SUBMIT_LIMITS.city || !PERSIAN_CITY_PATTERN.test(cityFa)) {
+    fail("city_fa", "شهر را به فارسی انتخاب کنید.");
+  }
+  const cityEn = cleanUserText(str(cityInput.en));
+  if (!cityEn || !LATIN_CITY_PATTERN.test(cityEn)) {
+    fail("city_en", "نام انگلیسی شهر را با حروف انگلیسی وارد کنید (مثلاً Gonbad-e Qabus).");
+  }
+
+  const nameFa = cleanUserText(str(fa.name)) || CATEGORY_FA[category];
+  const nameEn = cleanUserText(str(en.name)) || category;
+  if (nameFa.length < 2 || nameFa.length > SUBMIT_LIMITS.name) {
+    fail("name_fa", `نام فارسی کسب‌وکار باید بین ۲ تا ${SUBMIT_LIMITS.name} نویسه باشد.`);
+  }
+  if (nameEn.length < 2 || nameEn.length > SUBMIT_LIMITS.name) {
+    fail("name_en", `نام انگلیسی کسب‌وکار باید بین ۲ تا ${SUBMIT_LIMITS.name} نویسه باشد.`);
+  }
+
+  let addressFa = cleanUserText(str(fa.address));
+  let addressEn = cleanUserText(str(en.address));
+  if (blankish(addressFa)) addressFa = cityFa;
+  if (blankish(addressEn)) addressEn = cityEn;
+  if (addressFa.length > SUBMIT_LIMITS.address) {
+    fail("address_fa", `آدرس فارسی طولانی است (حداکثر ${SUBMIT_LIMITS.address} نویسه).`);
+  }
+  if (addressEn.length > SUBMIT_LIMITS.address) {
+    fail("address_en", `آدرس انگلیسی طولانی است (حداکثر ${SUBMIT_LIMITS.address} نویسه).`);
+  }
+
+  let descriptionFa = cleanUserText(str(fa.description));
+  let descriptionEn = cleanUserText(str(en.description));
+  if (!descriptionFa) {
+    descriptionFa = `${nameFa} در ${cityFa}${addressFa !== cityFa ? `، ${addressFa}` : ""}.`;
+  }
+  if (!descriptionEn) {
+    descriptionEn = `${nameEn} in ${cityEn}${addressEn !== cityEn ? `, ${addressEn}` : ""}.`;
+  }
+  if (descriptionFa.length > SUBMIT_LIMITS.description) {
+    fail("description_fa", `توضیحات فارسی طولانی است (حداکثر ${SUBMIT_LIMITS.description} نویسه).`);
+  }
+  if (descriptionEn.length > SUBMIT_LIMITS.description) {
+    fail("description_en", `توضیحات انگلیسی طولانی است (حداکثر ${SUBMIT_LIMITS.description} نویسه).`);
+  }
+
+  let phone = normalizeDigitsText(cleanUserText(str(input.phone)));
+  if (phone) {
+    if (phone.length > SUBMIT_LIMITS.phone || !/^\+?[0-9][0-9\s\-()]{6,29}$/.test(phone)) {
+      fail("phone", "شماره تماس معتبر نیست؛ مثلاً ۰۹۳۷۰۹۰۶۹۴۲.");
+    }
+    phone = phone.replace(/[()]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  let postalCode;
   try {
-    business = normalizeBusiness(input);
+    postalCode = normalizePostalCode(typeof input.postal_code === "number" ? String(input.postal_code) : input.postal_code);
   } catch (error) {
-    return jsonResponse({ error: error.message }, 400);
+    fail("postal_code", "کد پستی باید دقیقاً ۱۰ رقم باشد.");
   }
-  business.id = `pending-${crypto.randomUUID()}`;
-  business.rating = business.rating || 0;
-  business.submittedAt = new Date().toISOString();
 
-  const { repo, branch } = githubConfig(env);
-  const url = `https://api.github.com/repos/${repo}/contents/${PENDING_PATH}?ref=${encodeURIComponent(branch)}`;
-  let current = [];
-  let sha = null;
-  const res = await fetch(url, { headers: githubHeaders(env) });
-  if (res.ok) {
-    const file = await res.json();
-    sha = file.sha;
-    try {
-      const binary = atob(file.content.replace(/\s/g, ""));
-      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
-      const parsed = JSON.parse(new TextDecoder().decode(bytes));
-      if (Array.isArray(parsed)) current = parsed;
-    } catch (e) {}
+  let coords = null;
+  const hasLat = input.lat !== undefined && input.lat !== null && input.lat !== "";
+  const hasLng = input.lng !== undefined && input.lng !== null && input.lng !== "";
+  if (hasLat || hasLng) {
+    if (!hasLat || !hasLng) {
+      fail("lat", "موقعیت روی نقشه کامل نیست؛ هر دو مختصات lat و lng لازم است.");
+    }
+    const lat = Number(input.lat);
+    const lng = Number(input.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+      fail("lat", "مختصات موقعیت باید عدد باشد.");
+    }
+    if (lat < IRAN_BOUNDS.minLat || lat > IRAN_BOUNDS.maxLat ||
+        lng < IRAN_BOUNDS.minLng || lng > IRAN_BOUNDS.maxLng) {
+      fail("lat", "موقعیت انتخاب‌شده باید داخل ایران باشد.");
+    }
+    coords = { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 };
   }
-  current.push(business);
 
-  const putBody = {
-    message: `New business submission: ${business.fa.name}`,
-    content: encodeBase64(`${JSON.stringify(current, null, 2)}\n`),
-    branch
+  if (input.tags !== undefined && input.tags !== null && !Array.isArray(input.tags)) {
+    fail("tags", "تگ‌ها باید فهرستی از واژه‌ها باشند.");
+  }
+  // Top-level tags win; older cached forms only sent the per-language lists.
+  const rawTags = Array.isArray(input.tags)
+    ? input.tags
+    : (Array.isArray(fa.tags) ? fa.tags : (Array.isArray(en.tags) ? en.tags : []));
+  const tags = [];
+  for (const tag of rawTags) {
+    if (typeof tag !== "string") continue;
+    const clean = cleanUserText(tag).slice(0, SUBMIT_LIMITS.tag).trim();
+    if (clean && !tags.includes(clean)) tags.push(clean);
+    if (tags.length >= SUBMIT_LIMITS.tags) break;
+  }
+
+  return {
+    province, category, nameFa, nameEn, city: { fa: cityFa, en: cityEn },
+    addressFa, addressEn, descriptionFa, descriptionEn, phone, postalCode, coords, tags
   };
-  if (sha) putBody.sha = sha;
-  const putRes = await fetch(`https://api.github.com/repos/${repo}/contents/${PENDING_PATH}`, {
-    method: "PUT",
-    headers: githubHeaders(env, true),
-    body: JSON.stringify(putBody)
+}
+
+// ---- GitHub Git Data API helpers (one atomic commit per submission) ---------
+async function readGitBlobText(env, repo, sha) {
+  const response = await fetch(`https://api.github.com/repos/${repo}/git/blobs/${sha}`, {
+    headers: githubHeaders(env)
   });
-  if (!putRes.ok) {
-    const errText = await putRes.text().catch(() => "");
-    return jsonResponse({ error: `Could not save submission: HTTP ${putRes.status} — ${errText.slice(0, 300)}` }, 502);
+  if (!response.ok) {
+    const errText = await response.text().catch(() => "");
+    throw new Error(`GitHub blob read failed: HTTP ${response.status} — ${errText.slice(0, 200)}`);
   }
-  return jsonResponse({ ok: true, id: business.id }, 201);
+  const blob = await response.json();
+  if (blob.encoding !== "base64" || typeof blob.content !== "string" || !blob.content) {
+    throw new Error("GitHub returned an unsupported blob format.");
+  }
+  return decodeBase64Text(blob.content);
+}
+
+async function readPublishSnapshot(env, repo, refPath) {
+  const refRes = await fetch(`https://api.github.com/repos/${repo}/git/ref/heads/${refPath}`, {
+    headers: githubHeaders(env)
+  });
+  if (!refRes.ok) {
+    const errText = await refRes.text().catch(() => "");
+    throw new Error(`GitHub branch read failed: HTTP ${refRes.status} — ${errText.slice(0, 200)}`);
+  }
+  const ref = await refRes.json();
+  const headSha = ref.object && ref.object.sha;
+  if (!headSha) throw new Error("GitHub did not return the branch head commit.");
+
+  const commitRes = await fetch(`https://api.github.com/repos/${repo}/git/commits/${headSha}`, {
+    headers: githubHeaders(env)
+  });
+  if (!commitRes.ok) {
+    throw new Error(`GitHub commit read failed: HTTP ${commitRes.status}`);
+  }
+  const commit = await commitRes.json();
+  const treeSha = commit.tree && commit.tree.sha;
+  if (!treeSha) throw new Error("GitHub did not return the head tree.");
+
+  const treeRes = await fetch(`https://api.github.com/repos/${repo}/git/trees/${treeSha}?recursive=1`, {
+    headers: githubHeaders(env)
+  });
+  if (!treeRes.ok) {
+    throw new Error(`GitHub tree read failed: HTTP ${treeRes.status}`);
+  }
+  const tree = await treeRes.json();
+  if (tree.truncated) throw new Error("GitHub returned a truncated repository tree.");
+  const files = new Map();
+  for (const entry of tree.tree || []) {
+    if (entry.type === "blob") files.set(entry.path, entry.sha);
+  }
+  return { headSha, treeSha, files };
+}
+
+async function createGitBlob(env, repo, textContent) {
+  const response = await fetch(`https://api.github.com/repos/${repo}/git/blobs`, {
+    method: "POST",
+    headers: githubHeaders(env, true),
+    body: JSON.stringify({ content: encodeBase64(textContent), encoding: "base64" })
+  });
+  if (!response.ok) {
+    const errText = await response.text().catch(() => "");
+    throw new Error(`GitHub blob create failed: HTTP ${response.status} — ${errText.slice(0, 200)}`);
+  }
+  const blob = await response.json();
+  if (!blob.sha) throw new Error("GitHub did not return the new blob SHA.");
+  return blob.sha;
+}
+
+function pickCity(cityStats, cityFa, cityEn) {
+  const faKey = looseCityKey(cityFa);
+  const enKey = looseCityKey(cityEn);
+  let best = null;
+  let bestScore = -1;
+  for (const stat of cityStats.values()) {
+    const faMatch = looseCityKey(stat.fa) === faKey;
+    const enMatch = looseCityKey(stat.en) === enKey;
+    if (!faMatch && !enMatch) continue;
+    // Exact pair match first, then the most frequent spelling in this province.
+    const score = (faMatch && enMatch ? 100000 : 0) + stat.count * 2 + (faMatch ? 1 : 0) + (enMatch ? 1 : 0);
+    if (score > bestScore) {
+      best = stat;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+// Appends the record to the province's last data part and updates the manifest
+// in a single commit. Retries against fresh data when the branch moved.
+async function publishDirectSubmission(prepared, env) {
+  const { repo, branch } = githubConfig(env);
+  const refPath = branch.split("/").map(encodeURIComponent).join("/");
+  for (let attempt = 1; attempt <= SUBMIT_MAX_ATTEMPTS; attempt += 1) {
+    const snapshot = await readPublishSnapshot(env, repo, refPath);
+
+    const indexSha = snapshot.files.get(PROVINCES_INDEX_PATH);
+    if (!indexSha) throw new Error("The province manifest is missing from the repository.");
+    let index;
+    try {
+      index = JSON.parse(await readGitBlobText(env, repo, indexSha));
+    } catch (error) {
+      throw new Error(`data/provinces/index.json is not valid JSON: ${error.message}`);
+    }
+    const provinces = Array.isArray(index.provinces) ? index.provinces : [];
+    const wanted = nameKey(prepared.province);
+    const province = provinces.find((item) => {
+      if (!item) return false;
+      return nameKey(item.fa) === wanted ||
+        String(item.slug || "").toLowerCase() === prepared.province.toLowerCase() ||
+        String(item.code || "").toLowerCase() === prepared.province.toLowerCase() ||
+        looseCityKey(item.en) === looseCityKey(prepared.province);
+    });
+    if (!province) {
+      throw new PublicSubmitError("province", "استان انتخاب‌شده در فهرست سایت پیدا نشد.");
+    }
+
+    const files = Array.isArray(province.files) && province.files.length
+      ? province.files
+      : [province.file];
+    const lastFile = files[files.length - 1];
+    const lastPath = `${PROVINCES_DIR}/${lastFile}`;
+
+    // Walk every part: the last one is kept for the append, the earlier ones are
+    // only scanned for duplicate detection and city spellings, then dropped.
+    const cityStats = new Map();
+    const ids = new Set();
+    const names = new Map();
+    const phones = new Map();
+    const postals = new Map();
+    let lastRecords = null;
+    for (const file of files) {
+      const path = `${PROVINCES_DIR}/${file}`;
+      const sha = snapshot.files.get(path);
+      if (!sha) throw new Error(`${path} is listed in the manifest but missing from the repository.`);
+      const parsed = JSON.parse(await readGitBlobText(env, repo, sha));
+      if (!Array.isArray(parsed)) throw new Error(`${path} is not a JSON array.`);
+      for (const record of parsed) {
+        if (!record || typeof record !== "object") continue;
+        if (record.id) ids.add(record.id);
+        const city = record.city && typeof record.city === "object" ? record.city : {};
+        if (typeof city.fa === "string" && typeof city.en === "string") {
+          const statKey = `${city.fa}\u0000${city.en}`;
+          const stat = cityStats.get(statKey);
+          if (stat) stat.count += 1;
+          else cityStats.set(statKey, { fa: city.fa, en: city.en, count: 1 });
+        }
+        const entry = { id: record.id, name: record.fa && record.fa.name, cityEn: city.en };
+        for (const language of ["fa", "en"]) {
+          const key = nameKey(record[language] && record[language].name);
+          if (!key) continue;
+          const list = names.get(key);
+          if (list) list.push(entry);
+          else names.set(key, [entry]);
+        }
+        const phoneKeyValue = phoneTailDigits(record.phone);
+        if (phoneKeyValue && !phones.has(phoneKeyValue)) phones.set(phoneKeyValue, entry);
+        if (typeof record.postal_code === "string" && record.postal_code && !postals.has(record.postal_code)) {
+          postals.set(record.postal_code, entry);
+        }
+      }
+      if (file === lastFile) lastRecords = parsed;
+    }
+    if (!lastRecords) lastRecords = [];
+
+    const existingCity = pickCity(cityStats, prepared.city.fa, prepared.city.en);
+    const city = existingCity
+      ? { fa: existingCity.fa, en: existingCity.en }
+      : { fa: prepared.city.fa, en: prepared.city.en };
+
+    const nameFaKey = nameKey(prepared.nameFa);
+    const nameEnKey = nameKey(prepared.nameEn);
+    const phoneKey = phoneTailDigits(prepared.phone);
+    const postal = prepared.postalCode || "";
+    const duplicate =
+      [...(names.get(nameFaKey) || []), ...(names.get(nameEnKey) || [])].find((entry) => entry.cityEn === city.en) ||
+      (phoneKey ? phones.get(phoneKey) : null) ||
+      (postal ? postals.get(postal) : null);
+    if (duplicate) {
+      throw new PublicSubmitError(
+        "duplicate",
+        `این کسب‌وکار قبلاً در فهرست ثبت شده است: «${duplicate.name || prepared.nameFa}»`,
+        409,
+        { existingId: duplicate.id || null }
+      );
+    }
+
+    const nowIso = new Date().toISOString();
+    const codeSuffix = String(province.code || "IR-00").slice(3).toLowerCase();
+    const slugBase = slug(prepared.nameEn).slice(0, 40).replace(/-+$/g, "") || "place";
+    let id;
+    do {
+      id = `ir-${codeSuffix}-manual-${slugBase}-${randomSuffix()}`;
+    } while (ids.has(id));
+
+    const record = { id, phone: prepared.phone, rating: deterministicRating(id), city };
+    if (prepared.coords) {
+      record.lat = prepared.coords.lat;
+      record.lng = prepared.coords.lng;
+    }
+    if (postal) record.postal_code = postal;
+    record.fa = {
+      name: prepared.nameFa,
+      category: prepared.category,
+      address: prepared.addressFa,
+      description: prepared.descriptionFa,
+      tags: prepared.tags.slice()
+    };
+    record.en = {
+      name: prepared.nameEn,
+      category: prepared.category,
+      address: prepared.addressEn,
+      description: prepared.descriptionEn,
+      tags: prepared.tags.slice()
+    };
+    record.source = "website-form";
+    record.submittedAt = nowIso;
+
+    // Record order inside a part is not significant (validate-site.py only checks
+    // ids and counts), so the record is simply appended to the last part.
+    lastRecords.push(record);
+    province.count = (Number(province.count) || 0) + 1;
+    index.total = (Number(index.total) || 0) + 1;
+    index.updatedAt = nowIso;
+    if (!existingCity) {
+      const cities = new Set(Array.isArray(province.cities) ? province.cities : []);
+      cities.add(city.en);
+      province.cities = Array.from(cities).sort();
+    }
+
+    const partText = `[\n${lastRecords.map((item) => JSON.stringify(item)).join(",\n")}\n]\n`;
+    const indexText = `${JSON.stringify(index, null, 2)}\n`;
+    const partBlobSha = await createGitBlob(env, repo, partText);
+    const indexBlobSha = await createGitBlob(env, repo, indexText);
+
+    const treeRes = await fetch(`https://api.github.com/repos/${repo}/git/trees`, {
+      method: "POST",
+      headers: githubHeaders(env, true),
+      body: JSON.stringify({
+        base_tree: snapshot.treeSha,
+        tree: [
+          { path: lastPath, mode: "100644", type: "blob", sha: partBlobSha },
+          { path: PROVINCES_INDEX_PATH, mode: "100644", type: "blob", sha: indexBlobSha }
+        ]
+      })
+    });
+    if (!treeRes.ok) {
+      const errText = await treeRes.text().catch(() => "");
+      throw new Error(`GitHub tree create failed: HTTP ${treeRes.status} — ${errText.slice(0, 200)}`);
+    }
+    const newTree = await treeRes.json();
+    if (!newTree.sha) throw new Error("GitHub did not return the new tree SHA.");
+
+    const commitRes = await fetch(`https://api.github.com/repos/${repo}/git/commits`, {
+      method: "POST",
+      headers: githubHeaders(env, true),
+      body: JSON.stringify({
+        message: `feat(directory): publish website submission "${prepared.nameFa}" (${province.code}, ${city.en})`,
+        tree: newTree.sha,
+        parents: [snapshot.headSha]
+      })
+    });
+    if (!commitRes.ok) {
+      const errText = await commitRes.text().catch(() => "");
+      throw new Error(`GitHub commit create failed: HTTP ${commitRes.status} — ${errText.slice(0, 200)}`);
+    }
+    const newCommit = await commitRes.json();
+    if (!newCommit.sha) throw new Error("GitHub did not return the new commit SHA.");
+
+    const patchRes = await fetch(`https://api.github.com/repos/${repo}/git/refs/heads/${refPath}`, {
+      method: "PATCH",
+      headers: githubHeaders(env, true),
+      body: JSON.stringify({ sha: newCommit.sha, force: false })
+    });
+    if (patchRes.ok) {
+      return { record, province: { code: province.code, fa: province.fa, en: province.en }, repo, commit: newCommit.sha };
+    }
+    if (patchRes.status === 409 || patchRes.status === 422) {
+      if (attempt < SUBMIT_MAX_ATTEMPTS) {
+        await new Promise((resolve) => setTimeout(resolve, 150 * attempt));
+        continue;
+      }
+      throw new PublicSubmitError("conflict", "فهرست همین لحظه در حال به‌روزرسانی بود؛ لطفاً چند لحظه بعد دوباره ارسال کنید.", 409);
+    }
+    const errText = await patchRes.text().catch(() => "");
+    throw new Error(`GitHub ref update failed: HTTP ${patchRes.status} — ${errText.slice(0, 200)}`);
+  }
+  throw new PublicSubmitError("conflict", "فهرست همین لحظه در حال به‌روزرسانی بود؛ لطفاً چند لحظه بعد دوباره ارسال کنید.", 409);
+}
+
+// Asks GitHub to run the SEO regeneration workflow (search index, city pages,
+// sitemap, Pages build). Best effort: a missing Actions permission must never
+// undo a published submission.
+async function dispatchRegeneration(env, repo) {
+  const branch = env.GITHUB_BRANCH || "main";
+  try {
+    const response = await fetch(
+      `https://api.github.com/repos/${repo}/actions/workflows/${REGENERATE_WORKFLOW}/dispatches`,
+      { method: "POST", headers: githubHeaders(env, true), body: JSON.stringify({ ref: branch }) }
+    );
+    if (!response.ok && response.status !== 204) {
+      const errText = await response.text().catch(() => "");
+      console.error(`[Direct publish] Could not dispatch ${REGENERATE_WORKFLOW}: HTTP ${response.status} — ${errText.slice(0, 200)}`);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error(`[Direct publish] Could not dispatch ${REGENERATE_WORKFLOW}: ${error && error.message ? error.message : error}`);
+    return false;
+  }
+}
+
+// Private audit log (rollback trail) in the CONTACT_REPO private repository.
+async function appendSubmissionLog(env, entry) {
+  const mailbox = contactMailboxConfig(env);
+  if (!mailbox.ok) return { ok: false, error: mailbox.reason };
+  return saveContactMessage(
+    mailbox,
+    entry,
+    SUBMISSIONS_LOG_PATH,
+    `Log published business submission ${entry.id}`
+  );
+}
+
+async function submitBusiness(request, env) {
+  if (!env.GITHUB_TOKEN) {
+    return jsonResponse({ error: "ثبت مستقیم هنوز روی سرور فعال نشده است." }, 503);
+  }
+  const input = await readJson(request);
+  // Honeypot: bots that fill the hidden "website" field get a fake success and
+  // nothing is written to the directory.
+  if (typeof input.website === "string" && input.website.trim()) {
+    return jsonResponse({ ok: true }, 201);
+  }
+  if (submitRateLimited(request, env)) {
+    return jsonResponse(
+      { error: "تعداد ثبت‌ها زیاد بود؛ لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید." },
+      429,
+      { "Retry-After": String(Math.ceil(SUBMIT_RATE_WINDOW_MS / 1000)) }
+    );
+  }
+  let prepared;
+  try {
+    prepared = preparePublicSubmission(input);
+  } catch (error) {
+    if (error instanceof PublicSubmitError) {
+      return jsonResponse({ error: error.message, field: error.field, ...error.extra }, error.status);
+    }
+    throw error;
+  }
+
+  let published;
+  try {
+    published = await publishDirectSubmission(prepared, env);
+  } catch (error) {
+    if (error instanceof PublicSubmitError) {
+      return jsonResponse({ error: error.message, field: error.field, ...error.extra }, error.status);
+    }
+    throw error;
+  }
+
+  let logged = false;
+  try {
+    const logResult = await appendSubmissionLog(env, {
+      id: published.record.id,
+      at: published.record.submittedAt,
+      action: "published",
+      commit: published.commit,
+      province: published.province.code,
+      record: published.record,
+      ip: request.headers.get("CF-Connecting-IP") || "",
+      userAgent: String(request.headers.get("User-Agent") || "").slice(0, 200)
+    });
+    logged = Boolean(logResult && logResult.ok);
+    if (!logged) {
+      console.error(`[Direct publish] Audit log entry for ${published.record.id} was not stored: ${logResult && logResult.error}`);
+    }
+  } catch (error) {
+    console.error(`[Direct publish] Audit log entry for ${published.record.id} failed: ${error && error.message ? error.message : error}`);
+  }
+
+  const regenerating = await dispatchRegeneration(env, published.repo);
+
+  return jsonResponse({
+    ok: true,
+    id: published.record.id,
+    name: published.record.fa.name,
+    city: published.record.city,
+    province: { code: published.province.code, fa: published.province.fa },
+    url: `${SITE_PUBLIC_URL}/business.html?id=${encodeURIComponent(published.record.id)}`,
+    commit: published.commit,
+    logged,
+    regenerating
+  }, 201);
 }
 
 // ---- Contact form -----------------------------------------------------------
@@ -467,10 +1424,10 @@ function contactMailboxHeaders(mailbox, json = false) {
   return headers;
 }
 
-async function readContactMessages(mailbox) {
+async function readContactMessages(mailbox, path = CONTACT_MAILBOX_PATH) {
   const { repo, branch } = mailbox;
   const response = await fetch(
-    `https://api.github.com/repos/${repo}/contents/${CONTACT_MAILBOX_PATH}?ref=${encodeURIComponent(branch)}`,
+    `https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`,
     { headers: contactMailboxHeaders(mailbox) }
   );
   if (response.status === 404) return { messages: [], sha: null, repo, branch };
@@ -484,7 +1441,7 @@ async function readContactMessages(mailbox) {
     contentText = decodeBase64Text(file.content);
   }
   if (!contentText) {
-    if (!file.sha) throw new Error(`GitHub did not return a blob SHA for ${CONTACT_MAILBOX_PATH}.`);
+    if (!file.sha) throw new Error(`GitHub did not return a blob SHA for ${path}.`);
     const blobRes = await fetch(`https://api.github.com/repos/${repo}/git/blobs/${file.sha}`, {
       headers: contactMailboxHeaders(mailbox)
     });
@@ -502,7 +1459,7 @@ async function readContactMessages(mailbox) {
   try {
     messages = JSON.parse(contentText);
   } catch (error) {
-    throw new Error(`${CONTACT_MAILBOX_PATH} is not valid JSON: ${error.message}`);
+    throw new Error(`${path} is not valid JSON: ${error.message}`);
   }
   if (!Array.isArray(messages)) throw new Error("The contact message file must be a JSON array.");
   return { messages, sha: file.sha, repo, branch };
@@ -528,20 +1485,20 @@ async function verifyPrivateMailbox(mailbox) {
   return { ok: true };
 }
 
-async function saveContactMessage(mailbox, record) {
+async function saveContactMessage(mailbox, record, path = CONTACT_MAILBOX_PATH, message = `New contact message ${record.id}`) {
   const mailboxCheck = await verifyPrivateMailbox(mailbox);
   if (!mailboxCheck.ok) return mailboxCheck;
   for (let attempt = 1; attempt <= MAX_ADD_ATTEMPTS; attempt += 1) {
-    const current = await readContactMessages(mailbox);
+    const current = await readContactMessages(mailbox, path);
     const updated = [...current.messages, record];
     const body = {
-      message: `New contact message ${record.id}`,
+      message,
       content: encodeBase64(`${JSON.stringify(updated, null, 2)}\n`),
       branch: current.branch
     };
     if (current.sha) body.sha = current.sha;
     const response = await fetch(
-      `https://api.github.com/repos/${mailbox.repo}/contents/${CONTACT_MAILBOX_PATH}`,
+      `https://api.github.com/repos/${mailbox.repo}/contents/${path}`,
       { method: "PUT", headers: contactMailboxHeaders(mailbox, true), body: JSON.stringify(body) }
     );
     if (response.ok) return { ok: true };

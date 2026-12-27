@@ -104,185 +104,59 @@
       <label for="category">دسته‌بندی *</label>
       <select id="category" name="category" required placeholder="جستجو یا انتخاب دسته...">
         <option value="">جستجو یا انتخاب دسته...</option>
-        <optgroup label="🍽️ خوراک و نوشیدنی">
-          <option value="Restaurant">رستوران</option>
-          <option value="Fast Food">فست‌فود</option>
-          <option value="Café">کافه</option>
-          <option value="Coffee Shop">قهوه‌فروشی</option>
-          <option value="Tea House">چای‌خانه</option>
-          <option value="Juice & Ice Cream">آبمیوه و بستنی</option>
-          <option value="Pastry Shop">قنادی</option>
+        <optgroup label="🍽️ خوراک و خرید روزانه">
           <option value="Bakery">نانوایی</option>
-          <option value="Kebab House">کبابی</option>
-          <option value="Pizza Shop">پیتزا فروشی</option>
-          <option value="Sandwich Shop">ساندویچ فروشی</option>
-          <option value="Rice Store">برنج‌فروشی</option>
-          <option value="Grocery Store">خواربار فروشی</option>
-          <option value="Supermarket">سوپرمارکت</option>
-          <option value="Fruits & Vegetables">میوه و سبزی‌فروشی</option>
           <option value="Butcher">قصابی</option>
-          <option value="Poultry & Fish">مرغ و ماهی فروشی</option>
-          <option value="Dairy Shop">لبنیات فروشی</option>
-          <option value="Herbal Shop">عطاری</option>
-          <option value="Spice Shop">ادویه‌فروشی</option>
-          <option value="Nuts & Dried Fruits">خشکبار فروشی</option>
-          <option value="Beverage Store">نوشیدنی فروشی</option>
+          <option value="Café">کافه</option>
+          <option value="Fruits & Vegetables">میوه و سبزی‌فروشی</option>
+          <option value="Grocery Store">خواربارفروشی</option>
+          <option value="Supermarket">سوپرمارکت</option>
+          <option value="Restaurant">رستوران</option>
         </optgroup>
         <optgroup label="🛍️ خرید و پوشاک">
+          <option value="Bookstore">کتاب‌فروشی</option>
           <option value="Clothing">پوشاک</option>
-          <option value="Shoe Store">کفش فروشی</option>
-          <option value="Bag Store">کیف فروشی</option>
-          <option value="Sportswear">پوشاک ورزشی</option>
-          <option value="Bridal Shop">لباس عروس</option>
-          <option value="Fabric Store">پارچه فروشی</option>
-          <option value="Tailor">خیاطی</option>
-          <option value="Jewelry">طلا و جواهر</option>
-          <option value="Watch Shop">ساعت فروشی</option>
-          <option value="Optical Store">عینک فروشی</option>
-          <option value="Cosmetics">لوازم آرایشی و بهداشتی</option>
-          <option value="Perfume Shop">عطر و ادکلن</option>
-          <option value="Home Appliances">لوازم خانگی</option>
-          <option value="Kitchenware">لوازم آشپزخانه</option>
-          <option value="Furniture">مبلمان و دکوراسیون</option>
-          <option value="Carpet Store">فرش و موکت</option>
-          <option value="Curtains">پرده و پارچه</option>
+          <option value="Cosmetics">آرایشی‌بهداشتی</option>
           <option value="Electronics">لوازم برقی</option>
-          <option value="Mobile Shop">موبایل فروشی</option>
-          <option value="Computer Store">کامپیوتر و لپ‌تاپ</option>
-          <option value="Bookstore">کتاب فروشی</option>
-          <option value="Stationery">لوازم‌التحریر</option>
-          <option value="Toy Store">اسباب‌بازی</option>
-          <option value="Flower Shop">گل فروشی</option>
-          <option value="Gift Shop">هدیه فروشی</option>
+          <option value="Flower Shop">گل‌فروشی</option>
+          <option value="Furniture">مبلمان</option>
+          <option value="Jewelry">طلافروشی</option>
+          <option value="Mobile Shop">فروشگاه موبایل</option>
+          <option value="Optical Store">عینک‌فروشی</option>
+          <option value="Shoe Store">فروشگاه کفش</option>
           <option value="Sports Equipment">لوازم ورزشی</option>
-          <option value="Bicycle Shop">دوچرخه فروشی</option>
+          <option value="Stationery">لوازم‌التحریر</option>
+          <option value="Tailor">خیاطی</option>
+          <option value="Toy Store">اسباب‌بازی‌فروشی</option>
         </optgroup>
-        <optgroup label="🔧 خدمات">
-          <option value="Barbershop">آرایشگاه مردانه</option>
-          <option value="Beauty Salon">سالن زیبایی</option>
-          <option value="Tattoo Studio">خالکوبی</option>
-          <option value="Massage">ماساژ</option>
-          <option value="Bathhouse / Spa">حمام و سونا</option>
-          <option value="Dry Cleaner">خشکشویی</option>
-          <option value="Laundry">لباسشویی</option>
-          <option value="Auto Repair">تعمیرگاه خودرو</option>
-          <option value="Motorcycle Repair">تعمیرگاه موتورسیکلت</option>
+        <optgroup label="🔧 خدمات، خودرو و اداری">
           <option value="Auto Parts">لوازم یدکی خودرو</option>
-          <option value="Tire Shop">لاستیک فروشی</option>
-          <option value="Appliance Repair">تعمیر لوازم خانگی</option>
-          <option value="Phone Repair">تعمیر موبایل</option>
-          <option value="Computer Repair">تعمیر کامپیوتر</option>
-          <option value="Watch Repair">تعمیر ساعت</option>
-          <option value="Locksmith">کلید سازی</option>
-          <option value="Shoe Repair">تعمیر کفش</option>
-          <option value="Photography">عکاسی</option>
-          <option value="Printing">چاپ و تبلیغات</option>
-          <option value="Typing & Translation">تایپ و ترجمه</option>
-          <option value="Accounting">حسابداری</option>
-          <option value="Lawyer">وکالت</option>
-          <option value="Engineering">مهندسی و معماری</option>
-          <option value="Real Estate">مشاور املاک</option>
-          <option value="Insurance">بیمه</option>
-          <option value="Exchange">صرافی</option>
+          <option value="Auto Repair">تعمیرگاه خودرو</option>
           <option value="Banking">خدمات بانکی</option>
-          <option value="Postal">خدمات پستی</option>
-          <option value="Home Cleaning">نظافت منزل</option>
+          <option value="Barbershop">آرایشگاه</option>
+          <option value="Car Dealership">نمایشگاه خودرو</option>
+          <option value="Dry Cleaner">خشک‌شویی</option>
+          <option value="Gas Station">پمپ بنزین</option>
+          <option value="Laundry">لباس‌شویی</option>
+          <option value="Photography">آتلیه عکاسی</option>
+          <option value="Printing">چاپخانه</option>
+          <option value="Real Estate">مشاور املاک</option>
+          <option value="Tire Shop">لاستیک‌فروشی</option>
+          <option value="Travel Agency">آژانس مسافرتی</option>
         </optgroup>
         <optgroup label="🏥 سلامت و درمان">
-          <option value="Pharmacy">داروخانه</option>
-          <option value="Doctor">پزشک عمومی</option>
-          <option value="Dentist">دندانپزشکی</option>
-          <option value="Cardiologist">متخصص قلب</option>
-          <option value="Pediatrician">متخصص اطفال</option>
-          <option value="Dermatologist">متخصص پوست</option>
-          <option value="Gynecologist">متخصص زنان</option>
-          <option value="Ophthalmologist">متخصص چشم</option>
-          <option value="Physiotherapy">فیزیوتراپی</option>
-          <option value="Laboratory">آزمایشگاه</option>
-          <option value="Radiology">رادیولوژی</option>
-          <option value="Sonography">سونوگرافی</option>
-          <option value="Clinic">کلینیک</option>
+          <option value="Dentist">دندان‌پزشک</option>
+          <option value="Doctor">پزشک</option>
           <option value="Hospital">بیمارستان</option>
+          <option value="Pharmacy">داروخانه</option>
           <option value="Veterinary">دامپزشکی</option>
-          <option value="Psychology">روانشناسی</option>
-          <option value="Family Counseling">مشاوره خانواده</option>
-          <option value="Traditional Medicine">طب سنتی</option>
-          <option value="Midwifery">مامایی</option>
         </optgroup>
-        <optgroup label="🎓 آموزش">
-          <option value="Kindergarten">مهدکودک</option>
-          <option value="School">دبستان / دبیرستان</option>
-          <option value="Language School">آموزشگاه زبان</option>
-          <option value="Driving School">آموزشگاه رانندگی</option>
-          <option value="Music School">آموزشگاه موسیقی</option>
-          <option value="Art School">آموزشگاه هنر</option>
-          <option value="Computer School">آموزشگاه کامپیوتر</option>
-          <option value="Test Prep">آموزشگاه کنکور</option>
-          <option value="Vocational School">آموزشگاه فنی‌وحرفه‌ای</option>
-          <option value="Private Tutor">مربی خصوصی</option>
-          <option value="Educational Consulting">مشاوره تحصیلی</option>
-        </optgroup>
-        <optgroup label="🏋️ ورزش و تفریح">
-          <option value="Gym">باشگاه بدنسازی</option>
-          <option value="Swimming Pool">استخر</option>
-          <option value="Sports Club">باشگاه ورزشی</option>
-          <option value="Football Field">زمین فوتبال</option>
-          <option value="Sports Hall">سالن ورزشی</option>
-          <option value="Martial Arts">باشگاه رزمی</option>
-          <option value="Yoga Studio">باشگاه یوگا</option>
-          <option value="Pilates Studio">باشگاه پیلاتس</option>
-          <option value="Amusement Park">شهربازی</option>
-          <option value="Playground">پارک بازی</option>
+        <optgroup label="🎓 آموزش، ورزش و اقامت">
           <option value="Cinema">سینما</option>
-          <option value="Theater">تئاتر</option>
-          <option value="Museum">موزه</option>
-          <option value="Art Gallery">گالری هنری</option>
-        </optgroup>
-        <optgroup label="🚗 خودرو و حمل و نقل">
-          <option value="Car Dealership">نمایشگاه خودرو</option>
-          <option value="Car Wash">کارواش</option>
-          <option value="Parking">پارکینگ</option>
-          <option value="Taxi Service">تاکسی سرویس</option>
-          <option value="Car Rental">اجاره خودرو</option>
-          <option value="Motorcycle Shop">موتورسیکلت فروشی</option>
-          <option value="Moving Company">باربری</option>
-        </optgroup>
-        <optgroup label="🏨 اقامت و گردشگری">
+          <option value="Gym">باشگاه بدنسازی</option>
           <option value="Hotel">هتل</option>
-          <option value="Hotel Apartment">هتل آپارتمان</option>
-          <option value="Guest House">مهمان‌پذیر</option>
-          <option value="Inn">مسافرخانه</option>
-          <option value="Eco-lodge">اقامتگاه بوم‌گردی</option>
-          <option value="Travel Agency">آژانس مسافرتی</option>
-          <option value="Tour Operator">تور گردشگری</option>
-        </optgroup>
-        <optgroup label="💼 اداری و حرفه‌ای">
-          <option value="Company Office">دفتر شرکت</option>
-          <option value="Technical Office">دفتر فنی</option>
-          <option value="Architecture Office">دفتر معماری</option>
-          <option value="Engineering Office">دفتر مهندسی</option>
-          <option value="Accounting Office">دفتر حسابداری</option>
-          <option value="Law Office">دفتر وکالت</option>
-          <option value="Insurance Office">دفتر بیمه</option>
-          <option value="Employment Agency">دفتر استخدام</option>
-          <option value="Printing House">چاپخانه</option>
-          <option value="Publisher">انتشارات</option>
-          <option value="News Agency">خبرگزاری</option>
-        </optgroup>
-        <optgroup label="🏭 تولید و صنعت">
-          <option value="Workshop">کارگاه تولیدی</option>
-          <option value="Wood Workshop">کارگاه چوب</option>
-          <option value="Metal Workshop">کارگاه فلز</option>
-          <option value="Sewing Workshop">کارگاه خیاطی</option>
-          <option value="Shoe Workshop">کارگاه کفش</option>
-          <option value="Gold Workshop">کارگاه طلا</option>
-          <option value="Pottery Workshop">کارگاه سفال</option>
-          <option value="Glass Workshop">کارگاه شیشه</option>
-          <option value="Electrical Workshop">کارگاه برق</option>
-          <option value="Plumbing Workshop">کارگاه لوله‌کشی</option>
-          <option value="Welding Workshop">کارگاه جوشکاری</option>
-          <option value="Printing Workshop">کارگاه چاپ</option>
-          <option value="Carpet Weaving">کارگاه قالی‌بافی</option>
+          <option value="School">مدرسه</option>
+          <option value="Swimming Pool">استخر</option>
         </optgroup>
       </select>
 
@@ -385,7 +259,14 @@
       <label for="tags">تگ‌ها (با کاما جدا کنید) — اختیاری</label>
       <input id="tags" name="tags">
 
-      <button class="button button-primary" type="submit">ارسال درخواست</button>
+      <!-- تلهٔ ربات‌ها (honeypot): بازدیدکنندهٔ واقعی این فیلد را نمی‌بیند.
+           اگر ربات آن را پر کند، ورکر ارسال را بی‌صدا رد می‌کند. -->
+      <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+        <label for="website">وب‌سایت</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="button button-primary" type="submit">ثبت و انتشار کسب‌وکار</button>
     </form>
 
     <p id="form-status" class="form-status" role="status" hidden></p>
@@ -402,17 +283,53 @@
       const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
       const AUTOSAVE_KEY = "lbd_autosave_v1";
 
+      // فقط ۴۴ دستهٔ مجاز سایت (همان ALLOWED_CATEGORIES در validate-site.py و categoryKeys در js/main.js).
+      // برچسب فارسی هر دسته از js/i18n.js می‌آید تا fa.category و en.category یکی باشند.
       const CATEGORY_FA = {
-        "Restaurant": "رستوران", "Fast Food": "فست‌فود", "Café": "کافه", "Coffee Shop": "قهوه‌فروشی", "Tea House": "چای‌خانه", "Juice & Ice Cream": "آبمیوه و بستنی", "Pastry Shop": "قنادی", "Bakery": "نانوایی", "Kebab House": "کبابی", "Pizza Shop": "پیتزا فروشی", "Sandwich Shop": "ساندویچ فروشی", "Rice Store": "برنج‌فروشی", "Grocery Store": "خواربار فروشی", "Supermarket": "سوپرمارکت", "Fruits & Vegetables": "میوه و سبزی‌فروشی", "Butcher": "قصابی", "Poultry & Fish": "مرغ و ماهی فروشی", "Dairy Shop": "لبنیات فروشی", "Herbal Shop": "عطاری", "Spice Shop": "ادویه‌فروشی", "Nuts & Dried Fruits": "خشکبار فروشی", "Beverage Store": "نوشیدنی فروشی",
-        "Clothing": "پوشاک", "Shoe Store": "کفش فروشی", "Bag Store": "کیف فروشی", "Sportswear": "پوشاک ورزشی", "Bridal Shop": "لباس عروس", "Fabric Store": "پارچه فروشی", "Tailor": "خیاطی", "Jewelry": "طلا و جواهر", "Watch Shop": "ساعت فروشی", "Optical Store": "عینک فروشی", "Cosmetics": "لوازم آرایشی و بهداشتی", "Perfume Shop": "عطر و ادکلن", "Home Appliances": "لوازم خانگی", "Kitchenware": "لوازم آشپزخانه", "Furniture": "مبلمان و دکوراسیون", "Carpet Store": "فرش و موکت", "Curtains": "پرده و پارچه", "Electronics": "لوازم برقی", "Mobile Shop": "موبایل فروشی", "Computer Store": "کامپیوتر و لپ‌تاپ", "Bookstore": "کتاب فروشی", "Stationery": "لوازم‌التحریر", "Toy Store": "اسباب‌بازی", "Flower Shop": "گل فروشی", "Gift Shop": "هدیه فروشی", "Sports Equipment": "لوازم ورزشی", "Bicycle Shop": "دوچرخه فروشی",
-        "Barbershop": "آرایشگاه مردانه", "Beauty Salon": "سالن زیبایی", "Tattoo Studio": "خالکوبی", "Massage": "ماساژ", "Bathhouse / Spa": "حمام و سونا", "Dry Cleaner": "خشکشویی", "Laundry": "لباسشویی", "Auto Repair": "تعمیرگاه خودرو", "Motorcycle Repair": "تعمیرگاه موتورسیکلت", "Auto Parts": "لوازم یدکی خودرو", "Tire Shop": "لاستیک فروشی", "Appliance Repair": "تعمیر لوازم خانگی", "Phone Repair": "تعمیر موبایل", "Computer Repair": "تعمیر کامپیوتر", "Watch Repair": "تعمیر ساعت", "Locksmith": "کلید سازی", "Shoe Repair": "تعمیر کفش", "Photography": "عکاسی", "Printing": "چاپ و تبلیغات", "Typing & Translation": "تایپ و ترجمه", "Accounting": "حسابداری", "Lawyer": "وکالت", "Engineering": "مهندسی و معماری", "Real Estate": "مشاور املاک", "Insurance": "بیمه", "Exchange": "صرافی", "Banking": "خدمات بانکی", "Postal": "خدمات پستی", "Home Cleaning": "نظافت منزل",
-        "Pharmacy": "داروخانه", "Doctor": "پزشک عمومی", "Dentist": "دندانپزشکی", "Cardiologist": "متخصص قلب", "Pediatrician": "متخصص اطفال", "Dermatologist": "متخصص پوست", "Gynecologist": "متخصص زنان", "Ophthalmologist": "متخصص چشم", "Physiotherapy": "فیزیوتراپی", "Laboratory": "آزمایشگاه", "Radiology": "رادیولوژی", "Sonography": "سونوگرافی", "Clinic": "کلینیک", "Hospital": "بیمارستان", "Veterinary": "دامپزشکی", "Psychology": "روانشناسی", "Family Counseling": "مشاوره خانواده", "Traditional Medicine": "طب سنتی", "Midwifery": "مامایی",
-        "Kindergarten": "مهدکودک", "School": "دبستان / دبیرستان", "Language School": "آموزشگاه زبان", "Driving School": "آموزشگاه رانندگی", "Music School": "آموزشگاه موسیقی", "Art School": "آموزشگاه هنر", "Computer School": "آموزشگاه کامپیوتر", "Test Prep": "آموزشگاه کنکور", "Vocational School": "آموزشگاه فنی‌وحرفه‌ای", "Private Tutor": "مربی خصوصی", "Educational Consulting": "مشاوره تحصیلی",
-        "Gym": "باشگاه بدنسازی", "Swimming Pool": "استخر", "Sports Club": "باشگاه ورزشی", "Football Field": "زمین فوتبال", "Sports Hall": "سالن ورزشی", "Martial Arts": "باشگاه رزمی", "Yoga Studio": "باشگاه یوگا", "Pilates Studio": "باشگاه پیلاتس", "Amusement Park": "شهربازی", "Playground": "پارک بازی", "Cinema": "سینما", "Theater": "تئاتر", "Museum": "موزه", "Art Gallery": "گالری هنری",
-        "Car Dealership": "نمایشگاه خودرو", "Car Wash": "کارواش", "Parking": "پارکینگ", "Taxi Service": "تاکسی سرویس", "Car Rental": "اجاره خودرو", "Motorcycle Shop": "موتورسیکلت فروشی", "Moving Company": "باربری",
-        "Hotel": "هتل", "Hotel Apartment": "هتل آپارتمان", "Guest House": "مهمان‌پذیر", "Inn": "مسافرخانه", "Eco-lodge": "اقامتگاه بوم‌گردی", "Travel Agency": "آژانس مسافرتی", "Tour Operator": "تور گردشگری",
-        "Company Office": "دفتر شرکت", "Technical Office": "دفتر فنی", "Architecture Office": "دفتر معماری", "Engineering Office": "دفتر مهندسی", "Accounting Office": "دفتر حسابداری", "Law Office": "دفتر وکالت", "Insurance Office": "دفتر بیمه", "Employment Agency": "دفتر استخدام", "Printing House": "چاپخانه", "Publisher": "انتشارات", "News Agency": "خبرگزاری",
-        "Workshop": "کارگاه تولیدی", "Wood Workshop": "کارگاه چوب", "Metal Workshop": "کارگاه فلز", "Sewing Workshop": "کارگاه خیاطی", "Shoe Workshop": "کارگاه کفش", "Gold Workshop": "کارگاه طلا", "Pottery Workshop": "کارگاه سفال", "Glass Workshop": "کارگاه شیشه", "Electrical Workshop": "کارگاه برق", "Plumbing Workshop": "کارگاه لوله‌کشی", "Welding Workshop": "کارگاه جوشکاری", "Printing Workshop": "کارگاه چاپ", "Carpet Weaving": "کارگاه قالی‌بافی"
+        "Auto Parts": "لوازم یدکی خودرو",
+        "Auto Repair": "تعمیرگاه خودرو",
+        "Bakery": "نانوایی",
+        "Banking": "خدمات بانکی",
+        "Barbershop": "آرایشگاه",
+        "Bookstore": "کتاب‌فروشی",
+        "Butcher": "قصابی",
+        "Café": "کافه",
+        "Car Dealership": "نمایشگاه خودرو",
+        "Cinema": "سینما",
+        "Clothing": "پوشاک",
+        "Cosmetics": "آرایشی‌بهداشتی",
+        "Dentist": "دندان‌پزشک",
+        "Doctor": "پزشک",
+        "Dry Cleaner": "خشک‌شویی",
+        "Electronics": "لوازم برقی",
+        "Flower Shop": "گل‌فروشی",
+        "Fruits & Vegetables": "میوه و سبزی‌فروشی",
+        "Furniture": "مبلمان",
+        "Gas Station": "پمپ بنزین",
+        "Grocery Store": "خواربارفروشی",
+        "Gym": "باشگاه بدنسازی",
+        "Hospital": "بیمارستان",
+        "Hotel": "هتل",
+        "Jewelry": "طلافروشی",
+        "Laundry": "لباس‌شویی",
+        "Mobile Shop": "فروشگاه موبایل",
+        "Optical Store": "عینک‌فروشی",
+        "Pharmacy": "داروخانه",
+        "Photography": "آتلیه عکاسی",
+        "Printing": "چاپخانه",
+        "Real Estate": "مشاور املاک",
+        "Restaurant": "رستوران",
+        "School": "مدرسه",
+        "Shoe Store": "فروشگاه کفش",
+        "Sports Equipment": "لوازم ورزشی",
+        "Stationery": "لوازم‌التحریر",
+        "Supermarket": "سوپرمارکت",
+        "Swimming Pool": "استخر",
+        "Tailor": "خیاطی",
+        "Tire Shop": "لاستیک‌فروشی",
+        "Toy Store": "اسباب‌بازی‌فروشی",
+        "Travel Agency": "آژانس مسافرتی",
+        "Veterinary": "دامپزشکی"
       };
 
       const PROVINCE_CITIES = {
@@ -453,12 +370,12 @@
         "تهران": "Tehran", "اصفهان": "Isfahan", "شیراز": "Shiraz", "مشهد": "Mashhad",
         "تبریز": "Tabriz", "کرج": "Karaj", "اهواز": "Ahvaz", "قم": "Qom",
         "رشت": "Rasht", "یزد": "Yazd", "گرگان": "Gorgan", "ساری": "Sari",
-        "کرمان": "Kerman", "کرمانشاه": "Kermanshah", "زاهدان": "Zahedan", "همدان": "Hamedan",
+        "کرمان": "Kerman", "کرمانشاه": "Kermanshah", "زاهدان": "Zahedan", "همدان": "Hamadan",
         "اراک": "Arak", "قزوین": "Qazvin", "سمنان": "Semnan", "بوشهر": "Bushehr",
         "بندرعباس": "Bandar Abbas", "اردبیل": "Ardabil", "زنجان": "Zanjan", "سنندج": "Sanandaj",
-        "خرم‌آباد": "Khorramabad", "شهرکرد": "Shahrekord", "یاسوج": "Yasuj", "ایلام": "Ilam",
-        "بجنورد": "Bojnord", "بیرجند": "Birjand", "ارومیه": "Urmia", "گنبد کاووس": "Gonbad-e Kavus",
-        "آق قلا": "Aq Qala", "بندر ترکمن": "Bandar Torkaman"
+        "خرم‌آباد": "Khorramabad", "شهرکرد": "Shahr-e Kord", "یاسوج": "Yasuj", "ایلام": "Ilam",
+        "بجنورد": "Bojnord", "بیرجند": "Birjand", "ارومیه": "Urmia", "گنبد کاووس": "Gonbad-e Qabus",
+        "آق قلا": "Aghghala", "بندر ترکمن": "Bandar-e Torkaman"
       };
 
       const form = document.getElementById("advertise-form");
@@ -1181,37 +1098,36 @@
         initMap();
       }
 
-      let submitLock = false;
-      async function tryAutoSubmit() {
-        if (submitLock) return;
+      // ------------------------------------------------------------------
+      // ثبت مستقیم: پاسخ موفق یعنی رکورد همان لحظه در دادهٔ منتشرشده کامیت
+      // شده است؛ دیگر صف تأیید دستی وجود ندارد.
+      // ------------------------------------------------------------------
+      const SITE_BASE = "https://zeitounli.github.io/local-business-directory/";
+      function businessUrl(id) {
+        return SITE_BASE + "business.html?id=" + encodeURIComponent(id);
+      }
 
-        const catEn = categorySelect.value;
-        const province = provinceSelect.value;
-        const cityFa = cityFaSelect.value;
-        const cityEn = cityEnInput.value.trim();
-
-        if (!catEn || !province || !cityFa || !cityEn || !latInput.value || !lngInput.value) {
-          return;
-        }
-
-        submitLock = true;
-        showToast("⏳ در حال ارسال خودکار...", "info");
-
-        const fd = new FormData(form);
-        const tags = String(fd.get("tags") || "").split(",").map(t => t.trim()).filter(Boolean);
+      function readFormPayload(fd) {
+        const catEn = String(fd.get("category") || "");
         const categoryFa = CATEGORY_FA[catEn] || catEn;
+        const tags = String(fd.get("tags") || "").split(",").map((t) => t.trim()).filter(Boolean);
         const nameFa = String(fd.get("name_fa") || "").trim() || categoryFa;
         const nameEn = String(fd.get("name_en") || "").trim() || catEn;
-
-        const payload = {
-          city: { fa: cityFa, en: cityEn },
-          province,
+        const latRaw = String(fd.get("lat") || "").trim();
+        const lngRaw = String(fd.get("lng") || "").trim();
+        return {
+          city: {
+            fa: String(fd.get("city_fa") || "").trim(),
+            en: String(fd.get("city_en") || "").trim()
+          },
+          province: String(fd.get("province") || "").trim(),
           phone: String(fd.get("phone") || "").trim(),
           rating: 0,
           postal_code: String(fd.get("postal_code") || "").trim(),
           tags,
-          lat: parseFloat(latInput.value),
-          lng: parseFloat(lngInput.value),
+          lat: latRaw ? parseFloat(latRaw) : null,
+          lng: lngRaw ? parseFloat(lngRaw) : null,
+          website: String(fd.get("website") || ""),
           fa: {
             name: nameFa,
             category: categoryFa,
@@ -1227,16 +1143,91 @@
             tags
           }
         };
+      }
+
+      function showPublishSuccess(data) {
+        status.hidden = false;
+        status.className = "form-status";
+        status.textContent = "";
+        const strong = document.createElement("strong");
+        strong.textContent = "✅ «" + (data.name || "") + "» ثبت و منتشر شد. ";
+        status.appendChild(strong);
+        const link = data.url || (data.id ? businessUrl(data.id) : "");
+        if (link) {
+          const a = document.createElement("a");
+          a.href = link;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "مشاهدهٔ صفحهٔ کسب‌وکار";
+          status.appendChild(a);
+          status.appendChild(document.createTextNode(" "));
+        }
+        const note = document.createElement("span");
+        note.textContent = "تا چند دقیقه در فهرست شهر، جست‌وجو و نقشه هم دیده می‌شود.";
+        status.appendChild(note);
+      }
+
+      function showPublishError(data) {
+        status.hidden = false;
+        status.className = "form-status is-error";
+        status.textContent = "";
+        const span = document.createElement("span");
+        span.textContent = "⚠️ " + ((data && data.error) || "خطا در ارسال");
+        status.appendChild(span);
+        if (data && data.existingId) {
+          status.appendChild(document.createTextNode(" "));
+          const a = document.createElement("a");
+          a.href = businessUrl(data.existingId);
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "مشاهدهٔ رکورد موجود";
+          status.appendChild(a);
+        }
+      }
+
+      async function postSubmission(payload) {
+        const res = await fetch(WORKER_URL + "/api/businesses/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        let data = {};
+        try { data = await res.json(); } catch (_) { data = {}; }
+        return { res, data };
+      }
+
+      let submitLock = false;
+      let publishedId = null;        // پس از یک انتشار موفق، ارسال خودکار دیگر تکرار نمی‌شود
+      let autoSubmitStopped = false; // پس از ۴۲۹ (محدودیت نرخ) یا ۴۰۹ (تکراری) خودکار خاموش می‌شود
+
+      async function tryAutoSubmit() {
+        if (submitLock || publishedId || autoSubmitStopped) return;
+
+        const catEn = categorySelect.value;
+        const province = provinceSelect.value;
+        const cityFa = cityFaSelect.value;
+        const cityEn = cityEnInput.value.trim();
+
+        if (!catEn || !province || !cityFa || !cityEn || !latInput.value || !lngInput.value) {
+          return;
+        }
+
+        submitLock = true;
+        showToast("⏳ در حال ثبت و انتشار خودکار...", "info");
+
+        const payload = readFormPayload(new FormData(form));
 
         try {
-          const res = await fetch(WORKER_URL + "/api/businesses/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error || "خطا در ارسال");
-          showToast("✅ کسب‌وکار خودکار ثبت شد!", "success");
+          const { res, data } = await postSubmission(payload);
+          if (res.status === 409 || res.status === 429) {
+            autoSubmitStopped = true;
+            showToast((res.status === 409 ? "⚠️ " : "⏳ ") + (data.error || "ارسال خودکار متوقف شد؛ خودتان دکمهٔ ثبت را بزنید."), "error");
+            return;
+          }
+          if (!res.ok || !data.ok) throw new Error(data.error || "خطا در ارسال");
+          publishedId = data.id || "published";
+          showPublishSuccess(data);
+          showToast("✅ کسب‌وکار شما ثبت و منتشر شد!", "success");
           localStorage.removeItem(AUTOSAVE_KEY);
         } catch (err) {
           showToast("خطا: " + err.message, "error");
@@ -1247,52 +1238,26 @@
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (submitLock) return;
+        submitLock = true;
         status.hidden = true;
 
-        const fd = new FormData(form);
-        const tags = String(fd.get("tags") || "").split(",").map(t => t.trim()).filter(Boolean);
-        const categoryEn = String(fd.get("category") || "");
-        const categoryFa = CATEGORY_FA[categoryEn] || categoryEn;
-        const nameFa = String(fd.get("name_fa") || "").trim() || categoryFa;
-        const nameEn = String(fd.get("name_en") || "").trim() || categoryEn;
-
-        const payload = {
-          city: {
-            fa: String(fd.get("city_fa") || "").trim(),
-            en: String(fd.get("city_en") || "").trim()
-          },
-          province: String(fd.get("province") || "").trim(),
-          phone: String(fd.get("phone") || "").trim(),
-          rating: 0,
-          postal_code: String(fd.get("postal_code") || "").trim(),
-          tags,
-          lat: latInput.value ? parseFloat(latInput.value) : null,
-          lng: lngInput.value ? parseFloat(lngInput.value) : null,
-          fa: {
-            name: nameFa,
-            category: categoryFa,
-            address: String(fd.get("address_fa") || "").trim() || "—",
-            description: String(fd.get("description_fa") || "").trim(),
-            tags
-          },
-          en: {
-            name: nameEn,
-            category: categoryEn,
-            address: String(fd.get("address_en") || "").trim() || "—",
-            description: String(fd.get("description_en") || "").trim(),
-            tags
-          }
-        };
+        const submitButton = form.querySelector('button[type="submit"]');
+        if (submitButton) submitButton.disabled = true;
+        const payload = readFormPayload(new FormData(form));
+        let shown = false;
 
         try {
-          const res = await fetch(WORKER_URL + "/api/businesses/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error || "خطا در ارسال");
-          showToast("✅ کسب‌وکار شما ثبت شد!", "success");
+          const { res, data } = await postSubmission(payload);
+          if (!res.ok || !data.ok) {
+            showPublishError(data);
+            shown = true;
+            throw new Error(data.error || "خطا در ارسال");
+          }
+          publishedId = data.id || "published";
+          autoSubmitStopped = false;
+          showPublishSuccess(data);
+          showToast("✅ کسب‌وکار شما ثبت و منتشر شد!", "success");
           localStorage.removeItem(AUTOSAVE_KEY);
           form.reset();
           if (tomSelectInstance) tomSelectInstance.clear();
@@ -1304,7 +1269,11 @@
           locationStatus.style.color = "#666";
           updateCities();
         } catch (err) {
+          if (!shown) showPublishError({ error: err.message });
           showToast("خطا: " + err.message, "error");
+        } finally {
+          submitLock = false;
+          if (submitButton) submitButton.disabled = false;
         }
       });
     })();
