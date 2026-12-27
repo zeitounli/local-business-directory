@@ -108,6 +108,8 @@ npx wrangler deploy
 
 `GITHUB_TOKEN` must be a fine-grained PAT scoped to this repository with **Contents: Read and write** permission. `ADMIN_TOKEN` should be a separate high-entropy secret; the admin UI sends it in an Authorization header and does not save it. After deploying, set `WORKER_URL` in [`js/admin.js`](js/admin.js) to the Worker `workers.dev` URL and publish that change.
 
+No computer at hand? The **Deploy Worker** workflow ([`.github/workflows/deploy-worker.yml`](.github/workflows/deploy-worker.yml)) runs the Worker tests and `wrangler deploy` on GitHub Actions, so a phone browser can deploy: store `CLOUDFLARE_API_TOKEN` (Cloudflare API token with **Workers Scripts: Edit**) and `CLOUDFLARE_ACCOUNT_ID` as repository secrets under **Settings → Secrets and variables → Actions**, then run **Actions → Deploy Worker → Run workflow**. Pushes that change `worker/**` deploy automatically once those secrets exist. The step-by-step phone guide (plus the Cloudflare dashboard "Edit code" fallback) is in [`worker/README.md`](worker/README.md#deploy-from-a-phone-github-actions-no-computer-needed).
+
 Optional Worker configuration:
 
 - `GITHUB_REPO` and `GITHUB_BRANCH` default to `zeitounli/local-business-directory` and `main`.

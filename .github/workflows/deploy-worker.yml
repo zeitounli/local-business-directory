@@ -1,0 +1,120 @@
+name: Deploy Worker
+
+# Deploys the Cloudflare Worker (worker/) without a local computer:
+# GitHub runs the tests, a Wrangler dry run, and `wrangler deploy`.
+#
+# Required repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   - Cloudflare API token with Workers Scripts: Edit
+#   CLOUDFLARE_ACCOUNT_ID  - Cloudflare account id (Workers & Pages page sidebar)
+#
+# Run it by hand from the Actions tab ("Run workflow"), or let a push that
+# touches worker/** deploy automatically. Existing Worker secrets stored in
+# Cloudflare (GITHUB_TOKEN, ADMIN_TOKEN, CONTACT_REPO_TOKEN, RESEND_API_KEY, ...)
+# are not touched by this workflow.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'worker/**'
+      - '.github/workflows/deploy-worker.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Test and deploy local-business-api
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check Cloudflare secrets
+        id: cf-secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=""
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ]; then missing="${missing} CLOUDFLARE_API_TOKEN"; fi
+          if [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then missing="${missing} CLOUDFLARE_ACCOUNT_ID"; fi
+          if [ -n "${missing}" ]; then
+            missing="$(echo "${missing}" | xargs)"
+            en="Cloudflare secrets are missing: ${missing}. Add them in GitHub: Settings > Secrets and variables > Actions > New repository secret."
+            fa="سکرت‌های کلادفلر تنظیم نشده‌اند: ${missing}. در گیت‌هاب به Settings > Secrets and variables > Actions بروید و هر دو را اضافه کنید: CLOUDFLARE_API_TOKEN و CLOUDFLARE_ACCOUNT_ID."
+            echo "::error title=Cloudflare secrets missing (سکرت‌های کلادفلر تنظیم نشده)::${en} | ${fa}"
+            {
+              echo "### Cloudflare secrets missing (سکرت‌های کلادفلر تنظیم نشده)"
+              echo ""
+              echo "${en}"
+              echo ""
+              echo "${fa}"
+              echo ""
+              echo "Until both secrets exist, this workflow cannot deploy the Worker. The Worker already running on Cloudflare is not changed."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "Cloudflare secrets found."
+
+      - name: Run Worker tests
+        working-directory: worker
+        run: npm test
+
+      - name: Wrangler dry run (bundle check)
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/worker-dry-run
+
+      - name: Deploy Worker to Cloudflare
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          packageManager: npm
+          wranglerVersion: '4'
+          command: deploy
+
+      - name: Smoke check the deployed Worker
+        run: |
+          for attempt in 1 2 3; do
+            code="$(curl -sS -o /tmp/worker-list.json -w '%{http_code}' --max-time 25 -H 'Origin: https://zeitounli.github.io' https://local-business-api.zeitounli.workers.dev/api/businesses/list || true)"
+            echo "Attempt ${attempt}: HTTP ${code}"
+            if [ "${code}" = "200" ] && grep -q '"name"' /tmp/worker-list.json; then
+              echo "Worker is live and answering /api/businesses/list."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error title=Worker smoke check failed::The deploy step finished, but https://local-business-api.zeitounli.workers.dev/api/businesses/list did not answer 200 with JSON. Open Cloudflare > Workers & Pages > local-business-api > Logs, and check the deploy step above."
+          exit 1
+
+      - name: Write summary
+        if: always() && steps.deploy.outcome == 'success'
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          {
+            echo "### Worker deployed"
+            echo ""
+            echo "- Worker: \`local-business-api\` - https://local-business-api.zeitounli.workers.dev"
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            if [ -n "${DEPLOYMENT_URL}" ]; then
+              echo "- Deployment URL: ${DEPLOYMENT_URL}"
+            fi
+            echo "- The public form (\`POST /api/businesses/submit\`) now publishes directly."
+          } >> "$GITHUB_STEP_SUMMARY"

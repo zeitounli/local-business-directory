@@ -52,7 +52,7 @@ This Worker backs the static site's admin page, the public advertise form (direc
    ```
 
    `LLM_URL` and `LLM_MODEL` are treated as secrets by these commands, although they are provider configuration, not credentials.
-6. Deploy from `worker/`:
+6. Deploy from `worker/` (on a computer), **or** use the `Deploy Worker` workflow from a phone — see [Deploy from a phone](#deploy-from-a-phone-github-actions-no-computer-needed) below:
 
    ```sh
    npx wrangler deploy
@@ -61,6 +61,25 @@ This Worker backs the static site's admin page, the public advertise form (direc
    The form's `POST /api/businesses/submit` publishes directly only after this deploy. Until then the live Worker still runs the old code, which queues submissions in `data/pending-submissions.json` for manual review. No new secret is required for direct publishing: it reuses `GITHUB_TOKEN` (and, when configured, appends an audit entry to `business-submissions-log.json` in the private `CONTACT_REPO` via `CONTACT_REPO_TOKEN`).
 
 7. Copy the deployed `https://<worker-name>.<account>.workers.dev` URL into `WORKER_URL` in [`../js/admin.js`](../js/admin.js), commit that public URL, and publish the site on GitHub Pages.
+
+### Deploy from a phone (GitHub Actions, no computer needed)
+
+The [Deploy Worker](../.github/workflows/deploy-worker.yml) workflow runs on GitHub's runner: `npm test` in `worker/` (43 tests), `wrangler deploy --dry-run` as a bundle check, then `cloudflare/wrangler-action` (`wrangler deploy`). Nothing has to be installed on the phone, so this is the route to use when `npx wrangler deploy` cannot be run on the device you have (or from Termux with `gh workflow run deploy-worker.yml`).
+
+One-time setup (a phone browser is enough):
+
+1. **Create a Cloudflare API token.** Open <https://dash.cloudflare.com/profile/api-tokens> (phone menu → My Profile → API Tokens) → **Create Token** → use the **Edit Cloudflare Workers** template, or **Create Custom Token** with **Account → Workers Scripts → Edit** (optionally **Account → Account Settings → Read**) → Create → copy the token (it is shown only once). This is the deploy credential: never paste it into the repository, an issue, or chat.
+2. **Find the account ID.** Open <https://dash.cloudflare.com/> → **Workers & Pages**; the **Account ID** is shown in the right-hand sidebar and in the dashboard URL (`dash.cloudflare.com/<ACCOUNT_ID>/...`).
+3. **Store both as GitHub repository secrets.** In the GitHub browser view of the repository go to **Settings → Secrets and variables → Actions → New repository secret** (if the Settings tab is hard to reach on a phone, switch the browser to "Desktop site"):
+   - `CLOUDFLARE_API_TOKEN` = the token from step 1
+   - `CLOUDFLARE_ACCOUNT_ID` = the id from step 2
+4. **Run the workflow.** Repository → **Actions** → **Deploy Worker** → **Run workflow** → branch `main` → **Run workflow**. Wait for the green check on **Test and deploy local-business-api**.
+
+After this, a push that touches anything under `worker/**` (or the workflow file) redeploys the Worker automatically. If either secret is missing, the run stops at **Check Cloudflare secrets** with a clear English/Persian error naming the missing secret(s), and nothing is deployed. After deploying, **Smoke check the deployed Worker** calls `https://local-business-api.zeitounli.workers.dev/api/businesses/list` and expects `200` JSON.
+
+The workflow does **not** touch secrets already stored on the Worker in Cloudflare (`GITHUB_TOKEN`, `ADMIN_TOKEN`, `CONTACT_REPO_TOKEN`, `RESEND_API_KEY`, provider keys): deploying only updates the code and the plain `[vars]` from `wrangler.toml`. To add or rotate a Worker secret from a phone, use **Cloudflare dashboard → Workers & Pages → local-business-api → Settings → Variables and Secrets → Add** (type Secret), or `npx wrangler secret put NAME` from a computer.
+
+Fallback without GitHub Actions: **Cloudflare dashboard → Workers & Pages → local-business-api → Edit code**, replace the editor contents with [`worker/src/index.js`](src/index.js) (open the raw file on GitHub and copy all of it), then **Deploy**. It works from a phone browser, but the file is about 2,000 lines and easy to truncate while copying, so the workflow is the safer route.
 
 The configured GitHub repository and branch default to `zeitounli/local-business-directory` and `main` in `wrangler.toml`; change them with Worker variables if needed. Requests are restricted to the site's GitHub Pages origin, and write/provider endpoints require `ADMIN_TOKEN`. `ALLOW_ALL=1` disables the origin restriction and should only be used for local testing; it does not disable admin-token validation.
 
