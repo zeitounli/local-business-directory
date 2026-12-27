@@ -27,6 +27,9 @@
   <script defer src="js/i18n.js"></script>
 
   <style>
+    /* Safety net: nothing on this form may create sideways scroll (the hidden
+       honeypot once did in RTL). clip does not turn the page into a scroll box. */
+    html, body { overflow-x: clip; }
     #toast-container {
       position: fixed;
       bottom: 20px;
@@ -261,7 +264,10 @@
 
       <!-- تلهٔ ربات‌ها (honeypot): بازدیدکنندهٔ واقعی این فیلد را نمی‌بیند.
            اگر ربات آن را پر کند، ورکر ارسال را بی‌صدا رد می‌کند. -->
-      <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+      <!-- Visually hidden with clip (not left:-9999px): in an RTL page an
+           off-screen-left box widens the document to ~10,000px and pushes the
+           whole layout out of the mobile viewport. -->
+      <div class="hp-field" aria-hidden="true">
         <label for="website">وب‌سایت</label>
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
