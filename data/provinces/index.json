@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T15:16:38.584Z",
-  "total": 102282,
+  "updatedAt": "2026-12-28T17:48:04.466Z",
+  "total": 102284,
   "provinces": [
     {
       "code": "IR-23",
@@ -735,7 +735,7 @@
       "slug": "fars-province",
       "fa": "فارس",
       "en": "Fars Province",
-      "count": 8198,
+      "count": 8199,
       "file": "IR-07.json",
       "files": [
         "IR-07.json",
@@ -1497,7 +1497,7 @@
       "slug": "mazandaran-province",
       "fa": "مازندران",
       "en": "Mazandaran Province",
-      "count": 5682,
+      "count": 5683,
       "file": "IR-02.json",
       "files": [
         "IR-02.json"

@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T15:16:38.058Z",
+  "updatedAt": "2026-12-28T17:48:03.917Z",
   "provinces": {
     "IR-00": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "total": 3182,
       "cities": 163,
@@ -13,9 +13,9 @@
       "coordsFilled": 0
     },
     "IR-01": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "total": 4467,
       "cities": 502,
@@ -23,19 +23,19 @@
       "coordsFilled": 0
     },
     "IR-02": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 0,
-      "total": 5682,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 1,
+      "total": 5683,
       "cities": 645,
       "error": null,
       "coordsFilled": 0
     },
     "IR-03": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "total": 4677,
       "cities": 302,
@@ -43,9 +43,9 @@
       "coordsFilled": 0
     },
     "IR-04": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "total": 2448,
       "cities": 224,
@@ -53,39 +53,39 @@
       "coordsFilled": 0
     },
     "IR-05": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 2,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 1926,
       "cities": 139,
       "error": null
     },
     "IR-06": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 2,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 3515,
       "cities": 277,
       "error": null
     },
     "IR-07": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 6,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 1,
       "coordsFilled": 0,
-      "total": 8198,
+      "total": 8199,
       "cities": 394,
       "error": null
     },
     "IR-08": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 3079,
@@ -93,29 +93,29 @@
       "error": null
     },
     "IR-09": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 5,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 6753,
       "cities": 341,
       "error": null
     },
     "IR-10": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 5,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 8946,
       "cities": 360,
       "error": null
     },
     "IR-11": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 1347,
@@ -123,9 +123,9 @@
       "error": null
     },
     "IR-12": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 1354,
@@ -133,19 +133,19 @@
       "error": null
     },
     "IR-13": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 2,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 1636,
       "cities": 167,
       "error": null
     },
     "IR-14": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 867,
@@ -153,9 +153,9 @@
       "error": null
     },
     "IR-15": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 1753,
@@ -163,9 +163,9 @@
       "error": null
     },
     "IR-16": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 649,
@@ -173,9 +173,9 @@
       "error": null
     },
     "IR-17": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 373,
@@ -183,9 +183,9 @@
       "error": null
     },
     "IR-18": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 1398,
@@ -193,19 +193,19 @@
       "error": null
     },
     "IR-19": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 1,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 1122,
       "cities": 73,
       "error": null
     },
     "IR-20": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 972,
@@ -213,9 +213,9 @@
       "error": null
     },
     "IR-21": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 1647,
@@ -223,9 +223,9 @@
       "error": null
     },
     "IR-22": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 2606,
@@ -233,19 +233,19 @@
       "error": null
     },
     "IR-23": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 25,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 23139,
       "cities": 338,
       "error": null
     },
     "IR-24": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 1690,
@@ -253,39 +253,39 @@
       "error": null
     },
     "IR-25": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 1,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 1472,
       "cities": 34,
       "error": null
     },
     "IR-26": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 2,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 1263,
       "cities": 120,
       "error": null
     },
     "IR-27": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 2,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 1213,
       "cities": 154,
       "error": null
     },
     "IR-28": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 566,
@@ -293,9 +293,9 @@
       "error": null
     },
     "IR-29": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 1104,
@@ -303,10 +303,10 @@
       "error": null
     },
     "IR-30": {
-      "lastAttempt": "2026-12-28T15:16:38.058Z",
+      "lastAttempt": "2026-12-28T17:48:03.917Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T15:16:38.058Z",
-      "added": 4,
+      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "added": 0,
       "coordsFilled": 0,
       "total": 3238,
       "cities": 114,
