@@ -112,8 +112,19 @@ fn render_province_page(config: &SiteConfig, prov: &Province) -> String {
 
     let mut cards = String::new();
     for rec in &prov.records {
-        cards.push_str(&render_record_card(rec));
+        cards.push_str(&render_record_card(rec, config));
     }
+
+    let website_ld = super::jsonld::website_jsonld(&config.name_fa, &config.url);
+    let org_ld = super::jsonld::organization_jsonld(
+        &config.name_fa,
+        &config.url,
+        &format!("{}/favicon.svg", config.url),
+    );
+    let breadcrumb_ld = super::jsonld::breadcrumb_jsonld(&[
+        ("خانه", &format!("{}/index.html", config.url)),
+        (&prov.fa, &canonical),
+    ]);
 
     format!(
         r#"<!doctype html>
@@ -129,6 +140,9 @@ fn render_province_page(config: &SiteConfig, prov: &Province) -> String {
 <meta property="og:description" content="{desc_fa}">
 <meta property="og:url" content="{canonical}">
 <link rel="stylesheet" href="css/style.css">
+{website_ld}
+{org_ld}
+{breadcrumb_ld}
 </head>
 <body>
 <header class="site-header"><div class="container"><a class="brand" href="index.html">{name_fa}</a></div></header>
@@ -148,6 +162,9 @@ fn render_province_page(config: &SiteConfig, prov: &Province) -> String {
         canonical = escape_html(&canonical),
         name_fa = escape_html(&config.name_fa),
         cards = cards,
+        website_ld = website_ld,
+        org_ld = org_ld,
+        breadcrumb_ld = breadcrumb_ld,
     )
 }
 
@@ -202,8 +219,15 @@ fn render_category_city_page(
 
     let mut cards = String::new();
     for rec in records {
-        cards.push_str(&render_record_card(rec));
+        cards.push_str(&render_record_card(rec, config));
     }
+
+    let website_ld = super::jsonld::website_jsonld(&config.name_fa, &config.url);
+    let breadcrumb_ld = super::jsonld::breadcrumb_jsonld(&[
+        ("خانه", &format!("{}/index.html", config.url)),
+        (&city_display, &canonical),
+        (cat_fa, &canonical),
+    ]);
 
     format!(
         r#"<!doctype html>
@@ -218,6 +242,8 @@ fn render_category_city_page(
 <meta property="og:description" content="{desc_fa}">
 <meta property="og:url" content="{canonical}">
 <link rel="stylesheet" href="css/style.css">
+{website_ld}
+{breadcrumb_ld}
 </head>
 <body>
 <header class="site-header"><div class="container"><a class="brand" href="index.html">{name_fa}</a></div></header>
@@ -237,10 +263,12 @@ fn render_category_city_page(
         canonical = escape_html(&canonical),
         name_fa = escape_html(&config.name_fa),
         cards = cards,
+        website_ld = website_ld,
+        breadcrumb_ld = breadcrumb_ld,
     )
 }
 
-fn render_record_card(rec: &BusinessRecord) -> String {
+fn render_record_card(rec: &BusinessRecord, config: &SiteConfig) -> String {
     let name = if rec.name_fa.is_empty() { &rec.name_en } else { &rec.name_fa };
     let cat_fa = category_fa(&rec.category);
     let city = if rec.city_fa.is_empty() { &rec.city_en } else { &rec.city_fa };
@@ -256,8 +284,9 @@ fn render_record_card(rec: &BusinessRecord) -> String {
             escape_html(&rec.phone)
         )
     };
+    let jsonld = super::jsonld::local_business_jsonld(rec, &config.url);
     format!(
-        r#"<article class="biz-card">
+        r#"{jsonld}<article class="biz-card">
 <div class="biz-card-header"><div class="biz-card-title"><h3 class="biz-card-name">{name}</h3></div><span class="biz-card-category">{cat}</span></div>
 <div class="biz-card-body">
 <div class="row"><span class="icon">📍</span><span class="text">{address}</span></div>
@@ -273,5 +302,6 @@ fn render_record_card(rec: &BusinessRecord) -> String {
         phone = phone_row,
         rating = rec.rating,
         id = escape_html(&rec.id),
+        jsonld = jsonld,
     )
 }
