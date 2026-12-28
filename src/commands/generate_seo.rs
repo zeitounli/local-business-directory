@@ -152,11 +152,44 @@ fn extract_business(value: &Value, code: &str, province_fa: &str, province_en: &
     })
 }
 
-fn load_provinces(config: &SiteConfig) -> Result<Vec<Province>> {
-    let mut provinces_map: BTreeMap<String, Province> = BTreeMap::new();
-    let index = load_provinces_index()?;
+/// Map a province data file name to its base province code.
+///
+/// `IR-07.json` and split files such as `IR-07.part2.json` both belong to
+/// `IR-07`; only `IR-<digits>` and `IR-<digits>.part<digits>` are accepted.
+fn province_code_from_filename(name: &str) -> Option<String> {
+    let stem = name.strip_suffix(".json")?;
+    let base = match stem.split_once('.') {
+        Some((base, suffix)) => {
+            let digits = suffix.strip_prefix("part")?;
+            if digits.is_empty() || !digits.chars().all(|c| c.is_ascii_digit()) {
+                return None;
+            }
+            base
+        }
+        None => stem,
+    };
+    let digits = base.strip_prefix("IR-")?;
+    if digits.is_empty() || !digits.chars().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    Some(base.to_string())
+}
 
+fn load_provinces(config: &SiteConfig) -> Result<Vec<Province>> {
+    let index = load_provinces_index()?;
     let dir = Path::new("data/provinces");
+    let provinces = load_provinces_from_dir(dir, &index)?;
+    let _ = config;
+    Ok(provinces)
+}
+
+fn load_provinces_from_dir(
+    dir: &Path,
+    index: &BTreeMap<String, (String, String, String)>,
+) -> Result<Vec<Province>> {
+    let mut provinces_map: BTreeMap<String, Province> = BTreeMap::new();
+    let mut seen_ids: BTreeMap<String, std::collections::HashSet<String>> = BTreeMap::new();
+
     if !dir.exists() {
         return Ok(Vec::new());
     }
@@ -168,27 +201,26 @@ fn load_provinces(config: &SiteConfig) -> Result<Vec<Province>> {
             continue;
         }
         let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
-        if !name.starts_with("IR-") || !name.ends_with(".json") {
-            continue;
-        }
-        if name.contains("index") || name.contains("fetch-state") {
-            continue;
-        }
-
-        let code = name.trim_end_matches(".json").to_string();
+        let code = match province_code_from_filename(name) {
+            Some(code) => code,
+            None => continue,
+        };
         let (fa, en, slug) = index
             .get(&code)
             .cloned()
-            .unwrap_or_else(|| (code.clone(), code.clone(), code.to_lowercase().replace('-', "-")));
+            .unwrap_or_else(|| (code.clone(), code.clone(), code.to_lowercase()));
 
         let raw = fs::read_to_string(path).with_context(|| format!("reading {:?}", path))?;
         let value: Value = serde_json::from_str(&raw).with_context(|| format!("parsing {:?}", path))?;
 
         let mut records = Vec::new();
+        let ids = seen_ids.entry(code.clone()).or_default();
         if let Value::Array(arr) = value {
             for v in arr {
                 if let Some(rec) = extract_business(&v, &code, &fa, &en) {
-                    records.push(rec);
+                    if ids.insert(rec.id.clone()) {
+                        records.push(rec);
+                    }
                 }
             }
         }
@@ -205,7 +237,6 @@ fn load_provinces(config: &SiteConfig) -> Result<Vec<Province>> {
             });
     }
 
-    let _ = config;
     Ok(provinces_map.into_values().collect())
 }
 
@@ -306,4 +337,91 @@ fn build_search_index(provinces: &[Province]) -> Result<()> {
     println!("  wrote data/search-index.json ({} items, {} parts)", total, manifest_parts.len());
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::{json, Value};
+    use std::collections::BTreeMap;
+
+    fn sample_record(id: &str, name: &str) -> Value {
+        json!({
+            "id": id,
+            "fa": {"name": name, "category": "Bakery", "address": "نشانی", "description": "توضیح"},
+            "en": {"name": name, "category": "Bakery", "address": "Address", "description": "Desc"},
+            "city": {"fa": "شیراز", "en": "Shiraz"},
+            "phone": "000",
+            "rating": 4.0
+        })
+    }
+
+    #[test]
+    fn province_code_from_filename_handles_part_files() {
+        assert_eq!(province_code_from_filename("IR-07.json").as_deref(), Some("IR-07"));
+        assert_eq!(province_code_from_filename("IR-07.part2.json").as_deref(), Some("IR-07"));
+        assert_eq!(province_code_from_filename("IR-23.part4.json").as_deref(), Some("IR-23"));
+        assert_eq!(province_code_from_filename("index.json"), None);
+        assert_eq!(province_code_from_filename("fetch-state.json"), None);
+        assert_eq!(province_code_from_filename("regions.json"), None);
+        assert_eq!(province_code_from_filename("IR-07.part.json"), None);
+        assert_eq!(province_code_from_filename("IR-07.partx.json"), None);
+        assert_eq!(province_code_from_filename("IR-07.json.bak"), None);
+        assert_eq!(province_code_from_filename("IR-.json"), None);
+    }
+
+    #[test]
+    fn load_provinces_merges_part_files_under_base_code() {
+        let dir = std::env::temp_dir().join(format!("lbd-cli-generate-seo-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).expect("create temp dir");
+
+        fs::write(
+            dir.join("IR-07.json"),
+            serde_json::to_string(&json!([sample_record("ir-07-a", "A"), sample_record("ir-07-b", "B")])).unwrap(),
+        )
+        .unwrap();
+        fs::write(
+            dir.join("IR-07.part2.json"),
+            serde_json::to_string(&json!([sample_record("ir-07-b", "B"), sample_record("ir-07-c", "C")])).unwrap(),
+        )
+        .unwrap();
+        fs::write(dir.join("IR-10.json"), serde_json::to_string(&json!([sample_record("ir-10-a", "D")])).unwrap())
+            .unwrap();
+        fs::write(dir.join("IR-23.part2.json"), serde_json::to_string(&json!([sample_record("ir-23-a", "E")])).unwrap())
+            .unwrap();
+        fs::write(dir.join("index.json"), "{}").unwrap();
+
+        let mut index: BTreeMap<String, (String, String, String)> = BTreeMap::new();
+        index.insert(
+            "IR-07".to_string(),
+            ("فارس".to_string(), "Fars Province".to_string(), "fars-province".to_string()),
+        );
+        index.insert(
+            "IR-10".to_string(),
+            ("خوزستان".to_string(), "Khuzestan Province".to_string(), "khuzestan-province".to_string()),
+        );
+        index.insert(
+            "IR-23".to_string(),
+            ("تهران".to_string(), "Tehran Province".to_string(), "tehran-province".to_string()),
+        );
+
+        let provinces = load_provinces_from_dir(&dir, &index).expect("load provinces");
+        let _ = fs::remove_dir_all(&dir);
+
+        assert_eq!(provinces.len(), 3);
+        let fars = provinces.iter().find(|p| p.code == "IR-07").expect("IR-07 present");
+        assert_eq!(fars.fa, "فارس");
+        assert_eq!(fars.slug, "fars-province");
+        assert_eq!(fars.records.len(), 3, "duplicate id across parts must be dropped");
+        assert!(fars.records.iter().all(|r| r.province_code == "IR-07"));
+
+        let khuzestan = provinces.iter().find(|p| p.code == "IR-10").expect("IR-10 present");
+        assert_eq!(khuzestan.records.len(), 1);
+
+        let tehran = provinces.iter().find(|p| p.code == "IR-23").expect("IR-23 present");
+        assert_eq!(tehran.records.len(), 1);
+        assert_eq!(tehran.records[0].province_code, "IR-23");
+        assert!(provinces.iter().all(|p| p.code != "IR-07.part2"));
+    }
 }
