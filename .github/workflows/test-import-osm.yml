@@ -22,9 +22,21 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Build release
         run: cargo build --release
+      - name: Validate input
+        env:
+          PROVINCE: ${{ inputs.province }}
+        run: |
+          if ! [[ "$PROVINCE" =~ ^(all|IR-[0-9]+)$ ]]; then
+            echo "Invalid province input: '$PROVINCE'. Expected 'all' or a province code like IR-27." >&2
+            exit 1
+          fi
       - name: Run import-osm
-        run: ./target/release/lbd-cli import-osm --province ${{ inputs.province }}
+        env:
+          PROVINCE: ${{ inputs.province }}
+        run: ./target/release/lbd-cli import-osm --province "$PROVINCE"
       - name: Commit changes
+        env:
+          PROVINCE: ${{ inputs.province }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -32,6 +44,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes"
           else
-            git commit -m "chore(osm): import ${{ inputs.province }} via Rust CLI"
+            git commit -m "chore(osm): import ${PROVINCE} via Rust CLI"
             git push
           fi
