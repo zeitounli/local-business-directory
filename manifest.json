@@ -1,10 +1,21 @@
 {
-  "name": "Tehran Local Business Directory",
-  "short_name": "Tehran Local",
-  "description": "Discover neighborhood businesses in Tehran, in Persian and English.",
-  "start_url": "./",
+  "name": "ویترین محلی | Local Directory",
+  "short_name": "ویترین محلی",
+  "description": "فهرست کسب‌وکارهای محلی ایران",
+  "start_url": "/local-business-directory/",
+  "scope": "/local-business-directory/",
   "display": "standalone",
-  "background_color": "#f7f8f5",
+  "background_color": "#ffffff",
   "theme_color": "#11675d",
-  "lang": "en"
+  "orientation": "portrait",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
