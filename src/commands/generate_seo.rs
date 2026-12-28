@@ -205,11 +205,9 @@ fn load_provinces(config: &SiteConfig) -> Result<Vec<Province>> {
             });
     }
 
-    let _ = config; // reserved for future use
+    let _ = config;
     Ok(provinces_map.into_values().collect())
 }
-
-// ---------- Public entry ----------
 
 pub fn run() -> Result<()> {
     println!("lbd-cli generate-seo");
@@ -226,17 +224,11 @@ pub fn run() -> Result<()> {
         total_records
     );
 
-    // 1. Build search index
     build_search_index(&provinces)?;
-
-    // 2. Build sitemaps
     crate::commands::seo_sitemaps::write_sitemaps(&config, &provinces, SITEMAP_URLS_PER_FILE)?;
-
-    // 3. Build province pages
     crate::commands::seo_templates::write_province_pages(&config, &provinces)?;
-
-    // 4. Build category×city pages
     crate::commands::seo_templates::write_category_city_pages(&config, &provinces)?;
+    crate::commands::rss::write_rss(&config, &provinces)?;
 
     println!("\n--- Summary ---");
     println!("Provinces: {}", provinces.len());
@@ -245,6 +237,7 @@ pub fn run() -> Result<()> {
     println!("Wrote: sitemap*.xml");
     println!("Wrote: *-province.html");
     println!("Wrote: *-<category>.html");
+    println!("Wrote: rss.xml");
     println!("Done.");
 
     Ok(())
