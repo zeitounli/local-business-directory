@@ -110,8 +110,11 @@
           </div>
         </div>
 
-        <label for="tags" data-i18n="manageTags">تگ‌ها (با کاما جدا کنید)</label>
-        <input id="tags" name="tags" autocomplete="off">
+        <label for="tags_fa">تگ‌ها (فارسی، با کاما جدا کنید)</label>
+        <input id="tags_fa" name="tags_fa" autocomplete="off">
+
+        <label for="tags_en">تگ‌ها (انگلیسی، با کاما جدا کنید)</label>
+        <input id="tags_en" name="tags_en" dir="ltr" autocomplete="off">
 
         <!-- Request mode only: verify by email code (OpenStreetMap listings without an owner link) -->
         <div id="edit-verify" class="manage-verify" hidden>
@@ -387,8 +390,8 @@
         els.postal_code.value = b.postal_code || "";
         els.lat.value = b.lat !== null && b.lat !== undefined ? String(b.lat) : "";
         els.lng.value = b.lng !== null && b.lng !== undefined ? String(b.lng) : "";
-        var tags = Array.isArray(fa.tags) && fa.tags.length ? fa.tags : (Array.isArray(en.tags) ? en.tags : []);
-        els.tags.value = tags.join(", ");
+        els.tags_fa.value = (Array.isArray(fa.tags) ? fa.tags : []).join(", ");
+        els.tags_en.value = (Array.isArray(en.tags) ? en.tags : []).join(", ");
         state.initial = JSON.stringify(readForm());
       }
 
@@ -405,7 +408,8 @@
           postal_code: digits(els.postal_code.value.trim()),
           lat: digits(els.lat.value.trim()),
           lng: digits(els.lng.value.trim()),
-          tags: parseTags(els.tags.value)
+          tags_fa: parseTags(els.tags_fa.value),
+          tags_en: parseTags(els.tags_en.value)
         };
       }
 
@@ -465,8 +469,8 @@
         var payload = {
           id: businessId,
           business: {
-            fa: { name: f.name_fa, category: f.category, address: f.address_fa, description: f.description_fa, tags: f.tags },
-            en: { name: f.name_en, category: f.category, address: f.address_en, description: f.description_en, tags: f.tags }
+            fa: { name: f.name_fa, category: f.category, address: f.address_fa, description: f.description_fa, tags: f.tags_fa },
+            en: { name: f.name_en, category: f.category, address: f.address_en, description: f.description_en, tags: f.tags_en }
           },
           phone: f.phone,
           postal_code: f.postal_code
@@ -685,7 +689,7 @@
           "delete-form", "delete-status", "delete-submit", "delete-verify", "delete-owner",
           "delete-confirm", "delete-email", "delete-send-code", "delete-send-status", "delete-code", "delete-note",
           "name_fa", "name_en", "category", "address_fa", "address_en", "description_fa", "description_en",
-          "phone", "postal_code", "lat", "lng", "tags"
+          "phone", "postal_code", "lat", "lng", "tags_fa", "tags_en"
         ].forEach(function (id) {
           els[id.replace(/-/g, "_")] = $(id);
         });
