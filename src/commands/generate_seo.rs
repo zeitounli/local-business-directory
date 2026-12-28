@@ -9,6 +9,7 @@ const SEARCH_INDEX_PARTS: usize = 5;
 const ITEMS_PER_PART: usize = 50000;
 const SITEMAP_URLS_PER_FILE: usize = 10000;
 
+#[derive(Clone)]
 pub struct BusinessRecord {
     pub id: String,
     pub name_fa: String,
