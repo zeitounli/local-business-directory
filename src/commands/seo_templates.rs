@@ -1,15 +1,63 @@
 use anyhow::{Context, Result};
-use std::collections::BTreeSet;
+use std::collections::BTreeMap;
 use std::fs;
 
-use super::generate_seo::{Province, SiteConfig};
+use super::generate_seo::{BusinessRecord, Province, SiteConfig};
 
-fn xml_escape(s: &str) -> String {
-    s.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-        .replace('"', "&quot;")
-        .replace('\'', "&apos;")
+const CATEGORY_FA: &[(&str, &str)] = &[
+    ("Auto Parts", "لوازم یدکی خودرو"),
+    ("Auto Repair", "تعمیرگاه خودرو"),
+    ("Bakery", "نانوایی"),
+    ("Banking", "خدمات بانکی"),
+    ("Barbershop", "آرایشگاه"),
+    ("Bookstore", "کتاب‌فروشی"),
+    ("Butcher", "قصابی"),
+    ("Café", "کافه"),
+    ("Car Dealership", "نمایشگاه خودرو"),
+    ("Cinema", "سینما"),
+    ("Clothing", "پوشاک"),
+    ("Cosmetics", "آرایشی‌بهداشتی"),
+    ("Dentist", "دندان‌پزشک"),
+    ("Doctor", "پزشک"),
+    ("Dry Cleaner", "خشک‌شویی"),
+    ("Electronics", "لوازم برقی"),
+    ("Flower Shop", "گل‌فروشی"),
+    ("Fruits & Vegetables", "میوه و سبزی‌فروشی"),
+    ("Furniture", "مبلمان"),
+    ("Gas Station", "پمپ بنزین"),
+    ("Grocery Store", "خواربارفروشی"),
+    ("Gym", "باشگاه بدنسازی"),
+    ("Hospital", "بیمارستان"),
+    ("Hotel", "هتل"),
+    ("Jewelry", "طلافروشی"),
+    ("Laundry", "لباس‌شویی"),
+    ("Mobile Shop", "فروشگاه موبایل"),
+    ("Optical Store", "عینک‌فروشی"),
+    ("Pharmacy", "داروخانه"),
+    ("Photography", "آتلیه عکاسی"),
+    ("Printing", "چاپخانه"),
+    ("Real Estate", "مشاور املاک"),
+    ("Restaurant", "رستوران"),
+    ("School", "مدرسه"),
+    ("Shoe Store", "فروشگاه کفش"),
+    ("Sports Equipment", "لوازم ورزشی"),
+    ("Stationery", "لوازم‌التحریر"),
+    ("Supermarket", "سوپرمارکت"),
+    ("Swimming Pool", "استخر"),
+    ("Tailor", "خیاطی"),
+    ("Tire Shop", "لاستیک‌فروشی"),
+    ("Toy Store", "اسباب‌بازی‌فروشی"),
+    ("Travel Agency", "آژانس مسافرتی"),
+    ("Veterinary", "دامپزشکی"),
+];
+
+pub fn category_fa(slug: &str) -> &'static str {
+    for (en, fa) in CATEGORY_FA {
+        if *en == slug {
+            return fa;
+        }
+    }
+    "کسب‌وکار"
 }
 
 fn slugify(value: &str) -> String {
@@ -24,6 +72,14 @@ fn slugify(value: &str) -> String {
         .join("-")
 }
 
+fn escape_html(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#39;")
+}
+
 fn province_slug(prov: &Province) -> String {
     if !prov.slug.is_empty() {
         prov.slug.clone()
@@ -32,119 +88,190 @@ fn province_slug(prov: &Province) -> String {
     }
 }
 
-pub fn write_sitemaps(
-    config: &SiteConfig,
-    provinces: &[Province],
-    urls_per_file: usize,
-) -> Result<()> {
-    println!("\nWriting sitemaps...");
-
-    write_business_sitemaps(config, provinces, urls_per_file)?;
-    let business_parts = {
-        let mut total = 0usize;
-        for prov in provinces {
-            total += prov.records.len();
-        }
-        let chunk = urls_per_file.max(1);
-        (total + chunk - 1) / chunk
-    };
-
-    write_pages_sitemap(config, provinces)?;
-    write_sitemap_index(config, business_parts)?;
-
-    Ok(())
-}
-
-fn write_sitemap_index(config: &SiteConfig, business_parts: usize) -> Result<()> {
-    let mut parts: Vec<String> = Vec::new();
-    parts.push("sitemap-pages.xml".to_string());
-    for i in 1..=business_parts.max(1) {
-        parts.push(format!("sitemap-businesses-{}.xml", i));
-    }
-
-    let mut body = String::new();
-    body.push_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-    body.push_str("<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
-    for part in &parts {
-        body.push_str(&format!(
-            "  <sitemap><loc>{}/{}</loc></sitemap>\n",
-            xml_escape(&config.url),
-            xml_escape(part)
-        ));
-    }
-    body.push_str("</sitemapindex>\n");
-
-    fs::write("sitemap.xml", &body).context("writing sitemap.xml")?;
-    println!("  wrote sitemap.xml ({} sitemaps)", parts.len());
-    Ok(())
-}
-
-fn write_business_sitemaps(
-    config: &SiteConfig,
-    provinces: &[Province],
-    urls_per_file: usize,
-) -> Result<()> {
-    let mut urls: Vec<String> = Vec::new();
-    for prov in provinces {
-        for rec in &prov.records {
-            urls.push(format!("{}/business.html?id={}", config.url, rec.id));
-        }
-    }
-
-    let chunk_size = urls_per_file.max(1);
-    let chunks: Vec<&[String]> = urls.chunks(chunk_size).collect();
-    let parts = chunks.len().max(1);
-
-    for (i, chunk) in chunks.iter().enumerate() {
-        let path = format!("sitemap-businesses-{}.xml", i + 1);
-        let mut body = String::new();
-        body.push_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-        body.push_str("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
-        for url in *chunk {
-            body.push_str(&format!("  <url><loc>{}</loc></url>\n", xml_escape(url)));
-        }
-        body.push_str("</urlset>\n");
-        fs::write(&path, &body).with_context(|| format!("writing {}", path))?;
-    }
-
-    println!("  wrote {} business sitemap part(s)", parts);
-    Ok(())
-}
-
-fn write_pages_sitemap(config: &SiteConfig, provinces: &[Province]) -> Result<()> {
-    let mut urls: Vec<String> = Vec::new();
-    urls.push(format!("{}/index.html", config.url));
-
+pub fn write_province_pages(config: &SiteConfig, provinces: &[Province]) -> Result<()> {
+    println!("\nWriting province pages...");
     for prov in provinces {
         let slug = province_slug(prov);
-        urls.push(format!("{}/{}-province.html", config.url, slug));
+        let path = format!("{}-province.html", slug);
+        let html = render_province_page(config, prov);
+        fs::write(&path, html).with_context(|| format!("writing {}", path))?;
+    }
+    println!("  wrote {} province pages", provinces.len());
+    Ok(())
+}
+
+fn render_province_page(config: &SiteConfig, prov: &Province) -> String {
+    let title_fa = format!("کسب‌وکارهای محلی {} — {}", prov.fa, config.name_fa);
+    let desc_fa = format!(
+        "فهرست {} کسب‌وکار محلی در استان {}، ایران.",
+        prov.records.len(),
+        prov.fa
+    );
+    let slug = province_slug(prov);
+    let canonical = format!("{}/{}-province.html", config.url, slug);
+
+    let mut cards = String::new();
+    for rec in &prov.records {
+        cards.push_str(&render_record_card(rec));
     }
 
-    let mut seen: BTreeSet<String> = BTreeSet::new();
+    format!(
+        r#"<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title_fa}</title>
+<meta name="description" content="{desc_fa}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title_fa}">
+<meta property="og:description" content="{desc_fa}">
+<meta property="og:url" content="{canonical}">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container"><a class="brand" href="index.html">{name_fa}</a></div></header>
+<main class="container narrow section">
+<h1>{title_fa}</h1>
+<p class="hero-copy">{desc_fa}</p>
+<div class="business-grid">
+{cards}
+</div>
+<p><a href="index.html">بازگشت به صفحه‌ی اصلی</a></p>
+</main>
+</body>
+</html>
+"#,
+        title_fa = escape_html(&title_fa),
+        desc_fa = escape_html(&desc_fa),
+        canonical = escape_html(&canonical),
+        name_fa = escape_html(&config.name_fa),
+        cards = cards,
+    )
+}
+
+pub fn write_category_city_pages(config: &SiteConfig, provinces: &[Province]) -> Result<()> {
+    println!("\nWriting category × city pages...");
+
+    let mut groups: BTreeMap<(String, String), Vec<&BusinessRecord>> = BTreeMap::new();
     for prov in provinces {
         for rec in &prov.records {
             if rec.category.is_empty() || rec.city_en.is_empty() {
                 continue;
             }
             let city_slug = slugify(&rec.city_en);
-            let cat_slug = slugify(&rec.category);
-            let page = format!("{}-{}.html", city_slug, cat_slug);
-            if seen.insert(page.clone()) {
-                urls.push(format!("{}/{}", config.url, page));
-            }
+            let key = (city_slug, rec.category.clone());
+            groups.entry(key).or_default().push(rec);
         }
     }
 
-    let mut body = String::new();
-    body.push_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-    body.push_str("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
-    for url in &urls {
-        body.push_str(&format!("  <url><loc>{}</loc></url>\n", xml_escape(url)));
+    let mut written = 0usize;
+    for ((city_slug, category), records) in &groups {
+        let cat_slug = slugify(category);
+        let path = format!("{}-{}.html", city_slug, cat_slug);
+        let html = render_category_city_page(config, &path, city_slug, category, records);
+        fs::write(&path, html).with_context(|| format!("writing {}", path))?;
+        written += 1;
     }
-    body.push_str("</urlset>\n");
-
-    fs::write("sitemap-pages.xml", &body).context("writing sitemap-pages.xml")?;
-    println!("  wrote sitemap-pages.xml ({} URLs)", urls.len());
-
+    println!("  wrote {} category×city pages", written);
     Ok(())
+}
+
+fn render_category_city_page(
+    config: &SiteConfig,
+    filename: &str,
+    city_slug: &str,
+    category: &str,
+    records: &[&BusinessRecord],
+) -> String {
+    let cat_fa = category_fa(category);
+    let city_display = records
+        .first()
+        .map(|r| if r.city_fa.is_empty() { r.city_en.clone() } else { r.city_fa.clone() })
+        .unwrap_or_else(|| city_slug.to_string());
+
+    let title_fa = format!("{} در {} — {}", cat_fa, city_display, config.name_fa);
+    let desc_fa = format!(
+        "{} {} محلی در {}، ایران.",
+        records.len(),
+        cat_fa,
+        city_display
+    );
+    let canonical = format!("{}/{}", config.url, filename);
+
+    let mut cards = String::new();
+    for rec in records {
+        cards.push_str(&render_record_card(rec));
+    }
+
+    format!(
+        r#"<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title_fa}</title>
+<meta name="description" content="{desc_fa}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{title_fa}">
+<meta property="og:description" content="{desc_fa}">
+<meta property="og:url" content="{canonical}">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container"><a class="brand" href="index.html">{name_fa}</a></div></header>
+<main class="container narrow section">
+<h1>{title_fa}</h1>
+<p class="hero-copy">{desc_fa}</p>
+<div class="business-grid">
+{cards}
+</div>
+<p><a href="index.html">بازگشت به صفحه‌ی اصلی</a></p>
+</main>
+</body>
+</html>
+"#,
+        title_fa = escape_html(&title_fa),
+        desc_fa = escape_html(&desc_fa),
+        canonical = escape_html(&canonical),
+        name_fa = escape_html(&config.name_fa),
+        cards = cards,
+    )
+}
+
+fn render_record_card(rec: &BusinessRecord) -> String {
+    let name = if rec.name_fa.is_empty() { &rec.name_en } else { &rec.name_fa };
+    let cat_fa = category_fa(&rec.category);
+    let city = if rec.city_fa.is_empty() { &rec.city_en } else { &rec.city_fa };
+    let address = if rec.address_fa.is_empty() { &rec.address_en } else { &rec.address_fa };
+    let digits: String = rec.phone.chars().filter(|c| c.is_ascii_digit() || *c == '+').collect();
+    let tel_href = format!("tel:{}", digits);
+    let phone_row = if rec.phone.is_empty() {
+        String::new()
+    } else {
+        format!(
+            r#"<div class="row"><span class="icon">📞</span><span class="text"><a href="{}">{}</a></span></div>"#,
+            tel_href,
+            escape_html(&rec.phone)
+        )
+    };
+    format!(
+        r#"<article class="biz-card">
+<div class="biz-card-header"><div class="biz-card-title"><h3 class="biz-card-name">{name}</h3></div><span class="biz-card-category">{cat}</span></div>
+<div class="biz-card-body">
+<div class="row"><span class="icon">📍</span><span class="text">{address}</span></div>
+<div class="row"><span class="icon">🏙️</span><span class="text">{city}</span></div>
+{phone}
+</div>
+<div class="biz-card-footer"><div class="biz-rating">⭐ {rating:.1}</div><a class="biz-view-btn" href="business.html?id={id}">مشاهده</a></div>
+</article>"#,
+        name = escape_html(name),
+        cat = escape_html(cat_fa),
+        address = escape_html(address),
+        city = escape_html(city),
+        phone = phone_row,
+        rating = rec.rating,
+        id = escape_html(&rec.id),
+    )
 }
