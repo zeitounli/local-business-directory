@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-28T14:55:38.621Z",
-  "total": 102225,
+  "updatedAt": "2026-12-28T15:16:38.584Z",
+  "total": 102282,
   "provinces": [
     {
       "code": "IR-23",
       "slug": "tehran-province",
       "fa": "تهران",
       "en": "Tehran Province",
-      "count": 23114,
+      "count": 23139,
       "file": "IR-23.json",
       "files": [
         "IR-23.json",
@@ -361,7 +361,7 @@
       "slug": "isfahan-province",
       "fa": "اصفهان",
       "en": "Isfahan Province",
-      "count": 8941,
+      "count": 8946,
       "file": "IR-10.json",
       "files": [
         "IR-10.json",
@@ -735,7 +735,7 @@
       "slug": "fars-province",
       "fa": "فارس",
       "en": "Fars Province",
-      "count": 8192,
+      "count": 8198,
       "file": "IR-07.json",
       "files": [
         "IR-07.json",
@@ -1143,7 +1143,7 @@
       "slug": "razavi-khorasan",
       "fa": "خراسان رضوی",
       "en": "Razavi Khorasan",
-      "count": 6748,
+      "count": 6753,
       "file": "IR-09.json",
       "files": [
         "IR-09.json"
@@ -2985,7 +2985,7 @@
       "slug": "khuzestan-province",
       "fa": "خوزستان",
       "en": "Khuzestan Province",
-      "count": 3513,
+      "count": 3515,
       "file": "IR-06.json",
       "files": [
         "IR-06.json"
@@ -3275,7 +3275,7 @@
       "slug": "alborz-province",
       "fa": "البرز",
       "en": "Alborz Province",
-      "count": 3234,
+      "count": 3238,
       "file": "IR-30.json",
       "files": [
         "IR-30.json"
@@ -4292,7 +4292,7 @@
       "slug": "kermanshah-province",
       "fa": "کرمانشاه",
       "en": "Kermanshah Province",
-      "count": 1924,
+      "count": 1926,
       "file": "IR-05.json",
       "files": [
         "IR-05.json"
@@ -4892,7 +4892,7 @@
       "slug": "hamadan-province",
       "fa": "همدان",
       "en": "Hamadan Province",
-      "count": 1634,
+      "count": 1636,
       "file": "IR-13.json",
       "files": [
         "IR-13.json"
@@ -5072,7 +5072,7 @@
       "slug": "qom-province",
       "fa": "قم",
       "en": "Qom Province",
-      "count": 1471,
+      "count": 1472,
       "file": "IR-25.json",
       "files": [
         "IR-25.json"
@@ -5603,7 +5603,7 @@
       "slug": "qazvin-province",
       "fa": "قزوین",
       "en": "Qazvin Province",
-      "count": 1261,
+      "count": 1263,
       "file": "IR-26.json",
       "files": [
         "IR-26.json"
@@ -5736,7 +5736,7 @@
       "slug": "golestan-province",
       "fa": "گلستان",
       "en": "Golestan Province",
-      "count": 1211,
+      "count": 1213,
       "file": "IR-27.json",
       "files": [
         "IR-27.json"
@@ -5903,7 +5903,7 @@
       "slug": "zanjan-province",
       "fa": "زنجان",
       "en": "Zanjan Province",
-      "count": 1121,
+      "count": 1122,
       "file": "IR-19.json",
       "files": [
         "IR-19.json"
