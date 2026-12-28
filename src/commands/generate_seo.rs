@@ -244,7 +244,7 @@ pub fn run() -> Result<()> {
     println!("Wrote: data/search-index.json");
     println!("Wrote: sitemap*.xml");
     println!("Wrote: *-province.html");
-    println!("Wrote: *-{category}.html");
+    println!("Wrote: *-<category>.html");
     println!("Done.");
 
     Ok(())
