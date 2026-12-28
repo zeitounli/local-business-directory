@@ -75,5 +75,17 @@
     }
   }
 
+  /* Plausible Analytics (privacy-friendly, no cookies) */
+  function loadPlausible() {
+    if (document.querySelector('script[data-domain]')) return;
+    const script = document.createElement("script");
+    script.defer = true;
+    script.setAttribute("data-domain", "zeitounli.github.io");
+    script.src = "https://plausible.io/js/script.js";
+    document.head.appendChild(script);
+  }
+
+  loadPlausible();
+
   window.SEO = { setPage: setPage, setCanonical: setCanonical };
 })();
