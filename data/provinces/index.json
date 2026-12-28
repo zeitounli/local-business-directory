@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T12:16:15.568Z",
-  "total": 102213,
+  "updatedAt": "2026-12-28T14:55:38.621Z",
+  "total": 102225,
   "provinces": [
     {
       "code": "IR-23",
@@ -1497,7 +1497,7 @@
       "slug": "mazandaran-province",
       "fa": "مازندران",
       "en": "Mazandaran Province",
-      "count": 5676,
+      "count": 5682,
       "file": "IR-02.json",
       "files": [
         "IR-02.json"
@@ -1829,6 +1829,7 @@
         "Shurka",
         "Shurmast",
         "Siah Bisheh",
+        "Siah Kola",
         "Siahgelchal",
         "Siavarz",
         "Sinava",
@@ -2154,7 +2155,7 @@
       "slug": "east-azerbaijan-province",
       "fa": "آذربایجان شرقی",
       "en": "East Azerbaijan Province",
-      "count": 4676,
+      "count": 4677,
       "file": "IR-03.json",
       "files": [
         "IR-03.json"
@@ -2469,7 +2470,7 @@
       "slug": "gilan-province",
       "fa": "گیلان",
       "en": "Gilan Province",
-      "count": 4463,
+      "count": 4467,
       "file": "IR-01.json",
       "files": [
         "IR-01.json"
@@ -4054,7 +4055,7 @@
       "slug": "west-azerbaijan-province",
       "fa": "آذربایجان غربی",
       "en": "West Azerbaijan Province",
-      "count": 2447,
+      "count": 2448,
       "file": "IR-04.json",
       "files": [
         "IR-04.json"
