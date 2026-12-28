@@ -672,7 +672,7 @@
       </div>
     </section>
   </main>
-  
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand footer-brand" href="index.html">
@@ -697,6 +697,17 @@
     <button type="button" class="scroll-btn scroll-down" id="scroll-down-btn" aria-label="اسکرول به پایین" title="اسکرول به پایین">↓</button>
     <button type="button" class="scroll-btn scroll-up" id="scroll-up-btn" aria-label="اسکرول به بالا" title="اسکرول به بالا">↑</button>
   </div>
+
+  <!-- Service Worker registration -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/local-business-directory/sw.js")
+          .then(() => console.log("[PWA] Service Worker registered"))
+          .catch((err) => console.warn("[PWA] SW registration failed:", err));
+      });
+    }
+  </script>
 
   <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
 
