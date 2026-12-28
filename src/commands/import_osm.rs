@@ -3,9 +3,11 @@ use serde_json::{json, Value};
 use std::collections::HashSet;
 use std::fs;
 use std::path::Path;
+use std::sync::Arc;
 use std::time::Duration;
+use tokio::sync::Semaphore;
 
-use super::osm_data::{category_for_osm, province_by_code, CityBbox, PROVINCES};
+use super::osm_data::{province_by_code, CityBbox, PROVINCES};
 
 const OSM_MIRRORS: &[&str] = &[
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
@@ -17,7 +19,6 @@ const OSM_MIRRORS: &[&str] = &[
 ];
 
 const OSM_CATEGORIES: &[(&str, &str, &str, &str)] = &[
-    // (osm_key, osm_value, app_category_en, app_category_fa)
     ("shop", "hairdresser", "Barbershop", "آرایشگاه"),
     ("shop", "car_repair", "Auto Repair", "تعمیرگاه خودرو"),
     ("amenity", "cafe", "Café", "کافه"),
@@ -27,7 +28,6 @@ const OSM_CATEGORIES: &[(&str, &str, &str, &str)] = &[
     ("shop", "supermarket", "Supermarket", "سوپرمارکت"),
     ("shop", "greengrocer", "Fruits & Vegetables", "میوه و سبزی‌فروشی"),
     ("shop", "butcher", "Butcher", "قصابی"),
-    ("shop", "convenience", "Grocery Store", "خواربار فروشی"),
     ("amenity", "fuel", "Gas Station", "پمپ بنزین"),
     ("shop", "clothes", "Clothing", "پوشاک"),
     ("shop", "shoes", "Shoe Store", "کفش فروشی"),
@@ -39,31 +39,10 @@ const OSM_CATEGORIES: &[(&str, &str, &str, &str)] = &[
     ("shop", "florist", "Flower Shop", "گل فروشی"),
     ("shop", "books", "Bookstore", "کتاب‌فروشی"),
     ("shop", "electronics", "Electronics", "لوازم برقی"),
-    ("shop", "furniture", "Furniture", "مبلمان"),
-    ("shop", "jewelry", "Jewelry", "طلا و جواهر"),
-    ("shop", "optician", "Optical Store", "عینک فروشی"),
-    ("shop", "cosmetics", "Cosmetics", "آرایشی‌بهداشتی"),
-    ("shop", "car", "Car Dealership", "نمایشگاه خودرو"),
-    ("shop", "car_parts", "Auto Parts", "لوازم یدکی خودرو"),
-    ("shop", "tyres", "Tire Shop", "لاستیک فروشی"),
-    ("shop", "dry_cleaning", "Dry Cleaner", "خشکشویی"),
-    ("shop", "laundry", "Laundry", "لباس‌شویی"),
-    ("shop", "tailor", "Tailor", "خیاطی"),
-    ("shop", "travel_agency", "Travel Agency", "آژانس مسافرتی"),
-    ("shop", "estate_agent", "Real Estate", "مشاور املاک"),
-    ("shop", "copyshop", "Printing", "چاپخانه"),
-    ("shop", "photo", "Photography", "آتلیه عکاسی"),
-    ("shop", "sports", "Sports Equipment", "لوازم ورزشی"),
-    ("shop", "toys", "Toy Store", "اسباب‌بازی"),
-    ("shop", "stationery", "Stationery", "لوازم‌التحریر"),
-    ("amenity", "dentist", "Dentist", "دندان‌پزشک"),
-    ("amenity", "doctors", "Doctor", "پزشک"),
-    ("amenity", "veterinary", "Veterinary", "دامپزشکی"),
-    ("leisure", "fitness_centre", "Gym", "باشگاه بدنسازی"),
-    ("leisure", "swimming_pool", "Swimming Pool", "استخر"),
-    ("amenity", "cinema", "Cinema", "سینما"),
-    ("amenity", "library", "Bookstore", "کتاب‌فروشی"),
 ];
+
+const SLEEP_MS: u64 = 500;
+const CONCURRENCY: usize = 3;
 
 fn slug(value: &str) -> String {
     let s: String = value
@@ -259,12 +238,12 @@ async fn import_one_province(
     let initial_count = existing.len();
     let mut added = 0usize;
 
-    println!("  Province {} — {} ({})", code, fa, en);
-    println!("    Existing: {} records", initial_count);
+    println!("  [{}] Province {} — {} ({})", code, code, fa, en);
+    println!("    [{}] Existing: {} records", code, initial_count);
 
     for (osm_key, osm_value, category_en, category_fa) in OSM_CATEGORIES {
         let query = build_overpass_query(bbox, osm_key, osm_value);
-        print!("    🔍 {} / {} ... ", osm_key, osm_value);
+        print!("    [{}] 🔍 {} / {} ... ", code, osm_key, osm_value);
         std::io::Write::flush(&mut std::io::stdout()).ok();
 
         match overpass_query(client, &query).await {
@@ -286,24 +265,61 @@ async fn import_one_province(
                         }
                     }
                 }
-                println!("{} found, {} new", elements.len(), new_in_cat);
+                println!("[{}] {} found, {} new", code, elements.len(), new_in_cat);
                 added += new_in_cat;
             }
             Err(e) => {
-                println!("⚠️ failed: {}", e);
+                println!("[{}] ⚠️ failed: {}", code, e);
             }
         }
 
-        tokio::time::sleep(Duration::from_millis(1500)).await;
+        tokio::time::sleep(Duration::from_millis(SLEEP_MS)).await;
     }
 
-    // Write back
     let total = existing.len();
     let content = format!("{}\n", serde_json::to_string_pretty(&existing)?);
     fs::write(file_path, content).with_context(|| format!("writing {:?}", file_path))?;
 
-    println!("    Total after: {} (+{})", total, added);
+    println!("    [{}] Total after: {} (+{})", code, total, added);
     Ok((total, added))
+}
+
+async fn import_all(
+    client: reqwest::Client,
+    semaphore: Arc<Semaphore>,
+) -> Vec<(String, Result<(usize, usize)>)> {
+    let mut handles = Vec::new();
+
+    for prov in PROVINCES {
+        let client = client.clone();
+        let sem = semaphore.clone();
+        let code = prov.code.to_string();
+        let fa = prov.fa.to_string();
+        let en = prov.en.to_string();
+        let bbox = CityBbox {
+            south: prov.bbox.south,
+            west: prov.bbox.west,
+            north: prov.bbox.north,
+            east: prov.bbox.east,
+        };
+
+        let handle = tokio::spawn(async move {
+            let _permit = sem.acquire_owned().await;
+            let result = import_one_province(&client, &code, &fa, &en, &bbox).await;
+            (code, result)
+        });
+
+        handles.push(handle);
+    }
+
+    let mut results = Vec::new();
+    for handle in handles {
+        match handle.await {
+            Ok((code, result)) => results.push((code, result)),
+            Err(e) => results.push(("<join-error>".to_string(), Err(anyhow::anyhow!("join error: {}", e)))),
+        }
+    }
+    results
 }
 
 pub async fn run(province: Option<String>) -> Result<()> {
@@ -316,20 +332,38 @@ pub async fn run(province: Option<String>) -> Result<()> {
     let target = province.as_deref().unwrap_or("all");
 
     if target == "all" {
-        println!("Importing ALL provinces ({} total)", PROVINCES.len());
+        println!("Importing ALL provinces ({} total) with concurrency {}", PROVINCES.len(), CONCURRENCY);
+        let semaphore = Arc::new(Semaphore::new(CONCURRENCY));
+        let results = import_all(client, semaphore).await;
+
         let mut total_added = 0usize;
-        for prov in PROVINCES {
-            match import_one_province(&client, prov.code, prov.fa, prov.en, &prov.bbox).await {
+        let mut ok_count = 0usize;
+        let mut fail_count = 0usize;
+        let mut failures: Vec<(String, String)> = Vec::new();
+
+        for (code, result) in &results {
+            match result {
                 Ok((_total, added)) => {
                     total_added += added;
+                    ok_count += 1;
                 }
                 Err(e) => {
-                    println!("    ⚠️ province {} failed: {}", prov.code, e);
+                    fail_count += 1;
+                    failures.push((code.clone(), format!("{}", e)));
                 }
             }
         }
+
         println!("\n--- Summary ---");
+        println!("Provinces OK: {}", ok_count);
+        println!("Provinces failed: {}", fail_count);
         println!("New records total: +{}", total_added);
+        if !failures.is_empty() {
+            println!("\nFailed provinces:");
+            for (code, err) in &failures {
+                println!("  - {}: {}", code, err);
+            }
+        }
     } else {
         let code = if target.to_uppercase().starts_with("IR-") {
             target.to_uppercase()
@@ -341,8 +375,14 @@ pub async fn run(province: Option<String>) -> Result<()> {
             .with_context(|| format!("unknown province code: {}", code))?;
         println!("Importing province {} ({})", prov.code, prov.fa);
 
+        let bbox = CityBbox {
+            south: prov.bbox.south,
+            west: prov.bbox.west,
+            north: prov.bbox.north,
+            east: prov.bbox.east,
+        };
         let (total, added) =
-            import_one_province(&client, prov.code, prov.fa, prov.en, &prov.bbox).await?;
+            import_one_province(&client, prov.code, prov.fa, prov.en, &bbox).await?;
 
         println!("\n--- Summary ---");
         println!("Province: {} ({})", prov.code, prov.fa);
