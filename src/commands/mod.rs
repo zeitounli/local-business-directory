@@ -1,4 +1,6 @@
 pub mod fix_categories;
 pub mod validate;
 pub mod generate_seo;
+pub mod seo_templates;
+pub mod seo_sitemaps;
 pub mod import_osm;
