@@ -911,21 +911,27 @@ function preparePublicSubmission(input) {
   if (input.tags !== undefined && input.tags !== null && !Array.isArray(input.tags)) {
     fail("tags", "تگ‌ها باید فهرستی از واژه‌ها باشند.");
   }
-  // Top-level tags win; older cached forms only sent the per-language lists.
-  const rawTags = Array.isArray(input.tags)
-    ? input.tags
-    : (Array.isArray(fa.tags) ? fa.tags : (Array.isArray(en.tags) ? en.tags : []));
-  const tags = [];
-  for (const tag of rawTags) {
-    if (typeof tag !== "string") continue;
-    const clean = cleanUserText(tag).slice(0, SUBMIT_LIMITS.tag).trim();
-    if (clean && !tags.includes(clean)) tags.push(clean);
-    if (tags.length >= SUBMIT_LIMITS.tags) break;
-  }
+  // ✏️ تغییر ۱: هر زبان لیست تگ خودش را دارد (manage.html دو لیست جدا می‌فرستد).
+  // فرم‌های قدیمی فقط یک لیست tags سراسری می‌فرستادند — همان برای هر دو زبان استفاده می‌شود.
+  const cleanTags = (list) => {
+    const out = [];
+    if (!Array.isArray(list)) return out;
+    for (const tag of list) {
+      if (typeof tag !== "string") continue;
+      const clean = cleanUserText(tag).slice(0, SUBMIT_LIMITS.tag).trim();
+      if (clean && !out.includes(clean)) out.push(clean);
+      if (out.length >= SUBMIT_LIMITS.tags) break;
+    }
+    return out;
+  };
+  const legacyTags = Array.isArray(input.tags) ? input.tags : null;
+  const faTags = cleanTags(Array.isArray(fa.tags) ? fa.tags : (legacyTags || []));
+  const enTags = cleanTags(Array.isArray(en.tags) ? en.tags : (legacyTags || faTags));
 
   return {
     province, category, nameFa, nameEn, city: { fa: cityFa, en: cityEn },
-    addressFa, addressEn, descriptionFa, descriptionEn, phone, postalCode, coords, tags
+    addressFa, addressEn, descriptionFa, descriptionEn, phone, postalCode, coords,
+    faTags, enTags
   };
 }
 
@@ -1129,19 +1135,20 @@ async function publishDirectSubmission(prepared, env, owner = null) {
       record.lng = prepared.coords.lng;
     }
     if (postal) record.postal_code = postal;
+    // ✏️ تغییر ۲: هر زبان لیست تگ خودش را می‌گیرد
     record.fa = {
       name: prepared.nameFa,
       category: prepared.category,
       address: prepared.addressFa,
       description: prepared.descriptionFa,
-      tags: prepared.tags.slice()
+      tags: prepared.faTags.slice()
     };
     record.en = {
       name: prepared.nameEn,
       category: prepared.category,
       address: prepared.addressEn,
       description: prepared.descriptionEn,
-      tags: prepared.tags.slice()
+      tags: prepared.enTags.slice()
     };
     record.source = "website-form";
     record.submittedAt = nowIso;
@@ -1150,7 +1157,8 @@ async function publishDirectSubmission(prepared, env, owner = null) {
     if (owner && owner.tokenHash) record.ownerHash = owner.tokenHash;
 
     // Record order inside a part is not significant (validate-site.py only checks
-    // ids and counts), so the record is simply appended to the last part.
+    // ids and counts), so the record is simply appended to the last
+    part.
     lastRecords.push(record);
     province.count = (Number(province.count) || 0) + 1;
     index.total = (Number(index.total) || 0) + 1;
@@ -1785,12 +1793,10 @@ function prepareBusinessEdit(submitted, existing) {
     }
   }
 
-  let tags;
-  const submittedTags = submitted.tags !== undefined
-    ? submitted.tags
-    : (submittedFa.tags !== undefined ? submittedFa.tags : submittedEn.tags);
-  if (submittedTags !== undefined) {
-    let rawTags = submittedTags;
+  // ✏️ تغییر ۱: هر زبان لیست تگ خودش را دارد
+  let faTags;
+  let enTags;
+  const cleanEditTags = (rawTags) => {
     if (typeof rawTags === "string") rawTags = rawTags.split(/[,،]/);
     if (!Array.isArray(rawTags)) fail("tags", "تگ‌ها باید فهرستی از واژه‌ها باشند.");
     const next = [];
@@ -1800,11 +1806,21 @@ function prepareBusinessEdit(submitted, existing) {
       if (clean && !next.includes(clean)) next.push(clean);
       if (next.length >= SUBMIT_LIMITS.tags) break;
     }
+    return next;
+  };
+  const submittedTagsFa = submittedFa.tags !== undefined ? submittedFa.tags : submitted.tags;
+  const submittedTagsEn = submittedEn.tags !== undefined ? submittedEn.tags : submitted.tags;
+  if (submittedTagsFa !== undefined) {
+    const next = cleanEditTags(submittedTagsFa);
     const currentFa = cleanStringList(existingFa.tags, 100);
+    const same = next.length === currentFa.length && next.every((tag, index) => tag === currentFa[index]);
+    if (!same) faTags = next;
+  }
+  if (submittedTagsEn !== undefined) {
+    const next = cleanEditTags(submittedTagsEn);
     const currentEn = cleanStringList(existingEn.tags, 100);
-    const same = next.length === currentFa.length && next.length === currentEn.length
-      && next.every((tag, index) => tag === currentFa[index] && tag === currentEn[index]);
-    if (!same) tags = next;
+    const same = next.length === currentEn.length && next.every((tag, index) => tag === currentEn[index]);
+    if (!same) enTags = next;
   }
 
   const record = { ...existing };
@@ -1820,13 +1836,14 @@ function prepareBusinessEdit(submitted, existing) {
     record.lat = coords.lat;
     record.lng = coords.lng;
   }
+  // ✏️ تغییر ۲: هر زبان لیست تگ خودش را می‌گیرد
   record.fa = {
     ...existingFa,
     name: nameFa,
     category,
     address: addressFa,
     description: descriptionFa,
-    tags: tags || (Array.isArray(existingFa.tags) ? existingFa.tags : [])
+    tags: faTags || (Array.isArray(existingFa.tags) ? existingFa.tags : [])
   };
   record.en = {
     ...existingEn,
@@ -1834,7 +1851,7 @@ function prepareBusinessEdit(submitted, existing) {
     category,
     address: addressEn,
     description: descriptionEn,
-    tags: tags || (Array.isArray(existingEn.tags) ? existingEn.tags : [])
+    tags: enTags || (Array.isArray(existingEn.tags) ? existingEn.tags : [])
   };
   return { record };
 }
@@ -2068,7 +2085,7 @@ async function requestChangeCode(request, env) {
     console.error(`[Business manage] Verification email for ${id} failed: ${sent.error || sent.reason || "unknown error"}`);
     return jsonResponse({ error: "ارسال ایمیل ممکن نشد؛ لطفاً چند لحظهٔ دیگر دوباره تلاش کنید." }, 502);
   }
-  return jsonResponse({ ok: true, sent: true, expiresInMinutes: VERIFY_CODE_TTL_MINUTES }, 200);
+  return jsonResponse({ok: true, sent: true, expiresInMinutes: VERIFY_CODE_TTL_MINUTES }, 200);
 }
 
 // Resolves who is calling update/delete: either the owner token or a verified
