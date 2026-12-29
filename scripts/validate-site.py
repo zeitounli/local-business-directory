@@ -34,12 +34,14 @@ ALLOWED_CATEGORIES = {
 }
 
 # Accept existing IDs, manually submitted IDs, OSM-derived IDs,
-# and imported OSM IDs such as import--node-123456.
+# and imported OSM IDs with optional source namespaces.
 PROVINCE_ID_PATTERN = re.compile(
     r"^(?:"
     r"ir-\d\d-(?:manual-[a-z0-9]+(?:-[a-z0-9]+)*|[a-z0-9-]*-(?:node|way|relation)-\d+)"
     r"|"
     r"import--(?:node|way|relation)-\d+"
+    r"|"
+    r"import-(?:[a-z0-9]+-)+(?:node|way|relation)-\d+"
     r")$"
 )
 
