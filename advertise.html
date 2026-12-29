@@ -6,19 +6,16 @@
   <title>ثبت کسب‌وکار در ایران | ایران محلی</title>
   <meta name="description" content="کسب‌وکار خود را در ایران محلی ثبت کنید و در صفحات جست‌وجوی محلی دیده شوید.">
 
-  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ایران محلی | Iran Local">
   <meta property="og:title" content="ثبت کسب‌وکار در ایران | ایران محلی">
   <meta property="og:description" content="کسب‌وکار خود را در ایران محلی ثبت کنید و در صفحات جست‌وجوی محلی دیده شوید.">
   <meta property="og:url" content="https://zeitounli.github.io/local-business-directory/advertise.html">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ثبت کسب‌وکار در ایران | ایران محلی">
   <meta name="twitter:description" content="کسب‌وکار خود را در ایران محلی ثبت کنید و در صفحات جست‌وجوی محلی دیده شوید.">
 
-  <!-- Canonical -->
   <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/advertise.html">
 
   <link rel="stylesheet" href="css/style.css">
@@ -327,10 +324,12 @@
       <label for="phone">شماره تماس — اختیاری</label>
       <input id="phone" name="phone" type="tel" maxlength="60">
 
-      <label for="tags">تگ‌ها (با کاما جدا کنید) — اختیاری</label>
-      <input id="tags" name="tags">
+      <label for="tags_fa">تگ‌های فارسی (با کاما جدا کنید) — اختیاری</label>
+      <input id="tags_fa" name="tags_fa" type="text" maxlength="500" placeholder="مثلاً رستوران، غذای ایرانی، غذای محلی">
 
-      <!-- Honeypot: بازدیدکنندهٔ واقعی این فیلد را نمی‌بیند. -->
+      <label for="tags_en" dir="ltr">English Tags (comma separated) — Optional</label>
+      <input id="tags_en" name="tags_en" type="text" maxlength="500" dir="ltr" placeholder="e.g. Restaurant, Persian Food, Local Cuisine">
+
       <div class="hp-field" aria-hidden="true">
         <label for="website">وب‌سایت</label>
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -353,8 +352,7 @@
 
       const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
       const AUTOSAVE_KEY = "lbd_autosave_v1";
-
-      // فقط ۴۴ دستهٔ مجاز سایت.
+            // فقط ۴۴ دستهٔ مجاز سایت.
       const CATEGORY_FA = {
         "Auto Parts": "لوازم یدکی خودرو",
         "Auto Repair": "تعمیرگاه خودرو",
@@ -435,7 +433,8 @@
         "خراسان جنوبی": ["بیرجند", "قائن", "فردوس", "نهبندان"],
         "آذربایجان غربی": ["ارومیه", "خوی", "بوکان", "مهاباد", "میاندوآب", "سلماس"]
       };
-            const form = document.getElementById("advertise-form");
+
+      const form = document.getElementById("advertise-form");
       const status = document.getElementById("form-status");
       const autosaveStatus = document.getElementById("autosave-status");
       const latInput = document.getElementById("lat");
@@ -514,12 +513,26 @@
         try {
           const raw = localStorage.getItem(AUTOSAVE_KEY);
           if (!raw) return;
+
           const data = JSON.parse(raw);
 
-          Object.keys(data).forEach(key => {
-            if (key === "lat" || key === "lng" || key === "_savedAt") return;
-            const el = form.elements[key];
+          // مهاجرت تگ قدیمی به فیلد فارسی؛ تگ انگلیسی مستقل می‌ماند.
+          if (data.tags_fa == null && data.tags != null) {
+            data.tags_fa = data.tags;
+          }
+          if (data.tags_en == null) {
+            data.tags_en = "";
+          }
 
+          Object.keys(data).forEach(key => {
+            if (
+              key === "lat" ||
+              key === "lng" ||
+              key === "_savedAt" ||
+              key === "tags"
+            ) return;
+
+            const el = form.elements[key];
             if (el) {
               if (el.type === "checkbox" || el.type === "radio") {
                 el.checked = data[key];
@@ -553,7 +566,8 @@
         cityFaSelect.innerHTML = '<option value="">انتخاب کنید</option>';
 
         if (!province || !PROVINCE_CITIES[province]) {
-          cityFaSelect.innerHTML = '<option value="">ابتدا استان را انتخاب کنید</option>';
+          cityFaSelect.innerHTML =
+            '<option value="">ابتدا استان را انتخاب کنید</option>';
           return;
         }
 
@@ -583,7 +597,9 @@
           );
         } else if (map) {
           map.setView(IRAN_VIEW, DEFAULT_ZOOM);
-          if (note) setLocStatus("نقشه به نمای کل ایران برگشت." + note, "warn");
+          if (note) {
+            setLocStatus("نقشه به نمای کل ایران برگشت." + note, "warn");
+          }
         }
 
         scheduleAutosave();
@@ -592,17 +608,18 @@
       cityFaSelect.addEventListener("change", () => {
         const cityFa = cityFaSelect.value;
 
-        if (marker) {
-          clearMarker("");
+        if (marker) clearMarker("");
+
+        // نام انگلیسی شهر در ادامه از OpenStreetMap دریافت می‌شود.
+        if (cityFa) {
+          lookupEnglishCityName(cityFa);
+        } else {
+          cityEnInput.value = "";
         }
 
-        // نام انگلیسی شهر به‌صورت خودکار از OpenStreetMap دریافت می‌شود.
-        cityEnInput.value = "";
         scheduleAutosave();
 
-        if (cityFa) {
-          centerOnCity();
-        }
+        if (cityFa) centerOnCity();
       });
 
       cityEnInput.addEventListener("input", scheduleAutosave);
@@ -611,8 +628,13 @@
         const catEn = categorySelect.value;
         const catFa = CATEGORY_FA[catEn] || catEn;
 
-        if (!nameFaInput.value.trim() && catFa) nameFaInput.value = catFa;
-        if (!nameEnInput.value.trim() && catEn) nameEnInput.value = catEn;
+        if (!nameFaInput.value.trim() && catFa) {
+          nameFaInput.value = catFa;
+        }
+
+        if (!nameEnInput.value.trim() && catEn) {
+          nameEnInput.value = catEn;
+        }
 
         scheduleAutosave();
       });
@@ -690,8 +712,12 @@
 
       function normalizeDigits(value) {
         return String(value == null ? "" : value)
-          .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
-          .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+          .replace(/[۰-۹]/g, d =>
+            String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+          )
+          .replace(/[٠-٩]/g, d =>
+            String("٠١٢٣٤٥٦٧٨٩".indexOf(d))
+          );
       }
 
       function parseLatLng() {
@@ -731,6 +757,7 @@
 
         const wrapped = function () {
           const args = arguments;
+
           if (timer) clearTimeout(timer);
 
           timer = setTimeout(() => {
@@ -764,8 +791,7 @@
         search: new Map(),
         reverse: new Map()
       };
-
-      let geoQueue = Promise.resolve();
+            let geoQueue = Promise.resolve();
       let lastGeoAt = 0;
 
       class GeoError extends Error {
@@ -940,6 +966,95 @@
         });
       }
 
+      // ------------------------------------------------------------------
+      // دریافت نام انگلیسی شهر از OpenStreetMap
+      // از جدول ترجمهٔ دستی استفاده نمی‌شود.
+      // ------------------------------------------------------------------
+      function hasLatinLetters(value) {
+        return /[A-Za-z]/.test(String(value || ""));
+      }
+
+      function applyEnglishCityName(row, cityFa) {
+        if (!row) return "";
+
+        const address = row.address || {};
+        const candidates = [
+          row.name,
+          address.city,
+          address.town,
+          address.village,
+          address.municipality,
+          address.city_district,
+          address.county
+        ];
+
+        for (const candidate of candidates) {
+          if (
+            typeof candidate === "string" &&
+            candidate.trim() &&
+            hasLatinLetters(candidate)
+          ) {
+            cityEnInput.value = candidate.trim();
+            scheduleAutosave();
+            return candidate.trim();
+          }
+        }
+
+        return "";
+      }
+
+      let englishCitySearchSeq = 0;
+
+      async function lookupEnglishCityName(cityFa) {
+        const province = provinceSelect.value;
+        if (!cityFa || !province) return;
+
+        const seq = ++englishCitySearchSeq;
+        const query = cityFa + ", " + province + ", Iran";
+        const key = "city-en:" + query;
+
+        setLocStatus(
+          "🌐 در حال دریافت نام انگلیسی شهر از OpenStreetMap…",
+          "busy"
+        );
+
+        try {
+          const row = await nominatimSearch(
+            {
+              q: query,
+              "accept-language": "en"
+            },
+            key
+          );
+
+          if (seq !== englishCitySearchSeq) return;
+          if (cityFaSelect.value !== cityFa) return;
+
+          const englishName = applyEnglishCityName(row, cityFa);
+
+          if (englishName) {
+            setLocStatus(
+              "نام انگلیسی شهر از OpenStreetMap دریافت شد: " +
+              englishName,
+              "ok"
+            );
+          } else {
+            setLocStatus(
+              "نام انگلیسی این شهر در OpenStreetMap پیدا نشد. در صورت نیاز نام انگلیسی را در فیلد مربوط وارد کنید.",
+              "warn"
+            );
+          }
+        } catch (err) {
+          if (seq !== englishCitySearchSeq) return;
+
+          setLocStatus(
+            "دریافت نام انگلیسی شهر فعلاً انجام نشد. می‌توانید نام انگلیسی را دستی وارد کنید. " +
+            err.message,
+            "warn"
+          );
+        }
+      }
+
       function nominatimReverse(lat, lng, lang, cacheKey) {
         const cached = geoCacheGet("reverse", cacheKey);
         if (cached) return Promise.resolve(cached);
@@ -978,8 +1093,9 @@
         }
 
         return true;
-          }
-            function focusCityOnMap(row, city) {
+      }
+
+      function focusCityOnMap(row, city) {
         const lat = parseFloat(row.lat);
         const lng = parseFloat(row.lon);
 
@@ -1006,45 +1122,6 @@
         );
       }
 
-      function applyEnglishCityName(row, cityFa) {
-        const address = row && row.address ? row.address : {};
-
-        const candidates = [
-          row && row.name,
-          address.city,
-          address.town,
-          address.village,
-          address.municipality,
-          address.city_district,
-          address.county
-        ];
-
-        const englishName = candidates
-          .map(value => String(value || "").trim())
-          .find(value => value && /[A-Za-z]/.test(value));
-
-        if (englishName) {
-          cityEnInput.value = englishName;
-          scheduleAutosave();
-
-          setLocStatus(
-            "✅ نام انگلیسی شهر «" + cityFa +
-            "» از OpenStreetMap دریافت شد: " + englishName,
-            "ok"
-          );
-          return true;
-        }
-
-        cityEnInput.value = "";
-        scheduleAutosave();
-
-        setLocStatus(
-          "شهر روی نقشه پیدا شد، اما نام انگلیسی آن در اطلاعات OpenStreetMap موجود نبود. نام انگلیسی را می‌توانید دستی وارد کنید.",
-          "warn"
-        );
-        return false;
-      }
-
       let citySearchSeq = 0;
 
       async function centerOnCity() {
@@ -1068,18 +1145,16 @@
 
         const seq = ++citySearchSeq;
         const query = city + "، " + province + "، ایران";
-        const key = "city-en-v2:" + query;
+        const key = "city:" + query;
         const cached = geoCacheGet("search", key);
 
         if (cached) {
           focusCityOnMap(cached, city);
-          applyEnglishCityName(cached, city);
           return;
         }
 
         setLocStatus(
-          "⏳ در حال پیدا کردن موقعیت و نام انگلیسی شهر «" +
-          city + "» از OpenStreetMap...",
+          "⏳ در حال پیدا کردن شهر «" + city + "» روی نقشه…",
           "busy"
         );
 
@@ -1087,32 +1162,24 @@
 
         try {
           const row = await nominatimSearch(
-            {
-              q: query,
-              "accept-language": "en"
-            },
+            { q: query },
             key
           );
 
           if (seq !== citySearchSeq) return;
 
           if (!row) {
-            cityEnInput.value = "";
-            scheduleAutosave();
-
             setLocStatus(
               "شهر «" + city +
               "» در OpenStreetMap پیدا نشد؛ نقشه روی استان " +
               province +
-              " ماند. می‌توانید نام انگلیسی را دستی وارد کنید و نشانگر را روی نقشه بگذارید.",
+              " ماند. نشانگر را دستی روی نقشه بگذارید.",
               "warn"
             );
             return;
           }
 
           focusCityOnMap(row, city);
-          applyEnglishCityName(row, city);
-          scheduleAutosave();
 
         } catch (err) {
           if (seq !== citySearchSeq) return;
@@ -1122,7 +1189,7 @@
             err.message +
             " نقشه روی استان " +
             province +
-            " ماند؛ می‌توانید نام انگلیسی را دستی وارد کنید.",
+            " ماند؛ می‌توانید نشانگر را دستی بگذارید.",
             "error"
           );
         }
@@ -1281,6 +1348,8 @@
           addressEnInput.value === lastAutoAddr.en;
 
         let faText = "";
+        let enText = "";
+                let faText = "";
         let enText = "";
 
         try {
@@ -1468,7 +1537,6 @@
           "busy"
         );
 
-        // مسیر اول: پراکسی سمت سرور در صورت تنظیم شدن
         if (POSTAL_LOOKUP_URL) {
           try {
             const res = await fetch(
@@ -1508,7 +1576,6 @@
           }
         }
 
-        // مسیر دوم: جست‌وجوی کدپستی در OpenStreetMap
         try {
           const row = await nominatimSearch(
             {
@@ -1537,7 +1604,7 @@
           setLocStatus(
             "کد پستی " +
             code +
-            " در دادهٔ باز OpenStreetMap پیدا نشد. جست‌وجوی کامل کد پستی ۱۰ رقمی به سرویس رسمی شرکت پست (GNAF) یا api.ir با کلید نیاز دارد که باید در سکرت ورکر نگهداری شود، نه در این صفحه؛ فعلاً استان/شهر را انتخاب کنید و نشانگر را روی نقشه بگذارید.",
+            " در دادهٔ باز OpenStreetMap پیدا نشد. جست‌وجوی کامل کد پستی ۱۰ رقمی به سرویس رسمی شرکت پست یا API معتبر نیاز دارد؛ فعلاً استان/شهر را انتخاب کنید و نشانگر را روی نقشه بگذارید.",
             "warn"
           );
 
@@ -1550,7 +1617,8 @@
           );
         }
       }
-            document
+
+      document
         .getElementById("address-search-btn")
         .addEventListener("click", searchAddress);
 
@@ -1658,7 +1726,7 @@
               );
 
               showToast(
-                "❌ خطا در دریافت موقعیت فعلی",
+                "❌ خطا در دریافت موقعیت",
                 "error"
               );
             },
@@ -1850,12 +1918,21 @@
         const categoryFa =
           CATEGORY_FA[catEn] || catEn;
 
-        const tags = String(
-          fd.get("tags") || ""
-        )
-          .split(",")
-          .map(t => t.trim())
-          .filter(Boolean);
+        // تگ‌های فارسی و انگلیسی کاملاً مستقل هستند.
+        // پشتیبانی از کاما فارسی، کاما انگلیسی و سمی‌کالن.
+        const parseTags = value =>
+          String(value || "")
+            .split(/[,،;؛]/)
+            .map(t => t.trim())
+            .filter(Boolean);
+
+        const tagsFa = parseTags(
+          fd.get("tags_fa")
+        );
+
+        const tagsEn = parseTags(
+          fd.get("tags_en")
+        );
 
         const nameFa =
           String(fd.get("name_fa") || "").trim() ||
@@ -1892,7 +1969,8 @@
             fd.get("postal_code") || ""
           ).trim(),
 
-          tags,
+          // فیلد قدیمی برای سازگاری با نسخه‌های قبلی
+          tags: tagsFa,
 
           lat: coords ? coords.lat : null,
           lng: coords ? coords.lng : null,
@@ -1914,7 +1992,7 @@
               fd.get("description_fa") || ""
             ).trim(),
 
-            tags
+            tags: tagsFa
           },
 
           en: {
@@ -1930,7 +2008,7 @@
               fd.get("description_en") || ""
             ).trim(),
 
-            tags
+            tags: tagsEn
           }
         };
       }
@@ -2134,7 +2212,6 @@
 
       // ------------------------------------------------------------------
       // ثبت فقط با اقدام مستقیم کاربر
-      // هیچ انتخاب استان، شهر، نقشه یا مختصاتی باعث انتشار نمی‌شود.
       // ------------------------------------------------------------------
       let submitLock = false;
 
@@ -2204,10 +2281,8 @@
             "success"
           );
 
-          // حذف نسخهٔ ذخیره‌شده پس از انتشار موفق
           localStorage.removeItem(AUTOSAVE_KEY);
 
-          // آماده‌سازی فرم برای ثبت بعدی
           form.reset();
 
           if (tomSelectInstance) {
