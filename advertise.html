@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ثبت کسب‌وکار | ویترین محلی</title>
-  <meta name="description" content="کسب‌وکار خود را در ویترین محلی ثبت کنید و در صفحات سئو دیده شوید.">
+  <title>ثبت کسب‌وکار در ایران | ایران محلی</title>
+  <meta name="description" content="کسب‌وکار خود را در ایران محلی ثبت کنید و در صفحات جست‌وجوی محلی دیده شوید.">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Iran Local">
-  <meta property="og:title" content="ثبت کسب‌وکار | ویترین محلی">
-  <meta property="og:description" content="کسب‌وکار خود را در ویترین محلی ثبت کنید و در صفحات سئو دیده شوید.">
+  <meta property="og:site_name" content="ایران محلی | Iran Local">
+  <meta property="og:title" content="ثبت کسب‌وکار در ایران | ایران محلی">
+  <meta property="og:description" content="کسب‌وکار خود را در ایران محلی ثبت کنید و در صفحات جست‌وجوی محلی دیده شوید.">
   <meta property="og:url" content="https://zeitounli.github.io/local-business-directory/advertise.html">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ثبت کسب‌وکار | ویترین محلی">
-  <meta name="twitter:description" content="کسب‌وکار خود را در ویترین محلی ثبت کنید و در صفحات سئو دیده شوید.">
+  <meta name="twitter:title" content="ثبت کسب‌وکار در ایران | ایران محلی">
+  <meta name="twitter:description" content="کسب‌وکار خود را در ایران محلی ثبت کنید و در صفحات جست‌وجوی محلی دیده شوید.">
 
   <!-- Canonical -->
   <link rel="canonical" href="https://zeitounli.github.io/local-business-directory/advertise.html">
@@ -27,9 +27,8 @@
   <script defer src="js/i18n.js"></script>
 
   <style>
-    /* Safety net: nothing on this form may create sideways scroll (the hidden
-       honeypot once did in RTL). clip does not turn the page into a scroll box. */
     html, body { overflow-x: clip; }
+
     #toast-container {
       position: fixed;
       bottom: 20px;
@@ -42,6 +41,7 @@
       align-items: center;
       pointer-events: none;
     }
+
     .toast {
       background: #1e293b;
       color: #fff;
@@ -57,6 +57,7 @@
       max-width: 90%;
       text-align: center;
     }
+
     .toast.show { opacity: 1; transform: translateY(0); }
     .toast.success { background: #16a34a; }
     .toast.error { background: #dc2626; }
@@ -68,45 +69,100 @@
       color: #94a3b8;
       margin-right: 8px;
     }
-    .geo-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 2px; }
-    .geo-btn { padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px; background: #0f766e; color: #fff; }
+
+    .geo-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 4px 0 2px;
+    }
+
+    .geo-btn {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      background: #0f766e;
+      color: #fff;
+    }
+
     .geo-btn:hover { background: #115e59; }
-    .geo-btn:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+    .geo-btn:focus-visible {
+      outline: 2px solid #0f766e;
+      outline-offset: 2px;
+    }
+
     .geo-btn-green { background: #16a34a; }
     .geo-btn-green:hover { background: #15803d; }
     .geo-btn-gray { background: #475569; }
     .geo-btn-gray:hover { background: #334155; }
-    .geo-label { display: block; margin-top: 6px; color: #394d48; font-size: .88rem; font-weight: 600; }
-    .geo-hint { font-size: 12px; color: #666; margin: 2px 0 6px; }
-    #map { width: 100%; height: 300px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #ccc; }
-    .geo-coords { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+
+    .geo-label {
+      display: block;
+      margin-top: 6px;
+      color: #394d48;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+
+    .geo-hint {
+      font-size: 12px;
+      color: #666;
+      margin: 2px 0 6px;
+    }
+
+    #map {
+      width: 100%;
+      height: 300px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .geo-coords {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
     .geo-coords > div { flex: 1 1 140px; }
   </style>
 </head>
+
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">رفتن به محتوای اصلی</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">T</span><span data-i18n="brand">Local Directory</span></a>
-      <div class="language-switch" aria-label="Language">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span data-i18n="brand">ایران محلی</span>
+      </a>
+
+      <div class="language-switch" aria-label="زبان">
         <button type="button" data-lang-switch="fa">فا</button>
         <span aria-hidden="true">/</span>
         <button type="button" data-lang-switch="en">EN</button>
       </div>
     </div>
   </header>
+
   <main id="main" class="container narrow section">
-    <h1 data-i18n="advertiseTitle">ثبت کسب‌وکار در ویترین محلی</h1>
-    <p data-i18n="advertiseCopy">اطلاعات کسب‌وکار خود را وارد کنید تا در سایت نمایش داده شود.</p>
+    <h1 data-i18n="advertiseTitle">ثبت کسب‌وکار در ایران محلی</h1>
+    <p data-i18n="advertiseCopy">اطلاعات کسب‌وکار خود را وارد کنید تا پس از ثبت، در ایران محلی نمایش داده شود.</p>
 
     <div style="text-align:left;margin-bottom:8px;">
-      <span id="autosave-status">💾 ذخیره‌ی خودکار فعال</span>
+      <span id="autosave-status">💾 ذخیرهٔ خودکار فعال</span>
     </div>
 
     <form id="advertise-form" class="form-card" autocomplete="off">
       <label for="category">دسته‌بندی *</label>
       <select id="category" name="category" required placeholder="جستجو یا انتخاب دسته...">
         <option value="">جستجو یا انتخاب دسته...</option>
+
         <optgroup label="🍽️ خوراک و خرید روزانه">
           <option value="Bakery">نانوایی</option>
           <option value="Butcher">قصابی</option>
@@ -116,6 +172,7 @@
           <option value="Supermarket">سوپرمارکت</option>
           <option value="Restaurant">رستوران</option>
         </optgroup>
+
         <optgroup label="🛍️ خرید و پوشاک">
           <option value="Bookstore">کتاب‌فروشی</option>
           <option value="Clothing">پوشاک</option>
@@ -132,6 +189,7 @@
           <option value="Tailor">خیاطی</option>
           <option value="Toy Store">اسباب‌بازی‌فروشی</option>
         </optgroup>
+
         <optgroup label="🔧 خدمات، خودرو و اداری">
           <option value="Auto Parts">لوازم یدکی خودرو</option>
           <option value="Auto Repair">تعمیرگاه خودرو</option>
@@ -147,6 +205,7 @@
           <option value="Tire Shop">لاستیک‌فروشی</option>
           <option value="Travel Agency">آژانس مسافرتی</option>
         </optgroup>
+
         <optgroup label="🏥 سلامت و درمان">
           <option value="Dentist">دندان‌پزشک</option>
           <option value="Doctor">پزشک</option>
@@ -154,6 +213,7 @@
           <option value="Pharmacy">داروخانه</option>
           <option value="Veterinary">دامپزشکی</option>
         </optgroup>
+
         <optgroup label="🎓 آموزش، ورزش و اقامت">
           <option value="Cinema">سینما</option>
           <option value="Gym">باشگاه بدنسازی</option>
@@ -218,9 +278,11 @@
 
       <label for="address_en">آدرس (English) — اختیاری</label>
       <textarea id="address_en" name="address_en" maxlength="500" placeholder="Auto-filled from map click"></textarea>
+
       <div class="geo-actions">
         <button type="button" id="address-search-btn" class="geo-btn">🔍 پیدا کردن این آدرس روی نقشه</button>
       </div>
+
       <p class="hint geo-hint">آدرس فارسی یا انگلیسی را بنویسید و دکمه را بزنید (یا Ctrl+Enter)؛ استان و شهر انتخاب‌شده هم به جست‌وجو اضافه می‌شود.</p>
 
       <label for="postal_code">کد پستی ۱۰ رقمی — اختیاری</label>
@@ -228,26 +290,32 @@
         <input id="postal_code" name="postal_code" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="off" placeholder="مثلاً 1969713711" aria-describedby="postal-hint" style="flex:1 1 160px;">
         <button type="button" id="postal-btn" class="geo-btn">📮 یافتن با کد پستی</button>
       </div>
+
       <p id="postal-hint" class="hint geo-hint">جست‌وجوی مستقیم کد پستی به داده‌های باز OpenStreetMap محدود است و ممکن است نتیجه ندهد؛ اگر پیدا نشد، استان/شهر را انتخاب کنید و نشانگر را روی نقشه بگذارید.</p>
 
       <span class="geo-label" id="map-label">موقعیت روی نقشه</span>
-      <p class="hint geo-hint" id="map-hint">استان را انتخاب کنید تا نقشه روی آن وسط‌چین شود؛ سپس روی نقشه کلیک کنید، نشانگر را بکشید، یا دکمه‌ی «📍 موقعیت فعلی من» را بزنید. آدرس خودکار پر و فرم ذخیره می‌شود. مختصات را می‌توانید دستی هم وارد کنید.</p>
+      <p class="hint geo-hint" id="map-hint">استان را انتخاب کنید تا نقشه روی آن وسط‌چین شود؛ سپس روی نقشه کلیک کنید، نشانگر را بکشید، یا دکمهٔ «📍 موقعیت فعلی من» را بزنید. آدرس خودکار پر و فرم ذخیره می‌شود. مختصات را می‌توانید دستی هم وارد کنید.</p>
+
       <div class="geo-actions">
         <button type="button" id="gps-btn" class="geo-btn geo-btn-green">📍 موقعیت فعلی من</button>
         <button type="button" id="center-btn" class="geo-btn">🎯 وسط‌چین روی شهر/استان</button>
         <button type="button" id="clear-location-btn" class="geo-btn geo-btn-gray">🗑️ پاک کردن موقعیت</button>
       </div>
+
       <div id="map" role="application" aria-label="نقشه انتخاب موقعیت کسب‌وکار" aria-describedby="map-hint"></div>
+
       <div class="geo-coords">
         <div>
           <label for="lat">عرض جغرافیایی (lat)</label>
           <input id="lat" name="lat" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="35.689200" aria-describedby="location-status">
         </div>
+
         <div>
           <label for="lng">طول جغرافیایی (lng)</label>
           <input id="lng" name="lng" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="51.389000" aria-describedby="location-status">
         </div>
       </div>
+
       <p id="location-status" class="hint" role="status" aria-live="polite" style="font-size:12px;color:#666;margin:0;"></p>
 
       <label for="description_fa">توضیحات (فارسی) — اختیاری</label>
@@ -262,11 +330,7 @@
       <label for="tags">تگ‌ها (با کاما جدا کنید) — اختیاری</label>
       <input id="tags" name="tags">
 
-      <!-- تلهٔ ربات‌ها (honeypot): بازدیدکنندهٔ واقعی این فیلد را نمی‌بیند.
-           اگر ربات آن را پر کند، ورکر ارسال را بی‌صدا رد می‌کند. -->
-      <!-- Visually hidden with clip (not left:-9999px): in an RTL page an
-           off-screen-left box widens the document to ~10,000px and pushes the
-           whole layout out of the mobile viewport. -->
+      <!-- Honeypot: بازدیدکنندهٔ واقعی این فیلد را نمی‌بیند. -->
       <div class="hp-field" aria-hidden="true">
         <label for="website">وب‌سایت</label>
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -286,11 +350,11 @@
   <script>
     (function () {
       "use strict";
+
       const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
       const AUTOSAVE_KEY = "lbd_autosave_v1";
 
-      // فقط ۴۴ دستهٔ مجاز سایت (همان ALLOWED_CATEGORIES در validate-site.py و categoryKeys در js/main.js).
-      // برچسب فارسی هر دسته از js/i18n.js می‌آید تا fa.category و en.category یکی باشند.
+      // فقط ۴۴ دستهٔ مجاز سایت.
       const CATEGORY_FA = {
         "Auto Parts": "لوازم یدکی خودرو",
         "Auto Repair": "تعمیرگاه خودرو",
@@ -371,20 +435,7 @@
         "خراسان جنوبی": ["بیرجند", "قائن", "فردوس", "نهبندان"],
         "آذربایجان غربی": ["ارومیه", "خوی", "بوکان", "مهاباد", "میاندوآب", "سلماس"]
       };
-
-      const CITY_EN = {
-        "تهران": "Tehran", "اصفهان": "Isfahan", "شیراز": "Shiraz", "مشهد": "Mashhad",
-        "تبریز": "Tabriz", "کرج": "Karaj", "اهواز": "Ahvaz", "قم": "Qom",
-        "رشت": "Rasht", "یزد": "Yazd", "گرگان": "Gorgan", "ساری": "Sari",
-        "کرمان": "Kerman", "کرمانشاه": "Kermanshah", "زاهدان": "Zahedan", "همدان": "Hamadan",
-        "اراک": "Arak", "قزوین": "Qazvin", "سمنان": "Semnan", "بوشهر": "Bushehr",
-        "بندرعباس": "Bandar Abbas", "اردبیل": "Ardabil", "زنجان": "Zanjan", "سنندج": "Sanandaj",
-        "خرم‌آباد": "Khorramabad", "شهرکرد": "Shahr-e Kord", "یاسوج": "Yasuj", "ایلام": "Ilam",
-        "بجنورد": "Bojnord", "بیرجند": "Birjand", "ارومیه": "Urmia", "گنبد کاووس": "Gonbad-e Qabus",
-        "آق قلا": "Aghghala", "بندر ترکمن": "Bandar-e Torkaman"
-      };
-
-      const form = document.getElementById("advertise-form");
+            const form = document.getElementById("advertise-form");
       const status = document.getElementById("form-status");
       const autosaveStatus = document.getElementById("autosave-status");
       const latInput = document.getElementById("lat");
@@ -401,6 +452,7 @@
       const categorySelect = document.getElementById("category");
 
       let tomSelectInstance = null;
+
       if (typeof TomSelect !== "undefined") {
         tomSelectInstance = new TomSelect("#category", {
           create: false,
@@ -418,7 +470,9 @@
         toast.className = `toast ${type}`;
         toast.textContent = message;
         container.appendChild(toast);
+
         setTimeout(() => toast.classList.add("show"), 10);
+
         setTimeout(() => {
           toast.classList.remove("show");
           setTimeout(() => toast.remove(), 300);
@@ -426,11 +480,14 @@
       }
 
       let autosaveTimer = null;
+
       function scheduleAutosave() {
         if (autosaveTimer) clearTimeout(autosaveTimer);
+
         autosaveTimer = setTimeout(() => {
           saveToLocalStorage();
-          autosaveStatus.textContent = "💾 ذخیره شد (" + new Date().toLocaleTimeString("fa-IR") + ")";
+          autosaveStatus.textContent =
+            "💾 ذخیره شد (" + new Date().toLocaleTimeString("fa-IR") + ")";
         }, 500);
       }
 
@@ -438,10 +495,15 @@
         try {
           const fd = new FormData(form);
           const data = {};
-          fd.forEach((v, k) => { data[k] = v; });
+
+          fd.forEach((v, k) => {
+            data[k] = v;
+          });
+
           data.lat = latInput.value;
           data.lng = lngInput.value;
           data._savedAt = Date.now();
+
           localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(data));
         } catch (e) {
           console.warn("Autosave failed:", e);
@@ -453,9 +515,11 @@
           const raw = localStorage.getItem(AUTOSAVE_KEY);
           if (!raw) return;
           const data = JSON.parse(raw);
+
           Object.keys(data).forEach(key => {
             if (key === "lat" || key === "lng" || key === "_savedAt") return;
             const el = form.elements[key];
+
             if (el) {
               if (el.type === "checkbox" || el.type === "radio") {
                 el.checked = data[key];
@@ -464,14 +528,17 @@
               }
             }
           });
+
           if (data.province) {
             provinceSelect.value = data.province;
             updateCities();
             if (data.city_fa) cityFaSelect.value = data.city_fa;
           }
+
           if (data.category && tomSelectInstance) {
             tomSelectInstance.setValue(data.category);
           }
+
           if (data.lat && data.lng) {
             latInput.value = data.lat;
             lngInput.value = data.lng;
@@ -484,10 +551,12 @@
       function updateCities() {
         const province = provinceSelect.value;
         cityFaSelect.innerHTML = '<option value="">انتخاب کنید</option>';
+
         if (!province || !PROVINCE_CITIES[province]) {
           cityFaSelect.innerHTML = '<option value="">ابتدا استان را انتخاب کنید</option>';
           return;
         }
+
         PROVINCE_CITIES[province].forEach(city => {
           const opt = document.createElement("option");
           opt.value = city;
@@ -498,51 +567,63 @@
 
       provinceSelect.addEventListener("change", () => {
         updateCities();
+
         const province = provinceSelect.value;
         let note = "";
+
         if (marker) {
           clearMarker("");
           note = " نشانگر قبلی پاک شد؛ لطفاً موقعیت را دوباره مشخص کنید.";
         }
+
         if (province && centerOnProvince(province)) {
-          setLocStatus("🗺️ نقشه روی استان " + province + " وسط‌چین شد." + note, note ? "warn" : "info");
+          setLocStatus(
+            "🗺️ نقشه روی استان " + province + " وسط‌چین شد." + note,
+            note ? "warn" : "info"
+          );
         } else if (map) {
           map.setView(IRAN_VIEW, DEFAULT_ZOOM);
           if (note) setLocStatus("نقشه به نمای کل ایران برگشت." + note, "warn");
         }
+
         scheduleAutosave();
-        tryAutoSubmit();
       });
 
       cityFaSelect.addEventListener("change", () => {
         const cityFa = cityFaSelect.value;
-        if (marker) clearMarker("");
-        if (cityFa && CITY_EN[cityFa]) {
-          cityEnInput.value = CITY_EN[cityFa];
+
+        if (marker) {
+          clearMarker("");
         }
+
+        // نام انگلیسی شهر به‌صورت خودکار از OpenStreetMap دریافت می‌شود.
+        cityEnInput.value = "";
         scheduleAutosave();
-        if (cityFa) centerOnCity();
-        tryAutoSubmit();
+
+        if (cityFa) {
+          centerOnCity();
+        }
       });
 
-      cityEnInput.addEventListener("input", () => { scheduleAutosave(); tryAutoSubmit(); });
+      cityEnInput.addEventListener("input", scheduleAutosave);
 
       categorySelect.addEventListener("change", () => {
         const catEn = categorySelect.value;
         const catFa = CATEGORY_FA[catEn] || catEn;
+
         if (!nameFaInput.value.trim() && catFa) nameFaInput.value = catFa;
         if (!nameEnInput.value.trim() && catEn) nameEnInput.value = catEn;
+
         scheduleAutosave();
-        tryAutoSubmit();
       });
 
       form.addEventListener("input", scheduleAutosave);
       form.addEventListener("change", scheduleAutosave);
 
       // ------------------------------------------------------------------
-      // نقشه: مرکز هر استان (یک نقطهٔ منتخب روی مرکز/مرکز استان).
-      // این نقاط فقط برای وسط‌چین کردن نقشه هنگام انتخاب استان/شهر استفاده
-      // می‌شوند و هرگز به‌عنوان موقعیت کسب‌وکار در فرم ثبت نمی‌شوند.
+      // نقشه: مرکز هر استان
+      // این نقاط فقط برای وسط‌چین کردن نقشه استفاده می‌شوند و هرگز
+      // به‌عنوان موقعیت کسب‌وکار در فرم ثبت نمی‌شوند.
       // ------------------------------------------------------------------
       const PROVINCE_CENTERS = {
         "تهران": [35.6892, 51.3890],
@@ -577,15 +658,21 @@
         "خراسان جنوبی": [32.8663, 59.2211],
         "آذربایجان غربی": [37.5527, 45.0761]
       };
+
       const IRAN_VIEW = [32.4, 53.7];
       const DEFAULT_ZOOM = 5;
       const PROVINCE_ZOOM = 8;
       const CITY_ZOOM = 12;
-      const IRAN_BOUNDS = { minLat: 24.5, maxLat: 40.5, minLng: 43.5, maxLng: 64.0 };
 
-      // اختیاری: اگر یک پراکسی سمت سرور برای «کد پستی ← مختصات» دارید،
-      // آدرس آن را اینجا بگذارید (مثلاً "https://local-business-api.zeitounli.workers.dev/api/geo/postal?code=").
-      // کلید سرویس (شرکت پست/GNAF یا api.ir) فقط باید در سکرت ورکر باشد، نه در این صفحه.
+      const IRAN_BOUNDS = {
+        minLat: 24.5,
+        maxLat: 40.5,
+        minLng: 43.5,
+        maxLng: 64.0
+      };
+
+      // در صورت راه‌اندازی سرویس رسمی کدپستی، نشانی پراکسی را اینجا قرار دهید.
+      // کلیدهای API باید فقط در سکرت‌های سرور نگهداری شوند.
       const POSTAL_LOOKUP_URL = "";
 
       let map = null;
@@ -595,43 +682,76 @@
 
       function setLocStatus(text, tone) {
         locationStatus.textContent = text;
-        locationStatus.style.color = tone === "error" ? "#dc2626" : tone === "ok" ? "#16a34a" : tone === "busy" ? "#64748b" : "#666";
+        locationStatus.style.color =
+          tone === "error" ? "#dc2626" :
+          tone === "ok" ? "#16a34a" :
+          tone === "busy" ? "#64748b" : "#666";
       }
 
       function normalizeDigits(value) {
         return String(value == null ? "" : value)
-          .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
-          .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+          .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+          .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
       }
 
       function parseLatLng() {
-        const lat = parseFloat(normalizeDigits(latInput.value).replace(/[،,]/g, "."));
-        const lng = parseFloat(normalizeDigits(lngInput.value).replace(/[،,]/g, "."));
-        if (!isFinite(lat) || !isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-        return { lat: lat, lng: lng };
+        const lat = parseFloat(
+          normalizeDigits(latInput.value).replace(/[،,]/g, ".")
+        );
+
+        const lng = parseFloat(
+          normalizeDigits(lngInput.value).replace(/[،,]/g, ".")
+        );
+
+        if (
+          !isFinite(lat) ||
+          !isFinite(lng) ||
+          lat < -90 ||
+          lat > 90 ||
+          lng < -180 ||
+          lng > 180
+        ) {
+          return null;
+        }
+
+        return { lat, lng };
       }
 
       function insideIran(lat, lng) {
-        return lat >= IRAN_BOUNDS.minLat && lat <= IRAN_BOUNDS.maxLat && lng >= IRAN_BOUNDS.minLng && lng <= IRAN_BOUNDS.maxLng;
+        return (
+          lat >= IRAN_BOUNDS.minLat &&
+          lat <= IRAN_BOUNDS.maxLat &&
+          lng >= IRAN_BOUNDS.minLng &&
+          lng <= IRAN_BOUNDS.maxLng
+        );
       }
 
       function debounce(fn, ms) {
         let timer = null;
+
         const wrapped = function () {
           const args = arguments;
           if (timer) clearTimeout(timer);
-          timer = setTimeout(() => { timer = null; fn.apply(null, args); }, ms);
+
+          timer = setTimeout(() => {
+            timer = null;
+            fn.apply(null, args);
+          }, ms);
         };
-        wrapped.cancel = () => { if (timer) { clearTimeout(timer); timer = null; } };
+
+        wrapped.cancel = () => {
+          if (timer) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        };
+
         return wrapped;
       }
 
       // ------------------------------------------------------------------
-      // Nominatim (OpenStreetMap) — رعایت سیاست استفاده: حداکثر یک درخواست
-      // در ثانیه، صف تک‌کاناله، احترام به Retry-After در 429/503، کش ۵ دقیقه‌ای.
-      // مرورگر اجازهٔ تعیین User-Agent دلخواه را نمی‌دهد (هدر ممنوع)؛ این
-      // درخواست‌ها با Referer/Origin همین سایت و User-Agent خود مرورگر شناسایی
-      // می‌شوند. برای استفادهٔ سنگین‌تر باید از پراکسی سرور با UA مشخص استفاده شود.
+      // Nominatim / OpenStreetMap
+      // صف درخواست، فاصله زمانی مناسب، کش و مدیریت محدودیت سرویس
       // ------------------------------------------------------------------
       const GEO = {
         nominatim: "https://nominatim.openstreetmap.org",
@@ -639,7 +759,12 @@
         timeoutMs: 12000,
         cacheTtlMs: 5 * 60 * 1000
       };
-      const geoCaches = { search: new Map(), reverse: new Map() };
+
+      const geoCaches = {
+        search: new Map(),
+        reverse: new Map()
+      };
+
       let geoQueue = Promise.resolve();
       let lastGeoAt = 0;
 
@@ -653,15 +778,21 @@
       function geoCacheGet(kind, key) {
         const hit = geoCaches[kind].get(key);
         if (!hit) return null;
+
         if (Date.now() - hit.at > GEO.cacheTtlMs) {
           geoCaches[kind].delete(key);
           return null;
         }
+
         return hit.value;
       }
 
       function geoCacheSet(kind, key, value) {
-        geoCaches[kind].set(key, { at: Date.now(), value: value });
+        geoCaches[kind].set(key, {
+          at: Date.now(),
+          value
+        });
+
         if (geoCaches[kind].size > 60) {
           const oldest = geoCaches[kind].keys().next().value;
           geoCaches[kind].delete(oldest);
@@ -670,43 +801,107 @@
 
       function geoFetch(url, attempt) {
         attempt = attempt || 0;
+
         return new Promise((resolve, reject) => {
-          const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-          const timer = setTimeout(() => { if (controller) controller.abort(); }, GEO.timeoutMs);
-          fetch(url, { headers: { Accept: "application/json" }, signal: controller ? controller.signal : undefined })
-            .then((res) => {
+          const controller =
+            typeof AbortController !== "undefined"
+              ? new AbortController()
+              : null;
+
+          const timer = setTimeout(() => {
+            if (controller) controller.abort();
+          }, GEO.timeoutMs);
+
+          fetch(url, {
+            headers: { Accept: "application/json" },
+            signal: controller ? controller.signal : undefined
+          })
+            .then(res => {
               if (res.status === 429 || res.status === 503) {
-                const ra = parseInt(res.headers.get("Retry-After") || "2", 10);
-                const wait = Math.min(Math.max(isNaN(ra) ? 2 : ra, 1), 15) * 1000;
-                if (attempt < 2) return { __retry: wait };
-                throw new GeoError("سرویس نقشه فعلاً درخواست‌ها را محدود کرده است (429/503)؛ لطفاً کمی بعد دوباره تلاش کنید.", "rate");
+                const ra = parseInt(
+                  res.headers.get("Retry-After") || "2",
+                  10
+                );
+
+                const wait =
+                  Math.min(Math.max(isNaN(ra) ? 2 : ra, 1), 15) * 1000;
+
+                if (attempt < 2) {
+                  return { __retry: wait };
+                }
+
+                throw new GeoError(
+                  "سرویس نقشه فعلاً درخواست‌ها را محدود کرده است (429/503)؛ لطفاً کمی بعد دوباره تلاش کنید.",
+                  "rate"
+                );
               }
-              if (!res.ok) throw new GeoError("سرویس نقشه پاسخ خطا داد (HTTP " + res.status + ").", "http");
+
+              if (!res.ok) {
+                throw new GeoError(
+                  "سرویس نقشه پاسخ خطا داد (HTTP " + res.status + ").",
+                  "http"
+                );
+              }
+
               return res.json();
             })
-            .then((out) => {
+            .then(out => {
               if (out && out.__retry) {
-                setTimeout(() => { geoFetch(url, attempt + 1).then(resolve, reject); }, out.__retry);
+                clearTimeout(timer);
+
+                setTimeout(() => {
+                  geoFetch(url, attempt + 1).then(resolve, reject);
+                }, out.__retry);
+
                 return;
               }
+
+              clearTimeout(timer);
               resolve(out);
             })
-            .catch((err) => {
+            .catch(err => {
               clearTimeout(timer);
-              if (err instanceof GeoError) { reject(err); return; }
-              if (err && err.name === "AbortError") { reject(new GeoError("پاسخ سرویس نقشه خیلی دیر آمد (timeout).", "timeout")); return; }
-              reject(new GeoError("ارتباط با سرویس نقشه برقرار نشد (خطای شبکه).", "network"));
+
+              if (err instanceof GeoError) {
+                reject(err);
+                return;
+              }
+
+              if (err && err.name === "AbortError") {
+                reject(
+                  new GeoError(
+                    "پاسخ سرویس نقشه خیلی دیر آمد (timeout).",
+                    "timeout"
+                  )
+                );
+                return;
+              }
+
+              reject(
+                new GeoError(
+                  "ارتباط با سرویس نقشه برقرار نشد (خطای شبکه).",
+                  "network"
+                )
+              );
             });
         });
       }
 
       function geoRequest(url) {
         const run = async () => {
-          const wait = Math.max(0, lastGeoAt + GEO.minGapMs - Date.now());
-          if (wait) await new Promise((r) => setTimeout(r, wait));
+          const wait = Math.max(
+            0,
+            lastGeoAt + GEO.minGapMs - Date.now()
+          );
+
+          if (wait) {
+            await new Promise(resolve => setTimeout(resolve, wait));
+          }
+
           lastGeoAt = Date.now();
           return geoFetch(url);
         };
+
         const p = geoQueue.then(run, run);
         geoQueue = p.catch(() => {});
         return p;
@@ -715,11 +910,31 @@
       function nominatimSearch(params, cacheKey) {
         const cached = geoCacheGet("search", cacheKey);
         if (cached) return Promise.resolve(cached);
-        const qs = new URLSearchParams(Object.assign({
-          format: "jsonv2", limit: "1", countrycodes: "ir", addressdetails: "1", "accept-language": "fa,en"
-        }, params));
-        return geoRequest(GEO.nominatim + "/search?" + qs.toString()).then((rows) => {
-          const first = Array.isArray(rows) && rows.length && isFinite(parseFloat(rows[0].lat)) && isFinite(parseFloat(rows[0].lon)) ? rows[0] : null;
+
+        const qs = new URLSearchParams(
+          Object.assign(
+            {
+              format: "jsonv2",
+              limit: "1",
+              countrycodes: "ir",
+              addressdetails: "1",
+              "accept-language": "fa,en"
+            },
+            params
+          )
+        );
+
+        return geoRequest(
+          GEO.nominatim + "/search?" + qs.toString()
+        ).then(rows => {
+          const first =
+            Array.isArray(rows) &&
+            rows.length &&
+            isFinite(parseFloat(rows[0].lat)) &&
+            isFinite(parseFloat(rows[0].lon))
+              ? rows[0]
+              : null;
+
           geoCacheSet("search", cacheKey, first);
           return first;
         });
@@ -728,11 +943,24 @@
       function nominatimReverse(lat, lng, lang, cacheKey) {
         const cached = geoCacheGet("reverse", cacheKey);
         if (cached) return Promise.resolve(cached);
+
         const qs = new URLSearchParams({
-          format: "jsonv2", lat: lat.toFixed(6), lon: lng.toFixed(6), zoom: "18", addressdetails: "1", "accept-language": lang
+          format: "jsonv2",
+          lat: lat.toFixed(6),
+          lon: lng.toFixed(6),
+          zoom: "18",
+          addressdetails: "1",
+          "accept-language": lang
         });
-        return geoRequest(GEO.nominatim + "/reverse?" + qs.toString()).then((data) => {
-          const out = data && !data.error && data.display_name ? data : null;
+
+        return geoRequest(
+          GEO.nominatim + "/reverse?" + qs.toString()
+        ).then(data => {
+          const out =
+            data && !data.error && data.display_name
+              ? data
+              : null;
+
           geoCacheSet("reverse", cacheKey, out);
           return out;
         });
@@ -741,77 +969,221 @@
       function centerOnProvince(province, opts) {
         const c = PROVINCE_CENTERS[province];
         if (!c) return false;
-        if (map) map.setView(c, (opts && opts.zoom) || PROVINCE_ZOOM);
-        return true;
-      }
 
-      function focusCityOnMap(row, city) {
+        if (map) {
+          map.setView(
+            c,
+            (opts && opts.zoom) || PROVINCE_ZOOM
+          );
+        }
+
+        return true;
+          }
+            function focusCityOnMap(row, city) {
         const lat = parseFloat(row.lat);
         const lng = parseFloat(row.lon);
-        if (!isFinite(lat) || !isFinite(lng) || !insideIran(lat, lng)) {
-          setLocStatus("شهر «" + city + "» با مختصات معتبر داخل ایران پیدا نشد؛ نشانگر را دستی روی نقشه بگذارید.", "warn");
+
+        if (
+          !isFinite(lat) ||
+          !isFinite(lng) ||
+          !insideIran(lat, lng)
+        ) {
+          setLocStatus(
+            "شهر «" + city + "» با مختصات معتبر داخل ایران پیدا نشد؛ نشانگر را دستی روی نقشه بگذارید.",
+            "warn"
+          );
           return;
         }
-        if (map) map.setView([lat, lng], CITY_ZOOM);
-        setLocStatus("🗺️ نقشه روی شهر «" + city + "» وسط‌چین شد؛ برای ثبت موقعیت دقیق، نشانگر را روی نقشه بگذارید یا آدرس/کد پستی را جست‌وجو کنید.", "info");
+
+        if (map) {
+          map.setView([lat, lng], CITY_ZOOM);
+        }
+
+        setLocStatus(
+          "🗺️ نقشه روی شهر «" + city +
+          "» وسط‌چین شد؛ برای ثبت موقعیت دقیق، نشانگر را روی نقشه بگذارید یا آدرس/کد پستی را جست‌وجو کنید.",
+          "info"
+        );
+      }
+
+      function applyEnglishCityName(row, cityFa) {
+        const address = row && row.address ? row.address : {};
+
+        const candidates = [
+          row && row.name,
+          address.city,
+          address.town,
+          address.village,
+          address.municipality,
+          address.city_district,
+          address.county
+        ];
+
+        const englishName = candidates
+          .map(value => String(value || "").trim())
+          .find(value => value && /[A-Za-z]/.test(value));
+
+        if (englishName) {
+          cityEnInput.value = englishName;
+          scheduleAutosave();
+
+          setLocStatus(
+            "✅ نام انگلیسی شهر «" + cityFa +
+            "» از OpenStreetMap دریافت شد: " + englishName,
+            "ok"
+          );
+          return true;
+        }
+
+        cityEnInput.value = "";
+        scheduleAutosave();
+
+        setLocStatus(
+          "شهر روی نقشه پیدا شد، اما نام انگلیسی آن در اطلاعات OpenStreetMap موجود نبود. نام انگلیسی را می‌توانید دستی وارد کنید.",
+          "warn"
+        );
+        return false;
       }
 
       let citySearchSeq = 0;
+
       async function centerOnCity() {
         const province = provinceSelect.value;
         const city = cityFaSelect.value;
+
         if (!province) {
           setLocStatus("ابتدا استان را انتخاب کنید.", "error");
           return;
         }
+
         if (!city) {
-          if (centerOnProvince(province)) setLocStatus("🗺️ نقشه روی استان " + province + " وسط‌چین شد.", "info");
+          if (centerOnProvince(province)) {
+            setLocStatus(
+              "🗺️ نقشه روی استان " + province + " وسط‌چین شد.",
+              "info"
+            );
+          }
           return;
         }
+
         const seq = ++citySearchSeq;
         const query = city + "، " + province + "، ایران";
-        const key = "city:" + query;
+        const key = "city-en-v2:" + query;
         const cached = geoCacheGet("search", key);
-        if (cached) { focusCityOnMap(cached, city); return; }
-        setLocStatus("⏳ در حال پیدا کردن شهر «" + city + "» روی نقشه…", "busy");
+
+        if (cached) {
+          focusCityOnMap(cached, city);
+          applyEnglishCityName(cached, city);
+          return;
+        }
+
+        setLocStatus(
+          "⏳ در حال پیدا کردن موقعیت و نام انگلیسی شهر «" +
+          city + "» از OpenStreetMap...",
+          "busy"
+        );
+
         centerOnProvince(province, { zoom: 7 });
+
         try {
-          const row = await nominatimSearch({ q: query }, key);
+          const row = await nominatimSearch(
+            {
+              q: query,
+              "accept-language": "en"
+            },
+            key
+          );
+
           if (seq !== citySearchSeq) return;
+
           if (!row) {
-            setLocStatus("شهر «" + city + "» در OpenStreetMap پیدا نشد؛ نقشه روی استان " + province + " ماند. نشانگر را دستی روی نقشه بگذارید.", "warn");
+            cityEnInput.value = "";
+            scheduleAutosave();
+
+            setLocStatus(
+              "شهر «" + city +
+              "» در OpenStreetMap پیدا نشد؛ نقشه روی استان " +
+              province +
+              " ماند. می‌توانید نام انگلیسی را دستی وارد کنید و نشانگر را روی نقشه بگذارید.",
+              "warn"
+            );
             return;
           }
+
           focusCityOnMap(row, city);
+          applyEnglishCityName(row, city);
+          scheduleAutosave();
+
         } catch (err) {
           if (seq !== citySearchSeq) return;
-          setLocStatus("⚠️ جست‌وجوی شهر ناموفق بود: " + err.message + " نقشه روی استان " + province + " ماند؛ می‌توانید نشانگر را دستی بگذارید.", "error");
+
+          setLocStatus(
+            "⚠️ جست‌وجوی شهر ناموفق بود: " +
+            err.message +
+            " نقشه روی استان " +
+            province +
+            " ماند؛ می‌توانید نام انگلیسی را دستی وارد کنید.",
+            "error"
+          );
         }
       }
 
       function clearMarker(message) {
-        if (marker && map) map.removeLayer(marker);
+        if (marker && map) {
+          map.removeLayer(marker);
+        }
+
         marker = null;
         latInput.value = "";
         lngInput.value = "";
-        if (message) setLocStatus(message, "info");
+
+        if (message) {
+          setLocStatus(message, "info");
+        }
+
         return true;
       }
 
       function attachMarkerKeyboard(m) {
         const el = m.getElement && m.getElement();
+
         if (!el || el.dataset.lbdKb) return;
+
         el.dataset.lbdKb = "1";
-        el.addEventListener("keydown", (e) => {
-          const deltas = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+
+        el.addEventListener("keydown", e => {
+          const deltas = {
+            ArrowUp: [1, 0],
+            ArrowDown: [-1, 0],
+            ArrowLeft: [0, -1],
+            ArrowRight: [0, 1]
+          };
+
           const d = deltas[e.key];
           if (!d) return;
+
           e.preventDefault();
           e.stopPropagation();
+
           const step = e.shiftKey ? 0.005 : 0.0005;
           const base = m.getLatLng();
-          const lat = Math.min(IRAN_BOUNDS.maxLat, Math.max(IRAN_BOUNDS.minLat, base.lat + d[0] * step));
-          const lng = Math.min(IRAN_BOUNDS.maxLng, Math.max(IRAN_BOUNDS.minLng, base.lng + d[1] * step));
+
+          const lat = Math.min(
+            IRAN_BOUNDS.maxLat,
+            Math.max(
+              IRAN_BOUNDS.minLat,
+              base.lat + d[0] * step
+            )
+          );
+
+          const lng = Math.min(
+            IRAN_BOUNDS.maxLng,
+            Math.max(
+              IRAN_BOUNDS.minLng,
+              base.lng + d[1] * step
+            )
+          );
+
           setMarker(lat, lng, { pan: false });
         });
       }
@@ -820,14 +1192,33 @@
         opts = opts || {};
         lat = Number(lat);
         lng = Number(lng);
-        if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
+
+        if (
+          !isFinite(lat) ||
+          !isFinite(lng) ||
+          Math.abs(lat) > 90 ||
+          Math.abs(lng) > 180
+        ) {
+          return;
+        }
+
         if (!opts.keepInputs) {
           latInput.value = lat.toFixed(6);
           lngInput.value = lng.toFixed(6);
         }
 
         const isIR = insideIran(lat, lng);
-        setLocStatus("📍 موقعیت ثبت شد: " + lat.toFixed(6) + ", " + lng.toFixed(6) + (isIR ? "" : " (خارج از محدودهٔ ایران — لطفاً بررسی کنید)"), isIR ? "ok" : "error");
+
+        setLocStatus(
+          "📍 موقعیت ثبت شد: " +
+          lat.toFixed(6) +
+          ", " +
+          lng.toFixed(6) +
+          (isIR
+            ? ""
+            : " (خارج از محدودهٔ ایران — لطفاً بررسی کنید)"),
+          isIR ? "ok" : "error"
+        );
 
         if (map) {
           if (!marker) {
@@ -838,34 +1229,72 @@
               title: "موقعیت کسب‌وکار (قابل کشیدن؛ با کلیدهای جهت‌دار هم جابه‌جا می‌شود)",
               alt: "نشانگر موقعیت کسب‌وکار"
             }).addTo(map);
+
             marker.on("dragend", () => {
               const p = marker.getLatLng();
               setMarker(p.lat, p.lng, { pan: false });
             });
+
             attachMarkerKeyboard(marker);
+
           } else {
             marker.setLatLng([lat, lng]);
           }
-          if (opts.pan) map.setView([lat, lng], opts.zoom || Math.max(map.getZoom(), 14));
+
+          if (opts.pan) {
+            map.setView(
+              [lat, lng],
+              opts.zoom || Math.max(map.getZoom(), 14)
+            );
+          }
         }
 
         scheduleAutosave();
-        if (opts.reverse !== false) scheduleReverseGeocode(lat, lng);
-        tryAutoSubmit();
+
+        if (opts.reverse !== false) {
+          scheduleReverseGeocode(lat, lng);
+        }
       }
 
-      const scheduleReverseGeocode = debounce((lat, lng) => { reverseGeocode(lat, lng); }, 700);
+      const scheduleReverseGeocode = debounce(
+        (lat, lng) => {
+          reverseGeocode(lat, lng);
+        },
+        700
+      );
 
       async function reverseGeocode(lat, lng) {
-        const base = lat.toFixed(6) + ", " + lng.toFixed(6);
-        setLocStatus("⏳ در حال گرفتن آدرس برای " + base + "…", "busy");
-        const wantFa = !addressFaInput.value.trim() || addressFaInput.value === lastAutoAddr.fa;
-        const wantEn = !addressEnInput.value.trim() || addressEnInput.value === lastAutoAddr.en;
+        const base =
+          lat.toFixed(6) + ", " + lng.toFixed(6);
+
+        setLocStatus(
+          "⏳ در حال گرفتن آدرس برای " + base + "…",
+          "busy"
+        );
+
+        const wantFa =
+          !addressFaInput.value.trim() ||
+          addressFaInput.value === lastAutoAddr.fa;
+
+        const wantEn =
+          !addressEnInput.value.trim() ||
+          addressEnInput.value === lastAutoAddr.en;
+
         let faText = "";
         let enText = "";
+
         try {
           if (wantFa) {
-            const fa = await nominatimReverse(lat, lng, "fa,en", "rev:fa:" + lat.toFixed(5) + "," + lng.toFixed(5));
+            const fa = await nominatimReverse(
+              lat,
+              lng,
+              "fa,en",
+              "rev:fa:" +
+              lat.toFixed(5) +
+              "," +
+              lng.toFixed(5)
+            );
+
             if (fa && fa.display_name) {
               faText = fa.display_name;
               addressFaInput.value = faText;
@@ -873,8 +1302,18 @@
               scheduleAutosave();
             }
           }
+
           if (wantEn) {
-            const en = await nominatimReverse(lat, lng, "en", "rev:en:" + lat.toFixed(5) + "," + lng.toFixed(5));
+            const en = await nominatimReverse(
+              lat,
+              lng,
+              "en",
+              "rev:en:" +
+              lat.toFixed(5) +
+              "," +
+              lng.toFixed(5)
+            );
+
             if (en && en.display_name) {
               enText = en.display_name;
               addressEnInput.value = enText;
@@ -882,15 +1321,41 @@
               scheduleAutosave();
             }
           }
+
           if (faText || enText) {
-            setLocStatus("📍 موقعیت ثبت شد: " + base + " — آدرس خودکار پر شد (قابل ویرایش).", "ok");
+            setLocStatus(
+              "📍 موقعیت ثبت شد: " +
+              base +
+              " — آدرس خودکار پر شد (قابل ویرایش).",
+              "ok"
+            );
+
           } else if (wantFa || wantEn) {
-            setLocStatus("📍 موقعیت ثبت شد: " + base + " — آدرسی برای این نقطه در OpenStreetMap پیدا نشد؛ لطفاً آدرس را دستی وارد کنید.", "warn");
+            setLocStatus(
+              "📍 موقعیت ثبت شد: " +
+              base +
+              " — آدرسی برای این نقطه در OpenStreetMap پیدا نشد؛ لطفاً آدرس را دستی وارد کنید.",
+              "warn"
+            );
+
           } else {
-            setLocStatus("📍 موقعیت ثبت شد: " + base + " — آدرس‌های واردشدهٔ شما حفظ شدند.", "ok");
+            setLocStatus(
+              "📍 موقعیت ثبت شد: " +
+              base +
+              " — آدرس‌های واردشدهٔ شما حفظ شدند.",
+              "ok"
+            );
           }
+
         } catch (err) {
-          setLocStatus("📍 موقعیت ثبت شد: " + base + " — ⚠️ دریافت آدرس ناموفق بود: " + err.message + " آدرس را دستی وارد کنید.", "error");
+          setLocStatus(
+            "📍 موقعیت ثبت شد: " +
+            base +
+            " — ⚠️ دریافت آدرس ناموفق بود: " +
+            err.message +
+            " آدرس را دستی وارد کنید.",
+            "error"
+          );
         }
       }
 
@@ -898,90 +1363,199 @@
         const fa = addressFaInput.value.trim();
         const en = addressEnInput.value.trim();
         const text = fa || en;
+
         if (!text) {
-          setLocStatus("آدرس را در یکی از کادرهای فارسی یا انگلیسی وارد کنید.", "error");
+          setLocStatus(
+            "آدرس را در یکی از کادرهای فارسی یا انگلیسی وارد کنید.",
+            "error"
+          );
           return;
         }
+
         if (text.length < 4) {
-          setLocStatus("آدرس خیلی کوتاه است؛ نام خیابان/محله و شهر را بنویسید.", "error");
+          setLocStatus(
+            "آدرس خیلی کوتاه است؛ نام خیابان/محله و شهر را بنویسید.",
+            "error"
+          );
           return;
         }
+
         const province = provinceSelect.value;
         const cityFa = cityFaSelect.value;
         const parts = [text];
-        if (cityFa && text.indexOf(cityFa) === -1) parts.push(cityFa);
-        if (province && text.indexOf(province) === -1) parts.push(province);
+
+        if (cityFa && text.indexOf(cityFa) === -1) {
+          parts.push(cityFa);
+        }
+
+        if (province && text.indexOf(province) === -1) {
+          parts.push(province);
+        }
+
         parts.push("ایران");
+
         const q = parts.join("، ");
         const key = "addr:" + q;
-        setLocStatus("⏳ در حال جست‌وجوی آدرس روی نقشه…", "busy");
+
+        setLocStatus(
+          "⏳ در حال جست‌وجوی آدرس روی نقشه…",
+          "busy"
+        );
+
         try {
           const row = await nominatimSearch({ q: q }, key);
+
           if (!row) {
-            setLocStatus("آدرسی با این متن پیدا نشد. نام شهر/خیابان را دقیق‌تر بنویسید، یا استان و شهر را انتخاب کنید و نشانگر را دستی روی نقشه بگذارید.", "warn");
+            setLocStatus(
+              "آدرسی با این متن پیدا نشد. نام شهر/خیابان را دقیق‌تر بنویسید، یا استان و شهر را انتخاب کنید و نشانگر را دستی روی نقشه بگذارید.",
+              "warn"
+            );
             return;
           }
+
           const lat = parseFloat(row.lat);
           const lng = parseFloat(row.lon);
+
           if (!insideIran(lat, lng)) {
-            setLocStatus("نتیجهٔ جست‌وجو بیرون از ایران بود؛ لطفاً استان/شهر و متن آدرس را بررسی کنید.", "error");
+            setLocStatus(
+              "نتیجهٔ جست‌وجو بیرون از ایران بود؛ لطفاً استان/شهر و متن آدرس را بررسی کنید.",
+              "error"
+            );
             return;
           }
-          setMarker(lat, lng, { pan: true, zoom: 16 });
+
+          setMarker(lat, lng, {
+            pan: true,
+            zoom: 16
+          });
+
         } catch (err) {
-          setLocStatus("⚠️ جست‌وجوی آدرس ناموفق بود: " + err.message, "error");
+          setLocStatus(
+            "⚠️ جست‌وجوی آدرس ناموفق بود: " + err.message,
+            "error"
+          );
         }
       }
 
       async function lookupPostal() {
-        const code = normalizeDigits(postalInput.value).replace(/[^0-9]/g, "");
-        if (code !== postalInput.value) postalInput.value = code;
-        if (!code) {
-          setLocStatus("کد پستی ۱۰ رقمی را وارد کنید.", "error");
-          return;
-        }
-        if (code.length !== 10) {
-          setLocStatus("کد پستی ایران باید دقیقاً ۱۰ رقم باشد (فعلاً " + code.length + " رقم).", "error");
-          return;
-        }
-        setLocStatus("⏳ در حال جست‌وجوی کد پستی " + code + "…", "busy");
+        const code = normalizeDigits(postalInput.value)
+          .replace(/[^0-9]/g, "");
 
-        // ۱) پراکسی سمت سرور (اختیاری): کلید سرویس کدپستی فقط آنجا نگه داشته می‌شود.
+        if (code !== postalInput.value) {
+          postalInput.value = code;
+        }
+
+        if (!code) {
+          setLocStatus(
+            "کد پستی ۱۰ رقمی را وارد کنید.",
+            "error"
+          );
+          return;
+        }
+
+        if (code.length !== 10) {
+          setLocStatus(
+            "کد پستی ایران باید دقیقاً ۱۰ رقم باشد (فعلاً " +
+            code.length +
+            " رقم).",
+            "error"
+          );
+          return;
+        }
+
+        setLocStatus(
+          "⏳ در حال جست‌وجوی کد پستی " + code + "…",
+          "busy"
+        );
+
+        // مسیر اول: پراکسی سمت سرور در صورت تنظیم شدن
         if (POSTAL_LOOKUP_URL) {
           try {
-            const res = await fetch(POSTAL_LOOKUP_URL + encodeURIComponent(code), { headers: { Accept: "application/json" } });
+            const res = await fetch(
+              POSTAL_LOOKUP_URL + encodeURIComponent(code),
+              {
+                headers: {
+                  Accept: "application/json"
+                }
+              }
+            );
+
             if (res.ok) {
               const d = await res.json();
-              const lat = parseFloat(d && (d.lat != null ? d.lat : d.latitude));
-              const lng = parseFloat(d && (d.lng != null ? d.lng : d.longitude));
-              if (isFinite(lat) && isFinite(lng) && insideIran(lat, lng)) {
-                setMarker(lat, lng, { pan: true, zoom: 16 });
+
+              const lat = parseFloat(
+                d && (d.lat != null ? d.lat : d.latitude)
+              );
+
+              const lng = parseFloat(
+                d && (d.lng != null ? d.lng : d.longitude)
+              );
+
+              if (
+                isFinite(lat) &&
+                isFinite(lng) &&
+                insideIran(lat, lng)
+              ) {
+                setMarker(lat, lng, {
+                  pan: true,
+                  zoom: 16
+                });
                 return;
               }
             }
           } catch (e) {
-            // بی‌صدا رد می‌شویم و مسیر بدون کلید را امتحان می‌کنیم.
+            // در صورت خطای پراکسی، مسیر جایگزین اجرا می‌شود.
           }
         }
 
-        // ۲) مسیر بدون کلید: جست‌وجوی ساختاریافتهٔ کدپستی در Nominatim/OSM.
+        // مسیر دوم: جست‌وجوی کدپستی در OpenStreetMap
         try {
-          const row = await nominatimSearch({ postalcode: code, limit: "1" }, "postal:" + code);
+          const row = await nominatimSearch(
+            {
+              postalcode: code,
+              limit: "1"
+            },
+            "postal:" + code
+          );
+
           const lat = row ? parseFloat(row.lat) : NaN;
           const lng = row ? parseFloat(row.lon) : NaN;
-          if (row && isFinite(lat) && isFinite(lng) && insideIran(lat, lng)) {
-            setMarker(lat, lng, { pan: true, zoom: 16 });
+
+          if (
+            row &&
+            isFinite(lat) &&
+            isFinite(lng) &&
+            insideIran(lat, lng)
+          ) {
+            setMarker(lat, lng, {
+              pan: true,
+              zoom: 16
+            });
             return;
           }
-          setLocStatus("کد پستی " + code + " در دادهٔ باز OpenStreetMap پیدا نشد. جست‌وجوی کامل کد پستی ۱۰ رقمی به سرویس رسمی شرکت پست (GNAF) یا api.ir با کلید نیاز دارد که باید در سکرت ورکر نگه داشته شود، نه در این صفحه؛ فعلاً استان/شهر را انتخاب کنید و نشانگر را روی نقشه بگذارید.", "warn");
+
+          setLocStatus(
+            "کد پستی " +
+            code +
+            " در دادهٔ باز OpenStreetMap پیدا نشد. جست‌وجوی کامل کد پستی ۱۰ رقمی به سرویس رسمی شرکت پست (GNAF) یا api.ir با کلید نیاز دارد که باید در سکرت ورکر نگهداری شود، نه در این صفحه؛ فعلاً استان/شهر را انتخاب کنید و نشانگر را روی نقشه بگذارید.",
+            "warn"
+          );
+
         } catch (err) {
-          setLocStatus("⚠️ جست‌وجوی کد پستی ناموفق بود: " + err.message + " می‌توانید به‌جای آن استان/شهر را انتخاب کنید و روی نقشه کلیک کنید.", "error");
+          setLocStatus(
+            "⚠️ جست‌وجوی کد پستی ناموفق بود: " +
+            err.message +
+            " می‌توانید به‌جای آن استان/شهر را انتخاب کنید و روی نقشه کلیک کنید.",
+            "error"
+          );
         }
       }
+            document
+        .getElementById("address-search-btn")
+        .addEventListener("click", searchAddress);
 
-      document.getElementById("address-search-btn").addEventListener("click", searchAddress);
-      [addressFaInput, addressEnInput].forEach((el) => {
-        el.addEventListener("keydown", (e) => {
+      [addressFaInput, addressEnInput].forEach(el => {
+        el.addEventListener("keydown", e => {
           if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
             e.preventDefault();
             searchAddress();
@@ -989,348 +1563,692 @@
         });
       });
 
-      document.getElementById("postal-btn").addEventListener("click", () => {
-        lastAutoPostal = normalizeDigits(postalInput.value).replace(/[^0-9]/g, "");
-        lookupPostal();
+      document
+        .getElementById("postal-btn")
+        .addEventListener("click", () => {
+          lastAutoPostal = normalizeDigits(postalInput.value)
+            .replace(/[^0-9]/g, "");
+
+          lookupPostal();
+        });
+
+      postalInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          lookupPostal();
+        }
       });
-      postalInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") { e.preventDefault(); lookupPostal(); }
-      });
+
       postalInput.addEventListener("input", () => {
-        const norm = normalizeDigits(postalInput.value).replace(/[^0-9]/g, "");
-        if (norm !== postalInput.value) postalInput.value = norm;
+        const norm = normalizeDigits(postalInput.value)
+          .replace(/[^0-9]/g, "");
+
+        if (norm !== postalInput.value) {
+          postalInput.value = norm;
+        }
+
         scheduleAutosave();
       });
+
       const schedulePostalLookup = debounce(() => {
-        const code = normalizeDigits(postalInput.value).replace(/[^0-9]/g, "");
-        if (code.length === 10 && code !== lastAutoPostal) {
+        const code = normalizeDigits(postalInput.value)
+          .replace(/[^0-9]/g, "");
+
+        if (
+          code.length === 10 &&
+          code !== lastAutoPostal
+        ) {
           lastAutoPostal = code;
           lookupPostal();
         }
       }, 800);
-      postalInput.addEventListener("input", schedulePostalLookup);
 
-      document.getElementById("gps-btn").addEventListener("click", () => {
-        setLocStatus("⏳ در حال دریافت موقعیت فعلی…", "busy");
-        if (!navigator.geolocation) {
-          setLocStatus("❌ مرورگر از GPS پشتیبانی نمی‌کند؛ نشانگر را دستی روی نقشه بگذارید.", "error");
-          return;
-        }
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            const lat = pos.coords.latitude;
-            const lng = pos.coords.longitude;
-            if (!insideIran(lat, lng)) {
-              setLocStatus("⚠️ موقعیت فعلی شما بیرون از محدودهٔ ایران است (یا GPS دقیق نیست)؛ لطفاً نشانگر را دستی روی نقشه بگذارید.", "error");
-              return;
+      postalInput.addEventListener(
+        "input",
+        schedulePostalLookup
+      );
+
+      // GPS
+      document
+        .getElementById("gps-btn")
+        .addEventListener("click", () => {
+          setLocStatus(
+            "⏳ در حال دریافت موقعیت فعلی…",
+            "busy"
+          );
+
+          if (!navigator.geolocation) {
+            setLocStatus(
+              "❌ مرورگر از GPS پشتیبانی نمی‌کند؛ نشانگر را دستی روی نقشه بگذارید.",
+              "error"
+            );
+            return;
+          }
+
+          navigator.geolocation.getCurrentPosition(
+            pos => {
+              const lat = pos.coords.latitude;
+              const lng = pos.coords.longitude;
+
+              if (!insideIran(lat, lng)) {
+                setLocStatus(
+                  "⚠️ موقعیت فعلی شما بیرون از محدودهٔ ایران است (یا GPS دقیق نیست)؛ لطفاً نشانگر را دستی روی نقشه بگذارید.",
+                  "error"
+                );
+                return;
+              }
+
+              setMarker(lat, lng, {
+                pan: true,
+                zoom: 16
+              });
+            },
+
+            err => {
+              const reason =
+                err && err.message
+                  ? err.message
+                  : "دسترسی به موقعیت رد شد";
+
+              setLocStatus(
+                "❌ خطا در GPS: " +
+                reason +
+                " — می‌توانید نشانگر را دستی روی نقشه بگذارید.",
+                "error"
+              );
+
+              showToast(
+                "❌ خطا در دریافت موقعیت فعلی",
+                "error"
+              );
+            },
+
+            {
+              enableHighAccuracy: true,
+              timeout: 10000,
+              maximumAge: 60000
             }
-            setMarker(lat, lng, { pan: true, zoom: 16 });
-          },
-          (err) => {
-            const reason = err && err.message ? err.message : "دسترسی به موقعیت رد شد";
-            setLocStatus("❌ خطا در GPS: " + reason + " — می‌توانید نشانگر را دستی روی نقشه بگذارید.", "error");
-            showToast("❌ خطا در دریافت موقعیت", "error");
-          },
-          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-        );
-      });
+          );
+        });
 
-      document.getElementById("center-btn").addEventListener("click", () => {
-        if (cityFaSelect.value) {
-          centerOnCity();
-        } else if (provinceSelect.value && centerOnProvince(provinceSelect.value)) {
-          setLocStatus("🗺️ نقشه روی استان " + provinceSelect.value + " وسط‌چین شد.", "info");
-        } else if (map) {
-          map.setView(IRAN_VIEW, DEFAULT_ZOOM);
-          setLocStatus("🗺️ نقشه روی کل ایران وسط‌چین شد.", "info");
-        } else {
-          setLocStatus("استان را انتخاب کنید.", "info");
-        }
-      });
+      // وسط‌چین کردن نقشه
+      document
+        .getElementById("center-btn")
+        .addEventListener("click", () => {
+          if (cityFaSelect.value) {
+            centerOnCity();
 
-      document.getElementById("clear-location-btn").addEventListener("click", () => {
-        clearMarker("🗑️ موقعیت پاک شد.");
-        scheduleAutosave();
-      });
+          } else if (
+            provinceSelect.value &&
+            centerOnProvince(provinceSelect.value)
+          ) {
+            setLocStatus(
+              "🗺️ نقشه روی استان " +
+              provinceSelect.value +
+              " وسط‌چین شد.",
+              "info"
+            );
 
+          } else if (map) {
+            map.setView(IRAN_VIEW, DEFAULT_ZOOM);
+
+            setLocStatus(
+              "🗺️ نقشه روی کل ایران وسط‌چین شد.",
+              "info"
+            );
+
+          } else {
+            setLocStatus(
+              "استان را انتخاب کنید.",
+              "info"
+            );
+          }
+        });
+
+      // پاک کردن موقعیت
+      document
+        .getElementById("clear-location-btn")
+        .addEventListener("click", () => {
+          clearMarker("🗑️ موقعیت پاک شد.");
+          scheduleAutosave();
+        });
+
+      // ورود دستی مختصات
       const applyManualCoords = debounce(() => {
-        if (!latInput.value.trim() && !lngInput.value.trim()) return;
-        const p = parseLatLng();
-        if (!p) {
-          setLocStatus("مختصات نامعتبر است؛ عرض و طول را به‌صورت عدد اعشاری وارد کنید (مثلاً 35.689200 و 51.389000).", "error");
+        if (
+          !latInput.value.trim() &&
+          !lngInput.value.trim()
+        ) {
           return;
         }
-        setMarker(p.lat, p.lng, { keepInputs: true, pan: true, zoom: map && map.getZoom() >= 6 ? map.getZoom() : 14 });
+
+        const p = parseLatLng();
+
+        if (!p) {
+          setLocStatus(
+            "مختصات نامعتبر است؛ عرض و طول را به‌صورت عدد اعشاری وارد کنید (مثلاً 35.689200 و 51.389000).",
+            "error"
+          );
+          return;
+        }
+
+        setMarker(p.lat, p.lng, {
+          keepInputs: true,
+          pan: true,
+          zoom:
+            map && map.getZoom() >= 6
+              ? map.getZoom()
+              : 14
+        });
       }, 500);
-      [latInput, lngInput].forEach((el) => {
+
+      [latInput, lngInput].forEach(el => {
         el.addEventListener("input", () => {
           scheduleAutosave();
           applyManualCoords();
         });
       });
 
+      // راه‌اندازی نقشه
       function initMap() {
         if (typeof L === "undefined") {
-          setLocStatus("⚠️ کتابخانهٔ نقشه بارگذاری نشد؛ می‌توانید مختصات را دستی در کادرهای عرض/طول وارد کنید یا آدرس را دستی بنویسید.", "error");
-        } else {
-          map = L.map("map", { center: IRAN_VIEW, zoom: DEFAULT_ZOOM, minZoom: 4, maxZoom: 19 });
-          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-            attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
-            maxZoom: 19
-          }).addTo(map);
+          setLocStatus(
+            "⚠️ کتابخانهٔ نقشه بارگذاری نشد؛ می‌توانید مختصات را دستی در کادرهای عرض/طول وارد کنید یا آدرس را دستی بنویسید.",
+            "error"
+          );
 
-          map.on("click", (e) => {
-            if (!insideIran(e.latlng.lat, e.latlng.lng)) {
-              setLocStatus("⚠️ این نقطه بیرون از محدودهٔ ایران است؛ لطفاً داخل نقشهٔ ایران انتخاب کنید.", "error");
+        } else {
+          map = L.map("map", {
+            center: IRAN_VIEW,
+            zoom: DEFAULT_ZOOM,
+            minZoom: 4,
+            maxZoom: 19
+          });
+
+          L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+              attribution:
+                '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+              maxZoom: 19
+            }
+          ).addTo(map);
+
+          map.on("click", e => {
+            if (
+              !insideIran(
+                e.latlng.lat,
+                e.latlng.lng
+              )
+            ) {
+              setLocStatus(
+                "⚠️ این نقطه بیرون از محدودهٔ ایران است؛ لطفاً داخل نقشهٔ ایران انتخاب کنید.",
+                "error"
+              );
               return;
             }
-            setMarker(e.latlng.lat, e.latlng.lng, { pan: false });
+
+            setMarker(
+              e.latlng.lat,
+              e.latlng.lng,
+              { pan: false }
+            );
           });
         }
 
         restoreFromLocalStorage();
 
         const saved = parseLatLng();
+
         if (saved) {
-          setMarker(saved.lat, saved.lng, { pan: true, zoom: 15, reverse: false });
+          setMarker(
+            saved.lat,
+            saved.lng,
+            {
+              pan: true,
+              zoom: 15,
+              reverse: false
+            }
+          );
+
         } else if (PROVINCE_CENTERS[provinceSelect.value]) {
           centerOnProvince(provinceSelect.value);
         }
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initMap);
+        document.addEventListener(
+          "DOMContentLoaded",
+          initMap
+        );
       } else {
         initMap();
       }
 
       // ------------------------------------------------------------------
-      // ثبت مستقیم: پاسخ موفق یعنی رکورد همان لحظه در دادهٔ منتشرشده کامیت
-      // شده است؛ دیگر صف تأیید دستی وجود ندارد.
+      // آدرس صفحهٔ عمومی کسب‌وکار
       // ------------------------------------------------------------------
-      const SITE_BASE = "https://zeitounli.github.io/local-business-directory/";
+      const SITE_BASE =
+        "https://zeitounli.github.io/local-business-directory/";
+
       function businessUrl(id) {
-        return SITE_BASE + "business.html?id=" + encodeURIComponent(id);
+        return (
+          SITE_BASE +
+          "business.html?id=" +
+          encodeURIComponent(id)
+        );
       }
 
+      // ------------------------------------------------------------------
+      // آماده‌سازی اطلاعات فرم برای ارسال به Worker
+      // ------------------------------------------------------------------
       function readFormPayload(fd) {
-        const catEn = String(fd.get("category") || "");
-        const categoryFa = CATEGORY_FA[catEn] || catEn;
-        const tags = String(fd.get("tags") || "").split(",").map((t) => t.trim()).filter(Boolean);
-        const nameFa = String(fd.get("name_fa") || "").trim() || categoryFa;
-        const nameEn = String(fd.get("name_en") || "").trim() || catEn;
-        const latRaw = String(fd.get("lat") || "").trim();
-        const lngRaw = String(fd.get("lng") || "").trim();
+        const catEn = String(
+          fd.get("category") || ""
+        );
+
+        const categoryFa =
+          CATEGORY_FA[catEn] || catEn;
+
+        const tags = String(
+          fd.get("tags") || ""
+        )
+          .split(",")
+          .map(t => t.trim())
+          .filter(Boolean);
+
+        const nameFa =
+          String(fd.get("name_fa") || "").trim() ||
+          categoryFa;
+
+        const nameEn =
+          String(fd.get("name_en") || "").trim() ||
+          catEn;
+
+        const coords = parseLatLng();
+
         return {
           city: {
-            fa: String(fd.get("city_fa") || "").trim(),
-            en: String(fd.get("city_en") || "").trim()
+            fa: String(
+              fd.get("city_fa") || ""
+            ).trim(),
+
+            en: String(
+              fd.get("city_en") || ""
+            ).trim()
           },
-          province: String(fd.get("province") || "").trim(),
-          phone: String(fd.get("phone") || "").trim(),
+
+          province: String(
+            fd.get("province") || ""
+          ).trim(),
+
+          phone: String(
+            fd.get("phone") || ""
+          ).trim(),
+
           rating: 0,
-          postal_code: String(fd.get("postal_code") || "").trim(),
+
+          postal_code: String(
+            fd.get("postal_code") || ""
+          ).trim(),
+
           tags,
-          lat: latRaw ? parseFloat(latRaw) : null,
-          lng: lngRaw ? parseFloat(lngRaw) : null,
-          website: String(fd.get("website") || ""),
+
+          lat: coords ? coords.lat : null,
+          lng: coords ? coords.lng : null,
+
+          website: String(
+            fd.get("website") || ""
+          ),
+
           fa: {
             name: nameFa,
             category: categoryFa,
-            address: String(fd.get("address_fa") || "").trim() || "—",
-            description: String(fd.get("description_fa") || "").trim(),
+
+            address:
+              String(
+                fd.get("address_fa") || ""
+              ).trim() || "—",
+
+            description: String(
+              fd.get("description_fa") || ""
+            ).trim(),
+
             tags
           },
+
           en: {
             name: nameEn,
             category: catEn,
-            address: String(fd.get("address_en") || "").trim() || "—",
-            description: String(fd.get("description_en") || "").trim(),
+
+            address:
+              String(
+                fd.get("address_en") || ""
+              ).trim() || "—",
+
+            description: String(
+              fd.get("description_en") || ""
+            ).trim(),
+
             tags
           }
         };
       }
 
+      // ------------------------------------------------------------------
+      // نمایش نتیجهٔ موفقیت
+      // ------------------------------------------------------------------
       function showPublishSuccess(data) {
         status.hidden = false;
         status.className = "form-status";
         status.textContent = "";
+
         const strong = document.createElement("strong");
-        strong.textContent = "✅ «" + (data.name || "") + "» ثبت و منتشر شد. ";
+
+        strong.textContent =
+          "✅ «" +
+          (data.name || "") +
+          "» ثبت و منتشر شد. ";
+
         status.appendChild(strong);
-        const link = data.url || (data.id ? businessUrl(data.id) : "");
+
+        const link =
+          data.url ||
+          (data.id ? businessUrl(data.id) : "");
+
         if (link) {
           const a = document.createElement("a");
+
           a.href = link;
           a.target = "_blank";
           a.rel = "noopener";
           a.textContent = "مشاهدهٔ صفحهٔ کسب‌وکار";
+
           status.appendChild(a);
-          status.appendChild(document.createTextNode(" "));
+          status.appendChild(
+            document.createTextNode(" ")
+          );
         }
+
         const note = document.createElement("span");
-        note.textContent = "تا چند دقیقه در فهرست شهر، جست‌وجو و نقشه هم دیده می‌شود.";
+
+        note.textContent =
+          "تا چند دقیقه در فهرست شهر، جست‌وجو و نقشه هم دیده می‌شود.";
+
         status.appendChild(note);
+
         appendManageLink(status, data);
       }
 
-      // Shows the private management link (and a copy button) after publishing.
-      // The link is the only way to edit or delete the listing later, so keep it safe.
+      // ------------------------------------------------------------------
+      // نمایش لینک خصوصی مدیریت
+      // ------------------------------------------------------------------
       function appendManageLink(container, data) {
         const manage = data && data.manage;
+
         if (!manage || !manage.url) return;
+
         const row = document.createElement("span");
         row.className = "manage-link-row";
+
         const input = document.createElement("input");
+
         input.type = "text";
         input.readOnly = true;
         input.dir = "ltr";
         input.value = manage.url;
-        input.setAttribute("aria-label", "لینک مدیریت کسب‌وکار");
-        input.addEventListener("focus", function () { input.select(); });
+
+        input.setAttribute(
+          "aria-label",
+          "لینک مدیریت کسب‌وکار"
+        );
+
+        input.addEventListener("focus", () => {
+          input.select();
+        });
+
         const copy = document.createElement("button");
+
         copy.type = "button";
         copy.className = "button button-outline";
         copy.textContent = "کپی لینک مدیریت";
-        copy.addEventListener("click", async function () {
+
+        copy.addEventListener("click", async () => {
           let copied = false;
+
           try {
-            if (navigator.clipboard && window.isSecureContext) {
-              await navigator.clipboard.writeText(manage.url);
+            if (
+              navigator.clipboard &&
+              window.isSecureContext
+            ) {
+              await navigator.clipboard.writeText(
+                manage.url
+              );
               copied = true;
             }
-          } catch (_) { copied = false; }
+          } catch (_) {
+            copied = false;
+          }
+
           if (!copied) {
             input.focus();
             input.select();
-            try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
+
+            try {
+              copied = document.execCommand("copy");
+            } catch (_) {
+              copied = false;
+            }
           }
-          showToast(copied ? "لینک مدیریت کپی شد." : "کپی نشد؛ لینک را دستی انتخاب و کپی کنید.", copied ? "success" : "error");
+
+          showToast(
+            copied
+              ? "لینک مدیریت کپی شد."
+              : "کپی نشد؛ لینک را دستی انتخاب و کپی کنید.",
+            copied ? "success" : "error"
+          );
         });
+
         const open = document.createElement("a");
+
         open.href = manage.url;
         open.target = "_blank";
         open.rel = "noopener";
         open.textContent = "باز کردن صفحهٔ مدیریت";
+
         row.appendChild(input);
         row.appendChild(copy);
         row.appendChild(open);
+
         container.appendChild(row);
+
         const tip = document.createElement("span");
+
         tip.className = "manage-link-note";
-        tip.textContent = "این لینک را جایی امن نگه دارید؛ فقط با همین لینک می‌توانید بعداً این کسب‌وکار را ویرایش یا حذف کنید.";
+
+        tip.textContent =
+          "این لینک را جایی امن نگه دارید؛ فقط با همین لینک می‌توانید بعداً این کسب‌وکار را ویرایش یا حذف کنید.";
+
         container.appendChild(tip);
       }
 
+      // ------------------------------------------------------------------
+      // نمایش خطای انتشار
+      // ------------------------------------------------------------------
       function showPublishError(data) {
         status.hidden = false;
         status.className = "form-status is-error";
         status.textContent = "";
+
         const span = document.createElement("span");
-        span.textContent = "⚠️ " + ((data && data.error) || "خطا در ارسال");
+
+        span.textContent =
+          "⚠️ " +
+          ((data && data.error) || "خطا در ارسال");
+
         status.appendChild(span);
+
         if (data && data.existingId) {
-          status.appendChild(document.createTextNode(" "));
+          status.appendChild(
+            document.createTextNode(" ")
+          );
+
           const a = document.createElement("a");
+
           a.href = businessUrl(data.existingId);
           a.target = "_blank";
           a.rel = "noopener";
           a.textContent = "مشاهدهٔ رکورد موجود";
+
           status.appendChild(a);
         }
       }
 
+      // ------------------------------------------------------------------
+      // ارسال اطلاعات به Worker
+      // ------------------------------------------------------------------
       async function postSubmission(payload) {
-        const res = await fetch(WORKER_URL + "/api/businesses/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(
+          WORKER_URL + "/api/businesses/submit",
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(payload)
+          }
+        );
+
         let data = {};
-        try { data = await res.json(); } catch (_) { data = {}; }
+
+        try {
+          data = await res.json();
+        } catch (_) {
+          data = {};
+        }
+
         return { res, data };
       }
 
+      // ------------------------------------------------------------------
+      // ثبت فقط با اقدام مستقیم کاربر
+      // هیچ انتخاب استان، شهر، نقشه یا مختصاتی باعث انتشار نمی‌شود.
+      // ------------------------------------------------------------------
       let submitLock = false;
-      let publishedId = null;        // پس از یک انتشار موفق، ارسال خودکار دیگر تکرار نمی‌شود
-      let autoSubmitStopped = false; // پس از ۴۲۹ (محدودیت نرخ) یا ۴۰۹ (تکراری) خودکار خاموش می‌شود
 
-      async function tryAutoSubmit() {
-        if (submitLock || publishedId || autoSubmitStopped) return;
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
 
-        const catEn = categorySelect.value;
-        const province = provinceSelect.value;
-        const cityFa = cityFaSelect.value;
-        const cityEn = cityEnInput.value.trim();
+        if (submitLock) return;
 
-        if (!catEn || !province || !cityFa || !cityEn || !latInput.value || !lngInput.value) {
+        const coords = parseLatLng();
+
+        if (
+          !coords ||
+          !insideIran(coords.lat, coords.lng)
+        ) {
+          status.hidden = false;
+          status.className = "form-status is-error";
+
+          status.textContent =
+            "برای ثبت کسب‌وکار، موقعیت دقیق را روی نقشه انتخاب کنید یا مختصات معتبر داخل ایران وارد کنید.";
+
+          setLocStatus(
+            "برای انتشار، انتخاب موقعیت معتبر داخل محدودهٔ ایران الزامی است.",
+            "error"
+          );
+
+          return;
+        }
+
+        if (!form.reportValidity()) {
           return;
         }
 
         submitLock = true;
-        showToast("⏳ در حال ثبت و انتشار خودکار...", "info");
-
-        const payload = readFormPayload(new FormData(form));
-
-        try {
-          const { res, data } = await postSubmission(payload);
-          if (res.status === 409 || res.status === 429) {
-            autoSubmitStopped = true;
-            showToast((res.status === 409 ? "⚠️ " : "⏳ ") + (data.error || "ارسال خودکار متوقف شد؛ خودتان دکمهٔ ثبت را بزنید."), "error");
-            return;
-          }
-          if (!res.ok || !data.ok) throw new Error(data.error || "خطا در ارسال");
-          publishedId = data.id || "published";
-          showPublishSuccess(data);
-          showToast("✅ کسب‌وکار شما ثبت و منتشر شد!", "success");
-          localStorage.removeItem(AUTOSAVE_KEY);
-        } catch (err) {
-          showToast("خطا: " + err.message, "error");
-        } finally {
-          submitLock = false;
-        }
-      }
-
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (submitLock) return;
-        submitLock = true;
         status.hidden = true;
 
-        const submitButton = form.querySelector('button[type="submit"]');
-        if (submitButton) submitButton.disabled = true;
-        const payload = readFormPayload(new FormData(form));
+        const submitButton = form.querySelector(
+          'button[type="submit"]'
+        );
+
+        if (submitButton) {
+          submitButton.disabled = true;
+        }
+
+        const payload = readFormPayload(
+          new FormData(form)
+        );
+
         let shown = false;
 
         try {
-          const { res, data } = await postSubmission(payload);
+          const { res, data } =
+            await postSubmission(payload);
+
           if (!res.ok || !data.ok) {
             showPublishError(data);
             shown = true;
-            throw new Error(data.error || "خطا در ارسال");
+
+            throw new Error(
+              data.error || "خطا در ارسال اطلاعات"
+            );
           }
-          publishedId = data.id || "published";
-          autoSubmitStopped = false;
+
           showPublishSuccess(data);
-          showToast("✅ کسب‌وکار شما ثبت و منتشر شد!", "success");
+
+          showToast(
+            "کسب‌وکار با موفقیت ثبت و منتشر شد!",
+            "success"
+          );
+
+          // حذف نسخهٔ ذخیره‌شده پس از انتشار موفق
           localStorage.removeItem(AUTOSAVE_KEY);
+
+          // آماده‌سازی فرم برای ثبت بعدی
           form.reset();
-          if (tomSelectInstance) tomSelectInstance.clear();
+
+          if (tomSelectInstance) {
+            tomSelectInstance.clear();
+          }
+
           clearMarker("");
+
           lastAutoAddr.fa = "";
           lastAutoAddr.en = "";
           lastAutoPostal = "";
+
           locationStatus.textContent = "";
           locationStatus.style.color = "#666";
+
           updateCities();
+
+          autosaveStatus.textContent =
+            "فرم آمادهٔ ثبت کسب‌وکار بعدی است.";
+
         } catch (err) {
-          if (!shown) showPublishError({ error: err.message });
-          showToast("خطا: " + err.message, "error");
+          if (!shown) {
+            showPublishError({
+              error: err.message
+            });
+          }
+
+          showToast(
+            "خطا: " + err.message,
+            "error"
+          );
+
         } finally {
           submitLock = false;
-          if (submitButton) submitButton.disabled = false;
+
+          if (submitButton) {
+            submitButton.disabled = false;
+          }
         }
       });
+
     })();
   </script>
 </body>
