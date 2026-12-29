@@ -1,7 +1,8 @@
+
 {
-  "name": "ویترین محلی | Local Directory",
-  "short_name": "ویترین محلی",
-  "description": "فهرست کسب‌وکارهای محلی ایران",
+  "name": "ایران محلی | Iran Local",
+  "short_name": "ایران محلی",
+  "description": "راهنمای جامع مشاغل و کسب‌وکارهای ایران",
   "start_url": "/local-business-directory/",
   "scope": "/local-business-directory/",
   "display": "standalone",
