@@ -91,6 +91,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/kermanshah-province.html"/>
   </url>
   <url>
+    <loc>https://zeitounli.github.io/local-business-directory/golestan-province.html</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/golestan-province.html?lang=fa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/golestan-province.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/golestan-province.html"/>
+  </url>
+  <url>
     <loc>https://zeitounli.github.io/local-business-directory/lorestan-province.html</loc>
     <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/lorestan-province.html?lang=fa"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/lorestan-province.html?lang=en"/>
@@ -143,12 +149,6 @@
     <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/qazvin-province.html?lang=fa"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/qazvin-province.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/qazvin-province.html"/>
-  </url>
-  <url>
-    <loc>https://zeitounli.github.io/local-business-directory/golestan-province.html</loc>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://zeitounli.github.io/local-business-directory/golestan-province.html?lang=fa"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zeitounli.github.io/local-business-directory/golestan-province.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeitounli.github.io/local-business-directory/golestan-province.html"/>
   </url>
   <url>
     <loc>https://zeitounli.github.io/local-business-directory/zanjan-province.html</loc>

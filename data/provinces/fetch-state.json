@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T17:48:03.917Z",
+  "updatedAt": "2026-12-29T09:26:52.520Z",
   "provinces": {
     "IR-00": {
       "lastAttempt": "2026-12-28T17:48:03.917Z",
@@ -273,13 +273,13 @@
       "error": null
     },
     "IR-27": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2026-12-29T09:26:52.520Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "lastSuccess": "2026-12-29T09:26:52.520Z",
       "added": 0,
-      "coordsFilled": 0,
-      "total": 1213,
-      "cities": 154,
+      "coordsFilled": 453,
+      "total": 1786,
+      "cities": 155,
       "error": null
     },
     "IR-28": {
