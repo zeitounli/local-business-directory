@@ -126,6 +126,14 @@
     }
 
     .geo-coords > div { flex: 1 1 140px; }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
   </style>
 </head>
 
@@ -352,7 +360,7 @@
 
       const WORKER_URL = "https://local-business-api.zeitounli.workers.dev";
       const AUTOSAVE_KEY = "lbd_autosave_v1";
-            // فقط ۴۴ دستهٔ مجاز سایت.
+
       const CATEGORY_FA = {
         "Auto Parts": "لوازم یدکی خودرو",
         "Auto Repair": "تعمیرگاه خودرو",
@@ -516,7 +524,6 @@
 
           const data = JSON.parse(raw);
 
-          // مهاجرت تگ قدیمی به فیلد فارسی؛ تگ انگلیسی مستقل می‌ماند.
           if (data.tags_fa == null && data.tags != null) {
             data.tags_fa = data.tags;
           }
@@ -610,7 +617,6 @@
 
         if (marker) clearMarker("");
 
-        // نام انگلیسی شهر در ادامه از OpenStreetMap دریافت می‌شود.
         if (cityFa) {
           lookupEnglishCityName(cityFa);
         } else {
@@ -642,11 +648,6 @@
       form.addEventListener("input", scheduleAutosave);
       form.addEventListener("change", scheduleAutosave);
 
-      // ------------------------------------------------------------------
-      // نقشه: مرکز هر استان
-      // این نقاط فقط برای وسط‌چین کردن نقشه استفاده می‌شوند و هرگز
-      // به‌عنوان موقعیت کسب‌وکار در فرم ثبت نمی‌شوند.
-      // ------------------------------------------------------------------
       const PROVINCE_CENTERS = {
         "تهران": [35.6892, 51.3890],
         "اصفهان": [32.6539, 51.6660],
@@ -693,8 +694,6 @@
         maxLng: 64.0
       };
 
-      // در صورت راه‌اندازی سرویس رسمی کدپستی، نشانی پراکسی را اینجا قرار دهید.
-      // کلیدهای API باید فقط در سکرت‌های سرور نگهداری شوند.
       const POSTAL_LOOKUP_URL = "";
 
       let map = null;
@@ -776,10 +775,6 @@
         return wrapped;
       }
 
-      // ------------------------------------------------------------------
-      // Nominatim / OpenStreetMap
-      // صف درخواست، فاصله زمانی مناسب، کش و مدیریت محدودیت سرویس
-      // ------------------------------------------------------------------
       const GEO = {
         nominatim: "https://nominatim.openstreetmap.org",
         minGapMs: 1100,
@@ -791,7 +786,8 @@
         search: new Map(),
         reverse: new Map()
       };
-            let geoQueue = Promise.resolve();
+
+      let geoQueue = Promise.resolve();
       let lastGeoAt = 0;
 
       class GeoError extends Error {
@@ -966,10 +962,6 @@
         });
       }
 
-      // ------------------------------------------------------------------
-      // دریافت نام انگلیسی شهر از OpenStreetMap
-      // از جدول ترجمهٔ دستی استفاده نمی‌شود.
-      // ------------------------------------------------------------------
       function hasLatinLetters(value) {
         return /[A-Za-z]/.test(String(value || ""));
       }
@@ -1349,8 +1341,6 @@
 
         let faText = "";
         let enText = "";
-                let faText = "";
-        let enText = "";
 
         try {
           if (wantFa) {
@@ -1676,7 +1666,6 @@
         schedulePostalLookup
       );
 
-      // GPS
       document
         .getElementById("gps-btn")
         .addEventListener("click", () => {
@@ -1739,7 +1728,6 @@
           );
         });
 
-      // وسط‌چین کردن نقشه
       document
         .getElementById("center-btn")
         .addEventListener("click", () => {
@@ -1773,7 +1761,6 @@
           }
         });
 
-      // پاک کردن موقعیت
       document
         .getElementById("clear-location-btn")
         .addEventListener("click", () => {
@@ -1781,7 +1768,6 @@
           scheduleAutosave();
         });
 
-      // ورود دستی مختصات
       const applyManualCoords = debounce(() => {
         if (
           !latInput.value.trim() &&
@@ -1817,7 +1803,6 @@
         });
       });
 
-      // راه‌اندازی نقشه
       function initMap() {
         if (typeof L === "undefined") {
           setLocStatus(
@@ -1893,9 +1878,6 @@
         initMap();
       }
 
-      // ------------------------------------------------------------------
-      // آدرس صفحهٔ عمومی کسب‌وکار
-      // ------------------------------------------------------------------
       const SITE_BASE =
         "https://zeitounli.github.io/local-business-directory/";
 
@@ -1907,9 +1889,6 @@
         );
       }
 
-      // ------------------------------------------------------------------
-      // آماده‌سازی اطلاعات فرم برای ارسال به Worker
-      // ------------------------------------------------------------------
       function readFormPayload(fd) {
         const catEn = String(
           fd.get("category") || ""
@@ -1918,8 +1897,6 @@
         const categoryFa =
           CATEGORY_FA[catEn] || catEn;
 
-        // تگ‌های فارسی و انگلیسی کاملاً مستقل هستند.
-        // پشتیبانی از کاما فارسی، کاما انگلیسی و سمی‌کالن.
         const parseTags = value =>
           String(value || "")
             .split(/[,،;؛]/)
@@ -1969,7 +1946,6 @@
             fd.get("postal_code") || ""
           ).trim(),
 
-          // فیلد قدیمی برای سازگاری با نسخه‌های قبلی
           tags: tagsFa,
 
           lat: coords ? coords.lat : null,
@@ -2013,9 +1989,6 @@
         };
       }
 
-      // ------------------------------------------------------------------
-      // نمایش نتیجهٔ موفقیت
-      // ------------------------------------------------------------------
       function showPublishSuccess(data) {
         status.hidden = false;
         status.className = "form-status";
@@ -2058,9 +2031,6 @@
         appendManageLink(status, data);
       }
 
-      // ------------------------------------------------------------------
-      // نمایش لینک خصوصی مدیریت
-      // ------------------------------------------------------------------
       function appendManageLink(container, data) {
         const manage = data && data.manage;
 
@@ -2150,9 +2120,6 @@
         container.appendChild(tip);
       }
 
-      // ------------------------------------------------------------------
-      // نمایش خطای انتشار
-      // ------------------------------------------------------------------
       function showPublishError(data) {
         status.hidden = false;
         status.className = "form-status is-error";
@@ -2182,9 +2149,6 @@
         }
       }
 
-      // ------------------------------------------------------------------
-      // ارسال اطلاعات به Worker
-      // ------------------------------------------------------------------
       async function postSubmission(payload) {
         const res = await fetch(
           WORKER_URL + "/api/businesses/submit",
@@ -2210,9 +2174,6 @@
         return { res, data };
       }
 
-      // ------------------------------------------------------------------
-      // ثبت فقط با اقدام مستقیم کاربر
-      // ------------------------------------------------------------------
       let submitLock = false;
 
       form.addEventListener("submit", async e => {
