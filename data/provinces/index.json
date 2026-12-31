@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T06:59:09.781Z",
-  "total": 102863,
+  "updatedAt": "2026-12-31T07:00:56.716Z",
+  "total": 102881,
   "provinces": [
     {
       "code": "IR-23",
@@ -735,7 +735,7 @@
       "slug": "fars-province",
       "fa": "فارس",
       "en": "Fars Province",
-      "count": 8199,
+      "count": 8203,
       "file": "IR-07.json",
       "files": [
         "IR-07.json",
@@ -1143,7 +1143,7 @@
       "slug": "razavi-khorasan",
       "fa": "خراسان رضوی",
       "en": "Razavi Khorasan",
-      "count": 6753,
+      "count": 6759,
       "file": "IR-09.json",
       "files": [
         "IR-09.json"
@@ -2986,7 +2986,7 @@
       "slug": "khuzestan-province",
       "fa": "خوزستان",
       "en": "Khuzestan Province",
-      "count": 3515,
+      "count": 3522,
       "file": "IR-06.json",
       "files": [
         "IR-06.json"
@@ -3579,7 +3579,7 @@
       "slug": "kerman-province",
       "fa": "کرمان",
       "en": "Kerman Province",
-      "count": 3079,
+      "count": 3080,
       "file": "IR-08.json",
       "files": [
         "IR-08.json"

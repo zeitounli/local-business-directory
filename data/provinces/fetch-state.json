@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T06:59:09.249Z",
+  "updatedAt": "2026-12-31T07:00:56.253Z",
   "provinces": {
     "IR-00": {
       "lastAttempt": "2026-12-30T06:59:09.249Z",
@@ -53,9 +53,9 @@
       "coordsFilled": 0
     },
     "IR-05": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2026-12-31T07:00:56.253Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "lastSuccess": "2026-12-31T07:00:56.253Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 1926,
@@ -63,42 +63,42 @@
       "error": null
     },
     "IR-06": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2026-12-31T07:00:56.253Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2026-12-31T07:00:56.253Z",
+      "added": 7,
       "coordsFilled": 0,
-      "total": 3515,
+      "total": 3522,
       "cities": 277,
       "error": null
     },
     "IR-07": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2026-12-31T07:00:56.253Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 1,
+      "lastSuccess": "2026-12-31T07:00:56.253Z",
+      "added": 4,
       "coordsFilled": 0,
-      "total": 8199,
+      "total": 8203,
       "cities": 394,
       "error": null
     },
     "IR-08": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2026-12-31T07:00:56.253Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2026-12-31T07:00:56.253Z",
+      "added": 1,
       "coordsFilled": 0,
-      "total": 3079,
+      "total": 3080,
       "cities": 241,
       "error": null
     },
     "IR-09": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2026-12-31T07:00:56.253Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2026-12-31T07:00:56.253Z",
+      "added": 6,
       "coordsFilled": 0,
-      "total": 6753,
+      "total": 6759,
       "cities": 341,
       "error": null
     },
