@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T07:00:56.253Z",
+  "updatedAt": "2027-01-01T07:25:59.532Z",
   "provinces": {
     "IR-00": {
       "lastAttempt": "2026-12-30T06:59:09.249Z",
@@ -103,39 +103,39 @@
       "error": null
     },
     "IR-10": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2027-01-01T07:25:59.532Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2027-01-01T07:25:59.532Z",
+      "added": 36,
       "coordsFilled": 0,
-      "total": 8946,
+      "total": 8982,
       "cities": 360,
       "error": null
     },
     "IR-11": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2027-01-01T07:25:59.532Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2027-01-01T07:25:59.532Z",
+      "added": 3,
       "coordsFilled": 0,
-      "total": 1347,
+      "total": 1350,
       "cities": 206,
       "error": null
     },
     "IR-12": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2027-01-01T07:25:59.532Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2027-01-01T07:25:59.532Z",
+      "added": 1,
       "coordsFilled": 0,
-      "total": 1354,
+      "total": 1355,
       "cities": 115,
       "error": null
     },
     "IR-13": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2027-01-01T07:25:59.532Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "lastSuccess": "2027-01-01T07:25:59.532Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 1636,
@@ -143,9 +143,9 @@
       "error": null
     },
     "IR-14": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2027-01-01T07:25:59.532Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
+      "lastSuccess": "2027-01-01T07:25:59.532Z",
       "added": 0,
       "coordsFilled": 0,
       "total": 867,

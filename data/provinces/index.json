@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T07:00:56.716Z",
-  "total": 102881,
+  "updatedAt": "2027-01-01T07:25:59.943Z",
+  "total": 102921,
   "provinces": [
     {
       "code": "IR-23",
@@ -361,7 +361,7 @@
       "slug": "isfahan-province",
       "fa": "اصفهان",
       "en": "Isfahan Province",
-      "count": 8946,
+      "count": 8982,
       "file": "IR-10.json",
       "files": [
         "IR-10.json",
@@ -5425,7 +5425,7 @@
       "slug": "kurdistan-province",
       "fa": "کردستان",
       "en": "Kurdistan Province",
-      "count": 1354,
+      "count": 1355,
       "file": "IR-12.json",
       "files": [
         "IR-12.json"
@@ -5553,7 +5553,7 @@
       "slug": "sistan-and-baluchestan-province",
       "fa": "سیستان و بلوچستان",
       "en": "Sistan and Baluchestan Province",
-      "count": 1347,
+      "count": 1350,
       "file": "IR-11.json",
       "files": [
         "IR-11.json"
