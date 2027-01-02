@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T07:25:59.943Z",
-  "total": 102921,
+  "updatedAt": "2027-01-02T06:54:24.967Z",
+  "total": 102931,
   "provinces": [
     {
       "code": "IR-23",
@@ -4613,7 +4613,7 @@
       "slug": "lorestan-province",
       "fa": "لرستان",
       "en": "Lorestan Province",
-      "count": 1753,
+      "count": 1756,
       "file": "IR-15.json",
       "files": [
         "IR-15.json"
@@ -4736,6 +4736,7 @@
         "اکبرآباد",
         "باباقلی",
         "باغ موری",
+        "باویله",
         "برم",
         "برناباد",
         "بلیلوند",
@@ -5288,7 +5289,7 @@
       "slug": "bushehr-province",
       "fa": "بوشهر",
       "en": "Bushehr Province",
-      "count": 1398,
+      "count": 1399,
       "file": "IR-18.json",
       "files": [
         "IR-18.json"
@@ -5905,7 +5906,7 @@
       "slug": "zanjan-province",
       "fa": "زنجان",
       "en": "Zanjan Province",
-      "count": 1122,
+      "count": 1126,
       "file": "IR-19.json",
       "files": [
         "IR-19.json"
@@ -6321,7 +6322,7 @@
       "slug": "ilam-province",
       "fa": "ایلام",
       "en": "Ilam Province",
-      "count": 649,
+      "count": 650,
       "file": "IR-16.json",
       "files": [
         "IR-16.json"
@@ -6486,7 +6487,7 @@
       "slug": "kohgiluye-and-buyer-ahmad-province",
       "fa": "کهگیلویه و بویر احمد",
       "en": "Kohgiluye and Buyer Ahmad Province",
-      "count": 373,
+      "count": 374,
       "file": "IR-17.json",
       "files": [
         "IR-17.json"

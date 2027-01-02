@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T07:25:59.532Z",
+  "updatedAt": "2027-01-02T06:54:24.535Z",
   "provinces": {
     "IR-00": {
       "lastAttempt": "2026-12-30T06:59:09.249Z",
@@ -153,52 +153,52 @@
       "error": null
     },
     "IR-15": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2027-01-02T06:54:24.535Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2027-01-02T06:54:24.535Z",
+      "added": 3,
       "coordsFilled": 0,
-      "total": 1753,
-      "cities": 187,
+      "total": 1756,
+      "cities": 188,
       "error": null
     },
     "IR-16": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2027-01-02T06:54:24.535Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2027-01-02T06:54:24.535Z",
+      "added": 1,
       "coordsFilled": 0,
-      "total": 649,
+      "total": 650,
       "cities": 67,
       "error": null
     },
     "IR-17": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2027-01-02T06:54:24.535Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2027-01-02T06:54:24.535Z",
+      "added": 1,
       "coordsFilled": 0,
-      "total": 373,
+      "total": 374,
       "cities": 51,
       "error": null
     },
     "IR-18": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2027-01-02T06:54:24.535Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2027-01-02T06:54:24.535Z",
+      "added": 1,
       "coordsFilled": 0,
-      "total": 1398,
+      "total": 1399,
       "cities": 124,
       "error": null
     },
     "IR-19": {
-      "lastAttempt": "2026-12-28T17:48:03.917Z",
+      "lastAttempt": "2027-01-02T06:54:24.535Z",
       "status": "ok",
-      "lastSuccess": "2026-12-28T17:48:03.917Z",
-      "added": 0,
+      "lastSuccess": "2027-01-02T06:54:24.535Z",
+      "added": 4,
       "coordsFilled": 0,
-      "total": 1122,
+      "total": 1126,
       "cities": 73,
       "error": null
     },
